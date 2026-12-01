@@ -309,12 +309,13 @@ def sheet_layout(export_layout):
     ``content.decoration_scale_source`` is ``output`` (``export_layout.py``:
     the style pixels on the sheet, times ``prominence``) unless the layout
     names its own; ``None`` stays ``None`` (no layout: the canvas is the
-    source view, its pixels are the style's). A copy; the argument is not
-    changed."""
+    source view, its pixels are the style's). Space ignores
+    ``content.world_per_style_px``. Returns a copy of the layout."""
     if export_layout is None:
         return None
     out = dict(export_layout)
     content = dict(out.get('content') or {})
+    content.pop('world_per_style_px', None)
     content.setdefault('decoration_scale_source', 'output')
     out['content'] = content
     return out

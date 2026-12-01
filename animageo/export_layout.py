@@ -6,10 +6,14 @@ while resolving style pixel values against the original/reference scale.
 """
 from __future__ import annotations
 
+import logging
 import math
 from dataclasses import dataclass
+from numbers import Real
 from typing import Any, Mapping, Sequence
 
+
+logger = logging.getLogger(__name__)
 
 FIT_MODES = frozenset({'contain', 'cover', 'width', 'height', 'none', 'manual'})
 SOURCE_RECTS = frozenset({'source_view', 'ggb_view', 'rendered_bounds', 'reference'})
@@ -185,7 +189,8 @@ def compute_reference_export_layout(
     the reference canvas. ``export`` controls how that reference canvas is then
     placed into the physical output. Style pixel values resolve against the
     content-to-reference scale, so they look authored on the reference canvas
-    and scale only during the final reference-to-export stage.
+    and scale only during the final reference-to-export stage. An explicit
+    ``content.world_per_style_px`` gives them a fixed size in world units.
     """
     content = normalize_content_options(content)
     export = normalize_export_options(export)
@@ -225,7 +230,7 @@ def compute_reference_export_layout(
         ptUnit=final_layout.ptUnit,
         ptXZero=final_layout.ptXZero,
         ptYZero=final_layout.ptYZero,
-        ptUnit_style=reference_layout.ptUnit,
+        ptUnit_style=_world_style_density(content, default=reference_layout.ptUnit),
         referenceWidth=reference_layout.ptWidth,
         referenceHeight=reference_layout.ptHeight,
         contentScale=final_layout.contentScale,
@@ -244,7 +249,12 @@ def compute_reference_export_layout(
 
 
 def normalize_content_options(content: Mapping[str, Any] | None) -> dict:
-    """Return canonical content-placement options."""
+    """Return canonical content-placement options.
+
+    ``world_per_style_px`` is a finite positive number of world units per
+    style pixel. It overrides ``prominence`` and ``decoration_scale_source``.
+    Omit it or pass ``None`` to use the usual decoration settings.
+    """
     raw = dict(content or {})
     if 'source_rect' in raw and 'source' not in raw:
         raw['source'] = raw.pop('source_rect')
@@ -253,7 +263,7 @@ def normalize_content_options(content: Mapping[str, Any] | None) -> dict:
         source = 'rendered_bounds'
     if source == 'ggb':
         source = 'ggb_view'
-    return {
+    out = {
         'source': _validate_choice('content.source', source, SOURCE_RECTS - {'reference'}),
         'fit': _validate_choice('content.fit', raw.get('fit', 'contain'), FIT_MODES),
         'scale': raw.get('scale', raw.get('manual_scale')),
@@ -266,18 +276,41 @@ def normalize_content_options(content: Mapping[str, Any] | None) -> dict:
             INFINITE_POLICIES,
         ),
         'bounds': raw.get('bounds'),
-        'prominence': _normalize_prominence(raw.get('prominence')),
-        'decoration_scale_source': _validate_choice(
+    }
+    measure = raw.get('world_per_style_px')
+    if measure is None:
+        out['prominence'] = _normalize_prominence(raw.get('prominence'))
+        out['decoration_scale_source'] = _validate_choice(
             'content.decoration_scale_source',
             raw.get('decoration_scale_source', 'frame'),
             DECORATION_SCALE_SOURCES,
-        ),
-        'label_bounds': _validate_choice(
-            'content.label_bounds',
-            raw.get('label_bounds', 'reserve'),
-            RENDERED_BOUNDS_LABEL_POLICIES,
-        ),
-    }
+        )
+    else:
+        out['world_per_style_px'] = _normalize_world_per_style_px(measure)
+    out['label_bounds'] = _validate_choice(
+        'content.label_bounds',
+        raw.get('label_bounds', 'reserve'),
+        RENDERED_BOUNDS_LABEL_POLICIES,
+    )
+    return out
+
+
+def _normalize_world_per_style_px(value: Any) -> float:
+    message = 'content.world_per_style_px must be a finite positive number'
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(message)
+    try:
+        measure = float(value)
+    except OverflowError:
+        raise ValueError(message) from None
+    if not math.isfinite(measure) or measure <= 0:
+        raise ValueError(message)
+    return measure
+
+
+def _world_style_density(content, *, default=None):
+    measure = content.get('world_per_style_px')
+    return 1.0 / measure if measure is not None else default
 
 
 def _normalize_prominence(value: Any) -> float:
@@ -472,19 +505,29 @@ def rendered_view_from_bounds(source_view, bounds, *, padding_px=0, infinite_pol
     return rendered_view
 
 
+def _source_canvas_bounds(view):
+    """Source canvas edges in world units, independent of the renderer aspect."""
+    unit = view['ptUnit']
+    left = -view['ptXZero'] / unit
+    top = view['ptYZero'] / unit
+    return left, top - view['ptHeight'] / unit, left + view['ptWidth'] / unit, top
+
+
 def static_export_dict(source_view: Mapping[str, Any], *, style_reference=None, reference=None,
                        content=None, export=None, rendered_view=None, decoration=True) -> dict:
     """The export dict ``AnimaGeoScene.applyStyle`` leaves in ``scene.style.export``.
 
     The same pipeline without a scene: the runtime ``reference`` over the
     style's, ``content`` placed into the reference canvas, the ``export``
-    size, then the decoration density ``ptUnit_style`` (``prominence``,
-    ``decoration_scale_source``). For ``content.source == 'rendered_bounds'``
+    size, then the decoration density ``ptUnit_style``. An explicit
+    ``content.world_per_style_px`` sets that density even for a provisional
+    ``decoration=False`` layout, overriding ``prominence`` and
+    ``decoration_scale_source``. For ``content.source == 'rendered_bounds'``
     the caller measures the drawing and passes the cropped source view as
     ``rendered_view`` (``source_view_from_bounds_px`` for explicit
     ``content.bounds``); without it that source is a ``ValueError``.
-    ``decoration=False`` stops before ``ptUnit_style`` is re-based: the dict
-    ``applyStyle`` holds while it measures and places labels.
+    With no explicit measure, ``decoration=False`` keeps the nominal density
+    that ``applyStyle`` uses during label placement.
     """
     runtime_reference = merge_reference(style_reference, reference)
     explicit_reference_size = size_from_config(reference_size_from_config(runtime_reference))
@@ -515,11 +558,23 @@ def static_export_dict(source_view: Mapping[str, Any], *, style_reference=None, 
     out = dict(layout_source_view)
     out.update(layout.to_export_dict())
     out['reference'] = runtime_reference
-    if not decoration:
-        return out
+    _apply_decoration_scale(out, content_options, source_view=source_view,
+                            reference_size=style_density_reference_size, decoration=decoration)
+    return out
 
-    prominence = content_options.get('prominence', 1.0) or 1.0
-    decoration_source = content_options.get('decoration_scale_source')
+
+def _apply_decoration_scale(out, content, *, source_view=None, reference_size=None, decoration=True):
+    """Set a fixed world density immediately, or apply the legacy final scale."""
+    density = _world_style_density(content)
+    if density is not None:
+        out['ptUnit_style'] = density
+        out.pop('elementProminence', None)
+        return
+    if not decoration:
+        return
+
+    prominence = content.get('prominence', 1.0) or 1.0
+    decoration_source = content.get('decoration_scale_source')
     base = out.get('ptUnit_style')
     if decoration_source == 'output':
         geom_zoom = out.get('ptUnit')
@@ -534,15 +589,16 @@ def static_export_dict(source_view: Mapping[str, Any], *, style_reference=None, 
                 base = float(geom_zoom) * float(ggb_w) / float(out_w)
         except (TypeError, ValueError):
             pass
-    elif use_rendered_bounds and decoration_source == 'reference':
+    elif content['source'] == 'rendered_bounds' and decoration_source == 'reference':
         try:
             density = compute_export_layout(
                 source_view,
-                export_size=style_density_reference_size,
+                export_size=reference_size,
                 fit='contain',
                 source_rect='source_view',
             ).ptUnit
         except Exception:
+            logger.debug("framing-independent density failed; keeping crop-based ptUnit_style", exc_info=True)
             density = None
         if density:
             base = density
@@ -550,7 +606,6 @@ def static_export_dict(source_view: Mapping[str, Any], *, style_reference=None, 
         out['ptUnit_style'] = base / prominence
         if prominence != 1.0:
             out['elementProminence'] = prominence
-    return out
 
 
 def _validate_choice(name: str, value: str, choices: frozenset[str]) -> str:

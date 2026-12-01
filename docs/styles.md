@@ -212,7 +212,7 @@ Bare preset names passed as `style=` (`default`, `book_blue`, `book_green`, `boo
 - `reference` — the reference canvas the author designed the style for. Usually stored in the style JSON and overridden by the runtime argument only when needed.
 - `content` — which region of the construction to place onto the reference: `source_view`/`ggb_view` or `rendered_bounds`; also `fit`, `padding`, `anchor`, `offset`, `infinite_policy`.
 - `export` — the physical output file; this is a runtime setting and is not stored in style JSON.
-- `ptUnit_style` — the reference-canvas scale. `stroke_width_px`, `size_px`, `font_size_px`, `arc_size_px`, offsets and all other visual pixels render through it.
+- `ptUnit_style` — the style-pixel scale. It normally follows the reference canvas and can be set explicitly with `content.world_per_style_px`. Style sizes such as `stroke_width_px`, `size_px`, `font_size_px` and `arc_size_px` render through it.
 - `ptUnit` — the scale of the final export canvas. The SVG/camera use it to place the whole picture.
 - `geometryScale` — how much the content/source rect was scaled to fit the reference.
 - `exportScale` / `contentScale` — how much the physical file magnifies the reference picture.
@@ -1359,6 +1359,22 @@ different crops), `output` (fixed *output-pixel* size regardless of zoom),
 `ggb` (GeoGebra-applet proportions). See
 [ai_style_generation_context.md](ai_style_generation_context.md) for the
 full semantics.
+
+### Fixed decoration sizes in world units
+
+Set `content.world_per_style_px` to a finite positive number of world units
+per style pixel. For example, `world_per_style_px=0.05` makes an 8-style-pixel
+point 0.4 world units across at any export size, fit, or scale. This setting
+overrides `prominence` and `decoration_scale_source`. Omit it or pass `None`
+to use the usual decoration settings.
+
+The same density applies during automatic label placement, bounds measurement,
+and final rendering. For an automatically measured crop, label placement uses
+the source viewport before measuring the crop. With `infinite_policy="clip"`,
+measurement clips infinite geometry to the source viewport and the renderer
+clips it to the output viewport. `fitView()` retains an explicit measure on
+the scene across its fitting passes. A later `applyStyle()` can clear it by
+omitting it or passing `None`. Space exports ignore the option.
 
 ### Density adjustments
 

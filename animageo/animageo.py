@@ -54,6 +54,7 @@ from .export_layout import normalize_content_options
 from .export_layout import normalize_export_options
 from .export_layout import resolve_auto_size
 from .export_layout import size_from_config
+from .export_layout import _apply_decoration_scale, _source_canvas_bounds
 from .export_layout import merge_reference as _merge_reference
 from .export_layout import reference_size_from_config as _reference_size_from_config
 from .export_layout import source_bounds_px_from_config as _source_bounds_px_from_config  # noqa: F401  (old name)
@@ -269,6 +270,9 @@ class AnimaGeoScene(MovingCameraScene):
         self._styles_back = {}
         self._shade_mobjects = {}
         self._construction_source = {'kind': 'unknown'}
+        self._world_per_style_px = None
+        self._place_labels_before_crop = False
+        self._crop_measurement_bounds = None
         # loadDocument: unplaced point labels clear their marker
         # (label_placement.point_label_clearance)
         self.label_point_clearance = False
@@ -453,6 +457,15 @@ class AnimaGeoScene(MovingCameraScene):
         return rendered_view_from_bounds(
             source_view, None if bounds[0] is None else tuple(bounds),
             padding_px=padding_px, infinite_policy=infinite_policy)
+
+    @contextmanager
+    def _measure_source_canvas(self, source_view):
+        bounds = getattr(self, '_crop_measurement_bounds', None)
+        self._crop_measurement_bounds = _source_canvas_bounds(source_view)
+        try:
+            yield
+        finally:
+            self._crop_measurement_bounds = bounds
 
     def _source_view_from_bounds_px(
         self,
@@ -799,6 +812,10 @@ class AnimaGeoScene(MovingCameraScene):
 
         ``content`` controls which source rectangle is placed into the
         reference canvas (``source_view``/``ggb_view``/``rendered_bounds``).
+        Its optional ``world_per_style_px`` is a finite positive number of
+        world units per style pixel. It overrides ``prominence`` and
+        ``decoration_scale_source`` and applies during bounds measurement
+        and label placement. Space exports ignore this option.
         ``export`` controls the final SVG/PNG/MP4 canvas. Construction
         coordinates and style dictionaries are not mutated by layout.
         """
@@ -930,19 +947,27 @@ class AnimaGeoScene(MovingCameraScene):
                         # that made «Крупность» of labels jump when the frame changed.
                         elem.ggb_style.setdefault('font_size_px', ggb_font_px)
 
+        content_options = normalize_content_options(content)
+        _validate_rendered_bounds_policy(content_options.get('infinite_policy', 'ignore'))
+        use_rendered_bounds = content_options['source'] == 'rendered_bounds'
+        world_per_style_px = content_options.get('world_per_style_px')
+        measure_at_source = (
+            world_per_style_px is not None
+            and use_rendered_bounds and content_options['bounds'] is None
+        )
+        place_labels = self.style_config.overlay.label_placement.get('enabled')
+
         policy_applied = False
         source_view = dict(self.style.export)
-        self._export_source_view = dict(source_view)
+        if getattr(self, '_world_per_style_px', None) is not None and world_per_style_px is None:
+            # Recover the nominal reference density before the next measurement.
+            source_view['ptUnit_style'] = source_view['ptUnit'] / (source_view.get('exportScale') or 1)
         style_reference = getattr(self.style_config, 'reference', {})
         runtime_reference = _merge_reference(style_reference, reference)
         explicit_reference_size = size_from_config(_reference_size_from_config(runtime_reference))
         reference_size = explicit_reference_size or [source_view.get('ptWidth'), source_view.get('ptHeight')]
         reference_size = resolve_auto_size(reference_size, [source_view.get('ptWidth'), source_view.get('ptHeight')])
-        # Decoration density is a property of the *drawing on the style's reference
-        # canvas*, NOT of the crop: it must stay fixed when content.source (the
-        # «Кадр») changes. Preserve the style reference size + source view here,
-        # before rendered_bounds overwrites reference_size with the tight crop.
-        style_density_source_view = dict(source_view)
+        # The reference decoration basis uses the uncropped reference size.
         style_density_reference_size = list(reference_size)
 
         export_options = normalize_export_options(export)
@@ -951,16 +976,12 @@ class AnimaGeoScene(MovingCameraScene):
             reference_size,
         )
 
-        content_options = normalize_content_options(content)
-        _validate_rendered_bounds_policy(content_options.get('infinite_policy', 'ignore'))
-        use_rendered_bounds = content_options['source'] == 'rendered_bounds'
-        base_content_options = content_options
-
         if use_rendered_bounds:
             # Establish the source-view camera + import overrides once up front so
             # the rendered-bounds measurement inside _finalize_layout() sees
             # fully-styled mobjects.
             style_obj.export = dict(source_view)
+            _apply_decoration_scale(style_obj.export, content_options, decoration=False)
             preserve_ggb_metadata()
             self.setStyle(style_obj)
             self._set_camera_from_export(style_obj.export)
@@ -986,43 +1007,46 @@ class AnimaGeoScene(MovingCameraScene):
             """
             nonlocal reference_size
             layout_source_view = source_view
-            content_opts = base_content_options
             if use_rendered_bounds:
                 self._set_camera_from_export(dict(source_view))
-                explicit_bounds = base_content_options.get('bounds')
+                explicit_bounds = content_options.get('bounds')
                 if explicit_bounds is not None:
                     layout_source_view = self._source_view_from_bounds_px(
                         source_view,
                         explicit_bounds,
                         padding_px=0,
-                        infinite_policy=base_content_options.get('infinite_policy', 'ignore'),
+                        infinite_policy=content_options.get('infinite_policy', 'ignore'),
                     )
                 else:
                     # Crop tight to the rendered bounds (no source-view expansion);
                     # content.padding is now a canvas-edge margin applied by the
                     # reference→export layout stage, not a source crop inset.
-                    layout_source_view = self._rendered_bounds_source_view(
-                        source_view,
-                        padding_px=0,
-                        infinite_policy=base_content_options.get('infinite_policy', 'ignore'),
-                        label_bounds=base_content_options.get('label_bounds', 'reserve'),
-                    )
+                    measurement = (self._measure_source_canvas(source_view)
+                                   if measure_at_source else _nullcontext())
+                    with measurement:
+                        if measure_at_source and place_labels:
+                            self._place_labels_for_measured_crop()
+                        layout_source_view = self._rendered_bounds_source_view(
+                            source_view,
+                            padding_px=0,
+                            infinite_policy=content_options.get('infinite_policy', 'ignore'),
+                            label_bounds=content_options.get('label_bounds', 'reserve'),
+                        )
                 if explicit_reference_size is None:
                     reference_size = [
                         layout_source_view.get('ptWidth'),
                         layout_source_view.get('ptHeight'),
                     ]
-                content_opts = base_content_options
-
             layout = compute_reference_export_layout(
                 layout_source_view,
                 reference_size=reference_size,
                 export_size=export_size,
-                content=content_opts,
+                content=content_options,
                 export=export_options,
             )
             style_obj.export = dict(layout_source_view)
             style_obj.export.update(layout.to_export_dict())
+            _apply_decoration_scale(style_obj.export, content_options, decoration=False)
             style_obj.export['reference'] = runtime_reference
 
             # Preserve GGB keys + font size in the new export dict, then point the
@@ -1042,7 +1066,7 @@ class AnimaGeoScene(MovingCameraScene):
         # uniform scale change does not move labels relative to their points (no
         # re-placement, no oscillation). Tex bbox measurements are cached, so the
         # extra pass is cheap.
-        if use_rendered_bounds and self.style_config.overlay.label_placement.get('enabled'):
+        if use_rendered_bounds and place_labels and not measure_at_source:
             try:
                 self.autoPlaceLabels()
             except Exception:
@@ -1051,76 +1075,9 @@ class AnimaGeoScene(MovingCameraScene):
             else:
                 _finalize_layout()
 
-        # Decoration density (`ptUnit_style`) is finalised here — after the layout,
-        # crop and autoPlaceLabels are frozen, before CreateMObject reads sizes.
-        #
-        # Framing-independence (opt-in via content.decoration_scale_source ==
-        # 'reference'): ggb_view/source_view/manual already size decorations against
-        # the full source view, but rendered_bounds sizes them against the *tight
-        # crop*, which makes «Крупность» depend on the frame. Re-base the
-        # rendered_bounds density on the style reference over the full source view
-        # so switching the «Кадр» no longer changes how large points/strokes/labels
-        # look relative to the drawing.
-        #
-        # Gated because it needs a STABLE source view: fitView() iterates
-        # applyStyle(rendered_bounds) where each pass's source view IS the previous
-        # pass's crop, so re-basing there would freeze decorations to a stale scale
-        # and break convergence. It stays on 'frame' (default) and keeps decorations
-        # tracking the tight fit; only the config-driven (web) path, which applies
-        # the real viewport exactly once, opts into 'reference'.
-        #
-        # «Element prominence» then divides that density, scaling all decorations
-        # together, in place — geometry, crop and label positions untouched.
-        prominence = content_options.get('prominence', 1.0) or 1.0
-        decoration_source = content_options.get('decoration_scale_source')
-        export_dict = getattr(self.style, 'export', None)
-        if isinstance(export_dict, dict):
-            base = export_dict.get('ptUnit_style')
-            if decoration_source == 'output':
-                # Decorations are a FIXED OUTPUT size, controlled ONLY by
-                # «Крупность» (prominence) — the «Кадр» must scale the geometry
-                # alone. Anchor the density to the geometry's export zoom
-                # (`ptUnit`): then decoration_px = authored_px * ptUnit /
-                # ptUnit_style = authored_px * prominence, independent of how the
-                # frame is sized or typed. (Contrast 'reference', which fixes the
-                # decoration/geometry *proportion* and so lets absolute px grow as
-                # the frame zooms in.)
-                geom_zoom = export_dict.get('ptUnit')
-                if geom_zoom:
-                    base = geom_zoom
-            elif decoration_source == 'ggb':
-                # «Как в GeoGebra»: decorations keep the relative size they have in
-                # the applet and scale with the OUTPUT canvas, but not with the
-                # «Кадр»/crop. Anchor ptUnit_style to the geometry's export zoom
-                # scaled by (ggb_view_width / output_width); the export-zoom factor
-                # then cancels in decoration_px = authored * ptUnit / ptUnit_style,
-                # leaving authored * (output_width / ggb_view_width) * prominence —
-                # crop-independent, output-proportional, = applet px at that width.
-                geom_zoom = export_dict.get('ptUnit')
-                out_w = export_dict.get('ptWidth')
-                ggb_w = (style_density_source_view or {}).get('ptWidth')
-                try:
-                    if geom_zoom and out_w and ggb_w and float(out_w) > 0:
-                        base = float(geom_zoom) * float(ggb_w) / float(out_w)
-                except (TypeError, ValueError):
-                    pass
-            elif use_rendered_bounds and decoration_source == 'reference':
-                try:
-                    density = compute_export_layout(
-                        style_density_source_view,
-                        export_size=style_density_reference_size,
-                        fit='contain',
-                        source_rect='source_view',
-                    ).ptUnit
-                except Exception:
-                    logger.debug("framing-independent density failed; keeping crop-based ptUnit_style", exc_info=True)
-                    density = None
-                if density:
-                    base = density
-            if base:
-                export_dict['ptUnit_style'] = base / prominence
-                if prominence != 1.0:
-                    export_dict['elementProminence'] = prominence
+        # Legacy decoration options take effect after the crop and placement.
+        _apply_decoration_scale(self.style.export, content_options, source_view=source_view,
+                                reference_size=style_density_reference_size)
 
         # ImportPolicy: GGB-only raw→import-style transforms
         # (scale:/quantize:/remap:) layered into elem.ggb_style. Skipped for DSL-built
@@ -1130,6 +1087,24 @@ class AnimaGeoScene(MovingCameraScene):
             self._active_import_policy = self._resolve_import_policy(
                 import_policy, import_enabled=import_enabled)
             self._apply_import_policy_overrides(self._active_import_policy)
+
+        self._export_source_view = source_view
+        self._world_per_style_px = world_per_style_px
+        self._place_labels_before_crop = measure_at_source
+        if measure_at_source and place_labels and self.mobjects:
+            self.remove(*self.mobjects)
+            self.addAllGeometry(show=True)
+
+    def _place_labels_for_measured_crop(self):
+        """Place labels in the source viewport before measuring the crop."""
+        from .label_placement import apply_label_layout, compute_label_layout
+        cfg = self.style_config.overlay.label_placement
+        try:
+            placements = compute_label_layout(
+                self, cfg=cfg, canonicalize=bool(cfg.get('canonicalize_anchor', False)))
+            apply_label_layout(self, placements, rerender=False)
+        except Exception:
+            logger.warning("autoPlaceLabels failed during rendered_bounds fit", exc_info=True)
 
     def fitView(self, width=800, height=600, *, padding=40, style=None,
                 passes=2):
@@ -1147,7 +1122,8 @@ class AnimaGeoScene(MovingCameraScene):
         at the previous scale and fixes the pixel-style scale
         (``ptUnit_style``); the next round re-measures with correctly sized
         points/labels so the crop is tight. Two passes converge for typical
-        scenes.
+        scenes. If the scene has an explicit ``world_per_style_px``, each
+        pass measures at that density against the same source view.
 
         Call it after the construction is built and while the elements to
         frame are visible (before ``HideAll`` in an animation flow). For
@@ -1172,7 +1148,14 @@ class AnimaGeoScene(MovingCameraScene):
             content={'source': 'rendered_bounds', 'padding': padding},
             export={'size': {'width': width, 'height': height}},
         )
+        source_view = None
+        world_per_style_px = getattr(self, '_world_per_style_px', None)
+        if world_per_style_px is not None:
+            kwargs['content']['world_per_style_px'] = world_per_style_px
+            source_view = self._export_source_view
         for _ in range(int(passes)):
+            if source_view is not None:
+                self.style.export = dict(source_view)
             self.applyStyle(**kwargs)
             self.updateAllGeometry()
 
@@ -1234,6 +1217,10 @@ class AnimaGeoScene(MovingCameraScene):
         self.geo = geo.Construction()
         self._label_tracker = None
         self._construction_source = {'kind': 'unknown'}
+        if getattr(self, '_world_per_style_px', None) is not None:
+            self.style.export.pop('ptUnit_style', None)
+        self._world_per_style_px = None
+        self._place_labels_before_crop = False
         self.native_view = None
         self.label_point_clearance = False
         self.export_frame_exact = False
@@ -1302,7 +1289,8 @@ class AnimaGeoScene(MovingCameraScene):
         if generate_stubs:
             from .parsers.dsl.stub_gen import write_ggb_stubs
             write_ggb_stubs(self.geo, filepath)
-        if self.style_config.overlay.label_placement.get('enabled'):
+        if (self.style_config.overlay.label_placement.get('enabled')
+                and not getattr(self, '_place_labels_before_crop', False)):
             self.autoPlaceLabels()
 
     def loadDocument(self, doc, style=None, import_policy=None,
@@ -1367,7 +1355,8 @@ class AnimaGeoScene(MovingCameraScene):
             del self._native_sheet_decoration
             decorate(self)
         self.addAllGeometry(show=True)
-        if self.style_config.overlay.label_placement.get('enabled'):
+        if (self.style_config.overlay.label_placement.get('enabled')
+                and not getattr(self, '_place_labels_before_crop', False)):
             self.autoPlaceLabels()
 
     def autoPlaceLabels(self, dynamic: bool = False):
@@ -3573,10 +3562,14 @@ class AnimaGeoScene(MovingCameraScene):
 
         Used by Line/Ray clipping to compute endpoints that safely extend
         beyond the visible area. ``padding`` (scene units) is added on each
-        side so the stroke's cap never lands on the frame edge. Reads from
-        ``self.camera.frame`` (set up by ``applyStyle``), so the bounds
-        always reflect the active export size and zero offset.
+        side so the stroke's cap never lands on the frame edge. Uses
+        ``self.camera.frame`` or the source viewport during crop measurement
+        at a fixed world density.
         """
+        bounds = getattr(self, '_crop_measurement_bounds', None)
+        if bounds is not None:
+            left, bottom, right, top = bounds
+            return left - padding, bottom - padding, right + padding, top + padding
         frame = self.camera.frame
         return (
             frame.get_left()[0] - padding,

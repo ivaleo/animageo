@@ -80,6 +80,7 @@ before a bracket is always a coordinate, never the variable.
 | `offset` | `[x, y]` in pixels | extra shift applied after the anchor |
 | `padding` | number >= 0 | margin in source pixels for `source="rendered_bounds"`; alias `bounds_padding` |
 | `infinite_policy` | `"ignore"` or `"clip"` | `"ignore"`: `Line`/`Ray` do not extend the measured bounds; `"clip"`: they are measured after clipping by the current source camera |
+| `world_per_style_px` | finite positive number or `None` | World units per style pixel. A style size of `a` is measured and drawn as `a * world_per_style_px` world units, overriding `prominence` and `decoration_scale_source`. Omit it or use `None` for the usual decoration settings. Space exports ignore it. |
 
 `export` describes the physical output canvas:
 

@@ -57,11 +57,12 @@ def paths(svg):
     return out
 
 
-def render(tmp_path, name, export, content=None, reference=REFERENCE):
+def render(tmp_path, name, export, content=None, reference=REFERENCE, doc=None):
     layout = {'reference': {'size': reference}, 'export': export}
     if content:
         layout['content'] = content
-    native.render(scene(), export_layout=layout, out=tmp_path / f'{name}.svg', report=False)
+    native.render(scene() if doc is None else doc, export_layout=layout,
+                  out=tmp_path / f'{name}.svg', report=False)
     return paths((tmp_path / f'{name}.svg').read_text(encoding='utf-8'))
 
 
@@ -133,3 +134,43 @@ def test_output_basis_pins_marks_to_style_px_whatever_the_scale(tmp_path):
     assert big[A_DOT]['box'][2] - big[A_DOT]['box'][0] == pytest.approx(8.0, abs=0.01)
     assert big[S1]['box'][2] - big[S1]['box'][0] == pytest.approx(2 * (base[S1]['box'][2] - base[S1]['box'][0]),
                                                                 abs=0.05)             # the geometry still scales
+
+
+@pytest.mark.parametrize(('size', 'scale'), [([800, 600], 1), ([1600, 1200], 2)])
+def test_world_per_style_px_scales_native_svg_decorations(tmp_path, size, scale):
+    q = 0.04
+    export = manual(scale, size)
+    content = {'world_per_style_px': q, 'prominence': 2, 'decoration_scale_source': 'output'}
+    doc = scene()
+    # Explicit dashes keep their authored lengths on a finite segment.
+    doc['appearance']['s3']['overrides']['stroke_dash_pattern_px'] = [5, 5]
+    svg = render(tmp_path, 'world', export, content, doc=doc)
+    unit = (svg[S1]['box'][2] - svg[S1]['box'][0]) / 8
+    assert svg[DASHED]['stroke'] / unit == pytest.approx(3 * q, abs=1e-3)
+    assert sum(svg[DASHED]['dash'][:2]) / unit == pytest.approx(10 * q, abs=1e-3)
+    assert svg[ARC]['stroke'] / unit == pytest.approx(2 * q, abs=1e-3)
+    dot_center = (svg[A_DOT]['box'][0] + svg[A_DOT]['box'][2]) / 2
+    assert (svg[ARC]['box'][2] - dot_center) / unit == pytest.approx(30 * q, abs=1e-3)
+    assert (svg[TICK1_A]['box'][3] - svg[TICK1_A]['box'][1]) / unit == pytest.approx(12 * q, abs=1e-3)
+    assert (svg[A_DOT]['box'][2] - svg[A_DOT]['box'][0]) / unit == pytest.approx(8 * q, abs=1e-3)
+    render(tmp_path, 'plain', export, {'world_per_style_px': q}, doc=doc)
+    assert (tmp_path / 'world.svg').read_bytes() == (tmp_path / 'plain.svg').read_bytes()
+
+
+@pytest.mark.parametrize('fmt', ['png', 'video-frame', 'tikz'])
+def test_world_per_style_px_reaches_native_still_formats(tmp_path, fmt):
+    q = 0.04
+    doc = scene()
+    opts = {}
+    if fmt == 'video-frame':
+        opts = {'t': 0, 'timeline': {'version': 2, 'keyframes': [{'t': 0}]},
+                'video': {'fps': 10, 'quality': 'low'}}
+        fmt = 'png'
+    layout = {'content': {'world_per_style_px': q}, 'export': {'size': [800, 600]}}
+    out = tmp_path / f'drawing.{fmt}'
+    report = native.render(doc, fmt=fmt, out=out, export_layout=layout, **opts).report
+    x0, _, x1, _ = report['elements']['A']['box']
+    assert (x1 - x0) / report['canvas']['unit'] == pytest.approx(8 * q, abs=1e-4)
+    if fmt == 'tikz':
+        # 0.16 world units at 800 px per 12 world units and 0.75 pt per px.
+        assert '(-4,-2) circle (8pt)' in out.read_text(encoding='utf-8')

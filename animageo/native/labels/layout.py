@@ -288,7 +288,10 @@ def _layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layou
         ev = evaluate(doc, inputs=inputs)
     measure = measure_metrics if backend == 'metrics' else _tex_measurer()
 
-    from ...export_layout import normalize_content_options, source_view_from_bounds_px, static_export_dict
+    from ...export_layout import (
+        _apply_decoration_scale, _source_canvas_bounds, normalize_content_options,
+        source_view_from_bounds_px, static_export_dict,
+    )
     from ...label_placement import LayoutInput, apply_label_layout, compute_label_layout
     from ..kernel.bridge import build_construction
 
@@ -321,6 +324,7 @@ def _layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layou
     kwargs = {'style_reference': getattr(cfg, 'reference', {}), 'reference': layout.get('reference'),
               'content': layout.get('content'), 'export': layout.get('export')}
     rendered = None
+    placements = None
     if content['source'] == 'rendered_bounds':
         policy = content.get('infinite_policy', 'ignore')
         if content.get('bounds') is not None:
@@ -328,20 +332,28 @@ def _layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layou
         else:
             from ...export_layout import rendered_view_from_bounds
             reserve = content.get('label_bounds', 'reserve') != 'exclude'
-            # applyStyle: measured at the source view, labels where they stand;
-            # with placement, placed at that crop and measured again
-            bounds = _drawing_bounds(scene(dict(view)), policy, reserve, {})
+            measure_view = dict(view)
+            _apply_decoration_scale(measure_view, content, decoration=False)
+            measurement = scene(measure_view)
+            if content.get('world_per_style_px') is not None:
+                measurement.bounds = _source_canvas_bounds(view)
+                # The renderer places at the source view before measuring when
+                # the decoration density is already fixed in world units.
+                if place:
+                    placements = solve(measurement)
+            bounds = _drawing_bounds(measurement, policy, reserve, placements or {})
             rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
-            if place:
+            if place and placements is None:
                 first = static_export_dict(view, **kwargs, rendered_view=rendered, decoration=False)
-                placements = solve(scene(first))
-                bounds = _drawing_bounds(scene(first, camera=view), policy, reserve, placements)
+                first_placements = solve(scene(first))
+                bounds = _drawing_bounds(scene(first, camera=view), policy, reserve, first_placements)
                 rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
     export = static_export_dict(view, **kwargs, rendered_view=rendered)
     final = scene(export)
     if decorate is not None:
         decorate(final)
-    placements = solve(final) if place else {}
+    if placements is None:
+        placements = solve(final) if place else {}
 
     from ...geo import construction as geo
     from ...label_placement import DOT_SIZE_PX, _drawn_point_size_px, _style_ptUnit

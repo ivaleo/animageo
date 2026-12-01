@@ -138,3 +138,18 @@ def test_a_caller_drawing_the_plane_document_takes_the_sheet_layout(tmp_path):
     framed = {**SHEET, 'content': {**SHEET['content'], 'decoration_scale_source': 'frame'}}
     assert space.sheet_layout(framed)['content']['decoration_scale_source'] == 'frame'
     assert space.sheet_layout(None) is None
+
+
+def test_space_ignores_world_per_style_px(tmp_path):
+    from animageo.native import render
+
+    doc = _cut_document(3)
+    plain = tmp_path / 'plain.svg'
+    measured = tmp_path / 'measured.svg'
+    layout = {**SHEET, 'content': {**SHEET['content'], 'world_per_style_px': 0.09}}
+    original = render(doc, out=plain, export_layout=SHEET)
+    result = render(doc, out=measured, export_layout=layout)
+    assert 'world_per_style_px' not in space.sheet_layout(layout)['content']
+    assert layout['content']['world_per_style_px'] == 0.09
+    assert result.report == original.report
+    assert measured.read_bytes() == plain.read_bytes()

@@ -162,7 +162,8 @@ under `space.sheet_layout(export_layout)`: `content.decoration_scale_source`
 `output` unless the layout names its own (`export_layout.py`); `None` stays
 `None` (the canvas is the source view, its pixels are the style's). A
 caller that draws the plane document of `to_document` itself passes its
-layout through `sheet_layout` too. The scenes `section_cube_triangle` and
+layout through `sheet_layout` too. Space ignores `content.world_per_style_px`.
+The scenes `section_cube_triangle` and
 `section_cube_far_plane` of the fixtures are the pair the rule is checked
 on (`test_native_space_render_manim.py`).
 

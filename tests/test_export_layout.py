@@ -3,6 +3,7 @@ import pytest
 from animageo.export_layout import compute_export_layout
 from animageo.export_layout import compute_reference_export_layout
 from animageo.export_layout import normalize_content_options
+from animageo.export_layout import static_export_dict
 
 
 SOURCE = {
@@ -128,3 +129,34 @@ def test_content_infinite_policy_accepts_clip_opt_in():
 def test_content_infinite_policy_rejects_unknown_value():
     with pytest.raises(ValueError, match='content.infinite_policy'):
         normalize_content_options({'infinite_policy': 'extend'})
+
+
+@pytest.mark.parametrize('value', [True, False, 0, -0.5, float('nan'), float('inf'),
+                                  -float('inf'), '0.5', '', [], {}, 1j])
+def test_static_world_per_style_px_rejects_invalid_values(value):
+    content = {'world_per_style_px': value}
+    for normalize in (normalize_content_options,
+                      lambda options: static_export_dict(SOURCE, content=options)):
+        with pytest.raises(ValueError, match=r'content\.world_per_style_px.*positive'):
+            normalize(content)
+
+
+@pytest.mark.parametrize('value', [0.0001, 0.125, 3, 250])
+def test_world_per_style_px_sets_density_without_prominence_limits(value):
+    content = {'world_per_style_px': value, 'prominence': 2, 'decoration_scale_source': 'output'}
+    assert normalize_content_options(content)['world_per_style_px'] == value
+    for decoration in (True, False):
+        result = static_export_dict({**SOURCE, 'elementProminence': 3}, content=content,
+                                    decoration=decoration)
+        assert result['ptUnit_style'] == pytest.approx(1 / value)
+        assert 'elementProminence' not in result
+    layout = compute_reference_export_layout(SOURCE, reference_size=[300, 150],
+                                             export_size=[1200, 900], content=content)
+    assert layout.ptUnit_style == pytest.approx(1 / value)
+
+
+def test_null_world_per_style_px_is_equivalent_to_omitting_it():
+    content = {'prominence': 2, 'decoration_scale_source': 'output'}
+    null = {**content, 'world_per_style_px': None}
+    assert normalize_content_options(null) == normalize_content_options(content)
+    assert static_export_dict(SOURCE, content=null) == static_export_dict(SOURCE, content=content)

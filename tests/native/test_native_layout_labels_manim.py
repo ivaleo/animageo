@@ -8,7 +8,7 @@ pytestmark = pytest.mark.manim
 from animageo import AnimaGeoScene, native  # noqa: E402
 from animageo.export_layout import source_view_from_bounds_px, static_export_dict  # noqa: E402
 from animageo.label_placement import LayoutInput, compute_label_layout  # noqa: E402
-from tests.native.conftest import SCENES_DIR, read_json  # noqa: E402
+from tests.native.conftest import SCENES_DIR, DocBuilder, read_json  # noqa: E402
 
 PLACED = {'overlay': {'label_placement': {'enabled': True}}}
 LAYOUTS = [
@@ -119,3 +119,39 @@ def test_one_pass_places_as_the_classic_two_passes(tmp_path):
         rendered = {'box': element['label']['box'], 'point': [(x0 + x1) / 2, (y0 + y1) / 2]}
         dev = math.degrees(angle_between(label_direction(one[name]), label_direction(rendered)))
         assert dev < 3, (name, dev)
+
+
+def test_world_per_style_px_measures_the_final_label_crop(tmp_path):
+    builder = DocBuilder('label_crop', bounds=(-6, -4, 6, 4))
+    builder.free('A', -5.7, -3.7).free('B', 5.7, 3.7).free('C', 0, 0)
+    doc = builder.doc
+    doc['appearance'] = {name: {'label': {'mode': 'name'}} for name in ('A', 'B', 'C')}
+    style = {'overlay': {'label_placement': {'enabled': True, 'viewport_clamp': True}}}
+    content = {'source': 'rendered_bounds', 'world_per_style_px': 0.06}
+    view = native.source_view(doc)
+    source_crop = None
+    for i, size in enumerate(([600, 400], [800, 1200])):
+        layout = {'content': content, 'export': {'size': size}}
+        scene = AnimaGeoScene()
+        scene.loadDocument(doc, style=style, content=content, export=layout['export'])
+        measured = [scene.style.export[k] for k in (
+            'sourceLeftPx', 'sourceTopPx', 'sourceRightPx', 'sourceBottomPx')]
+        visible = [scene.mobject(scene.native_names.by_id[k]) for k in doc['appearance']]
+        final_bounds = (
+            view['ptXZero'] + min(m.get_left()[0] for m in visible) * view['ptUnit'],
+            view['ptYZero'] - max(m.get_top()[1] for m in visible) * view['ptUnit'],
+            view['ptXZero'] + max(m.get_right()[0] for m in visible) * view['ptUnit'],
+            view['ptYZero'] - min(m.get_bottom()[1] for m in visible) * view['ptUnit'],
+        )
+        assert measured == pytest.approx(final_bounds)
+        if source_crop is None:
+            source_crop = measured
+        assert measured == pytest.approx(source_crop)
+        report = native.render(doc, style_config=style, export_layout=layout,
+                               out=tmp_path / f'label-{i}.svg').report
+        for backend in ('metrics', 'tex'):
+            labels = native.layout_labels(doc, style_config=style, export_layout=layout, backend=backend)
+            boxes = label_boxes(report)
+            assert sorted(labels) == sorted(boxes) == ['A', 'B', 'C']
+            for name in labels:
+                assert labels[name]['box'] == pytest.approx(boxes[name], abs=0.01)

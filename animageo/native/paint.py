@@ -830,8 +830,10 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     from types import SimpleNamespace
 
     from ..dash import element_dash_px
-    from ..export_layout import normalize_content_options, rendered_view_from_bounds, \
-        source_view_from_bounds_px, static_export_dict
+    from ..export_layout import (
+        _apply_decoration_scale, _source_canvas_bounds, normalize_content_options, rendered_view_from_bounds,
+        source_view_from_bounds_px, static_export_dict,
+    )
     from ..geo import construction as geo
     from ..label_placement import DOT_SIZE_PX, LayoutInput, _style_ptUnit
     from ..style.resolver import etype_of, resolve
@@ -885,7 +887,12 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
             rendered = source_view_from_bounds_px(view, content['bounds'], infinite_policy=policy)
         else:
             reserve = content.get('label_bounds', 'reserve') != 'exclude'
-            bounds = _drawing_bounds(scene(dict(view)), policy, reserve, {})
+            measure_view = dict(view)
+            _apply_decoration_scale(measure_view, content, decoration=False)
+            measurement = scene(measure_view)
+            if content.get('world_per_style_px') is not None:
+                measurement.bounds = _source_canvas_bounds(view)
+            bounds = _drawing_bounds(measurement, policy, reserve, {})
             rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
     export = static_export_dict(view, **kwargs, rendered_view=rendered)
     final = scene(export)

@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -6,6 +7,7 @@ import pytest
 import animageo.animageo as animageo_module
 from animageo.animageo import AnimaGeoScene
 from animageo.constants import STROKE_WIDTH_SCALE
+from animageo.export_layout import static_export_dict
 from animageo.geo.lib_elements import Angle as GeoAngle
 from animageo.geo.lib_elements import Element
 from animageo.geo.lib_elements import Point
@@ -327,6 +329,15 @@ class TestFitView:
             assert fitted.style.export[key] == pytest.approx(
                 manual.style.export[key]), key
 
+    def test_fit_view_without_optional_world_measure_state(self):
+        calls = []
+        scene = SimpleNamespace(
+            applyStyle=lambda **kwargs: calls.append(kwargs['content']),
+            updateAllGeometry=lambda: None,
+        )
+        AnimaGeoScene.fitView(scene, style={})
+        assert calls == [{'source': 'rendered_bounds', 'padding': 40}] * 2
+
     def test_scale_is_not_degenerate(self):
         scene = self._dsl_scene()
         scene.fitView(800, 600, padding=30)
@@ -436,3 +447,123 @@ def test_decoration_scale_frame_tracks_the_crop():
     gv.applyStyle(content={'source': 'ggb_view'}, **ref)
 
     assert rb.style.export['ptUnit_style'] > gv.style.export['ptUnit_style']
+
+
+@pytest.mark.parametrize('value', [True, False, 0, -0.5, float('nan'), float('inf'),
+                                  -float('inf'), '0.5', '', [], {}, 1j])
+def test_scene_world_per_style_px_rejects_invalid_values(value):
+    with pytest.raises(ValueError, match=r'content\.world_per_style_px.*positive'):
+        _source_scene().applyStyle(content={'world_per_style_px': value})
+
+
+@pytest.mark.parametrize('size', [[480, 360], [1400, 900]])
+@pytest.mark.parametrize('fit', ['contain', 'cover'])
+@pytest.mark.parametrize('scale', [1, 2])
+@pytest.mark.parametrize('framing', [
+    {'source': 'ggb_view'},
+    {'source': 'source_view', 'fit': 'manual', 'scale': 1.1},
+    {'source': 'rendered_bounds', 'bounds': [90, 120, 350, 315]},
+    {'source': 'rendered_bounds'},
+], ids=['ggb', 'manual', 'explicit-bounds', 'measured-bounds'])
+def test_world_per_style_px_is_independent_of_framing(size, fit, scale, framing, monkeypatch):
+    scene = _framed_scene()
+    scene.element('A').style.update(size_px=10, label_visible=False)
+    arrow = scene.element('AB')
+    arrow.style.update(arrow_head='end', arrow_length_px=12, arrow_width_px=6)
+    scene.style.export['elementProminence'] = 3.0
+    source = dict(scene.style.export)
+    measure = scene._rendered_bounds_source_view
+    rendered = None
+
+    def measure_crop(*args, **kwargs):
+        nonlocal rendered
+        rendered = measure(*args, **kwargs)
+        return rendered
+
+    monkeypatch.setattr(scene, '_rendered_bounds_source_view', measure_crop)
+    # A distinct reference fit, then a manual reference-to-file scale.
+    content = {'world_per_style_px': 0.08, 'prominence': 2,
+               'decoration_scale_source': 'output', 'fit': fit, **framing}
+    reference = {'size': [520, 390]}
+    export = {'size': size, 'fit': 'manual', 'scale': scale}
+    scene.applyStyle(content=content, reference=reference, export=export)
+
+    assert scene.CreateMObject(scene.element('A')).width == pytest.approx(10 * 0.08)
+    tip = scene.CreateMObject(arrow)[1]
+    assert tip.width == pytest.approx(12 * 0.08)
+    assert tip.height == pytest.approx(6 * 0.08)
+    if 'bounds' in content:
+        rendered = scene._source_view_from_bounds_px(source, content['bounds'])
+    result = scene.style.export
+    assert 'elementProminence' not in result
+    for basis in ('frame', 'reference', 'output', 'ggb', 'ignored'):
+        other = {**content, 'decoration_scale_source': basis}
+        assert static_export_dict(source, style_reference=scene.style_config.reference,
+                                  content=other, reference=reference, export=export,
+                                  rendered_view=rendered) == result
+
+
+def test_fit_view_keeps_world_per_style_px_on_every_measurement(monkeypatch):
+    scene = _framed_scene()
+    scene.applyStyle(content={'world_per_style_px': 0.08})
+    measure = scene._rendered_bounds_source_view
+    densities, crops = [], []
+
+    def measure_crop(*args, **kwargs):
+        densities.append(scene.style.export['ptUnit_style'])
+        crop = measure(*args, **kwargs)
+        crops.append([crop[key] for key in ('ptWidth', 'ptHeight', 'ptXZero', 'ptYZero')])
+        return crop
+
+    monkeypatch.setattr(scene, '_rendered_bounds_source_view', measure_crop)
+    scene.fitView(480, 360, passes=3)
+
+    assert densities == pytest.approx([12.5] * 3)
+    for crop in crops[1:]:
+        assert crop == pytest.approx(crops[0])
+    assert scene.style.export['ptUnit_style'] == pytest.approx(12.5)
+    scene.applyStyle(content={'world_per_style_px': None})
+    scene.fitView(480, 360)
+    assert scene.style.export['ptUnit_style'] != pytest.approx(12.5)
+
+
+def test_world_per_style_px_source_clip_is_independent_of_camera_aspect():
+    from manim import tempconfig
+
+    crops = []
+    for width, height in ((1200, 600), (600, 1200)):
+        with tempconfig({'pixel_width': width, 'pixel_height': height}):
+            scene = _framed_scene()
+            scene.putCode("line = Line(A, C)\n")
+            scene.applyStyle(content={'source': 'rendered_bounds', 'infinite_policy': 'clip',
+                                      'world_per_style_px': 0.06}, export={'size': [width, height]})
+            crops.append([scene.style.export[k] for k in (
+                'sourceLeftPx', 'sourceTopPx', 'sourceRightPx', 'sourceBottomPx')])
+    assert crops[0] == pytest.approx(crops[1])
+
+
+def test_world_per_style_px_refreshes_existing_mobjects_after_label_placement():
+    scene = _framed_scene()
+    scene.element('A').style.update(size_px=10, label_visible=True)
+    scene.updateAllGeometry()
+    style = {'overlay': {'label_placement': {'enabled': True}}}
+    scene.applyStyle(style=style, content={'source': 'rendered_bounds', 'world_per_style_px': 0.08})
+    point = scene.mobject('A')[0]
+    assert point.width == pytest.approx(0.8)
+
+
+@pytest.mark.parametrize('content', [{}, {'world_per_style_px': None}])
+def test_omitting_world_per_style_px_clears_the_previous_measure(content, monkeypatch):
+    scene = _framed_scene()
+    scene.applyStyle(content={'world_per_style_px': 0.08}, export={'size': [960, 720]})
+    nominal = scene.style.export['ptUnit'] / scene.style.export['exportScale']
+    measure = scene._rendered_bounds_source_view
+    densities = []
+
+    def measure_crop(*args, **kwargs):
+        densities.append(scene.style.export['ptUnit_style'])
+        return measure(*args, **kwargs)
+
+    monkeypatch.setattr(scene, '_rendered_bounds_source_view', measure_crop)
+    scene.applyStyle(content={**content, 'source': 'rendered_bounds'})
+    assert densities == pytest.approx([nominal])
