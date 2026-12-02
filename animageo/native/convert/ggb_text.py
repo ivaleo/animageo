@@ -94,7 +94,8 @@ def _literal_only(expr):
     return not rest.replace('+', '').strip()
 
 
-def _literal_anchor(position):
+def literal_anchor(position):
+    """Read a finite literal 2D position without evaluating an expression."""
     match = _LITERAL_POINT.fullmatch(position) if len(position) <= MAX_CHARS else None
     if match is not None:
         xy = [float(x.replace('−', '-')) for x in match.groups()]
@@ -102,11 +103,20 @@ def _literal_anchor(position):
             return xy
 
 
-def positioned_source(info, by_label, point_of):
-    """Accept only a literal string and a literal 2D point or a point reference."""
-    text, position = info['inputs']
-    position = position.strip()
-    if len(text) > 10000 or not _LITERAL_TEXT.fullmatch(text.strip()) or info.get('screen') is not None:
+def positioned_literal(info):
+    """Decode the string argument independently of whether its anchor is usable."""
+    raw = info['inputs'][0]
+    if len(raw) > 10000:
+        return None
+    text = raw.strip()
+    if _LITERAL_TEXT.fullmatch(text):
+        return text[1:-1].replace(r'\"', '"')
+
+
+def positioned_anchor(info, by_label, point_of):
+    """Accept a literal 2D point or live point reference matching the saved anchor."""
+    position = info['inputs'][1].strip()
+    if info.get('screen') is not None:
         return None
     if position in by_label:
         if by_label[position]['type'] != 'point':
@@ -114,14 +124,14 @@ def positioned_source(info, by_label, point_of):
         anchor = point_of(position)
         ref = position
     else:
-        anchor, ref = _literal_anchor(position), None
+        anchor, ref = literal_anchor(position), None
     if anchor is None or not all(math.isfinite(x) for x in anchor):
         return None
     if 'start' in info and info['start'] != anchor:
         return None
     if 'start_ref' in info:
         saved = info['start_ref'].strip()
-        if saved != ref and (ref or _literal_anchor(saved) != anchor):
+        if saved != ref and (ref or literal_anchor(saved) != anchor):
             return None
     return {'anchor': anchor, **({'anchor_ref': ref} if ref else {})}
 

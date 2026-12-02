@@ -114,17 +114,17 @@ def test_text_command_keeps_literal_or_live_anchor(position, saved, anchor):
         assert doc['appearance'][helper]['locked'] is True
 
 
-@pytest.mark.parametrize('source, position, saved, latex', [
-    ('"unterminated', '(2, -4)', '', False),
-    (r'"escaped closing quote\"', '(2, -4)', '', False),
-    (r'"\foo{file}"', '(2, -4)', '', True),
-    ('"hello"', '(1+1, -4)', '<startPoint x="2" y="-4" z="1"/>', False),
-    ('"hello"', '(2, -4)', '<startPoint x="3" y="-4" z="1"/>', False),
+@pytest.mark.parametrize('source, position, saved, latex, category', [
+    ('"unterminated', '(2, -4)', '', False, 'unsupported'),
+    (r'"escaped closing quote\"', '(2, -4)', '', False, 'unsupported'),
+    (r'"\foo{file}"', '(2, -4)', '', True, 'picture'),
+    ('"hello"', '(1+1, -4)', '<startPoint x="2" y="-4" z="1"/>', False, 'picture'),
+    ('"hello"', '(2, -4)', '<startPoint x="3" y="-4" z="1"/>', False, 'picture'),
 ])
-def test_unsafe_or_inconsistent_text_command_keeps_picture(source, position, saved, latex):
+def test_unsafe_or_inconsistent_text_command_is_not_editable(source, position, saved, latex, category):
     _, items = imported(command('Text', [source, position], ['t'])
                         + element('text', 't', extra=saved + f'<isLaTeX val="{str(latex).lower()}"/>'))
-    assert items['t']['category'] == 'picture' and items['t']['native_ids'] == []
+    assert items['t']['category'] == category and items['t']['native_ids'] == []
 
 
 def test_script_on_text_preserves_text():
@@ -132,3 +132,24 @@ def test_script_on_text_preserves_text():
     doc, items = imported(body)
     assert items['t']['category'] == 'editable'
     assert native.evaluate(doc).elements[eid(items, 't')]['value']['text'] == 'x'
+
+
+@pytest.mark.parametrize('position, saved', [
+    ('(2, -4)', '<startPoint x="3" y="-4" z="1"/>'),
+    ('(1+1, -4)', '<startPoint x="3" y="-4" z="1"/>'),
+    ('(1+1, -4)', '<startPoint exp="(3,-4)"/>'),
+])
+def test_text_command_picture_keeps_decoded_literal_and_saved_anchor(position, saved):
+    doc, items = imported(command('Text', [r'"hello \"world\""', position], ['label'])
+                          + element('text', 'label', extra=saved))
+    label = items['label']
+    assert doc is None and label['category'] == 'picture'
+    assert label['ggb_value']['text'] == 'hello "world"'
+    assert label['ggb_value']['anchor'] == [3., -4.]
+    assert 'template' not in label['ggb_value']
+
+
+def test_text_command_without_known_content_or_anchor_has_no_picture():
+    doc, items = imported(command('Text', ['unknown', '(1+1,-4)'], ['label'])
+                          + element('text', 'label'))
+    assert doc is None and items['label']['category'] == 'unsupported'
