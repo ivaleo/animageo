@@ -108,5 +108,6 @@ animageo = [
     "native/parity/v1/space_paint/*.json",
     "native/parity/v1/ggb/*.json",
     "native/parity/v1/style_import/*.json",
+    "native/parity/v1/view_import/*.json",
     "native/style/*.json"
 ]

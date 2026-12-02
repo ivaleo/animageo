@@ -1,0 +1,503 @@
+{
+  "cases": [
+    {
+      "effective": {
+        "background": "#ead8ba",
+        "layout": {
+          "axes": {
+            "x": true,
+            "y": true
+          },
+          "grid": {
+            "major": {
+              "x": [
+                -4.0,
+                -3.5,
+                -3.0,
+                -2.5,
+                -2.0,
+                -1.5,
+                -1.0,
+                -0.5,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "y": [
+                -2.0,
+                -1.5,
+                -1.0,
+                -0.5,
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "minor": {
+              "x": [],
+              "y": []
+            }
+          },
+          "labels": {
+            "x": null,
+            "y": null
+          },
+          "numbers": {
+            "x": [
+              [
+                -2.0,
+                "−2"
+              ],
+              [
+                2.0,
+                "2"
+              ]
+            ],
+            "y": [
+              [
+                -2.0,
+                "−2"
+              ],
+              [
+                2.0,
+                "2"
+              ]
+            ]
+          },
+          "ticks": {
+            "x": [
+              -4.0,
+              -2.0,
+              2.0,
+              4.0
+            ],
+            "y": [
+              -2.0,
+              2.0
+            ]
+          }
+        },
+        "settings": {
+          "axes": {
+            "labels": {
+              "x": "",
+              "y": ""
+            },
+            "numbers": true,
+            "show": true,
+            "step": 2.0
+          },
+          "grid": {
+            "kind": "major",
+            "step": 0.5
+          }
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"true\" gridType=\"0\"/><grid distX=\"0.5\" distY=\"0.5\"/><axis id=\"0\" tickDistance=\"2\"/><axis id=\"1\" tickDistance=\"2\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
+      "name": "axes_and_grid",
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "labels": {
+            "x": "",
+            "y": ""
+          },
+          "numbers": true,
+          "show": true,
+          "step": 2.0
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "major",
+          "step": 0.5
+        },
+        "sourceBackground": "#ead8ba"
+      },
+      "warnings": []
+    },
+    {
+      "effective": {
+        "background": "#102030",
+        "layout": {
+          "axes": {
+            "x": true,
+            "y": true
+          },
+          "grid": {
+            "major": {
+              "x": [
+                -4.0,
+                -3.5,
+                -3.0,
+                -2.5,
+                -2.0,
+                -1.5,
+                -1.0,
+                -0.5,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                2.5,
+                3.0,
+                3.5,
+                4.0
+              ],
+              "y": [
+                -2.0,
+                -1.5,
+                -1.0,
+                -0.5,
+                0.5,
+                1.0,
+                1.5,
+                2.0
+              ]
+            },
+            "minor": {
+              "x": [],
+              "y": []
+            }
+          },
+          "labels": {
+            "x": null,
+            "y": null
+          },
+          "numbers": {
+            "x": [
+              [
+                -2.0,
+                "−2"
+              ],
+              [
+                2.0,
+                "2"
+              ]
+            ],
+            "y": [
+              [
+                -2.0,
+                "−2"
+              ],
+              [
+                2.0,
+                "2"
+              ]
+            ]
+          },
+          "ticks": {
+            "x": [
+              -4.0,
+              -2.0,
+              2.0,
+              4.0
+            ],
+            "y": [
+              -2.0,
+              2.0
+            ]
+          }
+        },
+        "settings": {
+          "axes": {
+            "labels": {
+              "x": "",
+              "y": ""
+            },
+            "numbers": true,
+            "show": true,
+            "step": 2.0
+          },
+          "grid": {
+            "kind": "major",
+            "step": 0.5
+          }
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"true\" gridType=\"0\"/><grid distX=\"0.5\" distY=\"0.5\"/><axis id=\"0\" tickDistance=\"2\"/><axis id=\"1\" tickDistance=\"2\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
+      "name": "style_background",
+      "style": {
+        "presets": {
+          "color": {
+            "background": "#8899aa"
+          }
+        },
+        "rendering": {
+          "background": "#102030"
+        }
+      },
+      "viewDefaults": {
+        "axes": {
+          "labels": {
+            "x": "",
+            "y": ""
+          },
+          "numbers": true,
+          "show": true,
+          "step": 2.0
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "major",
+          "step": 0.5
+        },
+        "sourceBackground": "#ead8ba"
+      },
+      "warnings": []
+    },
+    {
+      "effective": {
+        "background": "#ead8ba",
+        "layout": {
+          "axes": {
+            "x": false,
+            "y": false
+          },
+          "grid": {
+            "major": {
+              "x": [
+                -4.0,
+                -3.0,
+                -2.0,
+                -1.0,
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0
+              ],
+              "y": [
+                -2.0,
+                -1.0,
+                0.0,
+                1.0,
+                2.0
+              ]
+            },
+            "minor": {
+              "x": [],
+              "y": []
+            }
+          },
+          "labels": {
+            "x": null,
+            "y": null
+          },
+          "numbers": {
+            "x": [],
+            "y": []
+          },
+          "ticks": {
+            "x": [],
+            "y": []
+          }
+        },
+        "settings": {
+          "axes": {
+            "labels": {
+              "x": "x",
+              "y": "y"
+            },
+            "numbers": true,
+            "show": false,
+            "step": 1.0
+          },
+          "grid": {
+            "kind": "major",
+            "step": 1.0
+          }
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"false\" grid=\"true\" gridType=\"3\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
+      "name": "major_only",
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "major",
+          "step": 1.0
+        },
+        "sourceBackground": "#ead8ba"
+      },
+      "warnings": [
+        {
+          "code": "view_grid_unsupported",
+          "detail": "The source grid is Cartesian with minor lines; classic draws only major Cartesian lines."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": null,
+        "settings": null
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"false\"/><axis id=\"1\" show=\"false\"/></euclidianView><construction/></geogebra>",
+      "name": "asymmetric_axes",
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        }
+      },
+      "warnings": [
+        {
+          "code": "view_axes_unsupported",
+          "detail": "Independent axis visibility is not representable; axes are hidden and zero grid lines may differ."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": {
+          "axes": {
+            "x": true,
+            "y": true
+          },
+          "grid": {
+            "major": {
+              "x": [],
+              "y": []
+            },
+            "minor": {
+              "x": [],
+              "y": []
+            }
+          },
+          "labels": {
+            "x": null,
+            "y": null
+          },
+          "numbers": {
+            "x": [],
+            "y": []
+          },
+          "ticks": {
+            "x": [
+              -4.0,
+              -3.0,
+              -2.0,
+              -1.0,
+              1.0,
+              2.0,
+              3.0,
+              4.0
+            ],
+            "y": [
+              -2.0,
+              -1.0,
+              1.0,
+              2.0
+            ]
+          }
+        },
+        "settings": {
+          "axes": {
+            "labels": {
+              "x": "",
+              "y": ""
+            },
+            "numbers": false,
+            "show": true,
+            "step": 1.0
+          },
+          "grid": {
+            "kind": "none",
+            "step": 1.0
+          }
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"false\"/><axis id=\"0\" showNumbers=\"false\"/><axis id=\"1\" showNumbers=\"false\"/></euclidianView><construction/></geogebra>",
+      "name": "numbers_off",
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "labels": {
+            "x": "",
+            "y": ""
+          },
+          "numbers": false,
+          "show": true,
+          "step": 1.0
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        }
+      },
+      "warnings": []
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": null,
+        "settings": null
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"false\" grid=\"false\"/></euclidianView><construction/></geogebra>",
+      "name": "blank",
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        }
+      },
+      "warnings": []
+    }
+  ],
+  "numberMargin": 0.2,
+  "rect": [
+    -4,
+    -2.25,
+    4,
+    2.25
+  ],
+  "styleUnit": 50
+}
