@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Plane exports accept `content.world_per_style_px` to size decorations in
-  world units during bounds measurement, label placement, and rendering.
+- Plane exports accept `content.world_per_style_px` in the inclusive range
+  `[1e-9, 1e9]` to size decorations in world units during bounds measurement,
+  label placement, and rendering.
 
 ## [1.22.1] - 2026-11-23
 

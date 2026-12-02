@@ -1362,11 +1362,13 @@ full semantics.
 
 ### Fixed decoration sizes in world units
 
-Set `content.world_per_style_px` to a finite positive number of world units
-per style pixel. For example, `world_per_style_px=0.05` makes an 8-style-pixel
+Set `content.world_per_style_px` to the number of world units per style pixel.
+It accepts values from `1e-9` to `1e9` inclusive and raises `ValueError`
+outside this range. For example, `world_per_style_px=0.05` makes an 8-style-pixel
 point 0.4 world units across at any export size, fit, or scale. This setting
 overrides `prominence` and `decoration_scale_source`. Omit it or pass `None`
-to use the usual decoration settings.
+to use the usual decoration settings. Hollow points are not enlarged to meet
+a minimum size in output pixels when this measure is set.
 
 The same density applies during automatic label placement, bounds measurement,
 and final rendering. For an automatically measured crop, label placement uses
