@@ -1,0 +1,697 @@
+{
+ "generatedBy": "animageo 1.23.0",
+ "sourceRevision": "a561d64a",
+ "configs": {
+  "default": null,
+  "recommended": {
+   "enabled": true,
+   "repair_iterations": 6,
+   "soft_falloff_px": 0.0,
+   "respect_current_position": true,
+   "point_bisector": true,
+   "geom_gap_px": 2.0,
+   "directional_placement": false,
+   "viewport_clamp": true,
+   "declutter_labels": true,
+   "label_gap_px": 2.5,
+   "w_assoc": 3.0,
+   "dashed_overlap_factor": 0.3,
+   "continuous_placement": true,
+   "continuous_steps": 72,
+   "angle_label_max_arm_fraction": 0.45,
+   "cluster_consistency": true,
+   "compact_labels": true,
+   "compact_gap_px": 1.0,
+   "compact_max_push_px": 4.0,
+   "overlap_tol_px": 2.5,
+   "angle_marker_obstacle": true
+  }
+ },
+ "cases": [
+  {
+   "name": "triangle",
+   "ggb": "docs/guide/assets/ggb/sample_triangle.ggb",
+   "placements": {
+    "default": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -9.899494936611664,
+       -9.899494936611664
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       9.899494936611664,
+       -9.899494936611664
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       -9.192388155425125,
+       -9.192388155425125
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       0.0,
+       13.99999999999999
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "recommended": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -10.524947256599182,
+       -9.231765012488435
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       9.191232746812283,
+       -10.560361764349068
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       -1.9231830776900272,
+       13.867276836123455
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       0.088034098778067,
+       -12.999701919561558
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    }
+   }
+  },
+  {
+   "name": "authored-offsets",
+   "ggb": "tests/fixtures/label_offset_points.ggb",
+   "placements": {
+    "default": {
+     "А": {
+      "name": "А",
+      "offset_ggb": [
+       -9.89949493661166,
+       9.89949493661167
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Б": {
+      "name": "Б",
+      "offset_ggb": [
+       9.89949493661166,
+       -9.899494936611669
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "В": {
+      "name": "В",
+      "offset_ggb": [
+       -9.89949493661166,
+       -9.89949493661166
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Е": {
+      "name": "Е",
+      "offset_ggb": [
+       9.899494936611665,
+       -9.899494936611667
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Г": {
+      "name": "Г",
+      "offset_ggb": [
+       -9.89949493661166,
+       9.89949493661166
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Д": {
+      "name": "Д",
+      "offset_ggb": [
+       9.899494936611667,
+       9.89949493661166
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "recommended": {
+     "А": {
+      "name": "А",
+      "offset_ggb": [
+       2.544981174631288,
+       13.766737842378367
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Б": {
+      "name": "Б",
+      "offset_ggb": [
+       -1.4334720730746258,
+       -13.926419418347102
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "В": {
+      "name": "В",
+      "offset_ggb": [
+       -1.4341151203125728,
+       -13.926353213303582
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Г": {
+      "name": "Г",
+      "offset_ggb": [
+       -7.518455337447768,
+       11.809861529196825
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Е": {
+      "name": "Е",
+      "offset_ggb": [
+       -7.368086062549803,
+       -11.904255868169976
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Д": {
+      "name": "Д",
+      "offset_ggb": [
+       12.52198067399882,
+       -6.260990336999425
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    }
+   }
+  },
+  {
+   "name": "intersections",
+   "ggb": "tests/native/import/synthetic/intersections.ggb",
+   "placements": {
+    "default": {
+     "O": {
+      "name": "O",
+      "offset_ggb": [
+       9.899494936611667,
+       9.899494936611665
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -9.899494936611664,
+       9.899494936611667
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       9.899494936611664,
+       9.899494936611665
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "E": {
+      "name": "E",
+      "offset_ggb": [
+       9.899494936611664,
+       -9.899494936611669
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "F": {
+      "name": "F",
+      "offset_ggb": [
+       -9.899494936611664,
+       -9.899494936611665
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "G": {
+      "name": "G",
+      "offset_ggb": [
+       -9.899494936611664,
+       -9.899494936611665
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       4.286263797015736e-16,
+       6.999999999999999
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "k": {
+      "name": "k",
+      "offset_ggb": [
+       4.898587196589413e-16,
+       8.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "recommended": {
+     "O": {
+      "name": "O",
+      "offset_ggb": [
+       -3.820259908672468,
+       21.665770566268584
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -8.128037275647504,
+       12.3971893319008
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       9.899494936611664,
+       9.899494936611665
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "E": {
+      "name": "E",
+      "offset_ggb": [
+       -10.724622203665701,
+       8.999026535611554
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "F": {
+      "name": "F",
+      "offset_ggb": [
+       10.724622203665701,
+       8.99902653561155
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "G": {
+      "name": "G",
+      "offset_ggb": [
+       -21.00404124683091,
+       -6.544482508298642
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       -9.572935135613294,
+       7.2359458876735925
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "k": {
+      "name": "k",
+      "offset_ggb": [
+       7.359310435343253,
+       6.770564962855602
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    }
+   }
+  },
+  {
+   "name": "dense-angle",
+   "dsl": "A = Point(-0.15, 0)\nB = Point(0.15, 0)\nC = Point(0.02, 0.22)\nD = Point(-0.03, -0.07)\nE = Point(0.1, -0.1)\nF = Point(-0.08, 0.26)\np = Polygon(A, B, C)\ns = Segment(A, E)\nt = Segment(B, F)\ng = Angle(B, A, C)",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "g",
+    "s",
+    "t"
+   ],
+   "placements": {
+    "default": {
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       6.9117574700043924,
+       3.393948618011298
+      ],
+      "label_anchor": "MC",
+      "kind": "dynamic_angle",
+      "angle_params": {
+       "arc_r_px": 17.0,
+       "half_w": 0.05209954856798343,
+       "half_h": 0.07343879721892217,
+       "gap_arc_px": 3,
+       "gap_sides_px": 3,
+       "angle_range": "minor",
+       "render_r_px": 17.0,
+       "exterior": false,
+       "max_arm_fraction": null
+      },
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -8.48528137423857,
+       -8.48528137423857
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "E": {
+      "name": "E",
+      "offset_ggb": [
+       8.485281374238568,
+       -8.485281374238571
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "F": {
+      "name": "F",
+      "offset_ggb": [
+       8.881784197001252e-16,
+       12.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       12.000000000000002,
+       0.0
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       6.661338147750939e-16,
+       11.999999999999998
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       -2.220446049250313e-15,
+       -12.0
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s": {
+      "name": "s",
+      "offset_ggb": [
+       -1.5543122344752192e-15,
+       -7.999999999999999
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "t": {
+      "name": "t",
+      "offset_ggb": [
+       7.0710678118654755,
+       7.0710678118654755
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "recommended": {
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       2.69286348611314,
+       1.3223033862009865
+      ],
+      "label_anchor": "MC",
+      "kind": "dynamic_angle",
+      "angle_params": {
+       "arc_r_px": 17.0,
+       "half_w": 0.05209954856798343,
+       "half_h": 0.07343879721892217,
+       "gap_arc_px": 3,
+       "gap_sides_px": 3,
+       "angle_range": "minor",
+       "render_r_px": 17.0,
+       "exterior": false,
+       "max_arm_fraction": 0.45
+      },
+      "leader": null
+     },
+     "F": {
+      "name": "F",
+      "offset_ggb": [
+       -8.999026535611549,
+       10.724622203665692
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -11.990152913147549,
+       -0.48603818712049973
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       10.422500202596213,
+       -1.0334561282820092
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       -0.5031789707417607,
+       10.896645149934164
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       4.301881685469071,
+       -12.267592019798581
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "E": {
+      "name": "E",
+      "offset_ggb": [
+       11.14172029062311,
+       -11.034791321689218
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s": {
+      "name": "s",
+      "offset_ggb": [
+       -8.295941356125283,
+       -4.2330343886354385
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "t": {
+      "name": "t",
+      "offset_ggb": [
+       12.424741328153457,
+       6.73558496762919
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    }
+   }
+  }
+ ]
+}
