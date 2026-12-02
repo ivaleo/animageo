@@ -46,7 +46,9 @@ def _glyph_outlines():
         (root / 'atlas.tex').write_text(source, encoding='ascii')
         for command in commands:
             try:
-                subprocess.run(command, cwd=work, check=True, timeout=5,
+                # The fixed glyph set bounds the work; the generous limit only
+                # stops a hung toolchain and does not fail on a busy machine.
+                subprocess.run(command, cwd=work, check=True, timeout=120,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             except (OSError, subprocess.SubprocessError) as exc:
                 raise RuntimeError(f'text.block: could not build {FONT} outlines with {command[0]}: {exc}') from exc

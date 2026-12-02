@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Native text-block rendering no longer fails when a busy machine delays
+  building the fixed glyph atlas: the per-tool limit is now 120 s instead
+  of 5 s.
+
 ## [1.32.0] - 2026-12-02
 
 ### Fixed

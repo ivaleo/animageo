@@ -594,6 +594,24 @@ def test_symbols_count_their_glyphs_in_the_scene_budget(monkeypatch):
         text_block.check_render_budget(native.load(block_doc('…' * 100 + '≠', widthEm=120)), ['op_t'])
 
 
+def test_fixed_glyph_atlas_tolerates_a_slow_tool(monkeypatch):
+    pytest.importorskip('manim')
+    import subprocess
+    from animageo.text_block_render import _glyph_outlines
+
+    run = subprocess.run
+    delay = 30.0  # a tool slowed down by a busy machine, not a hung one
+
+    def delayed_tool(command, *, timeout=None, **kwargs):
+        if timeout is not None and timeout < delay:
+            raise subprocess.TimeoutExpired(command, timeout)
+        return run(command, **kwargs)
+
+    monkeypatch.setattr(subprocess, 'run', delayed_tool)
+    _glyph_outlines.cache_clear()
+    assert _glyph_outlines()
+
+
 def test_symbol_outlines_match_their_metrics():
     pytest.importorskip('manim')
     from animageo.text_block_render import _glyph_outlines
