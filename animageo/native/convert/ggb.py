@@ -221,7 +221,7 @@ def _bool(v):
 
 def scan(root) -> dict:
     """``{elements: [info], dropped: {kind: [labels]}, view, app, version,
-    decimals, outputs: [labels], duplicates: [labels]}`` of the GGB XML root
+    decimals, font_size_px, outputs: [labels], duplicates: [labels]}`` of the GGB XML root
     (``outputs`` — the labels commands and expressions define, with an
     ``<element>`` or not; ``duplicates`` — the labels defined twice: a second
     ``<element>``, expression or command output, the first one stands)."""
@@ -306,6 +306,8 @@ def scan(root) -> dict:
                 try:
                     info['color'] = {'rgb': [int(col.attrib['r']), int(col.attrib['g']), int(col.attrib['b'])],
                                      'alpha': _float(col.attrib.get('alpha', '0')) or 0.0}
+                    # Preserve alpha presence for the versioned raw style record.
+                    info['style_alpha'] = _float(col.get('alpha'))
                 except (KeyError, ValueError):
                     pass
             ls = node.find('lineStyle')
@@ -320,6 +322,17 @@ def scan(root) -> dict:
                 info['line_style'] = {'thickness': _float(ls.get('thickness')), 'type': line_type}
                 if type_ != 'penstroke' or 'opacity' in ls.attrib:
                     info['line_style']['opacity'] = _float(ls.get('opacity'))
+                info['style_line_type'] = _float(ls.get('type'))
+                if 'opacity' in ls.attrib:
+                    info['style_line_opacity'] = _float(ls.get('opacity'))
+            arc_size = node.find('arcSize')
+            if type_ == 'angle' and arc_size is not None:
+                info['arc_size'] = _float(arc_size.get('val'))
+            text_font = node.find('font')
+            if type_ == 'text' and text_font is not None:
+                size_m = _float(text_font.get('sizeM', '1'))
+                delta = _float(text_font.get('size', '0'))
+                info['text_font_size_px'] = None if size_m is None or delta is None else 16.0 * size_m + delta
             for key, tagname in (('point_size', 'pointSize'), ('point_style', 'pointStyle'),
                                  ('decoration', 'decoration'), ('angle_style', 'angleStyle')):
                 sub = node.find(tagname)
@@ -414,7 +427,10 @@ def scan(root) -> dict:
     decimals = None
     if kernel is not None and kernel.find('decimals') is not None:
         decimals = _float(kernel.find('decimals').attrib.get('val'))
+    font = root.find('gui/font')
+    font_size_px = None if font is None else _float(font.get('size', '16'))
     return {'elements': elements, 'dropped': dropped, 'view': view, 'app': head.get('app'),
+            'font_size_px': font_size_px,
             'version': head.get('version'), 'decimals': decimals, 'outputs': list(producer),
             'duplicates': duplicates}
 

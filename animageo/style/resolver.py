@@ -22,6 +22,7 @@ resolved transparently via :meth:`StyleConfig.resolve_ref`.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
 
@@ -36,6 +37,16 @@ __all__ = [
 _SENTINEL = object()
 
 
+@dataclass(frozen=True)
+class _StyleSubject:
+    """An element's layer stack when runtime geometry is not available."""
+
+    name: str | None
+    style_type: str
+    style: dict
+    ggb_style: dict
+
+
 def etype_of(elem) -> str:
     """Return the canonical element-type name used as the overlay/defaults key.
 
@@ -48,6 +59,8 @@ def etype_of(elem) -> str:
     Elements whose ``.data`` is missing or has no ``__class__`` fall back
     to ``'unknown'`` so callers don't have to branch on the malformed case.
     """
+    if isinstance(elem, _StyleSubject):
+        return elem.style_type
     data = getattr(elem, 'data', None)
     if data is None:
         return 'unknown'

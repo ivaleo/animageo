@@ -13,10 +13,15 @@ taking the default fill of the style). Colours are 6-digit hex only.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
+from dataclasses import dataclass
+import json
 import math
+from typing import TypedDict
 import re
 
-__all__ = ['ggb_style', 'appearance', 'label_of', 'layer_overrides', 'property_warnings', 'LABEL_MODES']
+__all__ = ['ggb_style', 'appearance', 'label_of', 'layer_overrides', 'property_warnings', 'LABEL_MODES',
+           'GgbAppearancePatch', 'build_ggb_style_input', 'compile_ggb_appearance_style', 'resolve_ggb_appearance']
 
 # GGB <labelMode val> → native label mode (rendering.LABEL_MODES)
 LABEL_MODES = {0: 'name', 1: 'name_value', 2: 'value', 3: 'caption'}
@@ -184,3 +189,381 @@ def property_warnings(info, view):
                 slider.get('min') is not None and slider.get('max') is not None and slider['min'] > slider['max']):
             warn('slider_range_dropped', 'Диапазон или шаг не являются допустимыми числовыми литералами; сохранено число без диапазона.')
     return out
+
+
+def _finite(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def _nonnegative(value):
+    return _finite(value) and value >= 0
+
+
+def _integer(value):
+    return _finite(value) and value == int(value)
+
+
+def _between(value, limit):
+    return _finite(value) and 0 <= value <= limit
+
+
+def _raw_color(color):
+    return (isinstance(color, dict)
+            and all(type(color.get(ch)) is int and 0 <= color[ch] <= 255 for ch in 'rgb')
+            and _between(color.get('alpha'), 1))
+
+
+_STYLE_INPUT_VERSION = 1
+_RAW_FIELDS = {
+    'obj_color': _raw_color,
+    'point_size': _nonnegative,
+    'point_style': _integer,
+    'line_thickness': _nonnegative,
+    'line_type': _integer,
+    'line_opacity': lambda v: _between(v, 255),
+    'arc_size': _nonnegative,
+    'angle_style': _integer,
+    'decoration_lines': _integer,
+    'decoration_flipped': lambda v: type(v) is bool,
+    'show_object': lambda v: type(v) is bool,
+    'show_label': lambda v: type(v) is bool,
+    'label_mode': _integer,
+    'label_caption': lambda v: isinstance(v, str),
+    'label_dynamic_caption': lambda v: isinstance(v, str),
+    'label_offset_px': lambda v: isinstance(v, (list, tuple)) and len(v) == 2 and all(map(_finite, v)),
+    'font_size_px': _nonnegative,
+    'text_font_size_px': _nonnegative,
+}
+
+_SCAN_KEYS = {
+    'point_size': 'point_size', 'point_style': 'point_style',
+    'arc_size': 'arc_size', 'angle_style': 'angle_style', 'decoration': 'decoration_lines',
+    'decoration_flipped': 'decoration_flipped', 'show_object': 'show_object', 'show_label': 'show_label',
+    'label_mode': 'label_mode', 'caption': 'label_caption', 'dynamic_caption': 'label_dynamic_caption',
+    'label_offset': 'label_offset_px', 'text_font_size_px': 'text_font_size_px',
+}
+
+
+def _copy_raw_field(key, value):
+    if key == 'obj_color' and isinstance(value, dict):
+        return {k: value[k] for k in ('r', 'g', 'b', 'alpha') if k in value}
+    if key == 'label_offset_px' and isinstance(value, (tuple, list)):
+        return list(value)
+    return value
+
+
+def build_ggb_style_input(info: dict | None = None, *, raw: dict | None = None, name: str | None = None,
+                          classic_style_type: str | None = None, font_size_px: float | None = None) -> dict | None:
+    """Build a standalone v1 raw style record from scanner info and/or classic raw.
+
+    ``name`` is the normalized classic name. If omitted, normalize the scanner
+    label exactly as the classic parser does. Pass the actual classic style
+    type when known, not a guess from an ambiguous XML type such as conicpart.
+    Classic raw wins over scanner fallbacks. The scanner can supply the free
+    text's local font, while ``font_size_px`` is the optional source GUI font.
+    """
+    if not (info or raw):
+        return None
+    info = info or {}
+    raw = raw or {}
+    if name is None and info.get('label'):
+        from ...geo.construction import normalize_name
+        name = normalize_name(info['label'])
+    result = {'version': _STYLE_INPUT_VERSION, 'name': name, 'elem_type': raw.get('elem_type', info.get('type')),
+              'classic_style_type': classic_style_type}
+    result.update({k: info[src] for src, k in _SCAN_KEYS.items() if src in info and info[src] is not None})
+    color = info.get('color')
+    if color is not None:
+        result['obj_color'] = dict(zip('rgb', color['rgb']),
+                                   alpha=info.get('style_alpha', color.get('alpha')))
+    line = info.get('line_style')
+    if line is not None:
+        code = info.get('style_line_type', line.get('type'))
+        result['line_type'] = int(code) if _integer(code) else code
+        result['line_thickness'] = line.get('thickness')
+        opacity = line.get('opacity')
+        result['line_opacity'] = info.get('style_line_opacity', 255 if opacity is None else opacity)
+
+    result.update({k: raw[k] for k in _RAW_FIELDS if k in raw})
+    if font_size_px is not None:
+        result['font_size_px'] = font_size_px
+    return {k: _copy_raw_field(k, v) for k, v in result.items()}
+
+
+class GgbAppearancePatch(TypedDict):
+    """A sparse native appearance override and conversion diagnostics."""
+
+    overrides: dict
+    diagnostics: list[dict]
+    sources: dict[str, str]
+    library_version: str
+
+
+@dataclass(frozen=True)
+class _CompiledAppearanceStyle:
+    classic: object
+    native: object
+    import_layer: object
+    types: dict
+    rendering: dict
+    shared_palette: frozenset[str]
+
+
+def compile_ggb_appearance_style(style_config: dict | None, *,
+                                 source_background: str | None = None) -> _CompiledAppearanceStyle:
+    """Compile a JSON style snapshot for reuse across the objects of one source.
+
+    An optional source background is used by classic resolver references
+    when the snapshot does not set a concrete sheet color. It does not set
+    the target document's background. Paths and Python policies aren't inputs.
+    """
+    from copy import deepcopy
+
+    from ...style import _is_concrete_color, _resolve_import_refs
+    from ...style.ggb_import import compile_ggb_import
+    from ..labels.layout import _load_style
+    from ..paint import _builtin, style_keys
+
+    if style_config is not None and not isinstance(style_config, dict):
+        raise TypeError('style_config must be a JSON style object or None')
+    json.dumps(style_config, allow_nan=False)
+    snapshot = deepcopy(style_config) or {}
+    native, rendering = _load_style(snapshot)
+    # Map targets are expanded before the classic source background is bound.
+    section = snapshot.get('import', {})
+    expanded = _resolve_import_refs(section, native.source.get('presets', {}))
+    palette = native.presets.get('color', {})
+    color_tokens = {
+        key: _palette_token(value.split(' ')[0], palette, allow_bare=True)
+        for key, value in section.get('colors', {}).items() if isinstance(value, str)
+    }
+    policy = section.get('policy') or {}
+    policy_tokens = {key: _preset_token(value, native.presets)
+                     for key, value in policy.items() if key in _PROJECTION_KEYS}
+    classic = native
+    if (_is_concrete_color(source_background)
+            and not _is_concrete_color(snapshot.get('presets', {}).get('color', {}).get('background'))
+            and not _is_concrete_color(snapshot.get('rendering', {}).get('background'))):
+        classic = deepcopy(native)
+        classic.presets.setdefault('color', {})['background'] = source_background
+    imported = compile_ggb_import(expanded, color_tokens=color_tokens, policy_tokens=policy_tokens,
+                                  policy_directives=policy)
+    shared_palette = frozenset(_builtin().presets.get('color', {}))
+    return _CompiledAppearanceStyle(classic, native, imported, style_keys()['types'], rendering, shared_palette)
+
+
+# Stroke is projected before a style fill that follows it.
+_PROJECTION_KEYS = (
+    'stroke', 'stroke_opacity', 'stroke_width_px', 'stroke_linecap',
+    'fill', 'fill_opacity', 'label_color', 'point_shape', 'point_fill', 'size_px', 'font_size_px',
+    'stroke_dash_ratio', 'stroke_dash_period_px', 'stroke_dash_pattern_px',
+)
+_TYPE_ALIASES = {frozenset(('circle', 'conic')), frozenset(('implicitcurve', 'locuscurve'))}
+_HEX_COLOR = re.compile(r'#[0-9a-fA-F]{6}')
+_COLOR_KEYS = ('stroke', 'fill', 'label_color')
+
+
+def _preset_token(value, presets):
+    from ...style.config import preset_ref_key, resolve_preset_ref
+
+    token = preset_ref_key(value, presets)
+    missing = object()
+    if token is not None and resolve_preset_ref(token, presets, fallback=missing) is not missing:
+        return token
+    return None
+
+
+def _palette_token(value, palette, *, allow_bare=False):
+    if not isinstance(value, str):
+        return None
+    ref = value.strip().removeprefix('presets.')
+    if ref.startswith('color.'):
+        slot = ref.removeprefix('color.')
+    elif allow_bare:
+        slot = ref
+    else:
+        return None
+    return f'presets.color.{slot}' if slot in palette and '.' not in slot else None
+
+
+def _fallback(config, rendering, type_, key):
+    from ...dash import dash_period_px
+    from ..paint import _default
+
+    colors = config.presets.get('color', {})
+    strong = colors.get('strong', '#000000')
+    if key in ('stroke', 'label_color'):
+        return strong
+    if key == 'fill':
+        return strong if type_ == 'point' else colors.get('background', '#ffffff')
+    if key == 'stroke_dash_period_px':
+        return dash_period_px(rendering.get('dash_period_px'), config.rendering.get('dash_period_px'))
+    if key == 'stroke_linecap':
+        return rendering.get('line_cap', 'butt')
+    return _default(config, type_, key)
+
+
+def _follows_stroke(rule):
+    return isinstance(rule, str) and rule.strip().lower() == 'stroke'
+
+
+def _same_value(first, second, key):
+    if key in _COLOR_KEYS and isinstance(first, str) and isinstance(second, str):
+        return first.lower() == second.lower()
+    return first == second
+
+
+def _representable(value, definition, key):
+    unit = definition['unit']
+    if value is None:
+        return key == 'stroke_dash_ratio'  # Null is solid, not a space or a numeric size.
+    if unit == 'color':
+        return isinstance(value, str) and _HEX_COLOR.fullmatch(value) is not None
+    if unit == 'enum':
+        return isinstance(value, str) and value in definition['values']
+    if unit in ('opacity', 'ratio'):
+        return _between(value, 1)
+    if unit == 'px':
+        return _nonnegative(value) and (value > 0 or key != 'stroke_dash_period_px')
+    if unit == 'px[]':
+        from ...dash import explicit_dash_px
+
+        return (isinstance(value, (list, tuple)) and all(map(_finite, value))
+                and (not value or explicit_dash_px(value) is not None))
+    return False
+
+
+def _validated_raw(record, diagnostic):
+    clean = {'elem_type': record['elem_type']}
+    for key, check in _RAW_FIELDS.items():
+        if key not in record:
+            continue
+        value = record[key]
+        if check(value):
+            clean[key] = _copy_raw_field(key, value)
+        else:
+            diagnostic('ggb_style_input_invalid', key, 'invalid raw value')
+    return clean
+
+
+def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _CompiledAppearanceStyle | None, *,
+                           native_type: str) -> GgbAppearancePatch:
+    """Project winning GeoGebra import paint into native appearance overrides.
+
+    Pass a JSON style snapshot or the result of
+    :func:`compile_ggb_appearance_style` for repeated calls. This only returns
+    a patch. It neither edits the document nor transfers label placement,
+    visibility, view, or decoration semantics.
+    """
+    from ... import __version__
+    from ...style.ggb_import import resolve_ggb_import_layer
+    from ...style.resolver import _StyleSubject, resolve, trace
+
+    compiled = style_config if isinstance(style_config, _CompiledAppearanceStyle) else (
+        compile_ggb_appearance_style(style_config))
+    patch = GgbAppearancePatch(overrides={}, diagnostics=[], sources={}, library_version=__version__)
+    name = record.get('name') if isinstance(record, Mapping) else None
+
+    def diagnostic(code, key, reason):
+        patch['diagnostics'].append({'code': code, 'key': key, 'name': name if isinstance(name, str) else None,
+                                     'reason': reason})
+
+    if not record:
+        diagnostic('ggb_style_input_missing', 'record', 'raw style record is absent')
+        return patch
+    if not isinstance(record, Mapping):
+        diagnostic('ggb_style_input_invalid', 'record', 'expected a raw style object')
+        return patch
+    if type(record.get('version')) is not int or record['version'] != _STYLE_INPUT_VERSION:
+        diagnostic('ggb_style_input_version', 'version', 'unsupported raw style version')
+        return patch
+    for key in ('name', 'elem_type'):
+        if not isinstance(record.get(key), str) or not record[key]:
+            diagnostic('ggb_style_input_invalid', key, 'expected a nonempty string')
+            return patch
+
+    classic_type = record.get('classic_style_type')
+    native = compiled.types.get(native_type, {}) if isinstance(native_type, str) else {}
+    target_type = native.get('style')
+    if (not isinstance(classic_type, str) or target_type is None
+            or (classic_type != target_type and frozenset((classic_type, target_type)) not in _TYPE_ALIASES)):
+        diagnostic('style_type_alias', 'classic_style_type', 'no compatible classic and native style types')
+        return patch
+    if classic_type != target_type:
+        diagnostic('style_type_alias', 'classic_style_type', f'{classic_type} uses {target_type} in native')
+
+    raw = _validated_raw(record, diagnostic)
+    # A corrupt code is not an absent tag (which has the default marker).
+    layer = resolve_ggb_import_layer(
+        raw, compiled.import_layer,
+        include_point_marker='point_style' not in record or 'point_style' in raw,
+    )
+    classic_subject = _StyleSubject(name, classic_type, {}, layer.values)
+    native_subject = _StyleSubject(None, target_type, {}, {})
+    for key in _PROJECTION_KEYS:
+        original, rule = trace(compiled.classic, classic_subject, key)
+        definition = native['keys'].get(key)
+        token = None
+        constant_preset = False
+        if original == 'overlay.per_name':
+            source = 'per_name'
+        elif original == 'ggb_style':
+            phase = layer.sources[key]
+            if phase.startswith('map.'):
+                source = 'table'
+            elif phase in ('baseline', 'font'):
+                source = 'ggb'
+            else:
+                source = phase
+            token = layer.tokens.get(key)
+            if phase in ('style', 'policy') and key in compiled.import_layer.policy_constants:
+                # Direct targets were captured before expanding presets.
+                # A const directive can also return a reference verbatim.
+                token = token or _preset_token(layer.values[key], compiled.classic.presets)
+                if token:
+                    source = 'policy'
+                    constant_preset = True
+            elif key in _COLOR_KEYS and phase == 'policy':
+                token = token or _palette_token(layer.values[key], compiled.classic.presets.get('color', {}))
+        else:
+            source = 'style'
+
+        if definition is None:
+            if source != 'style':
+                patch['sources'][key] = source
+                diagnostic('ggb_style_key_unsupported', key, 'native type does not read this paint key')
+            continue
+        patch['sources'][key] = source
+        value = resolve(compiled.classic, classic_subject, key,
+                        _fallback(compiled.classic, compiled.rendering, classic_type, key))
+        subject = native_subject
+        if (key == 'fill' and source == 'style' and 'stroke' in patch['overrides']
+                and _follows_stroke(rule) and _follows_stroke(trace(compiled.native, native_subject, key)[1])):
+            # Both stacks have the same dependent fill rule. Compare it with
+            # the outline this patch supplies, without pinning its fill color.
+            subject = _StyleSubject(None, target_type, {'stroke': patch['overrides']['stroke']}, {})
+        current = resolve(compiled.native, subject, key,
+                          _fallback(compiled.native, compiled.rendering, target_type, key))
+        same = _same_value(value, current, key)
+        if source == 'style':
+            if not same:
+                diagnostic('ggb_style_projection', key, 'classic style winner differs from the native style stack')
+            continue
+        if not _representable(value, definition, key):
+            diagnostic('ggb_style_value_invalid', key, 'winner cannot be represented by this native paint key')
+        elif token is not None:
+            if not same:
+                slot = token.rsplit('.', 1)[-1]
+                patch['overrides'][key] = token if constant_preset or slot in compiled.shared_palette else value.lower()
+        elif definition['unit'] == 'color':
+            patch['overrides'][key] = value.lower()
+        elif definition['unit'] == 'px[]':
+            patch['overrides'][key] = list(value)
+        else:
+            patch['overrides'][key] = value
+    return patch

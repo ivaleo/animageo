@@ -22,9 +22,11 @@ from .keys import namespace_of
 from .mapping import MAP_FORMAT, dsl_map, map_problems
 from .report import (CATEGORIES, REPORT_FORMAT, REPORT_VERSION, categorize, construction_report,
                      report_problems, settle)
+from .style import GgbAppearancePatch, build_ggb_style_input, compile_ggb_appearance_style, resolve_ggb_appearance
 
 __all__ = ['ConvertError', 'ImportRefused', 'LIMITS', 'MAP_FORMAT', 'REPORT_FORMAT', 'dsl_map', 'from_construction',
-           'from_ggb', 'map_problems', 'report_problems']
+           'from_ggb', 'map_problems', 'report_problems', 'GgbAppearancePatch', 'build_ggb_style_input',
+           'compile_ggb_appearance_style', 'resolve_ggb_appearance']
 
 
 @contextlib.contextmanager

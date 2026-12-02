@@ -80,6 +80,21 @@ print('PAINT', len(keys['types']), len(out['elements']), out == case['expect'], 
     assert 'LOADED []' in proc.stdout and ' True ' in proc.stdout, proc.stdout
 
 
+
+def test_ggb_appearance_does_not_require_manim():
+    code = _BLOCKER + f"""
+import sys
+from animageo.native.convert import build_ggb_style_input, resolve_ggb_appearance
+r = build_ggb_style_input(raw={{'elem_type': 'point', 'point_size': 5}}, name='A', classic_style_type='point')
+patch = resolve_ggb_appearance(r, {{}}, native_type='point')
+assert patch['overrides']['size_px'] == 10
+assert {CLASSIC!r} not in sys.modules
+print('OK')
+"""
+    proc = _run(code)
+    assert proc.returncode == 0 and 'OK' in proc.stdout, proc.stderr
+
+
 def test_bridge_loads_geo_only_when_used():
     code = _BLOCKER + f"""
 import json
@@ -145,7 +160,12 @@ LAZY_ALLOWED = {
     'animageo/native/convert/__init__.py': (GEO, 'animageo.parsers'),
     'animageo/native/convert/construction.py': (GEO,),
     'animageo/native/convert/mapping.py': (GEO,),
-    'animageo/native/convert/style.py': ('animageo.style',),
+    # Appearance transfer calls the shared style and dash rules lazily.
+    # Record construction uses the same name normalization as the parser.
+    'animageo/native/convert/style.py': ('animageo.style', 'animageo.dash', 'animageo.geo.construction'),
+    # The fixture producer (not the facade) also evaluates the classic scene.
+    'animageo/native/style_import_fixtures.py': (CLASSIC, 'animageo.geo.construction', 'animageo.parsers',
+                                                'animageo.style', 'animageo.dash'),
     # 1.11.0rc3: the defaults of style_keys from the built-in style; resolve_paint reads the
     # classic graph through the resolver, as layout_labels
     # 1.13.0: the angle marker fitted to its sides (``rendering.angle_marker_fit``)
