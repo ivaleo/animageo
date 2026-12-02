@@ -1068,11 +1068,15 @@ offsetWorld?, ggbPlacement?}, overrides?}}`. Each element gets:
   `version: 1`, `offsetPx: [dx, dyUp]`, and positive
   `sourceUnitPxPerWorld`. Optional `sourceFontSizePx` is positive,
   `sourcePointSizePx` (the GeoGebra point radius) and
-  `sourceLineThickness` (raw GeoGebra thickness) are non-negative. All
-  numbers are finite. A missing source font uses 16 for type-specific
+  `sourceLineThickness` (raw GeoGebra thickness) are non-negative. The two
+  offset components are in `[-1e6, 1e6]`, the source unit and font in
+  `[1e-6, 1e6]`, and the point size and thickness in `[0, 1e4]`. All bounds
+  are inclusive. A missing source font uses 16 for type-specific
   placement, and missing point size and thickness each use 5.
   `[0, 0]` keeps the type-specific base. `offsetWorld` replaces this
-  placement. A resolved element, per-name, per-type or defaults anchor
+  placement. A solver lock alone does not affect the rendered position.
+  An authored `label_offset_px` from the style replaces the raw offset in
+  source pixels. A resolved element, per-name, per-type or defaults anchor
   selects ordinary anchor placement instead. The global
   `rendering.label_anchor` fallback does not override a type-specific base.
   Labels with no such base, such as lines and angles, retain their ordinary
@@ -1364,8 +1368,8 @@ solver (`label_placement.compute_label_layout`) runs on a
   resolved attachment spot, box centre offset (`anchor: "MC"` for a
   type-specific base), and ink box. At a different zoom it reattaches to the
   element at the source scale, then replays the residual in style pixels.
-  With placement enabled, `respect_current_position` uses that position as
-  input to the solver, never as a lock.
+  With placement enabled, `respect_current_position` uses the classic raw
+  offset and anchor convention as solver input, never as a lock.
 - `overlaps`: the other labels whose box covers at least `0.15` of the
   smaller box; `pointOverlaps`: the drawn points whose marker the box
   enters (§9.5), its own point included. Both sorted; they are the

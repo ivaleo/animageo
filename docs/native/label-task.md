@@ -77,17 +77,23 @@ the `autoPlaced` flag. For movable labels it also includes the existing
 `ggbOffsetPx`. The latter preserves the applet's downward y-axis. Non-angle
 labels include `luminance` when fill contrast is enabled.
 
-For a document `ggbPlacement`, `manual.offsetPx` is the original y-up
-offset and `manual.sourceUnitPxPerWorld` is its source scale. A type-specific
-base also adds `manual.centerWorld`, the already resolved glyph centre.
-The solver uses this centre to choose the side for substantial offsets,
-retaining its normal sector selection, distance cap and
-`keep_current_if_free` rules. A small nonzero raw offset only suggests
-direction, and zero has no solver preference. When there is no type-specific
-base, the ordinary anchor path can also receive `manual.sourceFontSizePx`
-for the source descender correction. These facts are only collected when
-`respect_current_position` is enabled. They do not set `hintPx` or pin the
-label.
+For a document `ggbPlacement`, `manual.offsetPx` is the resolved y-up
+offset, using the original offset if no style layer supplied one.
+`manual.sourceUnitPxPerWorld` is its source scale and
+`manual.sourceFontSizePx` is the source font for the ordinary descender
+correction. As in classic placement, a point also supplies `ggbPointSize`.
+Other shapes use the raw or style-resolved offset and the ordinary anchor,
+not the glyph centre of the unplaced label. The solver still chooses a
+sector, caps its start distance and can keep the starting position if it
+is free. Small nonzero offsets suggest only a direction and zero has no
+preference. These facts are collected only with `respect_current_position`
+and do not set `hintPx` or pin the label.
+
+Older solvers read `animageo-label-task/v1` but ignore the new source scale
+and font in `manual`. For matching placement, use the solver from AnimaGeo
+1.26.0 or use the resolved positions from `layout_labels`. Those positions
+already account for cases where the solver's anchor and the render spot
+differ, such as arcs and sectors.
 
 ### Obstacles
 

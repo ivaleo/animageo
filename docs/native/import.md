@@ -889,6 +889,11 @@ This option does not import label text, colors or marker styling differently.
 See [Appearance](kernel.md#93-appearance) for the field and the precedence
 of manual edits and style anchors.
 
+For promoted free text, the same source scale converts both offset
+components to a world displacement from the text's top-left anchor.
+Function graphs still have no rendered label. In this mode a requested
+function label is omitted and reported as `label_type_unsupported`.
+
 Numeric slider bounds come from `<slider min max>` and their step from
 `<animation step>` (the legacy `slider step` is also accepted). Numeric
 literal bounds and positive steps go to `number.free` / `number.angle`.

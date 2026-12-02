@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   export scale change. Manual world offsets still take precedence, and
   the default import remains unchanged.
 
+### Fixed
+
+- Native paint and label layout place arc and sector labels at the same
+  point as the SVG renderer (on the arc's middle direction) instead of the
+  circle centre.
+
 ## [1.25.0] - 2026-12-02
 
 ### Added
