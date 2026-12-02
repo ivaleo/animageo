@@ -1,12 +1,13 @@
 """Generate label task and placement parity fixtures for browser and JS consumers."""
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 from pathlib import Path
 
 from . import build_document_label_task, build_label_task, solve_label_task
 from ..rendering import _import_scene
-from .layout import _as_metrics_input
+from .layout import _as_metrics_input, layout_labels
 
 PARITY_FORMAT = 'animageo-label-parity/v1'
 DEFAULT_DIR = Path(__file__).resolve().parents[1] / 'parity' / 'v1' / 'labels'
@@ -110,6 +111,46 @@ def _fixture(name, cases, **source):
             **source, 'cases': cases}
 
 
+def _ggb_placement_fixture(sources):
+    """A synthetic document and live views for source coordinates and solver homes."""
+    template = next(case for case in sources['cases'] if case['id'] == 'point-on-segment')
+    doc = deepcopy(template['document'])
+    doc['documentId'] = 'ggb-placement'
+    doc['operations']['op_v'] = {
+        'id': 'op_v', 'op': 'vector.by_points', 'args': doc['operations']['op_s']['args'],
+        'outputs': [{'elementId': 'v', 'slot': 'vector'}],
+    }
+    doc['elements']['v'] = {
+        'id': 'v', 'type': 'vector', 'displayName': 'v',
+        'producer': {'operationId': 'op_v', 'slot': 'vector'},
+    }
+    for key, offset, extra in (
+        ('A', [0, 0], {'sourcePointSizePx': 9}),
+        ('B', [-2, 3], {'sourcePointSizePx': 3}),
+        ('s', [91, 8], {}),
+        ('v', [14, -8], {'sourceLineThickness': 12}),
+    ):
+        doc['appearance'][key] = {'label': {'mode': 'name', 'ggbPlacement': {
+            'version': 1, 'offsetPx': offset, 'sourceUnitPxPerWorld': 45.0,
+            'sourceFontSizePx': 16, **extra,
+        }}}
+    rows = []
+    styles = sources['styles']
+    for variant in template['variants']:
+        view = {k: v for k, v in variant.items() if k != 'name'}
+        viewed = {**doc, 'viewDefaults': {**doc['viewDefaults'], 'bounds': view['bounds']}}
+        options = {
+            'inputs': view['inputs'], 'style_config': styles[view['style']],
+            'export_layout': view['exportLayout'], 'backend': 'metrics',
+        }
+        task = build_document_label_task(viewed, **options)
+        rows.append(_solution_case(variant['name'], task, view=view,
+                                   manualLayout=layout_labels(viewed, place=False, **options),
+                                   placedLayout=layout_labels(viewed, place=True, **options)))
+    return _fixture('ggb_placement', rows, document=doc, styleConfigs=styles,
+                    size=sources['size'], backend='metrics')
+
+
 def build_fixtures(classic_root=DEFAULT_CLASSIC_ROOT) -> dict:
     """Return canonical fixture contents by filename."""
     sources = json.loads(DOCUMENTS.read_text(encoding='utf-8'))
@@ -129,6 +170,7 @@ def build_fixtures(classic_root=DEFAULT_CLASSIC_ROOT) -> dict:
         result[name + '.json'] = _fixture(
             name, rows, document=case['document'], styleConfigs=styles, size=sources['size'], backend='metrics',
         )
+    result['ggb_placement.json'] = _ggb_placement_fixture(sources)
 
     rows = []
     for path in CLASSIC_FILES:
