@@ -1,0 +1,1876 @@
+{
+ "format": "animageo-parity/v1",
+ "id": "conic_similarity_recovery",
+ "registry": "1.15",
+ "generatedBy": "animageo 1.23.0",
+ "document": {
+  "format": "animageo-construction/v1",
+  "documentId": "conic_similarity_recovery",
+  "operationRegistryVersion": "1.15",
+  "operations": {
+   "op_F": {
+    "id": "op_F",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "F"
+     }
+    ]
+   },
+   "op_A": {
+    "id": "op_A",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "A"
+     }
+    ]
+   },
+   "op_B": {
+    "id": "op_B",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "B"
+     }
+    ]
+   },
+   "op_s": {
+    "id": "op_s",
+    "op": "segment.by_points",
+    "args": {
+     "a": {
+      "kind": "ref",
+      "elementId": "A"
+     },
+     "b": {
+      "kind": "ref",
+      "elementId": "B"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "segment",
+      "elementId": "s"
+     }
+    ]
+   },
+   "op_q": {
+    "id": "op_q",
+    "op": "conic.parabola_focus_directrix",
+    "args": {
+     "focus": {
+      "kind": "ref",
+      "elementId": "F"
+     },
+     "directrix": {
+      "kind": "ref",
+      "elementId": "s"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "q"
+     }
+    ]
+   },
+   "op_C": {
+    "id": "op_C",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "C"
+     }
+    ]
+   },
+   "op_k": {
+    "id": "op_k",
+    "op": "number.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "k"
+     }
+    ]
+   },
+   "op_shift": {
+    "id": "op_shift",
+    "op": "number.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "shift"
+     }
+    ]
+   },
+   "op_v": {
+    "id": "op_v",
+    "op": "vector.expression",
+    "args": {
+     "expr": {
+      "kind": "expr",
+      "ast": {
+       "pair": [
+        {
+         "ref": 0
+        },
+        {
+         "op": "neg",
+         "args": [
+          {
+           "ref": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "refs": {
+      "kind": "list",
+      "items": [
+       {
+        "kind": "ref",
+        "elementId": "shift"
+       }
+      ]
+     }
+    },
+    "outputs": [
+     {
+      "slot": "vector",
+      "elementId": "v"
+     }
+    ]
+   },
+   "op_small": {
+    "id": "op_small",
+    "op": "conic.equation",
+    "args": {
+     "expr": {
+      "kind": "expr",
+      "ast": {
+       "op": "-",
+       "args": [
+        {
+         "op": "+",
+         "args": [
+          {
+           "op": "^",
+           "args": [
+            {
+             "var": "x"
+            },
+            {
+             "num": 2
+            }
+           ]
+          },
+          {
+           "op": "*",
+           "args": [
+            {
+             "num": 4
+            },
+            {
+             "op": "^",
+             "args": [
+              {
+               "var": "y"
+              },
+              {
+               "num": 2
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "num": 0.015625
+        }
+       ]
+      }
+     },
+     "refs": {
+      "kind": "list",
+      "items": []
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "small"
+     }
+    ]
+   },
+   "op_mirror": {
+    "id": "op_mirror",
+    "op": "transform.reflect_line",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "q"
+     },
+     "line": {
+      "kind": "ref",
+      "elementId": "s"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "mirror"
+     }
+    ]
+   },
+   "op_mirror_small": {
+    "id": "op_mirror_small",
+    "op": "transform.reflect_line",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "small"
+     },
+     "line": {
+      "kind": "ref",
+      "elementId": "s"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "mirror_small"
+     }
+    ]
+   },
+   "op_image": {
+    "id": "op_image",
+    "op": "transform.dilate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "q"
+     },
+     "factor": {
+      "kind": "ref",
+      "elementId": "k"
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "image"
+     }
+    ]
+   },
+   "op_focus": {
+    "id": "op_focus",
+    "op": "conic.foci",
+    "args": {
+     "conic": {
+      "kind": "ref",
+      "elementId": "image"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "first",
+      "elementId": "focus1"
+     },
+     {
+      "slot": "second",
+      "elementId": "focus2"
+     }
+    ]
+   },
+   "op_far": {
+    "id": "op_far",
+    "op": "transform.translate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "small"
+     },
+     "vector": {
+      "kind": "ref",
+      "elementId": "v"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "far"
+     }
+    ]
+   }
+  },
+  "elements": {
+   "F": {
+    "id": "F",
+    "type": "point",
+    "displayName": "F",
+    "producer": {
+     "operationId": "op_F",
+     "slot": "point"
+    }
+   },
+   "A": {
+    "id": "A",
+    "type": "point",
+    "displayName": "A",
+    "producer": {
+     "operationId": "op_A",
+     "slot": "point"
+    }
+   },
+   "B": {
+    "id": "B",
+    "type": "point",
+    "displayName": "B",
+    "producer": {
+     "operationId": "op_B",
+     "slot": "point"
+    }
+   },
+   "s": {
+    "id": "s",
+    "type": "segment",
+    "displayName": "s",
+    "producer": {
+     "operationId": "op_s",
+     "slot": "segment"
+    }
+   },
+   "q": {
+    "id": "q",
+    "type": "conic",
+    "displayName": "q",
+    "producer": {
+     "operationId": "op_q",
+     "slot": "conic"
+    }
+   },
+   "C": {
+    "id": "C",
+    "type": "point",
+    "displayName": "C",
+    "producer": {
+     "operationId": "op_C",
+     "slot": "point"
+    }
+   },
+   "k": {
+    "id": "k",
+    "type": "number",
+    "displayName": "k",
+    "producer": {
+     "operationId": "op_k",
+     "slot": "number"
+    }
+   },
+   "shift": {
+    "id": "shift",
+    "type": "number",
+    "displayName": "shift",
+    "producer": {
+     "operationId": "op_shift",
+     "slot": "number"
+    }
+   },
+   "v": {
+    "id": "v",
+    "type": "vector",
+    "displayName": "v",
+    "producer": {
+     "operationId": "op_v",
+     "slot": "vector"
+    }
+   },
+   "small": {
+    "id": "small",
+    "type": "conic",
+    "displayName": "small",
+    "producer": {
+     "operationId": "op_small",
+     "slot": "conic"
+    }
+   },
+   "mirror": {
+    "id": "mirror",
+    "type": "conic",
+    "displayName": "mirror",
+    "producer": {
+     "operationId": "op_mirror",
+     "slot": "image"
+    }
+   },
+   "mirror_small": {
+    "id": "mirror_small",
+    "type": "conic",
+    "displayName": "mirror_small",
+    "producer": {
+     "operationId": "op_mirror_small",
+     "slot": "image"
+    }
+   },
+   "image": {
+    "id": "image",
+    "type": "conic",
+    "displayName": "image",
+    "producer": {
+     "operationId": "op_image",
+     "slot": "image"
+    }
+   },
+   "focus1": {
+    "id": "focus1",
+    "type": "point",
+    "displayName": "focus1",
+    "producer": {
+     "operationId": "op_focus",
+     "slot": "first"
+    }
+   },
+   "focus2": {
+    "id": "focus2",
+    "type": "point",
+    "displayName": "focus2",
+    "producer": {
+     "operationId": "op_focus",
+     "slot": "second"
+    }
+   },
+   "far": {
+    "id": "far",
+    "type": "conic",
+    "displayName": "far",
+    "producer": {
+     "operationId": "op_far",
+     "slot": "image"
+    }
+   }
+  },
+  "inputs": {
+   "F": {
+    "kind": "point",
+    "value": [
+     1.0,
+     3.0
+    ]
+   },
+   "A": {
+    "kind": "point",
+    "value": [
+     0.0,
+     1.0
+    ]
+   },
+   "B": {
+    "kind": "point",
+    "value": [
+     2.0,
+     1.0
+    ]
+   },
+   "C": {
+    "kind": "point",
+    "value": [
+     2.0,
+     1.0
+    ]
+   },
+   "k": {
+    "kind": "number",
+    "value": -2.0
+   },
+   "shift": {
+    "kind": "number",
+    "value": 0.0
+   }
+  },
+  "viewDefaults": {
+   "bounds": [
+    -10,
+    -10,
+    10,
+    10
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "saved",
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -3.0
+     }
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       4.0,
+       -1.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": -2.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_focus:focal": "passed",
+    "op_image:image": "passed",
+    "op_mirror:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_q:focus_directrix": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "zero_factor",
+   "inputs": {
+    "k": {
+     "kind": "number",
+     "value": 0.0
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "image"
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "image"
+    },
+    "image": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "invalid_parameter"
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_mirror:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_q:focus_directrix": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "zero_length",
+   "inputs": {
+    "B": {
+     "kind": "point",
+     "value": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "image": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": -2.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "mirror_small": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "zero_length"
+    },
+    "q": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "zero_length"
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       0.0,
+       1.0
+      ],
+      "length": 0.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "upstream",
+   "inputs": {
+    "F": {
+     "kind": "point",
+     "value": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 1.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "image": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": -2.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "upstream",
+     "cause": "q"
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "degenerate_conic"
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "far",
+   "inputs": {
+    "shift": {
+     "kind": "number",
+     "value": 1e+16
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1e+16,
+       -1e+16
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -3.0
+     }
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       4.0,
+       -1.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": -2.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 1e+16,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       1e+16,
+       -1e+16
+      ],
+      "length": 1.414213562373095e+16
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_focus:focal": "passed",
+    "op_image:image": "passed",
+    "op_mirror:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_q:focus_directrix": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "overflow",
+   "inputs": {
+    "k": {
+     "kind": "number",
+     "value": 1e+308
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "image"
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "upstream",
+     "cause": "image"
+    },
+    "image": {
+     "state": "undefined",
+     "type": "conic",
+     "reason": "non_finite"
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 1e+308,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_mirror:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_q:focus_directrix": "passed",
+    "op_s:ends": "passed"
+   }
+  },
+  {
+   "name": "restored",
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "far": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -3.0
+     }
+    },
+    "focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       4.0,
+       -1.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "k": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": -2.0,
+      "unit": "scalar"
+     }
+    },
+    "mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "mirror_small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "s": {
+     "state": "defined",
+     "type": "segment",
+     "value": {
+      "a": [
+       0.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 2.0
+     }
+    },
+    "shift": {
+     "state": "defined",
+     "type": "number",
+     "value": {
+      "value": 0.0,
+      "unit": "scalar"
+     }
+    },
+    "small": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 0.125,
+      "b": 0.0625
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       0.0,
+       0.0
+      ],
+      "b": [
+       0.0,
+       0.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_far:image": "passed",
+    "op_focus:focal": "passed",
+    "op_image:image": "passed",
+    "op_mirror:image": "passed",
+    "op_mirror_small:image": "passed",
+    "op_q:focus_directrix": "passed",
+    "op_s:ends": "passed"
+   }
+  }
+ ]
+}

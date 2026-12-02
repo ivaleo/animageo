@@ -1,0 +1,1530 @@
+{
+ "format": "animageo-parity/v1",
+ "id": "conic_similarity_kinds",
+ "registry": "1.15",
+ "generatedBy": "animageo 1.23.0",
+ "document": {
+  "format": "animageo-construction/v1",
+  "documentId": "conic_similarity_kinds",
+  "operationRegistryVersion": "1.15",
+  "operations": {
+   "op_C": {
+    "id": "op_C",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "C"
+     }
+    ]
+   },
+   "op_O": {
+    "id": "op_O",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "O"
+     }
+    ]
+   },
+   "op_U": {
+    "id": "op_U",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "U"
+     }
+    ]
+   },
+   "op_l": {
+    "id": "op_l",
+    "op": "line.by_points",
+    "args": {
+     "a": {
+      "kind": "ref",
+      "elementId": "O"
+     },
+     "b": {
+      "kind": "ref",
+      "elementId": "U"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "line",
+      "elementId": "l"
+     }
+    ]
+   },
+   "op_h": {
+    "id": "op_h",
+    "op": "conic.equation",
+    "args": {
+     "expr": {
+      "kind": "expr",
+      "ast": {
+       "op": "-",
+       "args": [
+        {
+         "op": "-",
+         "args": [
+          {
+           "op": "*",
+           "args": [
+            {
+             "num": 4
+            },
+            {
+             "op": "^",
+             "args": [
+              {
+               "op": "-",
+               "args": [
+                {
+                 "var": "x"
+                },
+                {
+                 "num": 1
+                }
+               ]
+              },
+              {
+               "num": 2
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "op": "*",
+           "args": [
+            {
+             "num": 9
+            },
+            {
+             "op": "^",
+             "args": [
+              {
+               "op": "+",
+               "args": [
+                {
+                 "var": "y"
+                },
+                {
+                 "num": 2
+                }
+               ]
+              },
+              {
+               "num": 2
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "num": 36
+        }
+       ]
+      }
+     },
+     "refs": {
+      "kind": "list",
+      "items": []
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "h"
+     }
+    ]
+   },
+   "op_rotated": {
+    "id": "op_rotated",
+    "op": "transform.rotate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "h"
+     },
+     "angle": {
+      "kind": "number",
+      "value": 1.570796327
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "rotated"
+     }
+    ]
+   },
+   "op_unrotated": {
+    "id": "op_unrotated",
+    "op": "transform.rotate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "rotated"
+     },
+     "angle": {
+      "kind": "number",
+      "value": -1.570796327
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "unrotated"
+     }
+    ]
+   },
+   "op_center_mirror": {
+    "id": "op_center_mirror",
+    "op": "transform.reflect_point",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "h"
+     },
+     "point": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "center_mirror"
+     }
+    ]
+   },
+   "op_line_mirror": {
+    "id": "op_line_mirror",
+    "op": "transform.reflect_line",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "h"
+     },
+     "line": {
+      "kind": "ref",
+      "elementId": "l"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "line_mirror"
+     }
+    ]
+   },
+   "op_twice": {
+    "id": "op_twice",
+    "op": "transform.reflect_line",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "line_mirror"
+     },
+     "line": {
+      "kind": "ref",
+      "elementId": "l"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "twice"
+     }
+    ]
+   },
+   "op_F": {
+    "id": "op_F",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "F"
+     }
+    ]
+   },
+   "op_A": {
+    "id": "op_A",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "A"
+     }
+    ]
+   },
+   "op_B": {
+    "id": "op_B",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "B"
+     }
+    ]
+   },
+   "op_directrix": {
+    "id": "op_directrix",
+    "op": "line.by_points",
+    "args": {
+     "a": {
+      "kind": "ref",
+      "elementId": "A"
+     },
+     "b": {
+      "kind": "ref",
+      "elementId": "B"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "line",
+      "elementId": "directrix"
+     }
+    ]
+   },
+   "op_p": {
+    "id": "op_p",
+    "op": "conic.parabola_focus_directrix",
+    "args": {
+     "focus": {
+      "kind": "ref",
+      "elementId": "F"
+     },
+     "directrix": {
+      "kind": "ref",
+      "elementId": "directrix"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "p"
+     }
+    ]
+   },
+   "op_positive": {
+    "id": "op_positive",
+    "op": "transform.dilate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "p"
+     },
+     "factor": {
+      "kind": "number",
+      "value": 2
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "positive"
+     }
+    ]
+   },
+   "op_pos_focus": {
+    "id": "op_pos_focus",
+    "op": "conic.foci",
+    "args": {
+     "conic": {
+      "kind": "ref",
+      "elementId": "positive"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "first",
+      "elementId": "pos_focus1"
+     },
+     {
+      "slot": "second",
+      "elementId": "pos_focus2"
+     }
+    ]
+   },
+   "op_negative": {
+    "id": "op_negative",
+    "op": "transform.dilate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "p"
+     },
+     "factor": {
+      "kind": "number",
+      "value": -2
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "negative"
+     }
+    ]
+   },
+   "op_neg_focus": {
+    "id": "op_neg_focus",
+    "op": "conic.foci",
+    "args": {
+     "conic": {
+      "kind": "ref",
+      "elementId": "negative"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "first",
+      "elementId": "neg_focus1"
+     },
+     {
+      "slot": "second",
+      "elementId": "neg_focus2"
+     }
+    ]
+   },
+   "op_undilated": {
+    "id": "op_undilated",
+    "op": "transform.dilate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "negative"
+     },
+     "factor": {
+      "kind": "number",
+      "value": -0.5
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "undilated"
+     }
+    ]
+   },
+   "op_c": {
+    "id": "op_c",
+    "op": "circle.center_point",
+    "args": {
+     "center": {
+      "kind": "ref",
+      "elementId": "O"
+     },
+     "through": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "circle",
+      "elementId": "c"
+     }
+    ]
+   },
+   "op_as_conic": {
+    "id": "op_as_conic",
+    "op": "conic.from_circle",
+    "args": {
+     "circle": {
+      "kind": "ref",
+      "elementId": "c"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "as_conic"
+     }
+    ]
+   },
+   "op_rotated_circle": {
+    "id": "op_rotated_circle",
+    "op": "transform.rotate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "c"
+     },
+     "angle": {
+      "kind": "number",
+      "value": 1.570796327
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "rotated_circle"
+     }
+    ]
+   },
+   "op_rotated_round_conic": {
+    "id": "op_rotated_round_conic",
+    "op": "transform.rotate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "as_conic"
+     },
+     "angle": {
+      "kind": "number",
+      "value": 1.570796327
+     },
+     "center": {
+      "kind": "ref",
+      "elementId": "C"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "rotated_round_conic"
+     }
+    ]
+   }
+  },
+  "elements": {
+   "C": {
+    "id": "C",
+    "type": "point",
+    "displayName": "C",
+    "producer": {
+     "operationId": "op_C",
+     "slot": "point"
+    }
+   },
+   "O": {
+    "id": "O",
+    "type": "point",
+    "displayName": "O",
+    "producer": {
+     "operationId": "op_O",
+     "slot": "point"
+    }
+   },
+   "U": {
+    "id": "U",
+    "type": "point",
+    "displayName": "U",
+    "producer": {
+     "operationId": "op_U",
+     "slot": "point"
+    }
+   },
+   "l": {
+    "id": "l",
+    "type": "line",
+    "displayName": "l",
+    "producer": {
+     "operationId": "op_l",
+     "slot": "line"
+    }
+   },
+   "h": {
+    "id": "h",
+    "type": "conic",
+    "displayName": "h",
+    "producer": {
+     "operationId": "op_h",
+     "slot": "conic"
+    }
+   },
+   "rotated": {
+    "id": "rotated",
+    "type": "conic",
+    "displayName": "rotated",
+    "producer": {
+     "operationId": "op_rotated",
+     "slot": "image"
+    }
+   },
+   "unrotated": {
+    "id": "unrotated",
+    "type": "conic",
+    "displayName": "unrotated",
+    "producer": {
+     "operationId": "op_unrotated",
+     "slot": "image"
+    }
+   },
+   "center_mirror": {
+    "id": "center_mirror",
+    "type": "conic",
+    "displayName": "center_mirror",
+    "producer": {
+     "operationId": "op_center_mirror",
+     "slot": "image"
+    }
+   },
+   "line_mirror": {
+    "id": "line_mirror",
+    "type": "conic",
+    "displayName": "line_mirror",
+    "producer": {
+     "operationId": "op_line_mirror",
+     "slot": "image"
+    }
+   },
+   "twice": {
+    "id": "twice",
+    "type": "conic",
+    "displayName": "twice",
+    "producer": {
+     "operationId": "op_twice",
+     "slot": "image"
+    }
+   },
+   "F": {
+    "id": "F",
+    "type": "point",
+    "displayName": "F",
+    "producer": {
+     "operationId": "op_F",
+     "slot": "point"
+    }
+   },
+   "A": {
+    "id": "A",
+    "type": "point",
+    "displayName": "A",
+    "producer": {
+     "operationId": "op_A",
+     "slot": "point"
+    }
+   },
+   "B": {
+    "id": "B",
+    "type": "point",
+    "displayName": "B",
+    "producer": {
+     "operationId": "op_B",
+     "slot": "point"
+    }
+   },
+   "directrix": {
+    "id": "directrix",
+    "type": "line",
+    "displayName": "directrix",
+    "producer": {
+     "operationId": "op_directrix",
+     "slot": "line"
+    }
+   },
+   "p": {
+    "id": "p",
+    "type": "conic",
+    "displayName": "p",
+    "producer": {
+     "operationId": "op_p",
+     "slot": "conic"
+    }
+   },
+   "positive": {
+    "id": "positive",
+    "type": "conic",
+    "displayName": "positive",
+    "producer": {
+     "operationId": "op_positive",
+     "slot": "image"
+    }
+   },
+   "pos_focus1": {
+    "id": "pos_focus1",
+    "type": "point",
+    "displayName": "pos_focus1",
+    "producer": {
+     "operationId": "op_pos_focus",
+     "slot": "first"
+    }
+   },
+   "pos_focus2": {
+    "id": "pos_focus2",
+    "type": "point",
+    "displayName": "pos_focus2",
+    "producer": {
+     "operationId": "op_pos_focus",
+     "slot": "second"
+    }
+   },
+   "negative": {
+    "id": "negative",
+    "type": "conic",
+    "displayName": "negative",
+    "producer": {
+     "operationId": "op_negative",
+     "slot": "image"
+    }
+   },
+   "neg_focus1": {
+    "id": "neg_focus1",
+    "type": "point",
+    "displayName": "neg_focus1",
+    "producer": {
+     "operationId": "op_neg_focus",
+     "slot": "first"
+    }
+   },
+   "neg_focus2": {
+    "id": "neg_focus2",
+    "type": "point",
+    "displayName": "neg_focus2",
+    "producer": {
+     "operationId": "op_neg_focus",
+     "slot": "second"
+    }
+   },
+   "undilated": {
+    "id": "undilated",
+    "type": "conic",
+    "displayName": "undilated",
+    "producer": {
+     "operationId": "op_undilated",
+     "slot": "image"
+    }
+   },
+   "c": {
+    "id": "c",
+    "type": "circle",
+    "displayName": "c",
+    "producer": {
+     "operationId": "op_c",
+     "slot": "circle"
+    }
+   },
+   "as_conic": {
+    "id": "as_conic",
+    "type": "conic",
+    "displayName": "as_conic",
+    "producer": {
+     "operationId": "op_as_conic",
+     "slot": "conic"
+    }
+   },
+   "rotated_circle": {
+    "id": "rotated_circle",
+    "type": "circle",
+    "displayName": "rotated_circle",
+    "producer": {
+     "operationId": "op_rotated_circle",
+     "slot": "image"
+    }
+   },
+   "rotated_round_conic": {
+    "id": "rotated_round_conic",
+    "type": "conic",
+    "displayName": "rotated_round_conic",
+    "producer": {
+     "operationId": "op_rotated_round_conic",
+     "slot": "image"
+    }
+   }
+  },
+  "inputs": {
+   "C": {
+    "kind": "point",
+    "value": [
+     2.0,
+     1.0
+    ]
+   },
+   "O": {
+    "kind": "point",
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   "U": {
+    "kind": "point",
+    "value": [
+     1.0,
+     1.0
+    ]
+   },
+   "F": {
+    "kind": "point",
+    "value": [
+     1.0,
+     3.0
+    ]
+   },
+   "A": {
+    "kind": "point",
+    "value": [
+     0.0,
+     1.0
+    ]
+   },
+   "B": {
+    "kind": "point",
+    "value": [
+     2.0,
+     1.0
+    ]
+   }
+  },
+  "viewDefaults": {
+   "bounds": [
+    -10,
+    -10,
+    10,
+    10
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "saved",
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "O": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 0.0
+     }
+    },
+    "U": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 1.0
+     }
+    },
+    "as_conic": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 2.236067977,
+      "b": 2.236067977
+     }
+    },
+    "c": {
+     "state": "defined",
+     "type": "circle",
+     "value": {
+      "c": [
+       0.0,
+       0.0
+      ],
+      "r": 2.236067977
+     }
+    },
+    "center_mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       3.0,
+       4.0
+      ],
+      "axis": [
+       -1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "directrix": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       1.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "h": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0.707106781,
+       0.707106781
+      ]
+     }
+    },
+    "line_mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       -2.0,
+       1.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "neg_focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -3.0
+     }
+    },
+    "neg_focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "negative": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       4.0,
+       -1.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "p": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "pos_focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 5.0
+     }
+    },
+    "pos_focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "positive": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       0.0,
+       3.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "rotated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       5.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "rotated_circle": {
+     "state": "defined",
+     "type": "circle",
+     "value": {
+      "c": [
+       3.0,
+       -1.0
+      ],
+      "r": 2.236067977
+     }
+    },
+    "rotated_round_conic": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       3.0,
+       -1.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 2.236067977,
+      "b": 2.236067977
+     }
+    },
+    "twice": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "undilated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "unrotated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    }
+   },
+   "checks": {
+    "op_as_conic:same_circle": "passed",
+    "op_c:through_on_circle": "passed",
+    "op_center_mirror:image": "passed",
+    "op_directrix:through_a": "passed",
+    "op_directrix:through_b": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_line_mirror:image": "passed",
+    "op_neg_focus:focal": "passed",
+    "op_negative:image": "passed",
+    "op_p:focus_directrix": "passed",
+    "op_pos_focus:focal": "passed",
+    "op_positive:image": "passed",
+    "op_rotated:image": "passed",
+    "op_rotated_circle:image": "passed",
+    "op_rotated_round_conic:image": "passed",
+    "op_twice:image": "passed",
+    "op_undilated:image": "passed",
+    "op_unrotated:image": "passed"
+   }
+  },
+  {
+   "name": "move_center",
+   "inputs": {
+    "C": {
+     "kind": "point",
+     "value": [
+      -1.0,
+      3.0
+     ]
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "C": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -1.0,
+      "y": 3.0
+     }
+    },
+    "F": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 3.0
+     }
+    },
+    "O": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 0.0,
+      "y": 0.0
+     }
+    },
+    "U": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": 1.0
+     }
+    },
+    "as_conic": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.16227766,
+      "b": 3.16227766
+     }
+    },
+    "c": {
+     "state": "defined",
+     "type": "circle",
+     "value": {
+      "c": [
+       0.0,
+       0.0
+      ],
+      "r": 3.16227766
+     }
+    },
+    "center_mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       -3.0,
+       8.0
+      ],
+      "axis": [
+       -1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "directrix": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       1.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "h": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0.707106781,
+       0.707106781
+      ]
+     }
+    },
+    "line_mirror": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       -2.0,
+       1.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "neg_focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -5.0,
+      "y": 3.0
+     }
+    },
+    "neg_focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "negative": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       -5.0,
+       5.0
+      ],
+      "axis": [
+       0.0,
+       -1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "p": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "pos_focus1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 3.0,
+      "y": 3.0
+     }
+    },
+    "pos_focus2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "branch_absent"
+    },
+    "positive": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       3.0,
+       1.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 4.0
+     }
+    },
+    "rotated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       4.0,
+       5.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "rotated_circle": {
+     "state": "defined",
+     "type": "circle",
+     "value": {
+      "c": [
+       2.0,
+       4.0
+      ],
+      "r": 3.16227766
+     }
+    },
+    "rotated_round_conic": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       2.0,
+       4.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.16227766,
+      "b": 3.16227766
+     }
+    },
+    "twice": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    },
+    "undilated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "parabola",
+      "vertex": [
+       1.0,
+       2.0
+      ],
+      "axis": [
+       0.0,
+       1.0
+      ],
+      "p": 2.0
+     }
+    },
+    "unrotated": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "hyperbola",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       1.0,
+       0.0
+      ],
+      "a": 3.0,
+      "b": 2.0
+     }
+    }
+   },
+   "checks": {
+    "op_as_conic:same_circle": "passed",
+    "op_c:through_on_circle": "passed",
+    "op_center_mirror:image": "passed",
+    "op_directrix:through_a": "passed",
+    "op_directrix:through_b": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_line_mirror:image": "passed",
+    "op_neg_focus:focal": "passed",
+    "op_negative:image": "passed",
+    "op_p:focus_directrix": "passed",
+    "op_pos_focus:focal": "passed",
+    "op_positive:image": "passed",
+    "op_rotated:image": "passed",
+    "op_rotated_circle:image": "passed",
+    "op_rotated_round_conic:image": "passed",
+    "op_twice:image": "passed",
+    "op_undilated:image": "passed",
+    "op_unrotated:image": "passed"
+   }
+  }
+ ]
+}

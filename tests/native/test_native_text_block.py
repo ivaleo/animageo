@@ -101,7 +101,7 @@ def block_doc(text='Условие задачи\nОтвет', **params):
 def test_operation_registry_schema_and_bridge():
     from animageo.native.kernel.bridge import build_construction, from_classic
     from animageo.native.registry import registry_problems
-    assert native.__registry_version__ == '1.14'
+    assert native.__registry_version__ == '1.15'
     assert native.has('text.block')
     assert registry_problems() == []
     doc = block_doc(r'Цена $5 {0} \input{test}', widthEm=12, size=0.5, align='right')

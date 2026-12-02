@@ -49,7 +49,7 @@ def test_shape_of_the_parity_fixtures():
         assert fixture['format'] == PARITY_FORMAT and fixture['id'] + '.json' == name
         assert fixture['registry'] == fixture['document']['operationRegistryVersion']
         assert tuple(map(int, fixture['registry'].split('.'))) <= tuple(map(int, native.__registry_version__.split('.')))
-        assert fixture['document']['operationRegistryVersion'] in ('1.12', '1.13')
+        assert fixture['document']['operationRegistryVersion'] in ('1.12', '1.13', '1.15')
         graphs = {e for e, el in fixture['document']['elements'].items() if el['type'] == 'function'}
         for case in fixture['cases']:
             assert set(case) <= {'name', 'inputs', 'scale', 'expect', 'checks', 'samples'}

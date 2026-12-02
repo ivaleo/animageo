@@ -1,0 +1,1037 @@
+{
+ "format": "animageo-parity/v1",
+ "id": "conic_translate_frame",
+ "registry": "1.15",
+ "generatedBy": "animageo 1.23.0",
+ "document": {
+  "format": "animageo-construction/v1",
+  "documentId": "conic_translate_frame",
+  "operationRegistryVersion": "1.15",
+  "operations": {
+   "op_q": {
+    "id": "op_q",
+    "op": "conic.equation",
+    "args": {
+     "expr": {
+      "kind": "expr",
+      "ast": {
+       "op": "-",
+       "args": [
+        {
+         "op": "+",
+         "args": [
+          {
+           "op": "^",
+           "args": [
+            {
+             "op": "+",
+             "args": [
+              {
+               "op": "*",
+               "args": [
+                {
+                 "num": 3
+                },
+                {
+                 "op": "-",
+                 "args": [
+                  {
+                   "var": "x"
+                  },
+                  {
+                   "num": 1
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "op": "*",
+               "args": [
+                {
+                 "num": 4
+                },
+                {
+                 "op": "+",
+                 "args": [
+                  {
+                   "var": "y"
+                  },
+                  {
+                   "num": 2
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "num": 2
+            }
+           ]
+          },
+          {
+           "op": "*",
+           "args": [
+            {
+             "num": 4
+            },
+            {
+             "op": "^",
+             "args": [
+              {
+               "op": "+",
+               "args": [
+                {
+                 "op": "*",
+                 "args": [
+                  {
+                   "num": -4
+                  },
+                  {
+                   "op": "-",
+                   "args": [
+                    {
+                     "var": "x"
+                    },
+                    {
+                     "num": 1
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "op": "*",
+                 "args": [
+                  {
+                   "num": 3
+                  },
+                  {
+                   "op": "+",
+                   "args": [
+                    {
+                     "var": "y"
+                    },
+                    {
+                     "num": 2
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "num": 2
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "num": 400
+        }
+       ]
+      }
+     },
+     "refs": {
+      "kind": "list",
+      "items": []
+     }
+    },
+    "outputs": [
+     {
+      "slot": "conic",
+      "elementId": "q"
+     }
+    ]
+   },
+   "op_A": {
+    "id": "op_A",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "A"
+     }
+    ]
+   },
+   "op_B": {
+    "id": "op_B",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "B"
+     }
+    ]
+   },
+   "op_v": {
+    "id": "op_v",
+    "op": "vector.by_points",
+    "args": {
+     "a": {
+      "kind": "ref",
+      "elementId": "A"
+     },
+     "b": {
+      "kind": "ref",
+      "elementId": "B"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "vector",
+      "elementId": "v"
+     }
+    ]
+   },
+   "op_image": {
+    "id": "op_image",
+    "op": "transform.translate",
+    "args": {
+     "obj": {
+      "kind": "ref",
+      "elementId": "q"
+     },
+     "vector": {
+      "kind": "ref",
+      "elementId": "v"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "image",
+      "elementId": "image"
+     }
+    ]
+   },
+   "op_center": {
+    "id": "op_center",
+    "op": "conic.center",
+    "args": {
+     "conic": {
+      "kind": "ref",
+      "elementId": "image"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "center",
+      "elementId": "center"
+     }
+    ]
+   },
+   "op_glider": {
+    "id": "op_glider",
+    "op": "point.on_path",
+    "args": {
+     "path": {
+      "kind": "ref",
+      "elementId": "image"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "glider"
+     }
+    ]
+   },
+   "op_L": {
+    "id": "op_L",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "L"
+     }
+    ]
+   },
+   "op_R": {
+    "id": "op_R",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "R"
+     }
+    ]
+   },
+   "op_l": {
+    "id": "op_l",
+    "op": "line.by_points",
+    "args": {
+     "a": {
+      "kind": "ref",
+      "elementId": "L"
+     },
+     "b": {
+      "kind": "ref",
+      "elementId": "R"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "line",
+      "elementId": "l"
+     }
+    ]
+   },
+   "op_meet": {
+    "id": "op_meet",
+    "op": "intersect.line_conic",
+    "args": {
+     "line": {
+      "kind": "ref",
+      "elementId": "l"
+     },
+     "conic": {
+      "kind": "ref",
+      "elementId": "image"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "first",
+      "elementId": "meet1"
+     },
+     {
+      "slot": "second",
+      "elementId": "meet2"
+     }
+    ]
+   }
+  },
+  "elements": {
+   "q": {
+    "id": "q",
+    "type": "conic",
+    "displayName": "q",
+    "producer": {
+     "operationId": "op_q",
+     "slot": "conic"
+    }
+   },
+   "A": {
+    "id": "A",
+    "type": "point",
+    "displayName": "A",
+    "producer": {
+     "operationId": "op_A",
+     "slot": "point"
+    }
+   },
+   "B": {
+    "id": "B",
+    "type": "point",
+    "displayName": "B",
+    "producer": {
+     "operationId": "op_B",
+     "slot": "point"
+    }
+   },
+   "v": {
+    "id": "v",
+    "type": "vector",
+    "displayName": "v",
+    "producer": {
+     "operationId": "op_v",
+     "slot": "vector"
+    }
+   },
+   "image": {
+    "id": "image",
+    "type": "conic",
+    "displayName": "image",
+    "producer": {
+     "operationId": "op_image",
+     "slot": "image"
+    }
+   },
+   "center": {
+    "id": "center",
+    "type": "point",
+    "displayName": "center",
+    "producer": {
+     "operationId": "op_center",
+     "slot": "center"
+    }
+   },
+   "glider": {
+    "id": "glider",
+    "type": "point",
+    "displayName": "glider",
+    "producer": {
+     "operationId": "op_glider",
+     "slot": "point"
+    }
+   },
+   "L": {
+    "id": "L",
+    "type": "point",
+    "displayName": "L",
+    "producer": {
+     "operationId": "op_L",
+     "slot": "point"
+    }
+   },
+   "R": {
+    "id": "R",
+    "type": "point",
+    "displayName": "R",
+    "producer": {
+     "operationId": "op_R",
+     "slot": "point"
+    }
+   },
+   "l": {
+    "id": "l",
+    "type": "line",
+    "displayName": "l",
+    "producer": {
+     "operationId": "op_l",
+     "slot": "line"
+    }
+   },
+   "meet1": {
+    "id": "meet1",
+    "type": "point",
+    "displayName": "meet1",
+    "producer": {
+     "operationId": "op_meet",
+     "slot": "first"
+    }
+   },
+   "meet2": {
+    "id": "meet2",
+    "type": "point",
+    "displayName": "meet2",
+    "producer": {
+     "operationId": "op_meet",
+     "slot": "second"
+    }
+   }
+  },
+  "inputs": {
+   "A": {
+    "kind": "point",
+    "value": [
+     2.0,
+     1.0
+    ]
+   },
+   "B": {
+    "kind": "point",
+    "value": [
+     5.0,
+     -3.0
+    ]
+   },
+   "glider": {
+    "kind": "pathParameter",
+    "value": 0.0
+   },
+   "L": {
+    "kind": "point",
+    "value": [
+     -6.0,
+     -6.0
+    ]
+   },
+   "R": {
+    "kind": "point",
+    "value": [
+     10.0,
+     -6.0
+    ]
+   }
+  },
+  "viewDefaults": {
+   "bounds": [
+    -10,
+    -10,
+    10,
+    10
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "saved",
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 5.0,
+      "y": -3.0
+     }
+    },
+    "L": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -6.0,
+      "y": -6.0
+     }
+    },
+    "R": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 10.0,
+      "y": -6.0
+     }
+    },
+    "center": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -6.0
+     }
+    },
+    "glider": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 6.4,
+      "y": -2.8
+     }
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       4.0,
+       -6.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       -6.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "meet1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.659177056,
+      "y": -6.0
+     }
+    },
+    "meet2": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 6.340822944,
+      "y": -6.0
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       2.0,
+       1.0
+      ],
+      "b": [
+       5.0,
+       -3.0
+      ],
+      "length": 5.0
+     }
+    }
+   },
+   "checks": {
+    "op_glider:on_path": "passed",
+    "op_image:image": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_meet:on_both": "passed",
+    "op_v:ends": "passed"
+   }
+  },
+  {
+   "name": "zero",
+   "inputs": {
+    "B": {
+     "kind": "point",
+     "value": [
+      2.0,
+      1.0
+     ]
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "L": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -6.0,
+      "y": -6.0
+     }
+    },
+    "R": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 10.0,
+      "y": -6.0
+     }
+    },
+    "center": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.0,
+      "y": -2.0
+     }
+    },
+    "glider": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 3.4,
+      "y": 1.2
+     }
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       -6.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "meet1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "no_intersection"
+    },
+    "meet2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "no_intersection"
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       2.0,
+       1.0
+      ],
+      "b": [
+       2.0,
+       1.0
+      ],
+      "length": 0.0
+     }
+    }
+   },
+   "checks": {
+    "op_glider:on_path": "passed",
+    "op_image:image": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_v:ends": "passed"
+   }
+  },
+  {
+   "name": "moved",
+   "inputs": {
+    "B": {
+     "kind": "point",
+     "value": [
+      -4.0,
+      6.0
+     ]
+    }
+   },
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -4.0,
+      "y": 6.0
+     }
+    },
+    "L": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -6.0,
+      "y": -6.0
+     }
+    },
+    "R": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 10.0,
+      "y": -6.0
+     }
+    },
+    "center": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -5.0,
+      "y": 3.0
+     }
+    },
+    "glider": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -2.6,
+      "y": 6.2
+     }
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       -5.0,
+       3.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       -6.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "meet1": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "no_intersection"
+    },
+    "meet2": {
+     "state": "undefined",
+     "type": "point",
+     "reason": "no_intersection"
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       2.0,
+       1.0
+      ],
+      "b": [
+       -4.0,
+       6.0
+      ],
+      "length": 7.810249676
+     }
+    }
+   },
+   "checks": {
+    "op_glider:on_path": "passed",
+    "op_image:image": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_v:ends": "passed"
+   }
+  },
+  {
+   "name": "restored",
+   "scale": 20.0,
+   "expect": {
+    "A": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 2.0,
+      "y": 1.0
+     }
+    },
+    "B": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 5.0,
+      "y": -3.0
+     }
+    },
+    "L": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": -6.0,
+      "y": -6.0
+     }
+    },
+    "R": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 10.0,
+      "y": -6.0
+     }
+    },
+    "center": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 4.0,
+      "y": -6.0
+     }
+    },
+    "glider": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 6.4,
+      "y": -2.8
+     }
+    },
+    "image": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       4.0,
+       -6.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "l": {
+     "state": "defined",
+     "type": "line",
+     "value": {
+      "p": [
+       0.0,
+       -6.0
+      ],
+      "dir": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    "meet1": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 1.659177056,
+      "y": -6.0
+     }
+    },
+    "meet2": {
+     "state": "defined",
+     "type": "point",
+     "value": {
+      "x": 6.340822944,
+      "y": -6.0
+     }
+    },
+    "q": {
+     "state": "defined",
+     "type": "conic",
+     "value": {
+      "kind": "ellipse",
+      "c": [
+       1.0,
+       -2.0
+      ],
+      "axis": [
+       0.6,
+       0.8
+      ],
+      "a": 4.0,
+      "b": 2.0
+     }
+    },
+    "v": {
+     "state": "defined",
+     "type": "vector",
+     "value": {
+      "a": [
+       2.0,
+       1.0
+      ],
+      "b": [
+       5.0,
+       -3.0
+      ],
+      "length": 5.0
+     }
+    }
+   },
+   "checks": {
+    "op_glider:on_path": "passed",
+    "op_image:image": "passed",
+    "op_l:through_a": "passed",
+    "op_l:through_b": "passed",
+    "op_meet:on_both": "passed",
+    "op_v:ends": "passed"
+   }
+  }
+ ]
+}

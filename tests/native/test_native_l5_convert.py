@@ -450,6 +450,14 @@ NO_DEGENERACY = {
 }
 for _key in ('axes_K', 'center_K', 'focus_K', 'vertex_K', 'point_K'):
     NO_DEGENERACY[_key] = 'a degenerate conic is not supplied as a defined input to this command'
+for _key in ('rotate_KA', 'rotate_KAp', 'rotate_Ki', 'rotate_Kip', 'reflect_Kp', 'reflect_Kl'):
+    NO_DEGENERACY[_key] = 'the map is defined for all valid arguments'
+NO_DEGENERACY['reflect_Ks'] = 'a collapsed carrier is covered by the native conic transform tests'
+_K = 'Ellipse(Point(-2, 0), Point(2, 0), Point(0, 3))'
+DEGENERATE['translate_Kv'] = f'X = Translate({_K}, {_ZV})'
+for _key, _factor in (('Ki', '0'), ('Km', 'Distance(Point(0, 0), Point(0, 0))')):
+    DEGENERATE['dilate_' + _key] = f'X = Dilate({_K}, {_factor})'
+    DEGENERATE['dilate_' + _key + 'p'] = f'X = Dilate({_K}, {_factor}, Point(1, 0))'
 NO_DEGENERACY['closest_point_Fp'] = 'a .ggb row only (GGB_ONLY_ROWS): a DSL function is not translated'
 DEGENERATE['closest_point_Kp'] = 'X = ClosestPoint(Ellipse(Point(-2, 0), Point(2, 0), Point(0, 3)), Point(0, 0))'
 DEGENERATE.update({

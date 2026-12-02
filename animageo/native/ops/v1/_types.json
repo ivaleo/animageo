@@ -116,7 +116,7 @@
     "measurable": ["segment", "vector", "polyline", "arc"],
     "bounded": ["polygon", "circle", "sector", "circlesegment", "region"],
     "figure": ["point", "line", "segment", "ray", "circle", "polygon", "arc", "sector", "circlesegment", "polyline"],
-    "transformable": ["point", "segment", "ray", "line", "vector", "circle", "arc", "sector", "circlesegment", "polygon"],
+    "transformable": ["point", "segment", "ray", "line", "vector", "circle", "arc", "sector", "circlesegment", "polygon", "conic"],
     "insertable": ["number", "point"],
     "locus_driver": ["point", "number"],
     "straight": ["line", "segment", "ray", "vector"],
@@ -128,7 +128,8 @@
   "familySince": {
     "curve": {"conic": "1.8", "function": "1.8"},
     "path": {"conic": "1.9", "function": "1.9", "locus": "1.10"},
-    "bounded": {"region": "1.9"}
+    "bounded": {"region": "1.9"},
+    "transformable": {"conic": "1.15"}
   },
   "numberLiteralSince": {"limit": "1.9"},
   "paths": {

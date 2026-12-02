@@ -926,6 +926,8 @@ def build_fixtures() -> dict:
         fixture['registry'] = '1.12'
     from .conic_elements_fixtures import build_fixtures as conic_elements_fixtures
     out.update(conic_elements_fixtures())
+    from .conic_transform_fixtures import build_fixtures as conic_transform_fixtures
+    out.update(conic_transform_fixtures())
     return out
 
 

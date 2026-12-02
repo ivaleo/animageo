@@ -868,11 +868,87 @@ def _transform_point(op_name, args):
     return lambda x, y: (cx + k * (x - cx), cy + k * (y - cy))
 
 
+def _conic_image_error(op_name, args, v, img, tol):
+    if v['kind'] != img['kind']:
+        return math.inf
+    kind = v['kind']
+    coord = 'vertex' if kind == 'parabola' else 'c'
+    z = complex(*v[coord])
+    orient, scale = 1, 1.0
+    origin_roundoff = 0.0
+    q = 1 + 0j
+    if op_name == 'transform.rotate':
+        q = complex(*_unit_at(_number(args['angle'])))
+        c = complex(*_pt(args['center'].value))
+        target = c + q * (z - c)
+    elif op_name == 'transform.reflect_line':
+        inp = args['line']
+        d = complex(*_dir_of(inp))
+        q = d * d
+        orient = -1
+        o = inp.value[{'line': 'p', 'ray': 'origin', 'segment': 'a'}[inp.type]]
+        c = complex(*o)
+        offset = z - c
+        target = c + q * offset.conjugate()
+        # Complex reflection and projection on the carrier round differently.
+        # Use the magnitude of the intermediate coordinates, not the conic size.
+        origin_roundoff = 4 * math.ulp(max(abs(c.real), abs(c.imag), abs(offset.real), abs(offset.imag),
+                                          abs(target.real), abs(target.imag)))
+    else:
+        target = complex(*_transform_point(op_name, args)(z.real, z.imag))
+        if op_name == 'transform.reflect_point':
+            q = -1 + 0j
+        elif op_name == 'transform.dilate':
+            k = _number(args['factor'])
+            q, scale = complex(math.copysign(1, k)), abs(k)
+
+    def direction(w):
+        return q * (w if orient > 0 else w.conjugate())
+
+    u, actual_u = complex(*v['axis']), complex(*img['axis'])
+    dims = ('p',) if kind == 'parabola' else ('a', 'b')
+    expected_sizes = [v[key] * scale for key in dims]
+    actual_sizes = [img[key] for key in dims]
+    if any(not math.isfinite(s) or s <= 0 for s in actual_sizes + expected_sizes):
+        return math.inf
+    is_round = kind == 'ellipse' and expected_sizes[0] == expected_sizes[1]
+    expected_u = 1 + 0j if is_round else direction(u)
+    origin_error = max(abs(target - complex(*img[coord])) - origin_roundoff, 0.0)
+    axis_error = abs(expected_u - actual_u) * tol.scale  # the normal is CCW90 in both frames
+    size_error = max(abs(a - b) for a, b in zip(expected_sizes, actual_sizes))
+
+    # Compare mapped offsets, not differences of far-away world points.
+    # Normalizing their lengths also keeps intermediate sample points finite.
+    unit = max(*expected_sizes, *actual_sizes)
+    ea = expected_sizes[0] / unit
+    aa = actual_sizes[0] / unit
+    eb = expected_sizes[-1] / unit
+    ab = actual_sizes[-1] / unit
+    samples = {
+        'ellipse': ((1, 0), (-1, 0), (0, 1), (0, -1), (0.6, 0.8)),
+        'hyperbola': ((1, 0), (-1, 0), (1.25, 0.75), (-1.25, 0.75)),
+        'parabola': ((0, 0), (0.5, 1), (0.5, -1)),
+    }[kind]
+    error = 0.0
+    for x, y in samples:
+        mapped = direction(u * complex(x * ea, y * eb))
+        if is_round:
+            residual = abs(abs(mapped) - aa)
+        else:
+            actual = actual_u * complex(x * aa, orient * y * ab)
+            residual = abs(mapped - actual)
+        error = max(error, residual)
+    sample_error = max(error - 8 * math.ulp(1.0), 0.0) * unit
+    return max(origin_error, axis_error, size_error, sample_error)
+
+
 def _image_error(op_name, args, result, tol):
-    f = _transform_point(op_name, args)
     obj = args['obj']
     v = obj.value
     img = result['image']
+    if obj.type == 'conic':
+        return _conic_image_error(op_name, args, v, img, tol)
+    f = _transform_point(op_name, args)
     pairs = []
     if obj.type == 'point':
         pairs.append((f(v['x'], v['y']), _pt(img)))

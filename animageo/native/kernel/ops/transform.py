@@ -110,6 +110,18 @@ def _unit(dx, dy):
     return dx / length, dy / length
 
 
+def _conic_image(v, m: Map):
+    kind = v['kind']
+    origin = 'vertex' if kind == 'parabola' else 'c'
+    dimensions = ('p',) if kind == 'parabola' else ('a', 'b')
+    sizes = {key: m.scale * v[key] for key in dimensions}
+    if any(size == 0 for size in sizes.values()):
+        return Undefined('non_finite')  # underflow is not a degenerate conic value
+    axis = ([1.0, 0.0] if kind == 'ellipse' and sizes['a'] == sizes['b']
+            else list(_unit(*m.direction(*v['axis']))))
+    return {'kind': kind, origin: list(m.point(*v[origin])), 'axis': axis, **sizes}
+
+
 def image(type_: str, v: dict, m: Map) -> dict:
     """The image of the value ``v`` of type ``type_`` (one output dict)."""
     if type_ == 'point':
@@ -130,6 +142,8 @@ def image(type_: str, v: dict, m: Map) -> dict:
     if type_ == 'circle':
         cx, cy = m.point(*v['c'])
         return {'image': {'c': [cx, cy], 'r': v['r'] * m.scale}}
+    if type_ == 'conic':
+        return {'image': _conic_image(v, m)}
     if type_ in ('arc', 'sector', 'circlesegment'):
         cx, cy = m.point(*v['c'])
         sweep = v['a1'] - v['a0']
