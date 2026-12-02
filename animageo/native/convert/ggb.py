@@ -277,6 +277,10 @@ def scan(root) -> dict:
             seen_labels.add(label)
             type_ = node.attrib.get('type', '')
             info = {'label': label, 'type': type_, 'order': pos}
+            if type_ in ('arc', 'conicpart', 'ray'):
+                outlying = node.find('outlyingIntersections')
+                if outlying is not None:
+                    info['outlying_intersections'] = outlying.get('val') != 'false'
             prod = producer.get(label)
             if prod is not None:
                 info['command'] = prod[0]
@@ -338,7 +342,7 @@ def scan(root) -> dict:
                 sub = node.find(tagname)
                 if sub is not None:
                     v = _float(sub.attrib.get('val', sub.attrib.get('type')))
-                    if v is not None:
+                    if v is not None and (key != 'angle_style' or v.is_integer()):
                         info[key] = int(v) if key != 'point_size' else v
             layer = node.find('layer')
             if layer is not None:

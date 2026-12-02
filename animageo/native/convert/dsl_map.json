@@ -2025,22 +2025,7 @@
    "ggb": [
     "Intersect"
    ],
-   "op": "intersect.line_circle",
-   "args": [
-    "circle",
-    "line",
-    null
-   ],
-   "outputs": {
-    "byValue": [
-     "first",
-     "second"
-    ]
-   },
-   "index": {
-    "input": 2,
-    "base": 1
-   }
+   "unmapped": "unsupported_signature"
   },
   "intersect_Cs": {
    "factory": "Intersect",
@@ -3074,22 +3059,7 @@
    "ggb": [
     "Intersect"
    ],
-   "op": "intersect.line_circle",
-   "args": [
-    "line",
-    "circle",
-    null
-   ],
-   "outputs": {
-    "byValue": [
-     "first",
-     "second"
-    ]
-   },
-   "index": {
-    "input": 2,
-    "base": 1
-   }
+   "unmapped": "unsupported_signature"
   },
   "intersect_rF": {
    "factory": "Intersect",

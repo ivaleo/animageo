@@ -104,3 +104,24 @@ def test_minor_segment_angle_keeps_raw_source_and_live_numeric_value():
         assert [a['a0'], a['a1'], a['size']] == pytest.approx([*sides, math.pi/4])
         assert states[q]['value'] == pytest.approx(dict(x=1 + math.sqrt(.5), y=2 + math.sqrt(.5)))
         assert states[eid(items, 'size')]['value']['text'] == 'Angle = 45°'
+
+
+@pytest.mark.parametrize('second, raw', [('t', math.pi/2), ('u', 3*math.pi/2)])
+@pytest.mark.parametrize('style', [None, 0, 1, 2, 3, 1.5])
+def test_only_explicit_minor_range_is_supported_in_both_orientations(second, raw, style):
+    mode = '' if style is None else f'<angleStyle val="{style}"/>'
+    body = (carriers() + command('Angle', ['s', second], ['w'])
+            + element('angle', 'w', extra=mode + f'<value val="{raw}"/>'))
+    doc, items = imported(body)
+    angle = items['w']
+    if style == 1:
+        assert angle['category'] == 'editable' and angle['value_check'] == 'passed'
+        assert angle['ggb_value']['value'] == raw and angle['native_value']['value'] == math.pi/2
+        moved = 'C' if second == 't' else 'D'
+        target = (4., -1.) if second == 't' else (4., 5.)
+        inputs = native.drag(doc, {}, eid(items, moved), target)['inputs']
+        value = native.evaluate(doc, inputs=inputs).elements[eid(items, 'w')]['value']
+        assert value['size'] == pytest.approx(math.pi/4)
+    else:
+        assert angle['category'] == 'unsupported' and angle['native_ids'] == []
+        assert angle['reason'] == 'unsupported_signature'

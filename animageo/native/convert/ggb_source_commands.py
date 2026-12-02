@@ -18,7 +18,7 @@ from .mapping import dsl_map
 from .values import TOL_IMPORT
 
 _CENTERS = {1: 'incenter', 2: 'centroid', 3: 'circumcenter', 4: 'orthocenter'}
-_COMMANDS = frozenset(('TriangleCenter', 'Trilinear', 'AngularBisector', 'Angle', 'Point', 'Segment'))
+_COMMANDS = frozenset(('TriangleCenter', 'Trilinear', 'AngularBisector', 'Angle', 'Point', 'Segment', 'Intersect'))
 _RECOVERABLE = frozenset(('no_registry_op', 'unsupported_signature', 'parse_error'))
 _LINEAR = {'line': 'l', 'segment': 's'}
 
@@ -129,6 +129,25 @@ def _saved_segment(info, start):
         return {'kind': 'segment', 'value': [[x, y], end]}
 
 
+def _indexed_arc_ray_refusal(args, by_label, kinds):
+    if len(args) != 3:
+        return None
+    pair = {kinds.get(n) for n in args[:2]}
+    if pair not in ({'arc', 'ray'}, {'conicpart', 'ray'}):
+        return None
+    index = _decimal(args[2], kinds)
+    if index is None:
+        return 'вычисляемый индекс пересечения не переносится'
+    if index not in (1, 2):
+        return 'индекс пересечения должен быть 1 или 2'
+    if any(by_label[n].get('outlying_intersections') for n in args[:2]):
+        return 'пересечение с продолжением пути (outlyingIntersections) не переносится'
+    # GeoGebra compacts valid roots until it sees two distinct ones. Even
+    # non-continuous mode uses that initialization before fixing its order.
+    # The saved point does not tell us which phase the source is in.
+    return 'номер допустимой ветви пересечения зависит от истории построения'
+
+
 def read_commands(nodes, infos, norm, ctx, point_of):
     """Schedule source lowerings alongside classic producers."""
     by_label = {i['label']: i for i in infos}
@@ -142,7 +161,7 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             args = [s.strip() for s in _arguments(node.find('input'))]
         except ExprError:
             continue
-        sector = adapter = saved_segment = None
+        sector = adapter = saved_segment = refusal = None
         if name in ('TriangleCenter', 'Trilinear'):
             row = _center_row(name, args, kinds)
             if row is None:
@@ -168,6 +187,11 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             refs, types, attrs = [args[0], *scale], 'p?', ('a0',)
             prefix, output_kind = 'segment', 'segment'
             row, adapter = None, ('scaled_endpoint', None)
+        elif name == 'Intersect':
+            refusal = _indexed_arc_ray_refusal(args, by_label, kinds)
+            if refusal is None:
+                continue
+            attrs, output_kind = ('a0',), 'point'
         else:
             if len(args) != 2 or any(kinds.get(n) not in _LINEAR for n in args):
                 continue
@@ -181,11 +205,12 @@ def read_commands(nodes, infos, norm, ctx, point_of):
                 prefix, output_kind, attrs = 'angle', 'angle', ('a0',)
                 if types == 'ss':
                     angle = by_label.get(out.get('a0'), {})
-                    if angle.get('angle_style') not in (None, 0, 1):
-                        continue
-                    sector = _segment_sector(refs, by_label, point_of)
-                    if sector is None:
-                        continue
+                    if angle.get('angle_style') != 1:
+                        refusal = 'угол между отрезками переносится только в явно заданном режиме меньшего угла'
+                    else:
+                        sector = _segment_sector(refs, by_label, point_of)
+                        if sector is None:
+                            continue
             else:
                 continue
         if set(out.attrib).difference(attrs):
@@ -198,6 +223,10 @@ def read_commands(nodes, infos, norm, ctx, point_of):
                 n in ctx.xml_only or (n in ctx.forced and ctx.forced[n][0] not in _RECOVERABLE)
                 for n in outputs):
             continue
+        if refusal is not None:
+            for n in outputs:
+                ctx.forced[n] = ('unsupported_signature', refusal)
+            continue
         for label, n in zip(labels, outputs):
             ctx.xml_only.add(n)
             ctx.forced.pop(n, None)
@@ -205,16 +234,15 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             if saved_segment is not None:
                 ctx.expected[n] = by_label[label]['saved_segment'] = saved_segment
             if name == 'Angle':
-                # The generic angle check also accepts its shown (folded)
-                # value. Here numeric agreement must be with the raw XML.
+                # Check the numeric value directly. For a minor segment
+                # angle, keep a separate witness of the raw XML sweep.
                 if n in ctx.expected:
                     ctx.expected[n].pop('range', None)
                 if sector is not None:
                     vertex, headings = sector
                     saved = ctx.expected.get(n, {}).get('value')
-                    minor = by_label[label].get('angle_style') == 1
-                    ctx.segment_angle_sectors[n] = vertex, headings, saved, minor
-                    if minor and saved is not None and 0 <= saved <= math.tau:
+                    ctx.segment_angle_sectors[n] = vertex, headings, saved
+                    if saved is not None and 0 <= saved <= math.tau:
                         numeric = min(saved, math.tau - saved)
                         ctx.expected[n]['value'] = by_label[label]['shown_angle'] = numeric
         ctx.source_commands.append(SimpleNamespace(name=name, inputs=[norm[n] for n in refs],
@@ -260,17 +288,20 @@ def build_small_geometry(builder, cmd, inputs, rec):
 
 def unmatched_segment_angles(ctx, records, states, scale):
     """Yield segment angles whose raw value or directed sector cannot be kept."""
-    for name, (vertex, headings, raw, minor) in ctx.segment_angle_sectors.items():
+    for name, (vertex, headings, raw) in ctx.segment_angle_sectors.items():
         rec = records.get(name)
         if rec is None or rec.status != 'translated' or not rec.native_ids:
             continue
         value = states[rec.native_ids[0]].get('value')
+        if not value or raw is None or not 0 <= raw <= math.tau:
+            yield rec.op_id
+            continue
         sweep = (headings[1] - headings[0]) % math.tau
         size = raw
-        if minor and sweep > math.pi:
+        if sweep > math.pi:
             headings = headings[::-1]
-            size = None if raw is None else math.tau - raw
-        if not value or raw is None or abs(math.remainder(raw - sweep, math.tau)) > TOL_IMPORT or \
+            size = math.tau - raw
+        if abs(math.remainder(raw - sweep, math.tau)) > TOL_IMPORT or \
                 abs(size - value['size']) > TOL_IMPORT or \
                 math.dist(vertex, value['vertex']) > TOL_IMPORT * scale or any(
                     abs(math.remainder(value[key] - h, math.tau)) > TOL_IMPORT

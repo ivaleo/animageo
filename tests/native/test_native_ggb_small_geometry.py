@@ -1,4 +1,6 @@
 """Small XML overloads stay live when their parent points move."""
+from copy import deepcopy
+
 import pytest
 
 from animageo import native
@@ -48,40 +50,104 @@ def test_segment_endpoint_is_a_point_scaled_about_the_origin_by_triangle_area():
                for h in helpers)
 
 
-@pytest.mark.parametrize('reversed_args', [False, True])
-def test_indexed_ray_arc_matches_saved_branch_and_keeps_part_filters(reversed_args):
-    args = ['r', 'arc'] if reversed_args else ['arc', 'r']
-    body = (point('A', 2., 0.) + point('B', 0., 2.) + point('C', -2., 0.)
+def _arc_and_ray(start, end, *, outlying=None):
+    def flag(kind):
+        return '<outlyingIntersections val="true"/>' if outlying == kind else ''
+
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    c = dy * start[0] - dx * start[1]
+    return (point('A', 2., 0.) + point('B', 0., 2.) + point('C', -2., 0.)
             + command('CircumcircleArc', ['A', 'B', 'C'], ['arc'])
-            + element('conicpart', 'arc', extra='<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>')
-            + point('D', 0., -3.) + point('E', 0., -1.)
-            + command('Ray', ['D', 'E'], ['r']) + element('ray', 'r', extra='<coords x="-2" y="0" z="0"/>')
-            + command('Intersect', [*args, '1'], ['P']) + point('P', 0., 2.)
-            + linear('Segment', ['A', 'P'], 's', (-2, -2, 4)))
-    doc, items = imported(body)
-    assert all(items[n]['category'] == 'editable' for n in ('P', 's'))
-    p, s = eid(items, 'P'), eid(items, 's')
-    assert doc['elements'][p]['producer']['slot'] == 'second'
-    moved = dragged(doc, items, 'B', (0., 3.))
-    assert moved[p]['value'] == pytest.approx(dict(x=0., y=3.))
-    assert moved[s]['value']['b'] == pytest.approx([0., 3.])
-    moved = dragged(doc, items, 'E', (0., -4.))
-    assert moved[p]['state'] == moved[s]['state'] == 'undefined'
+            + element('conicpart', 'arc', extra=flag('arc') +
+                      '<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>')
+            + point('D', *start) + point('E', *end)
+            + command('Ray', ['D', 'E'], ['r'])
+            + element('ray', 'r', extra=flag('ray') + f'<coords x="{-dy}" y="{dx}" z="{c}"/>'))
 
 
-def test_second_ray_arc_root_does_not_duplicate_a_tangency_after_drag():
-    body = (point('A', 2., 0.) + point('B', 0., 2.) + point('C', -2., 0.)
-            + command('CircumcircleArc', ['A', 'B', 'C'], ['arc'])
-            + element('conicpart', 'arc', extra='<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>')
-            + point('D', -3., 1.) + point('E', 3., 1.)
-            + command('Ray', ['D', 'E'], ['r']) + element('ray', 'r', extra='<coords x="0" y="6" z="-6"/>')
-            + command('Intersect', ['arc', 'r', '2'], ['P']) + point('P', 3.**0.5, 1.))
+@pytest.mark.parametrize('index', ['n', 'n + 0'])
+def test_live_arc_ray_index_is_not_frozen(index):
+    body = (_arc_and_ray((-3., 1.), (3., 1.)) + element('numeric', 'n', extra='<value val="1"/>')
+            + command('Intersect', ['arc', 'r', index], ['P']) + point('P', -(3. ** .5), 1.))
     doc, items = imported(body)
-    assert items['P']['category'] == 'editable'
-    p = eid(items, 'P')
-    d = native.drag(doc, {}, eid(items, 'D'), (-3., 2.))['inputs']
-    e = native.drag(doc, d, eid(items, 'E'), (3., 2.))['inputs']
-    assert native.evaluate(doc, inputs=e).elements[p]['state'] == 'undefined'
+    p = items['P']
+    assert p['category'] == 'picture' and p['native_ids'] == []
+    assert p['reason'] == 'unsupported_signature' and 'индекс' in p['detail']
+    assert 'n' in p['depends_on']
+    assert items['n']['category'] == 'editable'
+    assert 'P' not in doc['bindings']['legacyNames'].values()
+
+
+@pytest.mark.parametrize('args', [('arc', 'r'), ('r', 'arc')])
+@pytest.mark.parametrize('start,end,saved', [
+    ((0., -3.), (0., -1.), (0., 2.)),       # sole admissible root is carrier slot second
+    ((0., 3.), (0., -1.), (0., 2.)),        # same root is now carrier slot first
+    ((-3., 1.), (3., 1.), (-(3. ** .5), 1.)),  # two admissible roots
+])
+def test_one_or_two_valid_roots_do_not_prove_a_live_branch(args, start, end, saved):
+    x, y = saved
+    body = (_arc_and_ray(start, end) + command('Intersect', [*args, '1'], ['P']) + point('P', x, y)
+            + linear('Segment', ['A', 'P'], 's', (-y, x - 2, 2 * y)))
+    doc, items = imported(body)
+    p, s = items['P'], items['s']
+    assert p['category'] == s['category'] == 'picture'
+    assert p['native_ids'] == s['native_ids'] == []
+    assert p['reason'] == 'unsupported_signature' and 'истори' in p['detail']
+    assert p['ggb_value']['value'] == [x, y]
+    assert s['reason'] == 'depends_on_unsupported'
+    moved = dragged(doc, items, 'D', (0., 3.))
+    assert moved[eid(items, 'r')]['value']['origin'] == [0., 3.]
+
+
+def test_carrier_slots_change_as_a_ray_moves_between_one_and_two_valid_roots():
+    body = (_arc_and_ray((0., -3.), (0., -1.))
+            + command('Intersect', ['arc', 'r', '1'], ['P']) + point('P', 0., 2.))
+    doc, items = imported(body)
+    assert items['P']['category'] == 'picture' and items['P']['native_ids'] == []
+    # Probe the unchanged kernel independently of the declined import.
+    # The same sole admissible point can be in either carrier slot.
+    probe = deepcopy(doc)
+    outputs = [{'slot': s, 'elementId': 'probe-' + s} for s in ('first', 'second')]
+    probe['operations']['probe'] = {'id': 'probe', 'op': 'intersect.line_circle', 'outputs': outputs,
+        'args': {k: {'kind': 'ref', 'elementId': eid(items, n)} for k, n in [('circle', 'arc'), ('line', 'r')]}}
+    for out in outputs:
+        p, slot = out['elementId'], out['slot']
+        probe['elements'][p] = {'id': p, 'type': 'point', 'displayName': '',
+                                'producer': {'operationId': 'probe', 'slot': slot}}
+    inputs = {}
+    for start, end, valid in [
+        ((0., -3.), (0., -1.), ['second']),
+        ((0., 3.), (0., -1.), ['first']),
+        ((-3., 1.), (3., 1.), ['first', 'second']),
+        ((0., -3.), (0., -1.), ['second']),
+    ]:
+        inputs = native.drag(probe, inputs, eid(items, 'D'), start)['inputs']
+        inputs = native.drag(probe, inputs, eid(items, 'E'), end)['inputs']
+        states = native.evaluate(probe, inputs=inputs).elements
+        assert [out['slot'] for out in outputs if states[out['elementId']]['state'] == 'defined'] == valid
+
+
+@pytest.mark.parametrize('index', ['1', '2'])
+def test_tangent_arc_ray_keeps_only_the_source_snapshot(index):
+    saved = point('P', 0., 2.) if index == '1' else element('point', 'P',
+        extra='<coords x="NaN" y="NaN" z="NaN"/>')
+    body = _arc_and_ray((-3., 2.), (3., 2.)) + command('Intersect', ['arc', 'r', index], ['P']) + saved
+    doc, items = imported(body)
+    p = items['P']
+    assert p['category'] == ('picture' if index == '1' else 'unsupported')
+    assert p['reason'] == 'unsupported_signature' and p['native_ids'] == []
+    assert p['ggb_value']['value'] == ([0., 2.] if index == '1' else None)
+    assert 'P' not in doc['bindings']['legacyNames'].values()
+
+
+@pytest.mark.parametrize('outlying', ['ray', 'arc'])
+def test_outlying_flag_on_either_part_is_not_ignored(outlying):
+    body = (_arc_and_ray((-3., 1.), (3., 1.), outlying=outlying)
+            + command('Intersect', ['r', 'arc', '1'], ['P']) + point('P', -(3. ** .5), 1.))
+    _, items = imported(body)
+    p = items['P']
+    assert p['category'] == 'picture' and p['native_ids'] == []
+    assert p['reason'] == 'unsupported_signature' and 'outlyingIntersections' in p['detail']
 
 
 def test_empty_equation_named_like_a_segment_is_not_imported_as_geometry():
