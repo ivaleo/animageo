@@ -908,12 +908,16 @@ Mode 9 requests caption and value. It uses a live name-and-value label
 when no caption is supplied, or only the caption when there is no scalar.
 An empty or whitespace-only static caption counts as absent.
 When both are needed, the importer saves the combined caption and value
-as text. Existing TeX fragments keep their delimiters. A mixed caption
-gets a separate math fragment for the appended value. This saves the
-initial text without changing the document format.
+as text. Closed TeX fragments keep their delimiters and existing TeX
+escapes are preserved. An unclosed math delimiter hides the label with
+`label_caption_unsupported`. A mixed caption gets a separate math fragment
+for the appended value. This saves the initial text without changing the
+document format.
 
 In a GeoGebra caption, `%n` inserts the original object name. Native import
-treats `%%` as a literal percent, and unknown pairs such as `%q` remain literal.
+keeps both percent signs in `%%`, exactly as GeoGebra does. For example,
+`%%n` and `%%v` remain literal and do not trigger substitutions. Unknown
+pairs such as `%q` remain literal too.
 The importer snapshots `%v` for points, vectors, segments, angles, and
 polygons. It also snapshots `%x`, `%y`, and `%z` for 2D points and vectors
 (with a zero third component), and for saved line coefficients. The
@@ -923,7 +927,8 @@ An explicitly undefined saved angle or conic is represented as `?`.
 Malformed or unavailable saved values and unsupported inserts (including
 `%c`, `%d`, `%f`) hide the label with a named `label_caption_unsupported`
 warning. An explicitly undefined or malformed saved value is never
-replaced with the value of the rebuilt geometry.
+replaced with the value of the rebuilt geometry. An empty or incomplete
+saved coordinates tag is malformed, not missing.
 
 A `dynamicCaption` source applies only in modes 3 and 9. Missing or
 non-text sources fall back to the ordinary caption or name. A supported

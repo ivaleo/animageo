@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   values from missing data. Caption snapshots use file precision through
   15 decimals without changing editable GeoText precision. Updated
   `labels/ggb_import.json`.
+- GeoGebra caption import rejects unclosed TeX and incomplete saved
+  coordinates, preserves existing TeX escapes, and keeps both literal
+  percent signs in `%%` pairs. Updated `labels/ggb_import.json`.
 
 ## [1.27.0] - 2026-12-02
 
