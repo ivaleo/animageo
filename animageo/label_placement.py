@@ -63,7 +63,8 @@ class LayoutInput:
     font_size) → (width, height)`` in scene units, ``font_size`` a manim font
     size (``None``: the manim ``Tex`` measurement of the classic renderer);
     ``label_point_clearance`` — as the scene attribute of that name
-    (:func:`point_label_clearance`).
+    (:func:`point_label_clearance`). ``measure_label_ink`` adds baseline depth
+    to the width and height for document labels with source placement.
     """
 
     geo: Any
@@ -72,6 +73,7 @@ class LayoutInput:
     bounds: Optional[tuple] = None
     measure_label: Optional[Callable] = None
     label_point_clearance: bool = False
+    measure_label_ink: Optional[Callable] = None
 
     def _get_scene_bounds(self, padding=0.1):
         if self.bounds is None:
@@ -1742,6 +1744,52 @@ def _measure_scene_label(scene, text, font_size_px):
     return measure(text, font_size_px * GGB_FONT_SCALE / _style_ptUnit(scene.style))
 
 
+def _ggb_anchor_descender(source_font_px, style_unit):
+    """Ordinary-anchor correction for the applet's text-field padding."""
+    return 0.25 * source_font_px / style_unit
+
+
+def _document_ggb_label(scene, elem, *, before_solver=False):
+    """Source record, type-specific base (if applicable), and explicit anchor."""
+    source = getattr(elem, '_native_ggb_label_placement', None)
+    if source is None or _resolve_style(scene, elem, 'label_placement_locked', default=False):
+        return None
+    if elem.style.get('_auto_placed'):
+        if not before_solver:
+            return None
+        explicit = getattr(elem, '_native_ggb_label_anchor_before_solver', None)
+    else:
+        explicit = _resolve_style(scene, elem, 'label_anchor', default=None)
+    from .label_anchor import ggb_label_anchor
+    base = ggb_label_anchor(elem, scene.geo, source['sourceUnitPxPerWorld']) if explicit is None else None
+    return source, base, explicit
+
+
+def _document_ggb_seat(scene, elem, ggb, *, text=None, font_px=None):
+    """Resolve the manual label's world geometry with the scene's ink backend."""
+    from .constants import GGB_FONT_SCALE
+    from .label_anchor import _ggb_label_seat, nearest_point
+
+    source, base, _ = ggb
+    style_unit = _style_ptUnit(scene.style)
+    if text is None:
+        text = resolve_label_text(scene, elem)
+    if font_px is None:
+        font_px = _resolve_style(scene, elem, 'font_size_px', default=14.0)
+    measure = getattr(scene, 'measure_label_ink', None)
+    if measure is None:
+        from .ui import _measure_label_ink as measure
+    font_size = font_px * GGB_FONT_SCALE / style_unit
+    ink = measure(text, font_size)
+    source_font_px = source.get('sourceFontSizePx', 16.0)
+    current_font_px = font_size * style_unit / GGB_FONT_SCALE if font_size else source_font_px
+    pos, base_px = base
+    seat = _ggb_label_seat(pos, base_px, source['offsetPx'], source['sourceUnitPxPerWorld'],
+                           style_unit, source_font_px, current_font_px, ink,
+                           lambda xy: nearest_point(elem, xy, scene.geo))
+    return seat, ink
+
+
 def _angle_label_params(scene, elem, hw, hh, gap_arc_px=3, gap_sides_px=3) -> AngleParams:
     """``AngleParams`` of an angle label as drawn: the outer arc (or the
     right-angle square) it must clear and the renderer's base radius."""
@@ -1897,9 +1945,24 @@ def _scene_label_facts(scene, config, *, names=None):
                 _resolve_style(scene, elem, 'label_color', default=None), default=0.2)
         if respect and hint is None:
             auto = bool(elem.style.get('_auto_placed'))
+            ggb = _document_ggb_label(scene, elem, before_solver=True)
             raw = getattr(elem, 'ggb_raw', None) or {}
             off = None if auto else _authored_label_offset(scene, elem)
-            if off is not None or (auto and not is_angle and raw.get('label_offset_px') is not None):
+            if ggb is not None:
+                source, base, explicit = ggb
+                manual = {
+                    'autoPlaced': False, 'offsetPx': source['offsetPx'],
+                    'sourceUnitPxPerWorld': source['sourceUnitPxPerWorld'],
+                }
+                if not is_angle:
+                    manual['anchor'] = explicit if explicit is not None else scene.style.rendering.get('label_anchor')
+                    manual['sourceFontSizePx'] = source.get('sourceFontSizePx')
+                    if base is not None:
+                        seat, ink = _document_ggb_seat(scene, elem, ggb, text=text, font_px=font_size)
+                        manual['centerWorld'] = list(seat.center)
+                        label['size'] = list(ink[:2])
+                label['manual'] = manual
+            elif off is not None or (auto and not is_angle and raw.get('label_offset_px') is not None):
                 manual = {'autoPlaced': auto, 'offsetPx': None if off is None else list(off)}
                 if not is_angle:
                     manual['anchor'] = _resolve_style(scene, elem, 'label_anchor', default=None)
@@ -3975,7 +4038,20 @@ def _record_obstacle_sources(sources, name, **groups):
 def _validate_label_records(records, names):
     for record in records:
         name = record['id']
-        _validate_task_values(record, f"labels[{names.get(name, name)!r}]")
+        field = f"labels[{names.get(name, name)!r}]"
+        _validate_task_values(record, field)
+        manual = record.get('manual')
+        if not isinstance(manual, dict):
+            continue
+        if 'sourceUnitPxPerWorld' in manual:
+            _finite_task_number(manual['sourceUnitPxPerWorld'], f'{field}.manual.sourceUnitPxPerWorld',
+                                positive=True)
+        if 'centerWorld' in manual:
+            center = manual['centerWorld']
+            if not isinstance(center, (list, tuple)) or len(center) != 2:
+                raise ValueError(f'{field}.manual.centerWorld: expected two coordinates')
+            for i, v in enumerate(center):
+                _finite_task_number(v, f'{field}.manual.centerWorld[{i}]')
 
 
 def _validate_label_task(task, *, sources=None, names=None, labels_checked=False):
@@ -4313,7 +4389,10 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
             # weak directional HINT; there the half-extent would swamp the nudge
             # (a 2px north nudge → up-right), so keep the raw offset direction.
             if mag >= respect_min_offset_px:
-                if ggb_base is not None:
+                source_unit = manual.get('sourceUnitPxPerWorld', ptUnit_ggb)
+                if 'centerWorld' in manual:
+                    vis = np.asarray(manual['centerWorld']) - lbl.anchor
+                elif ggb_base is not None:
                     # GGB-faithful labels render left-edge-on-baseline at
                     # base + offset with no descender pad (TZ part 1) — model
                     # exactly that. A recovered element carries the solver's
@@ -4322,12 +4401,15 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
                     off_vis = [off[0] + ggb_base[0], off[1] + ggb_base[1]]
                     cur_anchor = 'BL'
                     desc_mu = 0.0
+                    vis = _label_visual_center_offset(
+                        off_vis, cur_anchor, lbl.half_w, lbl.half_h, source_unit, desc_mu)
                 else:
                     off_vis = off
                     cur_anchor = manual['anchor']
-                    desc_mu = (0.25 * ggb_font_px / ptUnit) if ggb_font_px else 0.0
-                vis = _label_visual_center_offset(
-                    off_vis, cur_anchor, lbl.half_w, lbl.half_h, ptUnit_ggb, desc_mu)
+                    source_font = manual.get('sourceFontSizePx', ggb_font_px)
+                    desc_mu = _ggb_anchor_descender(source_font, ptUnit) if source_font else 0.0
+                    vis = _label_visual_center_offset(
+                        off_vis, cur_anchor, lbl.half_w, lbl.half_h, source_unit, desc_mu)
                 vmag = float(np.linalg.norm(vis))
                 unit = (vis / vmag if vmag > 1e-9
                         else _unit_vec(np.array([off[0], off[1]], dtype=float)))
@@ -4371,7 +4453,7 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
                 # default offset only hints the direction and is laid out fresh.
                 if mag >= respect_min_offset_px:
                     anchor_pt = lbl.anchor
-                    mag_scene = mag / ptUnit_ggb
+                    mag_scene = mag / manual.get('sourceUnitPxPerWorld', ptUnit_ggb)
                     cap_scene = distance + lbl.margin + max(lbl.half_w, lbl.half_h)
                     pin_scene = min(mag_scene, cap_scene)
                     lbl.current_center = anchor_pt + unit * pin_scene
@@ -4544,7 +4626,8 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
                 manual = records[name].get('manual')
                 if respect_current and manual is not None and _angle_manual_exterior(
                     angles[name], manual['offsetPx'], angle_params.angle_range,
-                    angle_params.render_r_px, ptUnit, ptUnit_ggb, respect_min_offset_px,
+                    angle_params.render_r_px, ptUnit,
+                    manual.get('sourceUnitPxPerWorld', ptUnit_ggb), respect_min_offset_px,
                 ):
                     angle_params = replace(angle_params, exterior=True)
             offset_ggb = compute_angle_label_offset_px(angles[name], angle_params, ptUnit, ptUnit_ggb)
@@ -4600,6 +4683,8 @@ def apply_label_layout(scene, layout: dict, *, rerender: bool = True) -> None:
         elem = scene.geo.element(name)
         if elem is None:
             continue
+        if getattr(elem, '_native_ggb_label_placement', None) is not None and not elem.style.get('_auto_placed'):
+            elem._native_ggb_label_anchor_before_solver = _resolve_style(scene, elem, 'label_anchor', default=None)
         elem.style['label_offset_px'] = [pl.offset_ggb[0], pl.offset_ggb[1]]
         elem.style['label_anchor'] = pl.label_anchor
         elem.style['_auto_placed'] = True

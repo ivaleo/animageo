@@ -3,6 +3,7 @@
 Provides reusable manim components used by AnimaGeoScene for rendering
 geometric labels, numbered frames, and custom visual elements.
 """
+import functools
 import logging
 import re
 import numpy as np
@@ -11,7 +12,7 @@ from manim import (
     TexTemplate, Tex, Text, VGroup, VMobject, Polygon, Circle,
     ArcBetweenPoints, ArrowTip, FadeIn, DecimalNumber,
     PI, ORIGIN, DOWN, LEFT, UP, RIGHT, DL, UL, DR, UR,
-    DEFAULT_FONT_SIZE,
+    DEFAULT_FONT_SIZE, WHITE,
 )
 
 from .constants import GGB_FONT_SCALE
@@ -504,81 +505,26 @@ def _place_label(mobj, elem, pos, edge, ptUnit, ptUnit_ggb, ggb_font_px,
                  font_size=None, attach=None):
     """Apply anchor/offset/descender placement shared by Tex and ValueLabel."""
     if ggb_manual_base_px is not None:
-        # GGB-faithful path for imported manual labels: the applet draws a
-        # point label with its LEFT edge
-        # on the BASELINE at (x + 4, y − 2·pointSize) + labelOffset screen px,
-        # and the stored offset is relative to that base — so the style's
-        # aesthetic anchor and the descender fudge below must not apply here.
-        # Scale: ptUnit (= ptUnit_style at the call site), NOT ptUnit_ggb.
-        # In GGB both the glyphs and the offset are screen px — their
-        # proportion survives any zoom — so the offset must live in the same
-        # pixel space as the font. Dividing by ptUnit_ggb shrank offsets with
-        # the FIGURE while the font stayed at reference px; at low reference
-        # density (style-editor preview: 480px canvas for an 1160px view)
-        # labels swallowed their offsets and sat on their points.
-        scale = ptUnit
+        from .label_anchor import _ggb_label_seat
+
         off = label_offset_px
         if off is None and hasParam(elem.style, 'label_offset_px'):
             off = elem.style['label_offset_px']
         off = off if off is not None else (0.0, 0.0)
-        # Applet px from `pos` to the label's left/baseline, y up.
-        rel = (ggb_manual_base_px[0] + float(off[0]), ggb_manual_base_px[1] + float(off[1]))
         depth = _label_baseline_depth_mu(mobj, font_size)
-        w = float(mobj.width)
-        h = float(mobj.height)
+        w, h = float(mobj.width), float(mobj.height)
         g_px = float(ggb_font_px) if ggb_font_px else 16.0
         fs_px = (float(font_size) * float(ptUnit) / GGB_FONT_SCALE
                  if font_size and ptUnit else g_px)
-        r = g_px / fs_px if fs_px > 1e-9 else 1.0
-
-        # An element with extent: re-attach the label to the spot of the
-        # element nearest to where the APPLET drew it. That spot is geometry —
-        # it scales with the figure (ptUnit_ggb); only the rest of the offset
-        # stays in font space, as for a point label. Replayed wholly in font
-        # space, a label parked near a segment's endpoint drifted far past it
-        # whenever the export drew the figure at another scale than the applet.
-        # At the applet's own scale this is an identity.
-        if attach is not None and ptUnit_ggb:
-            g = float(ptUnit_ggb)
-            w0_px, h0_px, d0_px = w * r * scale, h * r * scale, depth * r * scale
-            center = (pos[0] + (rel[0] + w0_px / 2.0) / g,
-                      pos[1] + (rel[1] - d0_px + h0_px / 2.0) / g)
-            spot = attach(center)
-            if spot is not None:
-                rel = (rel[0] + (float(pos[0]) - float(spot[0])) * g,
-                       rel[1] + (float(pos[1]) - float(spot[1])) * g)
-                pos = [float(spot[0]), float(spot[1]), 0.0]
-
-        # Left/baseline origin exactly as the applet showed it (native font).
-        origin = (pos[0] + rel[0] / scale, pos[1] + rel[1] / scale)
-
-        # Size-invariant anchoring: when the rendered font differs from the
-        # applet's, anchoring at left/baseline lets the glyphs grow TOWARD the
-        # point for labels dragged left/below (В at 48px swallowed its point).
-        # Instead the label is anchored by the spot facing the point, so it
-        # grows away and the visual gap survives any кегль. The anchor is the
-        # PROJECTION of the point onto the native bbox: for an outside point
-        # that pins the box's nearest face/corner, so the nearest distance is
-        # preserved EXACTLY under scaling; a projection onto a convex box is
-        # 1-Lipschitz in the box position, so an animated offset (including
-        # one passing straight through the point) moves the label without
-        # jumps — no sector quantisation, no hysteresis. At the native font
-        # the whole scheme reduces to the applet placement identically.
+        seat = _ggb_label_seat(pos, ggb_manual_base_px, off, ptUnit_ggb, ptUnit,
+                               g_px, fs_px, (w, h, depth), attach)
+        mobj._animageo_ggb_spot = seat.spot
         if w < 1e-9 or h < 1e-9:
-            mobj.move_to([origin[0], origin[1], 0.0], aligned_edge=DL)
+            mobj.move_to([*seat.origin, 0.0], aligned_edge=DL)
             if depth:
                 mobj.shift([0.0, -depth, 0.0])
-            return mobj
-
-        # The box the applet user saw: our metrics scaled to the native font.
-        w0, h0, depth0 = w * r, h * r, depth * r
-        left0, bottom0 = origin[0], origin[1] - depth0
-        ax = min(max(float(pos[0]), left0), left0 + w0)
-        ay = min(max(float(pos[1]), bottom0), bottom0 + h0)
-        fx = (ax - left0) / w0
-        fy = (ay - bottom0) / h0
-        # Place the rendered label so ITS (fx, fy) bbox point sits at (ax, ay).
-        mobj.move_to([ax + (0.5 - fx) * w, ay + (0.5 - fy) * h, 0.0])
+        else:
+            mobj.move_to([*seat.center, 0.0])
         return mobj
 
     mobj.move_to(pos, aligned_edge=edge)
@@ -596,8 +542,8 @@ def _place_label(mobj, elem, pos, edge, ptUnit, ptUnit_ggb, ggb_font_px,
     # Skip for auto-placed labels — their offsets are already correct.
     placed = elem.style.get('_auto_placed') if auto_placed is None else auto_placed
     if ggb_font_px and not placed:
-        GGB_DESCENDER_RATIO = 0.25
-        mobj.shift([0, ggb_font_px * GGB_DESCENDER_RATIO / ptUnit, 0])
+        from .label_placement import _ggb_anchor_descender
+        mobj.shift([0, _ggb_anchor_descender(ggb_font_px, ptUnit), 0])
     return mobj
 
 
@@ -634,6 +580,16 @@ def _compile_label_tex(label, col_label, font_size, zz_label, name):
     return None
 
 
+@functools.lru_cache(maxsize=8192)
+def _measure_label_ink(text, font_size):
+    """Tex width, height and baseline depth, with the renderer's fallback."""
+    mobj = _compile_label_tex(text, WHITE, font_size, 0, text)
+    if mobj is None:
+        from .label_placement import _estimate_label_bbox
+        return (*_estimate_label_bbox(text, font_size), 0.0)
+    return (float(mobj.width), float(mobj.height), _label_baseline_depth_mu(mobj, font_size))
+
+
 def create_label(elem, pos, col_label, font_size, zz_label, ptUnit, align_edge=DL,
                  ptUnit_ggb=None, anchor=None, ggb_font_px=None,
                  label_text=None, label_offset_px=None, auto_placed=None,
@@ -655,10 +611,9 @@ def create_label(elem, pos, col_label, font_size, zz_label, ptUnit, align_edge=D
             correction to compensate for GGB's text-field descender padding.
         label_spec: Optional ``LabelSpec`` enabling the fast value path.
         dynamic: Build a ``ValueLabel`` for value-bearing labels.
-        ggb_manual_base_px: When set — ``(4, 2·pointSize)`` GGB base offset in
-            applet px — the label takes the GGB-faithful path: left edge on
-            the baseline at ``pos + (base + label_offset_px)/ptUnit_ggb``,
-            ignoring ``anchor``/``align_edge`` and the descender correction.
+        ggb_manual_base_px: The GeoGebra base offset in source pixels (right
+            and up). With it, placement reattaches to the geometry at source
+            scale and replays the remaining offset in style pixels.
 
     Returns:
         The label mobject, or ``None`` when its LaTeX could not be compiled at

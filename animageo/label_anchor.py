@@ -24,6 +24,7 @@ logic.
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -38,11 +39,7 @@ def _unit(dx, dy):
 def _point(elem, construction, ptUnit_ggb):
     # DrawPoint: xLabel = x + 4, yLabel = yUL - pointSize with yUL = y - pointSize,
     # i.e. 4 px right and 2·pointSize px above the point.
-    raw = getattr(elem, 'ggb_raw', None) or {}
-    try:
-        size = float(raw.get('point_size', 5.0))
-    except (TypeError, ValueError):
-        size = 5.0
+    size = _source_size(elem, 'sourcePointSizePx', 'point_size')
     return elem.data.coords[:2], (4.0, 2.0 * size)
 
 
@@ -64,15 +61,22 @@ def _vector(elem, construction, ptUnit_ggb):
     p1, p2 = elem.data.endpoints
     ux, uy, length = _unit(float(p2[0] - p1[0]), float(p2[1] - p1[1]))
     mid = (np.asarray(p1[:2], dtype=float) + np.asarray(p2[:2], dtype=float)) / 2
-    raw = getattr(elem, 'ggb_raw', None) or {}
-    try:
-        thickness = float(raw.get('line_thickness', 5.0))
-    except (TypeError, ValueError):
-        thickness = 5.0
+    thickness = _source_size(elem, 'sourceLineThickness', 'line_thickness')
     factor = 12.0 + thickness if thickness < 8 else 3.0 * thickness
     if ptUnit_ggb:
         factor = min(factor, length * float(ptUnit_ggb))
     return mid, (-uy * factor / 4.0, ux * factor / 4.0)
+
+
+def _source_size(elem, native_key, classic_key):
+    source = getattr(elem, '_native_ggb_label_placement', None)
+    if source is not None:
+        return float(source.get(native_key, 5.0))
+    raw = getattr(elem, 'ggb_raw', None) or {}
+    try:
+        return float(raw.get(classic_key, 5.0))
+    except (TypeError, ValueError):
+        return 5.0
 
 
 def _ray(elem, construction, ptUnit_ggb):
@@ -350,3 +354,45 @@ def nearest_point(elem, xy, construction=None):
                 return None
             return None if q is None else np.asarray(q, dtype=float)
     return None
+
+
+@dataclass(frozen=True)
+class _GgbLabelSeat:
+    spot: tuple
+    origin: tuple
+    center: tuple
+
+
+def _ggb_label_seat(pos, base_px, offset_px, source_unit, style_unit,
+                    source_font_px, font_px, ink, attach=None):
+    """Place ink measured as (width, height, baseline depth) in world units.
+
+    The source box selects a spot on the geometry. Only the residual travels
+    in style pixels. On a font change, preserve the point of the source box
+    facing that spot, even if it is in the interior of a face.
+    """
+    w, h, depth = ink
+    rel = (base_px[0] + float(offset_px[0]), base_px[1] + float(offset_px[1]))
+    r = source_font_px / font_px if font_px > 1e-9 else 1.0
+    if attach is not None and source_unit:
+        g = float(source_unit)
+        w0_px, h0_px, d0_px = w * r * style_unit, h * r * style_unit, depth * r * style_unit
+        center = (pos[0] + (rel[0] + w0_px / 2.0) / g,
+                  pos[1] + (rel[1] - d0_px + h0_px / 2.0) / g)
+        spot = attach(center)
+        if spot is not None:
+            rel = (rel[0] + (float(pos[0]) - float(spot[0])) * g,
+                   rel[1] + (float(pos[1]) - float(spot[1])) * g)
+            pos = (float(spot[0]), float(spot[1]))
+    origin = (pos[0] + rel[0] / style_unit, pos[1] + rel[1] / style_unit)
+    if w < 1e-9 or h < 1e-9:
+        center = (origin[0] + w / 2.0, origin[1] - depth + h / 2.0)
+    else:
+        w0, h0, depth0 = w * r, h * r, depth * r
+        left0, bottom0 = origin[0], origin[1] - depth0
+        ax = min(max(float(pos[0]), left0), left0 + w0)
+        ay = min(max(float(pos[1]), bottom0), bottom0 + h0)
+        fx = (ax - left0) / w0
+        fy = (ay - bottom0) / h0
+        center = (ax + (0.5 - fx) * w, ay + (0.5 - fy) * h)
+    return _GgbLabelSeat((float(pos[0]), float(pos[1])), origin, tuple(map(float, center)))

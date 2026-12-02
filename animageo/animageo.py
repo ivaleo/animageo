@@ -3617,16 +3617,23 @@ class AnimaGeoScene(MovingCameraScene):
         ggb_label_point = None
         ggb_label_attach = None
         if has_label and not auto_placed:
+            from .label_placement import _document_ggb_label
+            from .label_anchor import ggb_label_anchor, nearest_point
+
+            native_ggb = _document_ggb_label(self, elem)
             ggb_raw = getattr(elem, 'ggb_raw', None) or {}
-            explicit_anchor = _resolve_style(self, elem, 'label_anchor', default=None)
-            if ggb_raw and explicit_anchor is None:
-                from .label_anchor import ggb_label_anchor, nearest_point
+            spot = None
+            if native_ggb is not None:
+                source, spot, _ = native_ggb
+                ptUnit_ggb = source['sourceUnitPxPerWorld']
+                ggb_font_px = source.get('sourceFontSizePx')
+                label_offset_px = source['offsetPx']
+            elif ggb_raw and _resolve_style(self, elem, 'label_anchor', default=None) is None:
                 spot = ggb_label_anchor(elem, self.geo, ptUnit_ggb=ptUnit_ggb)
-                if spot is not None:
-                    ggb_label_point, ggb_manual_base_px = spot
-                    # where on the element the label sits scales with the figure
-                    ggb_label_attach = (
-                        lambda xy, _elem=elem: nearest_point(_elem, xy, self.geo))
+            if spot is not None:
+                ggb_label_point, ggb_manual_base_px = spot
+                # Where on the element the label sits scales with the figure.
+                ggb_label_attach = lambda xy: nearest_point(elem, xy, self.geo)
 
         # Dash: ratio + period in style px (animageo/dash.py). Like every other
         # decoration the period becomes MU through ptUnit_style, so it follows
@@ -3859,7 +3866,11 @@ class AnimaGeoScene(MovingCameraScene):
         label._animageo_part = 'label'
         self._add_label_halo(label, ctx)
         # The spot the label is attached to (scene units), for render reports.
-        label._animageo_label_anchor = (float(pos[0]), float(pos[1]))
+        label._animageo_label_anchor = (
+            getattr(label, '_animageo_ggb_spot', (float(pos[0]), float(pos[1])))
+            if getattr(elem, '_native_ggb_label_placement', None) is not None
+            else (float(pos[0]), float(pos[1]))
+        )
         # P2-A: draw the leader connector (attach → anchor, scene MU) for a
         # displaced label. Thin, label-coloured, just under the text z-tier.
         leader = elem.style.get('_leader') if hasattr(elem, 'style') else None
