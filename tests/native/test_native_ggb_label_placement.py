@@ -146,6 +146,8 @@ def classic(data, font, layout, path, *, svg=None):
 
 def test_default_wire_bytes():
     doc, report = import_scene(source())
+    # The producing library version is informational and changes every release.
+    report = {key: value for key, value in report.items() if key != 'library'}
     actual = json.dumps([doc, report], ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     assert hashlib.sha256(actual.encode()).hexdigest() == LEGACY.read_text().strip()
 
