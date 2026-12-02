@@ -9,7 +9,7 @@ manim backed API (``AnimaGeoScene``, ``GeoStyle``, … and the manim names of
 Submodules (``animageo.native``, ``animageo.style``, …) import on their own.
 """
 
-__version__ = "1.23.0"
+__version__ = "1.24.0"
 
 import importlib
 import importlib.util
