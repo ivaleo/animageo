@@ -1,7 +1,7 @@
 {
  "format": "animageo-label-parity/v1",
  "id": "document_point_on_segment",
- "generatedBy": "animageo 1.30.0",
+ "generatedBy": "animageo 1.31.0",
  "document": {
   "appearance": {},
   "documentId": "point-on-segment",
