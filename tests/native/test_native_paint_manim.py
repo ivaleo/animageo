@@ -100,6 +100,10 @@ def test_the_renderer_draws_the_paint(case, drawn):
         ctx = scene._build_render_ctx(elem, True)
         assert entry['z'] == pytest.approx(ctx.zz, abs=1e-9), where
         stroke = entry.get('stroke')
+        fill = entry.get('fill')
+        # A closed kernel conic always has two paths. In construction order
+        # they can share the body layer, so z alone does not identify a stroke.
+        conic_fill = group.submobjects[0] if entry['type'] == 'conic' and fill is not None else None
         # a marker hidden by rendering.angle_marker_fit draws no stroke and no fill, only its label
         marker_hidden = ((entry.get('angle') or {}).get('fit') or {}).get('hidden', False)
         if stroke is not None:
@@ -115,15 +119,18 @@ def test_the_renderer_draws_the_paint(case, drawn):
             if angle is not None and entry.get('decoration') is not None:
                 actual_stroke['color'] = entry['decoration']['color']
             if angle is None or ((angle['right'] or angle.get('arcRadiiPx')) and not marker_hidden):
-                _assert_drawn_stroke(actual_stroke, group, unit, where, hidden=hidden, alpha=_fade_alpha(entry))
+                _assert_drawn_stroke(actual_stroke, group, unit, where, hidden=hidden,
+                                     alpha=_fade_alpha(entry), fill_path=conic_fill)
             if stroke.get('dash') is not None:
                 assert [stroke['dash']['onPx'], stroke['dash']['offPx']] == pytest.approx(list(ctx.dash_px)), where
             else:
                 assert ctx.dash_px is None or 'dash' not in stroke, where
-        fill = entry.get('fill')
         if fill is not None and fill['color'] is not None:
             assert ManimColor(fill['color']).to_hex() == ctx.col_f.to_hex(), where
             assert fill['opacity'] == pytest.approx(ctx.op_f), where
+            if conic_fill is not None:
+                assert ManimColor(fill['color']).to_hex() == conic_fill.get_fill_color().to_hex(), where
+                assert fill['opacity'] * _fade_alpha(entry) == pytest.approx(conic_fill.get_fill_opacity()), where
         if fill is not None and 'z' in fill and not marker_hidden:
             assert fill['z'] == pytest.approx(group.submobjects[0].z_index, abs=1e-9), where
         if fill is not None and fill.get('hatch') is not None and el_id in expect['fillOrder']:
@@ -185,7 +192,7 @@ def _fade_alpha(entry):
     return effect['progress'] if effect['phase'] == 'enter' else 1.0 - effect['progress']
 
 
-def _assert_drawn_stroke(stroke, group, unit, where, hidden=False, alpha=1.0):
+def _assert_drawn_stroke(stroke, group, unit, where, hidden=False, alpha=1.0, fill_path=None):
     """The stroke the renderer draws: the first glyph-free layer of the
     element at the layer of its stroke (the line of a segment, the outline of
     a polygon or a point, the arc of an angle; ticks, labels and halos come
@@ -196,7 +203,7 @@ def _assert_drawn_stroke(stroke, group, unit, where, hidden=False, alpha=1.0):
 
     from animageo.animageo import _CAP_MAP
     layers = [m for m in group.family_members_with_points()
-              if not _in_label(m, group) and abs(m.z_index - stroke['z']) < 1e-9]
+              if m is not fill_path and not _in_label(m, group) and abs(m.z_index - stroke['z']) < 1e-9]
     assert layers, where
     layer = layers[0]
     if hidden:

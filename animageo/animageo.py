@@ -3009,8 +3009,7 @@ class AnimaGeoScene(MovingCameraScene):
     def _fill_display_enabled(self):
         return self._fill_order_mode() == 'area' or any(
             (type(e.data) in (geo.Polygon, geo.Angle) or
-             (type(e.data) is geo.Conic and e.data.type in (ConicType.CIRCLE, ConicType.ELLIPSE)
-              and getattr(e.data, 'native_value', None) is None)) and self._has_fill_override(e)
+             (type(e.data) is geo.Conic and e.data.type in (ConicType.CIRCLE, ConicType.ELLIPSE))) and self._has_fill_override(e)
             for e in self.geo.elements)
 
     def get_moving_mobjects(self, *animations):
@@ -3725,8 +3724,10 @@ class AnimaGeoScene(MovingCameraScene):
         display_parts = self._fill_display_enabled()
         fill_part = (make_fill_part(self, elem, id=elem.name, base_z=zz, tie=z_tie, mode=fill_mode)
                      if display_parts else None)
-        if display_parts and type(elem.data) in (geo.Polygon, geo.Angle, geo.Circle, geo.Arc, geo.CircleSector,
-                                geo.CircleSegment, geo.Conic, geo.Region):
+        native_closed_conic = (type(elem.data) is geo.Conic and getattr(elem.data, 'native_value', None) is not None
+                               and elem.data.type in (ConicType.CIRCLE, ConicType.ELLIPSE))
+        if native_closed_conic or (display_parts and type(elem.data) in (
+                geo.Polygon, geo.Angle, geo.Circle, geo.Arc, geo.CircleSector, geo.CircleSegment, geo.Conic, geo.Region)):
             zz_fill = fill_layer(self, elem, zz, z_tie, mode=fill_mode)[0]
         else:
             # Legacy polygons/angles filled at their body layer. Existing
@@ -4653,8 +4654,8 @@ class AnimaGeoScene(MovingCameraScene):
         ctype = conic.type
         if ctype == ConicType.EMPTY:
             return None
-        # registry 1.6: a kernel conic fills below its stroke, as a circle
-        # (fill at z_index_fill), and hangs its label off the curve
+        # A kernel conic uses separate fill and stroke paths and hangs its
+        # label off the curve. The fill layer is resolved in the context.
         native = getattr(conic, 'native_value', None)
         split_fill = native is not None or ctx.fill_mode == 'area' or self._has_fill_override(elem)
 

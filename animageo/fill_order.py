@@ -267,7 +267,8 @@ def fill_layer(scene, elem, base_z, tie, *, mode):
     value = finite_z(value)
     if value is not None and source not in ('missing', 'intrinsic.style'):
         return value + tie, False
-    legacy = type(elem.data).__name__ in ('Polygon', 'Angle')
+    kind = type(elem.data).__name__
+    legacy = kind in ('Polygon', 'Angle')
     if legacy:
         source, value = trace(scene, elem, 'z_index')
         value = finite_z(value)
@@ -275,8 +276,9 @@ def fill_layer(scene, elem, base_z, tie, *, mode):
             return base_z + tie, False
     if mode == 'area':
         return Z_FILL, True
-    conic_combined = type(elem.data).__name__ == 'Conic' and getattr(elem.data, 'native_value', None) is None
-    return (base_z if legacy or conic_combined else Z_FILL) + tie, True
+    # In construction order the conic occupies its body layer whether the
+    # renderer draws one combined path or separate fill and stroke paths.
+    return (base_z if legacy or kind == 'Conic' else Z_FILL) + tie, True
 
 
 def stable_index(construction, elem, local=0):

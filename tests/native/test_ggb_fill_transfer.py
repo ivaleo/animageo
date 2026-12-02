@@ -145,15 +145,49 @@ def test_named_hatch_layers_sides_and_visibility(input_ggb):
             assert parts['fill'] == pytest.approx(expected['fill']['z'])
 
 
-def test_classic_conic_layer_only_changes_projected_documents(input_ggb):
+def test_native_conic_fill_follows_live_body_layer_in_construction_order(input_ggb):
     style = {'rendering': {'fill_order': 'construction'}, 'defaults': {'conic': {'z_index': 7}}}
     original, _ = native.from_ggb(input_ggb, id_namespace=_NAMESPACE, style_input=True)
-    _, ids, paint = project(input_ggb, style)
-    conic = paint['elements'][ids['E']]
+    doc, ids, paint = project(input_ggb, style)
+    eid = ids['E']
+    conic = paint['elements'][eid]
     assert conic['fill']['z'] == conic['stroke']['z'] == pytest.approx(7, abs=1e-4)
-    bare = native.resolve_paint(original, style)['elements'][ids['E']]
-    assert bare['fill']['z'] == pytest.approx(0.01, abs=1e-4)
-    assert bare['stroke']['z'] == conic['stroke']['z']
+    bare = native.resolve_paint(original, style)['elements'][eid]
+    assert bare['fill']['z'] == bare['stroke']['z'] == conic['stroke']['z']
+    assert 'z_index_fill' not in doc['appearance'][eid]['overrides']
+    style['defaults']['conic']['z_index'] = 8
+    paint = native.resolve_paint(doc, style)['elements'][eid]
+    assert paint['fill']['z'] == paint['stroke']['z'] == pytest.approx(8, abs=1e-4)
+
+    # No other figure requires the structural fill plan in this style.
+    from animageo import AnimaGeoScene
+    scene = AnimaGeoScene()
+    scene.loadDocument(doc, style=style, **_LAYOUT)
+    fill, outline, *_ = scene.mobject(scene.native_names.by_id[eid]).submobjects
+    assert fill.z_index == outline.z_index == pytest.approx(paint['fill']['z'])
+    family = scene._ordered_display_family()
+    assert family.index(fill) < family.index(outline)
+    style['rendering']['fill_order'] = 'area'
+    assert native.resolve_paint(doc, style)['elements'][eid]['fill']['z'] == 0.01
+
+
+def test_projection_preserves_the_saved_ggb_conic_fill_layer(input_ggb):
+    from xml.etree import ElementTree as ET
+    from zipfile import ZipFile
+
+    with ZipFile(input_ggb) as archive:
+        tree = ET.fromstring(archive.read('geogebra.xml'))
+    ET.SubElement(tree.find(".//element[@label='E']"), 'layer', val='2')
+    with ZipFile(input_ggb, 'w') as archive:
+        archive.writestr('geogebra.xml', ET.tostring(tree))
+
+    style = {'rendering': {'fill_order': 'construction'}}
+    doc, ids, paint = project(input_ggb, style)
+    eid = ids['E']
+    assert doc['appearance'][eid]['overrides']['z_index_fill'] == 200.01
+    conic = paint['elements'][eid]
+    assert conic['fill']['z'] == pytest.approx(200.01, abs=1e-4)
+    assert conic['stroke']['z'] == pytest.approx(204, abs=1e-4)
 
 
 def test_native_region_and_circle_segment_keep_split_fill_channels():
