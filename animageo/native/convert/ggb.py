@@ -338,6 +338,13 @@ def scan(root) -> dict:
                 info['slider'] = {k: _float(slider.attrib.get(k)) for k in ('min', 'max', 'step')
                                   if slider.attrib.get(k) is not None}
                 info['slider_raw'] = dict(slider.attrib)
+            if type_ == 'penstroke':
+                for tag_name in ('strokeBezierCoords', 'strokeCoords'):
+                    stroke = node.find(tag_name)
+                    if stroke is not None:
+                        if 'val' in stroke.attrib:
+                            info['stroke'] = tag_name, stroke.attrib['val']
+                        break
             sp = node.find('startPoint')
             if sp is not None:
                 if 'exp' in sp.attrib:
