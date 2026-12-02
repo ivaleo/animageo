@@ -462,3 +462,60 @@ def test_actual_logical_display_parts_match_paint(name):
                 refs.append({'id': key[0], 'part': key[1]})
                 seen.add(key)
         assert refs == case['expect']['partOrder'], case['name']
+
+
+@pytest.mark.parametrize('dash_style', [
+    {'stroke_dash_ratio': 0.65, 'stroke_dash_period_px': 12},
+    {'stroke_dash_pattern_px': [3, 5, 1, 5]},
+])
+@pytest.mark.parametrize('start', [-14, 0, 14])
+def test_ray_dash_phase_matches_the_clipped_rendered_path(dash_style, start):
+    from animageo import native
+    from animageo.animageo import AnimaGeoScene
+    from animageo.dash import get_dash
+    from tests.native.conftest import DocBuilder
+
+    b = DocBuilder(bounds=(-8, -4.5, 8, 4.5))
+    b.free('a', start, 0).free('b', start + 1, 0).ray('ray', 'a', 'b')
+    b.doc['appearance'] = {'a': {'visible': False}, 'b': {'visible': False},
+                           'ray': {'overrides': dash_style}}
+    layout = {'content': {'source': 'ggb_view', 'world_per_style_px': 1 / 20}}
+    scene = AnimaGeoScene()
+    scene.loadDocument(b.doc, **layout)
+    report = native.resolve_paint(b.doc, export_layout=layout)
+    actual = report['elements']['ray']['stroke']['dash']['drawn']
+    mob = scene.mobject(scene.native_names.by_id['ray'])
+    if start == 14:
+        assert mob is None and actual is None
+        return
+    pattern = get_dash(mob.submobjects[0])
+    phase = pattern.offset * report['ptUnitStyle']
+    assert (phase > 0) == (start == -14)
+    assert actual['offsetPx'] == pytest.approx(phase, abs=1e-8)
+
+
+@pytest.mark.parametrize(('t', 'phase'), [(0.5, 6), (1.5, 10)])
+def test_ray_dash_phase_uses_the_camera_at_the_renderer_path_build(t, phase):
+    from animageo import native
+    from animageo.dash import get_dash
+    from animageo.native.document import as_document
+    from animageo.native.rendering import _still_scene
+    from tests.native.conftest import DocBuilder
+
+    b = DocBuilder(bounds=(-8, -4.5, 8, 4.5))
+    b.free('a', -14, 0).free('b', 0, 0).ray('ray', 'a', 'b')
+    b.doc['appearance'] = {'a': {'visible': False}, 'b': {'visible': False},
+                           'ray': {'overrides': {'stroke_dash_pattern_px': [3, 5, 1, 5]}}}
+    layout = {'content': {'source': 'ggb_view', 'world_per_style_px': 1 / 20}}
+    timeline = {'version': 2, 'keyframes': [
+        {'t': 0, 'values': {'@camera': {'center': [0, 0], 'width': 16}}},
+        {'t': 1, 'values': {'@camera': {'center': [1, 0], 'width': 12}}},
+        {'t': 2, 'values': {'@camera': {'center': [3, 0], 'width': 8}}},
+    ]}
+    scene = _still_scene(as_document(b.doc), None, None, layout, timeline, t)
+    report = native.resolve_paint(b.doc, export_layout=layout, timeline=timeline, t=t)
+    mob = scene.mobject(scene.native_names.by_id['ray'])
+    actual = report['elements']['ray']['stroke']['dash']['drawn']['offsetPx']
+    expected = get_dash(mob.submobjects[0]).offset * report['ptUnitStyle']
+    assert expected == pytest.approx(phase)
+    assert actual == pytest.approx(expected, abs=1e-8)

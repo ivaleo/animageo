@@ -344,17 +344,24 @@ def _color(value):
     return as_hex(value) or (value if isinstance(value, str) else None)
 
 
-def _apply_style_tracks(construction, final, extras, t) -> None:
-    """The style tracks of ``extras`` (``rendering.timeline_extras``) at time
-    ``t`` written into the elements as ``rendering._apply_extras`` leaves
-    them, without the camera (the paint is in style pixels)."""
+def _apply_style_tracks(construction, final, extras, t) -> dict:
+    """Apply the sampled style and return the camera used to build ray paths."""
     from ..dash import rendering_dash_period_px
     from ..keyframes import KeyframeSequence
     from ..style.resolver import resolve
 
     seq = KeyframeSequence.from_json(extras, construction)
+    kfs = seq.keyframes
+    t = max(kfs[0].t, min(float(t), kfs[-1].t))
+    # seek_keyframes builds paths before applying the current interval's
+    # camera effect. It has already applied the preceding camera endpoints.
+    frame = next((i for i, iv in enumerate(seq.intervals) if t < iv.end_t),
+                 max(len(seq.intervals) - 1, 0))
+    camera = {}
+    for kf in kfs[:frame + 1]:
+        camera.update(kf.camera)
     if not seq.has_style_tracks():
-        return
+        return camera
 
     def baseline(elem, key):
         default = rendering_dash_period_px(final) if key == 'stroke_dash_period_px' else None
@@ -362,8 +369,6 @@ def _apply_style_tracks(construction, final, extras, t) -> None:
 
     seq.bind_style_tracks(get_element=construction.element, resolve=baseline,
                           color_space=(final.style.rendering or {}).get('color_interpolation', 'oklab'))
-    kfs = seq.keyframes
-    t = max(kfs[0].t, min(float(t), kfs[-1].t))
     index = next((i for i, iv in enumerate(seq.intervals) if iv.start_t <= t <= iv.end_t), 0)
 
     def write(interval, p):
@@ -386,6 +391,19 @@ def _apply_style_tracks(construction, final, extras, t) -> None:
                 del elem.style[fin[2]]
     interval = seq.intervals[index]
     write(interval, 0.0 if interval.duration <= 0 else (t - interval.start_t) / interval.duration)
+    return camera
+
+
+def _ray_clip_scene(final, camera):
+    if not camera:
+        return final
+    from dataclasses import replace
+
+    left, bottom, right, top = final.bounds
+    cx, cy = camera.get('center', ((left + right) / 2, (bottom + top) / 2))
+    width = camera.get('width', right - left)
+    height = (top - bottom) * width / (right - left)
+    return replace(final, bounds=(cx - width / 2, cy - height / 2, cx + width / 2, cy + height / 2))
 
 
 def _dash(final, elem, type_, data, unit, width_px, cap):
@@ -393,16 +411,33 @@ def _dash(final, elem, type_, data, unit, width_px, cap):
     nominal pattern, the fit of its path and the pattern drawn
     (``dash.dash_pattern``; ``None`` for a vector, whose stem the renderer
     measures, and a sampled curve)."""
-    from ..dash import dash_pattern, element_dash_px
+    from ..dash import dash_pattern, element_dash_px, explicit_dash_px, explicit_pattern
     from ..geo import construction as geo
+    from ..style.resolver import resolve
+
     nominal = element_dash_px(final, elem)
     if nominal is None:
         return None
-    from ..dash import explicit_dash_px
-    from ..style.resolver import resolve
+    phase = 0.0
+    ray_drawn = True
+    if type_ == 'ray':
+        from ..label_placement import _clipped_line_endpoints
+
+        ends = _clipped_line_endpoints(final, data)
+        ray_drawn = ends is not None
+        if ray_drawn:
+            # Match _render_line: order the path away from the ray vertex,
+            # then advance the pattern by the clipped-off distance.
+            direction = data.direction
+            direction = direction / (math.sqrt(float(direction @ direction)) or 1.0)
+            phase = max(0.0, min(float(direction @ (end - data.start)) for end in ends))
     if explicit_dash_px(resolve(final, elem, 'stroke_dash_pattern_px', default=None)):
-        return {'patternPx': [_r(v) for v in nominal], 'fit': 'none',
-                'drawn': {'patternPx': [_r(v) for v in nominal], 'offsetPx': 0.0}}
+        lengths = [_r(v) for v in nominal]
+        drawn = None
+        if ray_drawn:
+            pattern = explicit_pattern(nominal, unit, phase)
+            drawn = {'patternPx': lengths, 'offsetPx': _r(pattern.offset * unit)}
+        return {'patternPx': lengths, 'fit': 'none', 'drawn': drawn}
     on_px, off_px = nominal
     fit = _DASH_FIT.get(type_)
     length = None
@@ -442,10 +477,10 @@ def _dash(final, elem, type_, data, unit, width_px, cap):
                           'offsetPx': _r(pattern.offset * unit)})
         return {'onPx': _r(on_px), 'offPx': _r(off_px), 'fit': fit, 'drawn': None, 'rings': rings}
     drawn = None
-    if fit == 'none' or length is not None:
+    if ray_drawn and (fit == 'none' or length is not None):
         cap_mu = width_px / unit if cap in ('round', 'square') else 0.0
         pattern = dash_pattern(length or 0.0, on_px / unit, off_px / unit, closed=(fit == 'closed'),
-                               fit_ends=(fit == 'ends'), cap_extent_mu=cap_mu)
+                               fit_ends=(fit == 'ends'), cap_extent_mu=cap_mu, phase_mu=phase)
         drawn = {'onPx': _r(pattern.on * unit), 'offPx': _r(pattern.off * unit),
                  'offsetPx': _r(pattern.offset * unit)}
     return {'onPx': _r(on_px), 'offPx': _r(off_px), 'fit': fit, 'drawn': drawn}
@@ -904,10 +939,16 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
             rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
     export = static_export_dict(view, **kwargs, rendered_view=rendered)
     final = scene(export)
+    camera = {}
     if sample is not None:
         extras = timeline_extras(doc, timeline)
         if extras is not None:
-            _apply_style_tracks(construction, final, extras, t)
+            camera = _apply_style_tracks(construction, final, extras, t)
+        elif len(timeline['keyframes']) == 1:          # renderer holds this keyframe
+            from ..keyframes import _normalize_camera
+
+            camera = _normalize_camera((timeline['keyframes'][0].get('values') or {}).get('@camera', {}), 0)
+    ray_scene = _ray_clip_scene(final, camera)
 
     unit = float(_style_ptUnit(final.style))
     background = cfg.presets.get('color', {}).get('background', '#ffffff')
@@ -964,7 +1005,8 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
             elif style_type in ('angle', 'mark.right_angle'):
                 stroke['z'] = _r(_num(z) + tie + 0.1)
             if style_type in _DASH_FIT or style_type in ('polyline', 'locus', 'function', 'conic'):
-                stroke['dash'] = _dash(final, elem, style_type, data, unit, width_px, cap)
+                stroke['dash'] = _dash(ray_scene if style_type == 'ray' else final,
+                                       elem, style_type, data, unit, width_px, cap)
             entry['stroke'] = stroke
         if style_type in _FILLED or style_type in ('angle', 'mark.right_angle', 'point') \
                 or (style_type == 'conic' and _conic_kind(data) == 'ellipse'):

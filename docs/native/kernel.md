@@ -1547,11 +1547,16 @@ breaking ties by `1e-6`) and, by type:
   nominal pattern, how the renderer fits it to the path (`ends` — a dash at
   both ends of a segment, a vector or an arc; `closed` — whole periods on a
   circle or a closed polyline; `none` — from the start of a line, a ray or an
-  open polyline) and the pattern drawn `{onPx, offPx, offsetPx}`
-  (`null` for a vector: the renderer measures the
-  stem of its arrow; `null` for a region, whose `dash.rings` has the
-  pattern drawn of each ring, `closed`, registry 1.9). The fit is computed on the exact length; the renderer
-  measures its Bézier path, within `1e-3` of it for a circle or an arc;
+  open polyline) and the pattern drawn `{onPx, offPx, offsetPx}`.
+  A clipped ray advances the phase by the distance from its vertex to
+  the start of the renderer's clipped path, modulo the dash cycle. This
+  also applies to an exact `patternPx` sequence. A ray that misses the
+  clipping frame has `drawn: null`.
+  The drawn pattern is also `null` for a fitted vector because the renderer
+  measures its arrow stem, and for a region whose `dash.rings` gives the
+  closed pattern of each ring (registry 1.9). The fit uses the exact length.
+  The renderer measures its Bézier path, within `1e-3` of the exact length
+  for a circle or an arc.
 - `fill`: `color` (`null` — nothing is drawn), `opacity` as drawn,
   `isBackground`, `z`, and for a polygon, circle, sector, circle segment or
   region `pattern` and `hatch` (`{pattern, angleDeg, spacingPx, widthPx, color, opacity}` or
