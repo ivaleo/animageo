@@ -67,7 +67,7 @@ LAYOUTS = {
 }
 
 
-def write_style_import_ggb(path, *, fills=False):
+def write_style_import_ggb(path, *, fills=False, marks=False):
     """Assemble a small construction that exercises every import channel."""
     root = Element('geogebra', format='5.0')
     SubElement(SubElement(root, 'gui'), 'font', size='16')
@@ -138,8 +138,28 @@ def write_style_import_ggb(path, *, fills=False):
     angle = obj('angle', 'right', alpha=0.1, thickness=5)
     SubElement(angle, 'arcSize', val='15')
     SubElement(angle, 'angleStyle', val='0')
+    if marks:
+        for code in range(1, 7):
+            name = f'markedSegment{code}'
+            command('Segment', ('A', 'C'), [name])
+            segment = obj('segment', name, thickness=5, dash=30, opacity=153)
+            SubElement(segment, 'decoration', type=str(code))
+        for code in (1, 2, 3, 4, 5, 7):
+            name = f'markedAngle{code}'
+            command('Angle', ('A', 'B', 'D'), [name])
+            angle = obj('angle', name, alpha=0.1, thickness=5, opacity=153)
+            SubElement(angle, 'arcSize', val='26')
+            SubElement(angle, 'angleStyle', val='1')
+            SubElement(angle, 'decoration', type=str(code))
+        for element in c.findall('element'):
+            element.find('show').set('label', 'false')
+        # A redundant 90-degree decoration tests that the marker is still
+        # part of the original angle, not a second manual mark.
+        SubElement(c.find("./element[@label='right']"), 'decoration', type='0')
     SubElement(c, 'expression', label='Note', exp='"Note"')
     note = obj('text', 'Note', thickness=None)
+    if marks:
+        note.find('show').set('object', 'false')
     SubElement(note, 'startPoint', x='1', y='1', z='1')
     SubElement(note, 'font', sizeM='1.25', size='2')
     if fills:

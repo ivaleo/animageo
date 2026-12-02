@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import fromstring
 from zipfile import ZipFile
 
-from . import fill_import_fixtures
+from . import fill_import_fixtures, marks_import_fixtures
 from .style_import_cases import LAYOUTS, STYLES, write_style_import_ggb
 
 
@@ -230,6 +230,7 @@ def check_fixtures(directory=DEFAULT_DIR):
 def _fixtures():
     yield FILENAME, build_fixture()
     yield fill_import_fixtures.FILENAME, fill_import_fixtures.build_fixture(_ID_NAMESPACE)
+    yield marks_import_fixtures.FILENAME, marks_import_fixtures.build_fixture(_ID_NAMESPACE)
 
 
 def write_fixtures(directory=DEFAULT_DIR):

@@ -1,0 +1,6590 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "L0": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": null,
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 4.000029
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "style",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L1": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.9,
+                  "offsetPx": 0.0,
+                  "onPx": 9.1
+                },
+                "fit": "none",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.0,
+              "widthPx": 2.5,
+              "z": 4.000014
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L2": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.9,
+                  "offsetPx": 0.0,
+                  "onPx": 9.1
+                },
+                "fit": "none",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 4.000015
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L3": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.9,
+                  "offsetPx": 0.0,
+                  "onPx": 9.1
+                },
+                "fit": "none",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 4.00002
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L4": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#5a381c",
+            "stroke": "#5a381c",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#5a381c",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.9,
+                  "offsetPx": 0.0,
+                  "onPx": 9.1
+                },
+                "fit": "none",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 3.5,
+              "z": 4.000006
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "P0": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "#204060",
+            "fill_opacity": 0.0,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "fill": {
+              "color": null,
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.0,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000025
+            }
+          },
+          "sources": {
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "ggb",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "P1": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "fill": {
+              "color": "#204060",
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.1,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000031
+            }
+          },
+          "sources": {
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "ggb",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "S": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "fill": {
+              "color": "#204060",
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.1,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000023
+            }
+          },
+          "sources": {
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "corner": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 15.0,
+              "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.326086957,
+                    0.118346445,
+                    0.257734386,
+                    0.135622039,
+                    0.342957567
+                  ]
+                ],
+                "widthPx": 4.0
+              },
+              "autoRadius": true,
+              "joint": "auto",
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100019
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle1": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 2
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                27.5,
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 2,
+              "autoRadius": true,
+              "joint": "auto",
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100018
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle2": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 3
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                29.0,
+                27.5,
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 3,
+              "autoRadius": true,
+              "joint": "auto",
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100035
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle3": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_tick_count": 1,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcTicks": {
+                "count": 1,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.178862909,
+                    -0.43181326,
+                    -0.253735754,
+                    -0.612572299
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100022
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle4": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_tick_count": 2,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcTicks": {
+                "count": 2,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.195334738,
+                    -0.424616264,
+                    -0.277102767,
+                    -0.602362607
+                  ],
+                  [
+                    -0.162126522,
+                    -0.438371557,
+                    -0.229993438,
+                    -0.62187593
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.10003
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle5": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_tick_count": 3,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcTicks": {
+                "count": 3,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.211517646,
+                    -0.416791215,
+                    -0.300059916,
+                    -0.591261956
+                  ],
+                  [
+                    -0.178862909,
+                    -0.43181326,
+                    -0.253735754,
+                    -0.612572299
+                  ],
+                  [
+                    -0.145150333,
+                    -0.444281456,
+                    -0.205910937,
+                    -0.63025974
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100036
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle7": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arrow_head": "start",
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                26.0
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.372361884,
+                  5.497787144
+                ],
+                "tips": [
+                  [
+                    -0.565217391,
+                    0.0,
+                    -0.593423052,
+                    -0.134285754,
+                    -0.507044741,
+                    -0.124274558
+                  ]
+                ],
+                "widthPx": 4.0
+              },
+              "autoRadius": true,
+              "joint": "auto",
+              "overhangPx": 2.0,
+              "radiusPx": 26.0,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100021
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment1": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000011
+            },
+            "ticks": {
+              "count": 1,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.569173489,
+                  0.569173489,
+                  -0.430826511,
+                  0.430826511
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment2": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 2
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000012
+            },
+            "ticks": {
+              "count": 2,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.584545376,
+                  0.553801603,
+                  -0.446198397,
+                  0.415454624
+                ],
+                [
+                  -0.553801603,
+                  0.584545376,
+                  -0.415454624,
+                  0.446198397
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment3": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 3
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000013
+            },
+            "ticks": {
+              "count": 3,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.599917263,
+                  0.538429716,
+                  -0.461570284,
+                  0.400082737
+                ],
+                [
+                  -0.569173489,
+                  0.569173489,
+                  -0.430826511,
+                  0.430826511
+                ],
+                [
+                  -0.538429716,
+                  0.599917263,
+                  -0.400082737,
+                  0.461570284
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment4": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 1,
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.592231319,
+                  0.530743773,
+                  -0.469256227,
+                  0.530743773,
+                  -0.469256227,
+                  0.407768681
+                ]
+              ],
+              "count": 1,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.00001
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment5": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 2,
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.619132121,
+                  0.503842972,
+                  -0.496157028,
+                  0.503842972,
+                  -0.496157028,
+                  0.380867879
+                ],
+                [
+                  -0.565330518,
+                  0.557644575,
+                  -0.442355425,
+                  0.557644575,
+                  -0.442355425,
+                  0.434669482
+                ]
+              ],
+              "count": 2,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000008
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment6": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 3,
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.646032922,
+                  0.47694217,
+                  -0.52305783,
+                  0.47694217,
+                  -0.52305783,
+                  0.353967078
+                ],
+                [
+                  -0.592231319,
+                  0.530743773,
+                  -0.469256227,
+                  0.530743773,
+                  -0.469256227,
+                  0.407768681
+                ],
+                [
+                  -0.538429716,
+                  0.584545376,
+                  -0.415454624,
+                  0.584545376,
+                  -0.415454624,
+                  0.461570284
+                ]
+              ],
+              "count": 3,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000009
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "right": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
+            "fill": "#204060",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcShiftPx": 1.5,
+              "arcSizePx": 15.0,
+              "arcs": 1,
+              "autoRadius": true,
+              "joint": "auto",
+              "radiusPx": 15.0,
+              "range": "minor",
+              "right": true,
+              "rightSizePx": 17.0,
+              "shownSize": 1.570796327,
+              "square": [
+                [
+                  0.0,
+                  0.261322071
+                ],
+                [
+                  -0.261322071,
+                  0.261322071
+                ],
+                [
+                  -0.261322071,
+                  0.0
+                ]
+              ]
+            },
+            "fill": {
+              "color": "#204060",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#204060",
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 3.100037
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "ggb",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s00": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.410958904,
+                  "offsetPx": 0.0,
+                  "onPx": 8.191780822
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000026
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s01": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.410958904,
+                  "offsetPx": 0.0,
+                  "onPx": 8.191780822
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000027
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s02": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000028
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s10": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.410958904,
+                  "offsetPx": 0.0,
+                  "onPx": 8.191780822
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000032
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s11": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.896524377,
+                  "offsetPx": 0.0,
+                  "onPx": 9.093545272
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000033
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s12": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.705973129,
+                  "offsetPx": 0.0,
+                  "onPx": 8.739664383
+                },
+                "fit": "ends",
+                "offPx": 4.9,
+                "onPx": 9.1
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000034
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        }
+      },
+      "id": "faithful",
+      "style": {
+        "rendering": {
+          "dash_period_px": 14
+        }
+      }
+    },
+    {
+      "expect": {
+        "L0": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": null,
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 4.000029
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "style",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L1": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.5,
+                  "offsetPx": 0.0,
+                  "onPx": 6.5
+                },
+                "fit": "none",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.0,
+              "widthPx": 2.5,
+              "z": 4.000014
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L2": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_pattern_px": [],
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": null,
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 4.000015
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "per_name",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L3": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.5,
+                  "offsetPx": 0.0,
+                  "onPx": 6.5
+                },
+                "fit": "none",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 4.00002
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "L4": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#5a381c",
+            "stroke": "#5a381c",
+            "stroke_dash_pattern_px": [
+              8,
+              4,
+              2,
+              4
+            ],
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#5a381c",
+              "dash": {
+                "drawn": {
+                  "offsetPx": 0.0,
+                  "patternPx": [
+                    8.0,
+                    4.0,
+                    2.0,
+                    4.0
+                  ]
+                },
+                "fit": "none",
+                "patternPx": [
+                  8.0,
+                  4.0,
+                  2.0,
+                  4.0
+                ]
+              },
+              "opacity": 0.6,
+              "widthPx": 3.5,
+              "z": 4.000006
+            }
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "per_name",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "P0": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.0,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "fill": {
+              "color": null,
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.0,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000025
+            }
+          },
+          "sources": {
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "table",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "P1": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "fill": {
+              "color": "#562d84",
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.1,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000031
+            }
+          },
+          "sources": {
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "table",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "S": {
+          "diagnostics": [],
+          "overrides": {
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "fill": {
+              "color": "#562d84",
+              "hatch": null,
+              "isBackground": false,
+              "opacity": 0.1,
+              "pattern": "solid",
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000023
+            }
+          },
+          "sources": {
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "stroke": "table",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "corner": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                7.2
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 15.0,
+              "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.020648301
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.156521739,
+                    0.098257483,
+                    0.06548874,
+                    0.133450054,
+                    0.145005528
+                  ]
+                ],
+                "widthPx": 4.0
+              },
+              "autoRadius": true,
+              "fit": {
+                "clamped": true,
+                "hidden": false,
+                "limitPx": 9.2,
+                "supportWorld": [
+                  1.0,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "overhangPx": 2.0,
+              "radiusPx": 7.2,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100019
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle1": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 2
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                24.993652094,
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 2,
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100018
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle2": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 3
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                26.493652094,
+                24.993652094,
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 3,
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100035
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle3": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_style": "dashed",
+            "arc_tick_count": 1,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_pattern_px": [
+              3,
+              2
+            ],
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcDashes": [
+                {
+                  "dashes": null,
+                  "offPx": 2.0,
+                  "offsetPx": 0.0,
+                  "onPx": 3.0,
+                  "periodPx": null,
+                  "radiusPx": 23.493652094,
+                  "span": 2.35619449,
+                  "startAngle": 3.141592654
+                }
+              ],
+              "arcRadiiPx": [
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcStyle": "dashed",
+              "arcTicks": {
+                "count": 1,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.158012086,
+                    -0.381474922,
+                    -0.232884932,
+                    -0.562233961
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100022
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "per_name",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "per_name",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle4": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_tick_count": 2,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcTicks": {
+                "count": 2,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.174101428,
+                    -0.374405701,
+                    -0.256598087,
+                    -0.551815042
+                  ],
+                  [
+                    -0.14163651,
+                    -0.38785311,
+                    -0.208749911,
+                    -0.571634405
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.10003
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle5": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arc_tick_count": 3,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcTicks": {
+                "count": 3,
+                "lengthPx": 9.0,
+                "lines": [
+                  [
+                    -0.189875388,
+                    -0.366658251,
+                    -0.27984642,
+                    -0.540396521
+                  ],
+                  [
+                    -0.158012086,
+                    -0.381474922,
+                    -0.232884932,
+                    -0.562233961
+                  ],
+                  [
+                    -0.125004361,
+                    -0.39352871,
+                    -0.184236743,
+                    -0.579999346
+                  ]
+                ],
+                "shiftPx": 2.0,
+                "widthPx": 2.5
+              },
+              "arcs": 1,
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "overhangPx": 4.5,
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100036
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "ggb",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedAngle7": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 26.0,
+            "arrow_head": "start",
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcRadiiPx": [
+                23.493652094
+              ],
+              "arcShiftPx": 1.5,
+              "arcSizePx": 26.0,
+              "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.396980789,
+                  5.497787144
+                ],
+                "tips": [
+                  [
+                    -0.510731567,
+                    0.0,
+                    -0.53729042,
+                    -0.134558346,
+                    -0.451041882,
+                    -0.123484666
+                  ]
+                ],
+                "widthPx": 4.0
+              },
+              "autoRadius": true,
+              "fit": {
+                "clamped": false,
+                "hidden": false,
+                "limitPx": null,
+                "supportWorld": [
+                  null,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "overhangPx": 2.0,
+              "radiusPx": 23.493652094,
+              "range": "minor",
+              "right": false,
+              "shownSize": 2.35619449
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#562d84",
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 3.100021
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment1": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000011
+            },
+            "ticks": {
+              "count": 1,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.569173489,
+                  0.569173489,
+                  -0.430826511,
+                  0.430826511
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment2": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 2
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000012
+            },
+            "ticks": {
+              "count": 2,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.584545376,
+                  0.553801603,
+                  -0.446198397,
+                  0.415454624
+                ],
+                [
+                  -0.553801603,
+                  0.584545376,
+                  -0.415454624,
+                  0.446198397
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment3": {
+          "diagnostics": [],
+          "overrides": {
+            "arrow_head": "both",
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0,
+            "stroke_width_px": 2.5,
+            "tick_count": 3
+          },
+          "paint": {
+            "arrow": {
+              "head": "both",
+              "lengthPx": 11.0,
+              "stem": [
+                -0.830909248,
+                0.169090752,
+                -0.169090752,
+                0.830909248
+              ],
+              "tips": [
+                [
+                  -1.0,
+                  0.0,
+                  -0.888553823,
+                  0.226735327,
+                  -0.773264673,
+                  0.111446177
+                ],
+                [
+                  0.0,
+                  1.0,
+                  -0.226735327,
+                  0.888553823,
+                  -0.111446177,
+                  0.773264673
+                ]
+              ],
+              "widthPx": 7.5
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.240610399,
+                  "offsetPx": 0.0,
+                  "onPx": 6.018276455
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.0,
+              "widthPx": 2.5,
+              "z": 5.000013
+            },
+            "ticks": {
+              "count": 3,
+              "lengthPx": 9.0,
+              "lines": [
+                [
+                  -0.599917263,
+                  0.538429716,
+                  -0.461570284,
+                  0.400082737
+                ],
+                [
+                  -0.569173489,
+                  0.569173489,
+                  -0.430826511,
+                  0.430826511
+                ],
+                [
+                  -0.538429716,
+                  0.599917263,
+                  -0.400082737,
+                  0.461570284
+                ]
+              ],
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "per_name",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "per_name",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment4": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 1,
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.592231319,
+                  0.530743773,
+                  -0.469256227,
+                  0.530743773,
+                  -0.469256227,
+                  0.407768681
+                ]
+              ],
+              "count": 1,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.00001
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment5": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 2,
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.619132121,
+                  0.503842972,
+                  -0.496157028,
+                  0.503842972,
+                  -0.496157028,
+                  0.380867879
+                ],
+                [
+                  -0.565330518,
+                  0.557644575,
+                  -0.442355425,
+                  0.557644575,
+                  -0.442355425,
+                  0.434669482
+                ]
+              ],
+              "count": 2,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000008
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedSegment6": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "parallel_count": 3,
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 0.6,
+            "stroke_width_px": 2.5,
+            "tick_count": 0
+          },
+          "paint": {
+            "parallel": {
+              "chevrons": [
+                [
+                  -0.646032922,
+                  0.47694217,
+                  -0.52305783,
+                  0.47694217,
+                  -0.52305783,
+                  0.353967078
+                ],
+                [
+                  -0.592231319,
+                  0.530743773,
+                  -0.469256227,
+                  0.530743773,
+                  -0.469256227,
+                  0.407768681
+                ],
+                [
+                  -0.538429716,
+                  0.584545376,
+                  -0.415454624,
+                  0.584545376,
+                  -0.415454624,
+                  0.461570284
+                ]
+              ],
+              "count": 3,
+              "depthPx": 4.0,
+              "direction": "forward",
+              "shiftPx": 3.5,
+              "sizePx": 8.0
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 0.6,
+              "widthPx": 2.5,
+              "z": 5.000009
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "ggb",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "right": {
+          "diagnostics": [],
+          "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
+            "auto_radius": false,
+            "fill": "presets.color.mark_ink",
+            "fill_opacity": 0.1,
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#912878",
+            "stroke_opacity": 0.45,
+            "stroke_width_px": 2.5,
+            "tick_count": 1
+          },
+          "paint": {
+            "angle": {
+              "arcShiftPx": 1.5,
+              "arcSizePx": 15.0,
+              "arcs": 1,
+              "autoRadius": false,
+              "fit": {
+                "clamped": true,
+                "hidden": false,
+                "limitPx": 9.2,
+                "supportWorld": [
+                  1.0,
+                  null
+                ]
+              },
+              "joint": "auto",
+              "radiusPx": 15.0,
+              "range": "minor",
+              "right": true,
+              "rightSizePx": 13.010764774,
+              "shownSize": 1.570796327,
+              "square": [
+                [
+                  0.0,
+                  0.2
+                ],
+                [
+                  -0.2,
+                  0.2
+                ],
+                [
+                  -0.2,
+                  0.0
+                ]
+              ]
+            },
+            "fill": {
+              "color": "#562d84",
+              "isBackground": false,
+              "opacity": 0.1,
+              "z": 0.01
+            },
+            "stroke": {
+              "cap": null,
+              "color": "#912878",
+              "opacity": 0.45,
+              "widthPx": 2.5,
+              "z": 3.100037
+            }
+          },
+          "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "per_name",
+            "fill": "table",
+            "fill_opacity": "ggb",
+            "fill_pattern": "style",
+            "font_size_px": "ggb",
+            "hatch_angle_deg": "style",
+            "hatch_color": "style",
+            "hatch_opacity": "style",
+            "hatch_spacing_px": "style",
+            "hatch_width_px": "style",
+            "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
+            "stroke": "per_name",
+            "stroke_dash_pattern_px": "style",
+            "stroke_opacity": "per_name",
+            "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
+            "z_index": "style",
+            "z_index_fill": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s00": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.462365591,
+                  "offsetPx": 0.0,
+                  "onPx": 6.430107527
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000026
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s01": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.462365591,
+                  "offsetPx": 0.0,
+                  "onPx": 6.430107527
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000027
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s02": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000028
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s10": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.462365591,
+                  "offsetPx": 0.0,
+                  "onPx": 6.430107527
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000032
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s11": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.423885467,
+                  "offsetPx": 0.0,
+                  "onPx": 6.358644438
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000033
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "s12": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 3.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offPx": 3.380346896,
+                  "offsetPx": 0.0,
+                  "onPx": 6.277787092
+                },
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 3.5,
+              "z": 5.000034
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.25
+            }
+          },
+          "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        }
+      },
+      "id": "styled",
+      "style": {
+        "import": {
+          "colors": {
+            "#204060": "presets.color.mark_ink"
+          }
+        },
+        "overlay": {
+          "angle_radius": {
+            "apply_to_right": true,
+            "enabled": true
+          },
+          "per_name": {
+            "L2": {
+              "stroke_dash_pattern_px": []
+            },
+            "L4": {
+              "stroke_dash_pattern_px": [
+                8,
+                4,
+                2,
+                4
+              ]
+            },
+            "markedAngle3": {
+              "arc_style": "dashed",
+              "stroke_dash_pattern_px": [
+                3,
+                2
+              ]
+            },
+            "markedSegment3": {
+              "arrow_head": "both",
+              "stroke_opacity": 0
+            },
+            "right": {
+              "auto_radius": false,
+              "stroke": "#912878",
+              "stroke_opacity": 0.45
+            }
+          },
+          "per_type": {
+            "segment": {
+              "tick_width_px": 1.25
+            }
+          }
+        },
+        "presets": {
+          "color": {
+            "mark_ink": "#562d84"
+          }
+        },
+        "rendering": {
+          "angle_marker_fit": {
+            "enabled": true,
+            "side_fraction": 0.2
+          }
+        }
+      }
+    }
+  ],
+  "document": {
+    "appearance": {
+      "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8": {
+        "label": {
+          "mode": "none",
+          "offsetWorld": [
+            0.06521739130434782,
+            0.10869565217391304
+          ]
+        },
+        "visible": true
+      },
+      "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "0631d9da-2cc2-52d4-8887-83411eea13b1": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "067501ff-10cc-5f22-8516-458e94d83569": {
+        "label": {
+          "mode": "none"
+        },
+        "locked": true,
+        "role": "aux",
+        "visible": false
+      },
+      "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "3a603240-f05a-5a44-a710-b419bb856d82": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "3bd6515b-8894-5443-b147-4f3acea1ccde": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "4074cbe7-4519-5483-b63a-49abc2622d0b": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "414b41ad-c5ef-5d85-a7f1-0c228c408787": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "45fdb305-bda6-5792-b6f4-2a50901df7ab": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "469eb9eb-eace-52d2-825d-894f60a7f799": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "52ffaef8-3c40-5852-8902-57f489da5969": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": false
+      },
+      "80483752-c615-512e-8f14-bfa83ecfc866": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "a005bf58-d176-511b-97b0-cd0b936457b8": {
+        "label": {
+          "mode": "none",
+          "offsetWorld": [
+            0.06521739130434782,
+            0.10869565217391304
+          ]
+        },
+        "visible": true
+      },
+      "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "bf573344-d6ee-53ec-bfc0-4a0950307d64": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "cb886f09-dd1d-5249-8b80-26996ab810c8": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "d1d3f611-0a16-5809-80aa-51f13552e65b": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "d3af24f5-7e60-5f35-89c3-b7090a7ed87a": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "d5d205b6-e2ef-542a-aa04-9b0f415d06f9": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "dd7b4fb5-99e5-5415-8e1f-b84045ae41db": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "e1888dfd-73ba-5dd1-bb1f-f440535f7050": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "f825474f-5311-5151-9015-228d5182a3ec": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      }
+    },
+    "bindings": {
+      "legacyNames": {
+        "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8": "C",
+        "045cecd6-585f-5d1c-a708-5349f9c74a9e": "O",
+        "0631d9da-2cc2-52d4-8887-83411eea13b1": "s10",
+        "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1": "s02",
+        "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2": "markedSegment2",
+        "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9": "markedSegment6",
+        "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": "D",
+        "3a603240-f05a-5a44-a710-b419bb856d82": "s11",
+        "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": "L0",
+        "3bd6515b-8894-5443-b147-4f3acea1ccde": "markedSegment3",
+        "4074cbe7-4519-5483-b63a-49abc2622d0b": "right",
+        "414b41ad-c5ef-5d85-a7f1-0c228c408787": "markedSegment5",
+        "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": "E",
+        "45fdb305-bda6-5792-b6f4-2a50901df7ab": "markedAngle2",
+        "469eb9eb-eace-52d2-825d-894f60a7f799": "markedAngle5",
+        "52ffaef8-3c40-5852-8902-57f489da5969": "B",
+        "65b50b24-b739-5b1b-bcc0-24fc41059fa8": "P0",
+        "697b1397-36b7-5fea-b1a9-565bff13a7b8": "Note",
+        "80483752-c615-512e-8f14-bfa83ecfc866": "L3",
+        "9bb46409-c100-5873-96f0-47c5dd5b5f0d": "s12",
+        "a005bf58-d176-511b-97b0-cd0b936457b8": "A",
+        "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": "L2",
+        "bf573344-d6ee-53ec-bfc0-4a0950307d64": "markedAngle7",
+        "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": "L4",
+        "cb886f09-dd1d-5249-8b80-26996ab810c8": "corner",
+        "d1d3f611-0a16-5809-80aa-51f13552e65b": "s00",
+        "d3af24f5-7e60-5f35-89c3-b7090a7ed87a": "markedAngle4",
+        "d5d205b6-e2ef-542a-aa04-9b0f415d06f9": "markedSegment1",
+        "dd7b4fb5-99e5-5415-8e1f-b84045ae41db": "markedSegment4",
+        "dfc78f30-3e77-556a-be8a-1f0267709eb2": "S",
+        "e1888dfd-73ba-5dd1-bb1f-f440535f7050": "markedAngle1",
+        "ed965ceb-8afe-5618-83fd-ddd1ec02a098": "L1",
+        "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": "P1",
+        "f825474f-5311-5151-9015-228d5182a3ec": "markedAngle3",
+        "f9d044c9-f840-51cd-9db8-6b084ee9407c": "s01"
+      }
+    },
+    "documentId": "4853590a-f85e-57c9-87a7-fdc39e5ef638",
+    "elements": {
+      "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8": {
+        "displayName": "C",
+        "id": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+        "producer": {
+          "operationId": "ee623ae8-aee4-5308-992a-2124cd4afab7",
+          "slot": "point"
+        },
+        "type": "point"
+      },
+      "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
+        "displayName": "O",
+        "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+        "producer": {
+          "operationId": "255b72b5-9747-5c9c-ac7e-ddd1bf894008",
+          "slot": "circle"
+        },
+        "type": "circle"
+      },
+      "0631d9da-2cc2-52d4-8887-83411eea13b1": {
+        "displayName": "s10",
+        "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
+        "producer": {
+          "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
+          "slot": "side.1"
+        },
+        "type": "segment"
+      },
+      "067501ff-10cc-5f22-8516-458e94d83569": {
+        "displayName": "",
+        "id": "067501ff-10cc-5f22-8516-458e94d83569",
+        "origin": {
+          "kind": "auto",
+          "source": "7232727c-4de0-56bb-a08e-fa2a3873c183"
+        },
+        "producer": {
+          "operationId": "06c1901b-de30-562b-bcb4-ba7dae82c7d5",
+          "slot": "point"
+        },
+        "type": "point"
+      },
+      "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1": {
+        "displayName": "s02",
+        "id": "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
+        "producer": {
+          "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
+          "slot": "side.3"
+        },
+        "type": "segment"
+      },
+      "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2": {
+        "displayName": "markedSegment2",
+        "id": "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2",
+        "producer": {
+          "operationId": "ac9d1d60-43ec-56ac-94be-11702e581f12",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9": {
+        "displayName": "markedSegment6",
+        "id": "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9",
+        "producer": {
+          "operationId": "143cc3d9-47c9-5768-b715-0ffcd46548b7",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
+        "displayName": "D",
+        "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+        "producer": {
+          "operationId": "14bf1db7-a360-595b-816b-b98e20a7c88c",
+          "slot": "point"
+        },
+        "type": "point"
+      },
+      "3a603240-f05a-5a44-a710-b419bb856d82": {
+        "displayName": "s11",
+        "id": "3a603240-f05a-5a44-a710-b419bb856d82",
+        "producer": {
+          "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
+          "slot": "side.2"
+        },
+        "type": "segment"
+      },
+      "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
+        "displayName": "L0",
+        "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+        "producer": {
+          "operationId": "bfdaa565-b2b6-57ae-9b54-335fa6cd75e0",
+          "slot": "line"
+        },
+        "type": "line"
+      },
+      "3bd6515b-8894-5443-b147-4f3acea1ccde": {
+        "displayName": "markedSegment3",
+        "id": "3bd6515b-8894-5443-b147-4f3acea1ccde",
+        "producer": {
+          "operationId": "d8169f3c-9bb6-596f-a706-d1c9ff8b5dd4",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "4074cbe7-4519-5483-b63a-49abc2622d0b": {
+        "displayName": "right",
+        "id": "4074cbe7-4519-5483-b63a-49abc2622d0b",
+        "producer": {
+          "operationId": "fa37329d-ea8d-5768-be6a-031176daec07",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "414b41ad-c5ef-5d85-a7f1-0c228c408787": {
+        "displayName": "markedSegment5",
+        "id": "414b41ad-c5ef-5d85-a7f1-0c228c408787",
+        "producer": {
+          "operationId": "01b01ad8-8e2e-549f-859f-05c186e1edc5",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
+        "displayName": "E",
+        "id": "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
+        "producer": {
+          "operationId": "7d765cd3-6597-533c-a664-661ede5ef599",
+          "slot": "conic"
+        },
+        "type": "conic"
+      },
+      "45fdb305-bda6-5792-b6f4-2a50901df7ab": {
+        "displayName": "markedAngle2",
+        "id": "45fdb305-bda6-5792-b6f4-2a50901df7ab",
+        "producer": {
+          "operationId": "d9f9e22a-0685-5d39-bac0-57290afe6d32",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "469eb9eb-eace-52d2-825d-894f60a7f799": {
+        "displayName": "markedAngle5",
+        "id": "469eb9eb-eace-52d2-825d-894f60a7f799",
+        "producer": {
+          "operationId": "e09a1486-54bc-53bd-ab90-6e6d6a1e2e1e",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "52ffaef8-3c40-5852-8902-57f489da5969": {
+        "displayName": "B",
+        "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+        "producer": {
+          "operationId": "f8351fd3-79be-5ea0-89fd-d6d018d733e0",
+          "slot": "point"
+        },
+        "type": "point"
+      },
+      "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
+        "displayName": "P0",
+        "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+        "producer": {
+          "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
+          "slot": "polygon"
+        },
+        "type": "polygon"
+      },
+      "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
+        "displayName": "Note",
+        "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
+        "producer": {
+          "operationId": "7232727c-4de0-56bb-a08e-fa2a3873c183",
+          "slot": "text"
+        },
+        "type": "text"
+      },
+      "80483752-c615-512e-8f14-bfa83ecfc866": {
+        "displayName": "L3",
+        "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+        "producer": {
+          "operationId": "5c7370ae-f4c1-5a24-8ea7-09efa1d68230",
+          "slot": "line"
+        },
+        "type": "line"
+      },
+      "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
+        "displayName": "s12",
+        "id": "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
+        "producer": {
+          "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
+          "slot": "side.3"
+        },
+        "type": "segment"
+      },
+      "a005bf58-d176-511b-97b0-cd0b936457b8": {
+        "displayName": "A",
+        "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+        "producer": {
+          "operationId": "80f7ab46-0f59-5717-a362-08fd1cc4ba55",
+          "slot": "point"
+        },
+        "type": "point"
+      },
+      "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
+        "displayName": "L2",
+        "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+        "producer": {
+          "operationId": "f093b1ba-206f-51f7-b70f-952adb953d34",
+          "slot": "line"
+        },
+        "type": "line"
+      },
+      "bf573344-d6ee-53ec-bfc0-4a0950307d64": {
+        "displayName": "markedAngle7",
+        "id": "bf573344-d6ee-53ec-bfc0-4a0950307d64",
+        "producer": {
+          "operationId": "663b9aa0-a623-5743-91d5-a4730afe3517",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
+        "displayName": "L4",
+        "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+        "producer": {
+          "operationId": "69109468-1bdc-5e81-bf10-0627d27df321",
+          "slot": "line"
+        },
+        "type": "line"
+      },
+      "cb886f09-dd1d-5249-8b80-26996ab810c8": {
+        "displayName": "corner",
+        "id": "cb886f09-dd1d-5249-8b80-26996ab810c8",
+        "producer": {
+          "operationId": "41ed774a-b599-5835-bbc2-a9524bda036a",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "d1d3f611-0a16-5809-80aa-51f13552e65b": {
+        "displayName": "s00",
+        "id": "d1d3f611-0a16-5809-80aa-51f13552e65b",
+        "producer": {
+          "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
+          "slot": "side.1"
+        },
+        "type": "segment"
+      },
+      "d3af24f5-7e60-5f35-89c3-b7090a7ed87a": {
+        "displayName": "markedAngle4",
+        "id": "d3af24f5-7e60-5f35-89c3-b7090a7ed87a",
+        "producer": {
+          "operationId": "d6a617d6-38e0-5c1e-b099-e621ba4ce3b3",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "d5d205b6-e2ef-542a-aa04-9b0f415d06f9": {
+        "displayName": "markedSegment1",
+        "id": "d5d205b6-e2ef-542a-aa04-9b0f415d06f9",
+        "producer": {
+          "operationId": "95fb4619-cac6-505e-926e-d821fbb0b101",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "dd7b4fb5-99e5-5415-8e1f-b84045ae41db": {
+        "displayName": "markedSegment4",
+        "id": "dd7b4fb5-99e5-5415-8e1f-b84045ae41db",
+        "producer": {
+          "operationId": "386637d3-7125-5fc1-8549-50715c2d5b3d",
+          "slot": "segment"
+        },
+        "type": "segment"
+      },
+      "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
+        "displayName": "S",
+        "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+        "producer": {
+          "operationId": "770d4cb4-1373-5d8e-9927-c36350a0cfe3",
+          "slot": "sector"
+        },
+        "type": "sector"
+      },
+      "e1888dfd-73ba-5dd1-bb1f-f440535f7050": {
+        "displayName": "markedAngle1",
+        "id": "e1888dfd-73ba-5dd1-bb1f-f440535f7050",
+        "producer": {
+          "operationId": "2eacd8f1-c11f-5feb-9197-4651bc621674",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
+        "displayName": "L1",
+        "id": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
+        "producer": {
+          "operationId": "df6f9559-8743-5d18-a18c-464a18522a73",
+          "slot": "line"
+        },
+        "type": "line"
+      },
+      "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
+        "displayName": "P1",
+        "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+        "producer": {
+          "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
+          "slot": "polygon"
+        },
+        "type": "polygon"
+      },
+      "f825474f-5311-5151-9015-228d5182a3ec": {
+        "displayName": "markedAngle3",
+        "id": "f825474f-5311-5151-9015-228d5182a3ec",
+        "producer": {
+          "operationId": "6748ff58-f357-5290-85eb-3bd8b1a159c2",
+          "slot": "angle"
+        },
+        "type": "angle"
+      },
+      "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
+        "displayName": "s01",
+        "id": "f9d044c9-f840-51cd-9db8-6b084ee9407c",
+        "producer": {
+          "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
+          "slot": "side.2"
+        },
+        "type": "segment"
+      }
+    },
+    "format": "animageo-construction/v1",
+    "inputs": {
+      "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8": {
+        "kind": "point",
+        "value": [
+          0.0,
+          1.0
+        ]
+      },
+      "067501ff-10cc-5f22-8516-458e94d83569": {
+        "kind": "point",
+        "value": [
+          1.0,
+          1.0
+        ]
+      },
+      "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
+        "kind": "point",
+        "value": [
+          1.0,
+          -1.0
+        ]
+      },
+      "52ffaef8-3c40-5852-8902-57f489da5969": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "a005bf58-d176-511b-97b0-cd0b936457b8": {
+        "kind": "point",
+        "value": [
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "operationRegistryVersion": "1.6",
+    "operations": {
+      "01b01ad8-8e2e-549f-859f-05c186e1edc5": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "01b01ad8-8e2e-549f-859f-05c186e1edc5",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "414b41ad-c5ef-5d85-a7f1-0c228c408787",
+            "slot": "segment"
+          }
+        ],
+        "seq": 21
+      },
+      "06c1901b-de30-562b-bcb4-ba7dae82c7d5": {
+        "args": {},
+        "id": "06c1901b-de30-562b-bcb4-ba7dae82c7d5",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "067501ff-10cc-5f22-8516-458e94d83569",
+            "slot": "point"
+          }
+        ]
+      },
+      "143cc3d9-47c9-5768-b715-0ffcd46548b7": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "143cc3d9-47c9-5768-b715-0ffcd46548b7",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9",
+            "slot": "segment"
+          }
+        ],
+        "seq": 22
+      },
+      "14bf1db7-a360-595b-816b-b98e20a7c88c": {
+        "args": {},
+        "id": "14bf1db7-a360-595b-816b-b98e20a7c88c",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "slot": "point"
+          }
+        ],
+        "seq": 4
+      },
+      "255b72b5-9747-5c9c-ac7e-ddd1bf894008": {
+        "args": {
+          "center": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          },
+          "through": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "255b72b5-9747-5c9c-ac7e-ddd1bf894008",
+        "op": "circle.center_point",
+        "outputs": [
+          {
+            "elementId": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+            "slot": "circle"
+          }
+        ],
+        "seq": 12
+      },
+      "2eacd8f1-c11f-5feb-9197-4651bc621674": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "2eacd8f1-c11f-5feb-9197-4651bc621674",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "e1888dfd-73ba-5dd1-bb1f-f440535f7050",
+            "slot": "angle"
+          }
+        ],
+        "seq": 23
+      },
+      "386637d3-7125-5fc1-8549-50715c2d5b3d": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "386637d3-7125-5fc1-8549-50715c2d5b3d",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "dd7b4fb5-99e5-5415-8e1f-b84045ae41db",
+            "slot": "segment"
+          }
+        ],
+        "seq": 20
+      },
+      "41ed774a-b599-5835-bbc2-a9524bda036a": {
+        "args": {
+          "a": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "41ed774a-b599-5835-bbc2-a9524bda036a",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "cb886f09-dd1d-5249-8b80-26996ab810c8",
+            "slot": "angle"
+          }
+        ],
+        "seq": 15
+      },
+      "5c7370ae-f4c1-5a24-8ea7-09efa1d68230": {
+        "args": {
+          "a": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          }
+        },
+        "id": "5c7370ae-f4c1-5a24-8ea7-09efa1d68230",
+        "op": "line.by_points",
+        "outputs": [
+          {
+            "elementId": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "slot": "line"
+          }
+        ],
+        "seq": 8
+      },
+      "663b9aa0-a623-5743-91d5-a4730afe3517": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "663b9aa0-a623-5743-91d5-a4730afe3517",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "bf573344-d6ee-53ec-bfc0-4a0950307d64",
+            "slot": "angle"
+          }
+        ],
+        "seq": 28
+      },
+      "6748ff58-f357-5290-85eb-3bd8b1a159c2": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "6748ff58-f357-5290-85eb-3bd8b1a159c2",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "f825474f-5311-5151-9015-228d5182a3ec",
+            "slot": "angle"
+          }
+        ],
+        "seq": 25
+      },
+      "69109468-1bdc-5e81-bf10-0627d27df321": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          }
+        },
+        "id": "69109468-1bdc-5e81-bf10-0627d27df321",
+        "op": "line.by_points",
+        "outputs": [
+          {
+            "elementId": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+            "slot": "line"
+          }
+        ],
+        "seq": 9
+      },
+      "7232727c-4de0-56bb-a08e-fa2a3873c183": {
+        "args": {
+          "anchor": {
+            "elementId": "067501ff-10cc-5f22-8516-458e94d83569",
+            "kind": "ref"
+          },
+          "decimals": {
+            "kind": "number",
+            "value": 2
+          },
+          "refs": {
+            "items": [],
+            "kind": "list"
+          },
+          "text": {
+            "kind": "template",
+            "value": "Note"
+          }
+        },
+        "id": "7232727c-4de0-56bb-a08e-fa2a3873c183",
+        "op": "text.free",
+        "outputs": [
+          {
+            "elementId": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
+            "slot": "text"
+          }
+        ],
+        "seq": 29
+      },
+      "770d4cb4-1373-5d8e-9927-c36350a0cfe3": {
+        "args": {
+          "a": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          },
+          "center": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "770d4cb4-1373-5d8e-9927-c36350a0cfe3",
+        "op": "sector.center_two_points",
+        "outputs": [
+          {
+            "elementId": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+            "slot": "sector"
+          }
+        ],
+        "seq": 14
+      },
+      "7d765cd3-6597-533c-a664-661ede5ef599": {
+        "args": {
+          "f1": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "f2": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          },
+          "through": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "7d765cd3-6597-533c-a664-661ede5ef599",
+        "op": "conic.ellipse_foci_point",
+        "outputs": [
+          {
+            "elementId": "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
+            "slot": "conic"
+          }
+        ],
+        "seq": 13
+      },
+      "80f7ab46-0f59-5717-a362-08fd1cc4ba55": {
+        "args": {},
+        "id": "80f7ab46-0f59-5717-a362-08fd1cc4ba55",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "slot": "point"
+          }
+        ],
+        "seq": 1
+      },
+      "93673fd6-66fb-5cee-aa4e-b621c0487da5": {
+        "args": {
+          "vertices": {
+            "items": [
+              {
+                "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+                "kind": "ref"
+              },
+              {
+                "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+                "kind": "ref"
+              },
+              {
+                "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+                "kind": "ref"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "id": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
+        "op": "polygon.by_points",
+        "outputs": [
+          {
+            "elementId": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "slot": "polygon"
+          },
+          {
+            "elementId": "d1d3f611-0a16-5809-80aa-51f13552e65b",
+            "slot": "side.1"
+          },
+          {
+            "elementId": "f9d044c9-f840-51cd-9db8-6b084ee9407c",
+            "slot": "side.2"
+          },
+          {
+            "elementId": "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
+            "slot": "side.3"
+          }
+        ],
+        "seq": 10
+      },
+      "95fb4619-cac6-505e-926e-d821fbb0b101": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "95fb4619-cac6-505e-926e-d821fbb0b101",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "d5d205b6-e2ef-542a-aa04-9b0f415d06f9",
+            "slot": "segment"
+          }
+        ],
+        "seq": 17
+      },
+      "ac9d1d60-43ec-56ac-94be-11702e581f12": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "ac9d1d60-43ec-56ac-94be-11702e581f12",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2",
+            "slot": "segment"
+          }
+        ],
+        "seq": 18
+      },
+      "bfdaa565-b2b6-57ae-9b54-335fa6cd75e0": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "bfdaa565-b2b6-57ae-9b54-335fa6cd75e0",
+        "op": "line.by_points",
+        "outputs": [
+          {
+            "elementId": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+            "slot": "line"
+          }
+        ],
+        "seq": 5
+      },
+      "d6a617d6-38e0-5c1e-b099-e621ba4ce3b3": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "d6a617d6-38e0-5c1e-b099-e621ba4ce3b3",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "d3af24f5-7e60-5f35-89c3-b7090a7ed87a",
+            "slot": "angle"
+          }
+        ],
+        "seq": 26
+      },
+      "d7b75553-16c7-5342-984b-1baae578003f": {
+        "args": {
+          "vertices": {
+            "items": [
+              {
+                "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+                "kind": "ref"
+              },
+              {
+                "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+                "kind": "ref"
+              },
+              {
+                "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+                "kind": "ref"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "id": "d7b75553-16c7-5342-984b-1baae578003f",
+        "op": "polygon.by_points",
+        "outputs": [
+          {
+            "elementId": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "slot": "polygon"
+          },
+          {
+            "elementId": "0631d9da-2cc2-52d4-8887-83411eea13b1",
+            "slot": "side.1"
+          },
+          {
+            "elementId": "3a603240-f05a-5a44-a710-b419bb856d82",
+            "slot": "side.2"
+          },
+          {
+            "elementId": "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
+            "slot": "side.3"
+          }
+        ],
+        "seq": 11
+      },
+      "d8169f3c-9bb6-596f-a706-d1c9ff8b5dd4": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "d8169f3c-9bb6-596f-a706-d1c9ff8b5dd4",
+        "op": "segment.by_points",
+        "outputs": [
+          {
+            "elementId": "3bd6515b-8894-5443-b147-4f3acea1ccde",
+            "slot": "segment"
+          }
+        ],
+        "seq": 19
+      },
+      "d9f9e22a-0685-5d39-bac0-57290afe6d32": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "d9f9e22a-0685-5d39-bac0-57290afe6d32",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "45fdb305-bda6-5792-b6f4-2a50901df7ab",
+            "slot": "angle"
+          }
+        ],
+        "seq": 24
+      },
+      "df6f9559-8743-5d18-a18c-464a18522a73": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "df6f9559-8743-5d18-a18c-464a18522a73",
+        "op": "line.by_points",
+        "outputs": [
+          {
+            "elementId": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
+            "slot": "line"
+          }
+        ],
+        "seq": 6
+      },
+      "e09a1486-54bc-53bd-ab90-6e6d6a1e2e1e": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "e09a1486-54bc-53bd-ab90-6e6d6a1e2e1e",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "469eb9eb-eace-52d2-825d-894f60a7f799",
+            "slot": "angle"
+          }
+        ],
+        "seq": 27
+      },
+      "ee623ae8-aee4-5308-992a-2124cd4afab7": {
+        "args": {},
+        "id": "ee623ae8-aee4-5308-992a-2124cd4afab7",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "slot": "point"
+          }
+        ],
+        "seq": 3
+      },
+      "f093b1ba-206f-51f7-b70f-952adb953d34": {
+        "args": {
+          "a": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "kind": "ref"
+          }
+        },
+        "id": "f093b1ba-206f-51f7-b70f-952adb953d34",
+        "op": "line.by_points",
+        "outputs": [
+          {
+            "elementId": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "slot": "line"
+          }
+        ],
+        "seq": 7
+      },
+      "f8351fd3-79be-5ea0-89fd-d6d018d733e0": {
+        "args": {},
+        "id": "f8351fd3-79be-5ea0-89fd-d6d018d733e0",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "slot": "point"
+          }
+        ],
+        "seq": 2
+      },
+      "fa37329d-ea8d-5768-be6a-031176daec07": {
+        "args": {
+          "a": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "vertex": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "fa37329d-ea8d-5768-be6a-031176daec07",
+        "op": "angle.by_points",
+        "outputs": [
+          {
+            "elementId": "4074cbe7-4519-5483-b63a-49abc2622d0b",
+            "slot": "angle"
+          }
+        ],
+        "seq": 16
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -4.782608695652174,
+        -3.4782608695652173,
+        4.782608695652174,
+        3.4782608695652173
+      ]
+    }
+  },
+  "format": "animageo-ggb-style-import-parity/v1",
+  "layout": {
+    "content": {
+      "source": "ggb_view",
+      "world_per_style_px": 0.021739130434782608
+    },
+    "export": {
+      "size": [
+        440,
+        320
+      ]
+    }
+  },
+  "objects": {
+    "L0": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_width_px": 2.5
+      },
+      "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+      "record": {
+        "classic_style_type": "line",
+        "elem_type": "line",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "L0",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "line"
+    },
+    "L1": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.0,
+        "stroke_width_px": 2.5
+      },
+      "id": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
+      "record": {
+        "classic_style_type": "line",
+        "elem_type": "line",
+        "font_size_px": 16.0,
+        "line_opacity": 0.0,
+        "line_thickness": 5.0,
+        "line_type": 10,
+        "name": "L1",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "line"
+    },
+    "L2": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          8.0
+        ],
+        "stroke_dash_period_px": 18.5,
+        "stroke_dash_ratio": 0.5675675675675675,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      },
+      "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+      "record": {
+        "classic_style_type": "line",
+        "elem_type": "line",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 15,
+        "name": "L2",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "line"
+    },
+    "L3": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          3.5,
+          3.0
+        ],
+        "stroke_dash_period_px": 6.5,
+        "stroke_dash_ratio": 0.5384615384615384,
+        "stroke_width_px": 3.5
+      },
+      "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+      "record": {
+        "classic_style_type": "line",
+        "elem_type": "line",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 20,
+        "name": "L3",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "line"
+    },
+    "L4": {
+      "directOverrides": {
+        "label_color": "#5a381c",
+        "stroke": "#5a381c",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 3.5
+      },
+      "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+      "record": {
+        "classic_style_type": "line",
+        "elem_type": "line",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "L4",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 28,
+          "g": 56,
+          "r": 90
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "line"
+    },
+    "P0": {
+      "directOverrides": {
+        "fill": "#204060",
+        "fill_opacity": 0.0,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      },
+      "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+      "record": {
+        "classic_style_type": "polygon",
+        "elem_type": "polygon",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 10,
+        "name": "P0",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "polygon"
+    },
+    "P1": {
+      "directOverrides": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      },
+      "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+      "record": {
+        "classic_style_type": "polygon",
+        "elem_type": "polygon",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 10,
+        "name": "P1",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "polygon"
+    },
+    "S": {
+      "directOverrides": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          3.5,
+          3.0
+        ],
+        "stroke_dash_period_px": 6.5,
+        "stroke_dash_ratio": 0.5384615384615384,
+        "stroke_width_px": 3.5
+      },
+      "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+      "record": {
+        "classic_style_type": "circlesector",
+        "elem_type": "conicpart",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 20,
+        "name": "S",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "sector"
+    },
+    "corner": {
+      "directOverrides": {
+        "angle_range": "reflex",
+        "arc_size_px": 15.0,
+        "arrow_head": "start",
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "cb886f09-dd1d-5249-8b80-26996ab810c8",
+      "record": {
+        "angle_style": 2,
+        "arc_size": 15.0,
+        "classic_style_type": "angle",
+        "decoration_flipped": true,
+        "decoration_lines": 6,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "corner",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle1": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 2
+      },
+      "id": "e1888dfd-73ba-5dd1-bb1f-f440535f7050",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 1,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle1",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle2": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 3
+      },
+      "id": "45fdb305-bda6-5792-b6f4-2a50901df7ab",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 2,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle2",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle3": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "arc_tick_count": 1,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "f825474f-5311-5151-9015-228d5182a3ec",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 3,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle3",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle4": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "arc_tick_count": 2,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "d3af24f5-7e60-5f35-89c3-b7090a7ed87a",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 4,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle4",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle5": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "arc_tick_count": 3,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "469eb9eb-eace-52d2-825d-894f60a7f799",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 5,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle5",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedAngle7": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 26.0,
+        "arrow_head": "start",
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "bf573344-d6ee-53ec-bfc0-4a0950307d64",
+      "record": {
+        "angle_style": 1,
+        "arc_size": 26.0,
+        "classic_style_type": "angle",
+        "decoration_flipped": false,
+        "decoration_lines": 7,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "markedAngle7",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "markedSegment1": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "d5d205b6-e2ef-542a-aa04-9b0f415d06f9",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 1,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment1",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "markedSegment2": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 2
+      },
+      "id": "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 2,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment2",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "markedSegment3": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 3
+      },
+      "id": "3bd6515b-8894-5443-b147-4f3acea1ccde",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 3,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment3",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "markedSegment4": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "parallel_count": 1,
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 0
+      },
+      "id": "dd7b4fb5-99e5-5415-8e1f-b84045ae41db",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 4,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment4",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "markedSegment5": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "parallel_count": 2,
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 0
+      },
+      "id": "414b41ad-c5ef-5d85-a7f1-0c228c408787",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 5,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment5",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "markedSegment6": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "parallel_count": 3,
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          4.0,
+          2.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 14.5,
+        "stroke_dash_ratio": 0.7241379310344828,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 0
+      },
+      "id": "1c1690f3-4a3c-5df1-aca2-7d7fb1a0aaa9",
+      "record": {
+        "classic_style_type": "segment",
+        "decoration_lines": 6,
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 153.0,
+        "line_thickness": 5.0,
+        "line_type": 30,
+        "name": "markedSegment6",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "right": {
+      "directOverrides": {
+        "angle_range": "minor",
+        "arc_size_px": 15.0,
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      },
+      "id": "4074cbe7-4519-5483-b63a-49abc2622d0b",
+      "record": {
+        "angle_style": 0,
+        "arc_size": 15.0,
+        "classic_style_type": "angle",
+        "decoration_lines": 0,
+        "elem_type": "angle",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 5.0,
+        "line_type": 0,
+        "name": "right",
+        "obj_color": {
+          "alpha": 0.1,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "angle"
+    },
+    "s00": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "d1d3f611-0a16-5809-80aa-51f13552e65b",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s00",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "s01": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "f9d044c9-f840-51cd-9db8-6b084ee9407c",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s01",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "s02": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s02",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "s10": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s10",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "s11": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "3a603240-f05a-5a44-a710-b419bb856d82",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s11",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    },
+    "s12": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      },
+      "id": "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
+      "record": {
+        "classic_style_type": "segment",
+        "elem_type": "segment",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 7.0,
+        "line_type": 30,
+        "name": "s12",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "segment"
+    }
+  }
+}

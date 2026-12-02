@@ -177,6 +177,8 @@ LAZY_ALLOWED = {
     # The fill contract uses the classic renderer as its independent reference.
     'animageo/native/fill_import_fixtures.py': (CLASSIC, 'animageo.constants', 'animageo.fill_order',
                                                'animageo.hatch', 'animageo.style'),
+    # The mark contract checks actual classic and native renderer paths.
+    'animageo/native/marks_import_fixtures.py': (CLASSIC, 'animageo.dash'),
     # 1.11.0rc3: the defaults of style_keys from the built-in style; resolve_paint reads the
     # classic graph through the resolver, as layout_labels
     # 1.13.0: the angle marker fitted to its sides (``rendering.angle_marker_fit``)
