@@ -185,6 +185,17 @@ def _import_color_matches(source_rgba, key, eps):
     return len(source_rgba) >= 3 and len(key_rgba) >= 3 and equal(source_rgba[:3], key_rgba[:3], eps)
 
 
+def _lookup_import_color(color_dict, col, eps=0.01):
+    """Return both the selected table key and its normalized target."""
+    col = rgba(col)
+    if col is not None:
+        keys = sorted(color_dict, key=lambda key: 0 if _split_color_opacity(key)[2] else 1)
+        for key in keys:
+            if _import_color_matches(col, key, eps):
+                return key, _normalize_import_color_target(color_dict[key])
+    return None, None
+
+
 def getColorFromDict(color_dict, col, eps=0.01):
     """Look up an import color mapping and return ``ImportColorTarget``.
 
@@ -192,14 +203,7 @@ def getColorFromDict(color_dict, col, eps=0.01):
     when it was explicit in the target mapping, so callers can preserve the
     element's current opacity for color-only mappings.
     """
-    col = rgba(col)
-    if col is None: return None
-    keys = list(color_dict)
-    keys.sort(key=lambda key: 0 if _split_color_opacity(key)[2] else 1)
-    for key in keys:
-        if _import_color_matches(col, key, eps):
-            return _normalize_import_color_target(color_dict[key])
-    return None
+    return _lookup_import_color(color_dict, col, eps)[1]
 
 
 def updateMin(minX, x):
@@ -276,6 +280,48 @@ def _resolve_policy_preset_refs(value, presets):
     if isinstance(value, dict):
         return {k: _resolve_policy_preset_refs(v, presets) for k, v in value.items()}
     return value
+
+
+def _resolve_import_refs(import_config, presets):
+    """Expand map targets and policy references at the GeoStyle phase."""
+    imp = dict(import_config)
+    colors = presets.get('color', {})
+    colors = colors if isinstance(colors, dict) else {}
+    # Resolve preset references inside import.colors/point_size/line_width.
+    if 'colors' in imp:
+        resolved = {}
+        for key, value in imp['colors'].items():
+            arr = str(value).split(' ')
+            head, rest = arr[0], arr[1:]
+            color_ref = _resolve_color_ref(head, colors)
+            if color_ref is not None:
+                resolved_value = color_ref
+                if rest:
+                    resolved_value = f"{resolved_value} {' '.join(rest)}"
+                resolved[key] = resolved_value
+            else:
+                resolved[key] = value
+        imp['colors'] = resolved
+
+    if 'point_size' in imp:
+        point_size_map = imp['point_size']
+        size_presets = presets.get('point_size', {})
+        imp['point_size'] = {
+            k: _resolve_group_ref(v, 'point_size', size_presets)
+            for k, v in point_size_map.items()
+        }
+
+    if 'line_width' in imp:
+        line_width_map = imp['line_width']
+        width_presets = presets.get('line_width', {})
+        imp['line_width'] = {
+            k: _resolve_group_ref(v, 'line_width', width_presets)
+            for k, v in line_width_map.items()
+        }
+
+    if 'policy' in imp:
+        imp['policy'] = _resolve_policy_preset_refs(imp['policy'], presets)
+    return imp
 
 
 def _merged_presets(user_presets):
@@ -471,46 +517,11 @@ class GeoStyle:
 
         self.reference = dict(style_json.get('reference', {}))
         self.rendering = dict(style_json.get('rendering', {}))
-        self.imp       = dict(style_json.get('import', {}))
-
         bg = self.rendering.get('background')
         if isinstance(bg, str):
             self.background = _resolve_color_value(bg, colors, fallback=bg)
 
-        # Resolve preset references inside import.colors/point_size/line_width.
-        if 'colors' in self.imp:
-            resolved = {}
-            for key, value in self.imp['colors'].items():
-                arr = str(value).split(' ')
-                head, rest = arr[0], arr[1:]
-                color_ref = _resolve_color_ref(head, colors)
-                if color_ref is not None:
-                    resolved_value = color_ref
-                    if rest:
-                        resolved_value = f"{resolved_value} {' '.join(rest)}"
-                    resolved[key] = resolved_value
-                else:
-                    resolved[key] = value
-            self.imp['colors'] = resolved
-
-        if 'point_size' in self.imp:
-            point_size_map = self.imp['point_size']
-            size_presets = presets.get('point_size', {})
-            self.imp['point_size'] = {
-                k: _resolve_group_ref(v, 'point_size', size_presets)
-                for k, v in point_size_map.items()
-            }
-
-        if 'line_width' in self.imp:
-            line_width_map = self.imp['line_width']
-            width_presets = presets.get('line_width', {})
-            self.imp['line_width'] = {
-                k: _resolve_group_ref(v, 'line_width', width_presets)
-                for k, v in line_width_map.items()
-            }
-
-        if 'policy' in self.imp:
-            self.imp['policy'] = _resolve_policy_preset_refs(self.imp['policy'], presets)
+        self.imp = _resolve_import_refs(style_json.get('import', {}), presets)
 
     def setViewByGeo(self, geoView):
         """Adjust export parameters to fit the GeoGebra view."""

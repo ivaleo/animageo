@@ -51,7 +51,7 @@ def _label_mode_to_style(value):
     return 'label'
 
 
-def resolve_ggb_style(ggb_raw: dict) -> dict:
+def resolve_ggb_style(ggb_raw: dict, *, include_point_marker=True) -> dict:
     """Derive canonical import-style values from raw GGB values."""
     style: dict = {}
     etype = ggb_raw.get('elem_type')
@@ -62,6 +62,7 @@ def resolve_ggb_style(ggb_raw: dict) -> dict:
 
     if 'show_object' in ggb_raw:
         style['visible'] = ggb_raw['show_object']
+    if 'show_label' in ggb_raw:
         style['label_visible'] = ggb_raw['show_label']
 
     if 'label_mode' in ggb_raw:
@@ -96,18 +97,17 @@ def resolve_ggb_style(ggb_raw: dict) -> dict:
         if etype in ('angle', 'polygon', 'arc', 'conic', 'conicpart'):
             style['fill'] = hex_color
             style['fill_opacity'] = a
-        if etype == 'point':
+        if etype == 'point' and include_point_marker:
             ggb_code = ggb_raw.get('point_style', 0)
             style.update(ggb_point_style_to_elem_style(ggb_code, hex_color))
 
-        if 'line_thickness' in ggb_raw:
-            thick = ggb_raw['line_thickness']
-            tt = ggb_raw['line_type']
-            op = ggb_raw['line_opacity']
+        if any(key in ggb_raw for key in ('line_thickness', 'line_type', 'line_opacity')):
             style['stroke'] = hex_color
-            style['stroke_opacity'] = op / 255
-            style['stroke_width_px'] = ggb_thickness_to_stroke_width(thick)
-            if tt > 0:
+            if 'line_opacity' in ggb_raw:
+                style['stroke_opacity'] = ggb_raw['line_opacity'] / 255
+            if 'line_thickness' in ggb_raw:
+                style['stroke_width_px'] = ggb_thickness_to_stroke_width(ggb_raw['line_thickness'])
+            if ggb_raw.get('line_type', 0) > 0:
                 style['stroke_dash_ratio'] = 0.65
 
     return style

@@ -30,6 +30,12 @@ from .style.scaling import (
     stroke_width_to_manim,
 )
 from .style.import_policy import ImportPolicy
+from .style.ggb_import import (
+    CompiledGgbImport as _CompiledGgbImport,
+    compile_ggb_import as _compile_ggb_import,
+    resolve_ggb_import_layer as _resolve_ggb_import_layer,
+    select_import_policy as _select_import_policy,
+)
 from .style.config import StyleConfig, resolve_style_input
 from .style.config import style_path_for_geostyle as _style_path_for_geostyle
 from .style.resolver import resolve as _resolve_style
@@ -178,33 +184,6 @@ def reorder_objects_by_name(scene, name_order):
     scene.mobjects = ordered_objects + other_objects
 
 
-def _import_map_lookup(mapping, *values):
-    """Find an import-map entry by raw or already-scaled style value."""
-    for value in values:
-        if value is None:
-            continue
-        keys = [str(value)]
-        try:
-            numeric = float(value)
-        except (TypeError, ValueError):
-            numeric = None
-        if numeric is not None and numeric.is_integer():
-            keys.append(str(int(numeric)))
-        for key in keys:
-            if key in mapping:
-                return mapping[key]
-    return None
-
-
-def _coerce_import_number(value):
-    if isinstance(value, str):
-        try:
-            numeric = float(value)
-        except ValueError:
-            return value
-        return int(numeric) if numeric.is_integer() else numeric
-    return value
-    
 class NamedValueTracker(ValueTracker):
     def __init__(self, name: str = None, value: float = 0):
         super().__init__(value)
@@ -872,51 +851,9 @@ class AnimaGeoScene(MovingCameraScene):
                             
         import_enabled = self._import_enabled(style_obj)
 
-        if import_enabled and 'colors' in style_obj.imp:
-            ggb_colors = style_obj.imp['colors']
-            for elem in self.geo.elements:
-                ggb_style = getattr(elem, 'ggb_style', None)
-                if not ggb_style:
-                    continue
-                col = ggb_style.get('stroke')
-                col_opacity = ggb_style.get('stroke_opacity')
-                col_new = getColorFromDict(ggb_colors, [col, col_opacity])
-                if col_new is not None: 
-                    ggb_style['stroke'] = col_new.color
-                    if col_new.opacity is not None:
-                        ggb_style['stroke_opacity'] = col_new.opacity
-            
-                col = ggb_style.get('fill')
-                col_opacity = ggb_style.get('fill_opacity')
-                col_new = getColorFromDict(ggb_colors, [col, col_opacity])
-                if col_new is not None: 
-                    ggb_style['fill'] = col_new.color
-                    if col_new.opacity is not None:
-                        ggb_style['fill_opacity'] = col_new.opacity
-
-        point_size_map = style_obj.imp.get('point_size') if import_enabled else None
-        if point_size_map:
-            for elem in self.geo.elements:
-                ggb_style = getattr(elem, 'ggb_style', None)
-                if not ggb_style:
-                    continue
-                raw_size = (getattr(elem, 'ggb_raw', {}) or {}).get('point_size')
-                style_size = ggb_style.get('size_px')
-                size_new = _import_map_lookup(point_size_map, raw_size, style_size)
-                if size_new is not None:
-                    ggb_style['size_px'] = _coerce_import_number(size_new)
-                        
-        line_width_map = style_obj.imp.get('line_width') if import_enabled else None
-        if line_width_map:
-            for elem in self.geo.elements:
-                ggb_style = getattr(elem, 'ggb_style', None)
-                if not ggb_style:
-                    continue
-                raw_wid = (getattr(elem, 'ggb_raw', {}) or {}).get('line_thickness')
-                style_wid = ggb_style.get('stroke_width_px')
-                wid_new = _import_map_lookup(line_width_map, raw_wid, style_wid)
-                if wid_new is not None:
-                    ggb_style['stroke_width_px'] = _coerce_import_number(wid_new)
+        import_maps = _compile_ggb_import(style_obj.imp, maps_only=True)
+        if import_enabled and (import_maps.colors is not None or import_maps.point_size or import_maps.line_width):
+            self._apply_ggb_import_layer(import_maps, phase='maps')
 
         # Carry over GGB-specific keys before replacing the export dict
         ggb_font_px = self.style.export.get('fontSize')
@@ -934,18 +871,7 @@ class AnimaGeoScene(MovingCameraScene):
                 return
             style_obj.font_size = ggb_font_px_to_manim_fontsize(ggb_font_px, _style_ptUnit(style_obj))
             if import_enabled:
-                for elem in self.geo.elements:
-                    if getattr(elem, 'ggb_raw', None):
-                        # Global GGB fontSize is only a *fallback* for elements the
-                        # import policy did not size: `setdefault`, never overwrite.
-                        # A plain assignment clobbered the faithful per-element font
-                        # (`ImportPolicy.resolve_overrides_only` → `font_size_px`),
-                        # and because this runs LAST only on the rendered_bounds path
-                        # (repeated `_finalize_layout`) but the import override runs
-                        # last on ggb_view/source_view/manual, label sizes jumped
-                        # between framing modes even when point and stroke sizes
-                        # stayed the same.
-                        elem.ggb_style.setdefault('font_size_px', ggb_font_px)
+                self._apply_ggb_import_layer(import_maps, phase='font', font_size_px=ggb_font_px)
 
         content_options = normalize_content_options(content)
         _validate_rendered_bounds_policy(content_options.get('infinite_policy', 'ignore'))
@@ -1184,39 +1110,41 @@ class AnimaGeoScene(MovingCameraScene):
     def _resolve_import_policy(self, import_policy, import_enabled=True):
         if not import_enabled:
             return None
-        if import_policy is not None:
-            return import_policy
-        cfg = (self.style.imp or {}).get('policy')
-        if cfg:
-            return ImportPolicy.from_dict(cfg)
-        return ImportPolicy.faithful()
+        return _select_import_policy(self.style.imp or {}, import_policy)
 
-    def _apply_import_policy_overrides(self, policy):
-        """Layer ``policy.resolve_overrides_only()`` on top of ``elem.ggb_style``.
-
-        Only GGB-imported elements are touched — the guard on ``ggb_raw``
-        skips DSL-built elements because their raw-GGB values don't exist.
-        Cross-origin stylisation (per_type/per_name) is the job of
-        :class:`StyleOverlay`, read lazily by the resolver.
-        Faithful policy (default) returns an empty override dict.
-        """
-        if policy is None:
-            return
-        ptUnit = _style_ptUnit(self.style)
+    def _apply_ggb_import_layer(self, compiled, *, phase, font_size_px=None, pt_unit=1.0):
         for elem in self.geo.elements:
-            if isinstance(elem, geo.Var):
+            raw = getattr(elem, 'ggb_raw', None)
+            current = getattr(elem, 'ggb_style', None)
+            if phase == 'maps' and not current:
                 continue
-            if not getattr(elem, 'ggb_raw', None):
+            if phase == 'font' and current is not None and 'font_size_px' in current:
                 continue
-            overrides = policy.resolve_overrides_only(elem, defaults={}, ptUnit=ptUnit)
-            ggb_style = getattr(elem, 'ggb_style', None)
-            if ggb_style is None:
+            if phase != 'maps' and (not raw or (phase == 'policy' and isinstance(elem, geo.Var))):
                 continue
-            for key, value in overrides.items():
-                if key == 'visible':
+            result = _resolve_ggb_import_layer(
+                raw, compiled, baseline=current if current is not None else {},
+                font_size_px=font_size_px, phase=phase, elem=elem, pt_unit=pt_unit,
+            )
+            # A Python policy may inspect or even change the real element.
+            # Replay only the current phase's writes, not its input snapshot.
+            target = getattr(elem, 'ggb_style', None)
+            if target is None:
+                continue
+            for key, source in result.sources.items():
+                if source == 'baseline':
+                    continue
+                value = result.values[key]
+                if phase == 'policy' and key == 'visible':
                     elem.set_visible(value, explicit=False)
                 else:
-                    ggb_style[key] = value
+                    target[key] = value
+
+    def _apply_import_policy_overrides(self, policy: ImportPolicy | None):
+        """Apply raw-based policy overrides, including Python callbacks."""
+        if policy is not None:
+            self._apply_ggb_import_layer(_CompiledGgbImport(policy=policy), phase='policy',
+                                         pt_unit=_style_ptUnit(self.style))
 
     def reloadPolicy(self, import_policy):
         """Apply a new ImportPolicy without re-parsing the .ggb XML.
