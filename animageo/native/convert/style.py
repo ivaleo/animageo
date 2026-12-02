@@ -366,11 +366,13 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
 
 
 _DASH_KEYS = ('stroke_dash_ratio', 'stroke_dash_period_px', 'stroke_dash_pattern_px')
-# These paint paths apply the dash of the owner; polygon edges are separate
-# segment objects. A sector may use the computed cap, but not the dash.
+# Include outlines that are dashed only in classic exporters, not in SVG.
+# TikZ reads the polygon and sector dash. JSXGraph also reads it for points,
+# angles and sampled circular segments.
 _CLASSIC_DASH_TYPES = frozenset({
     'segment', 'line', 'ray', 'vector', 'circle', 'arc', 'conic', 'region',
-    'function', 'implicitcurve', 'locuscurve',
+    'function', 'implicitcurve', 'locuscurve', 'polygon', 'circlesector',
+    'point', 'angle', 'circlesegment',
 })
 _MARK_KEYS = (
     'angle_range', 'arc_size_px', 'auto_radius', 'right_angle_marker',
@@ -471,6 +473,23 @@ def _paint_value(value, key):
     # A numeric policy can return a fractional number of ticks. Classic and
     # native both draw the integral part, not an unrepresentable count.
     return int(value) if key == 'tick_count' and _finite(value) else value
+
+
+def _dash_keys_in_use(config, subject, rendering):
+    """The keys of the active outline pattern, in precedence order."""
+    from ...dash import element_dash_px
+    from ...style.resolver import resolve
+
+    def value(elem, key, default=None):
+        if key == 'stroke_dash_period_px':
+            default = _fallback(config, rendering, elem.style_type, key)
+        return resolve(config, elem, key, default)
+
+    if element_dash_px(config, subject, resolve=value) is None:
+        return ()
+    if value(subject, 'stroke_dash_pattern_px') is not None:
+        return ('stroke_dash_pattern_px',)
+    return ('stroke_dash_ratio', 'stroke_dash_period_px')
 
 
 def _representable(value, definition, key):
@@ -595,6 +614,9 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
     )
     classic_subject = _StyleSubject(name, classic_type, {}, layer.values)
     native_subject = _StyleSubject(None, target_type, {}, {})
+    unsupported_dash = ()
+    if classic_type in _CLASSIC_DASH_TYPES and not all(key in native['keys'] for key in _DASH_KEYS):
+        unsupported_dash = _dash_keys_in_use(compiled.classic, classic_subject, compiled.rendering)
     # Saved/evaluated visibility belongs to the document, not its paint
     # overrides. Only an explicit style winner may replace that state here.
     for source, mapping in (
@@ -612,10 +634,8 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             break
     for key in _PROJECTION_KEYS:
         definition = native['keys'].get(key)
-        if key in _DASH_KEYS and classic_type not in _CLASSIC_DASH_TYPES:
-            # Only the dedicated dashed angle marker can use an exact pattern.
-            if not (classic_type == 'angle' and key == 'stroke_dash_pattern_px'):
-                continue
+        if key in _DASH_KEYS and definition is None and key not in unsupported_dash:
+            continue
         if definition is None and key in _MARK_KEYS:
             # The classic import policy can give e.g. tick_count to any element.
             # It changes nothing on types without that mark channel.
@@ -645,7 +665,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             source = 'style'
 
         if definition is None:
-            if source != 'style':
+            if source != 'style' or (key in unsupported_dash and original == 'ggb_style'):
                 patch['sources'][key] = source
                 diagnostic('ggb_style_key_unsupported', key, 'native type does not read this paint key')
             continue
@@ -687,6 +707,8 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                     diagnostic('ggb_style_projection', key, 'native preset token does not resolve to the classic value')
         elif key in _IMPORT_COLOR_KEYS and phase in ('map.colors', 'policy.remap'):
             diagnostic('ggb_style_literal_color_omitted', key, 'literal color target is not pinned in native')
+        elif key in _MARK_KEYS and phase == 'policy.remap':
+            diagnostic('ggb_style_literal_remap_omitted', key, 'literal remap target is not pinned in native')
         elif phase == 'map.colors' and key in layer.literal_table_opacities:
             # The opacity came from a literal target, even if a different
             # rule now supplies the color.
@@ -697,4 +719,26 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             patch['overrides'][key] = list(value)
         else:
             patch['overrides'][key] = value
+    if classic_type == 'circlesector' and unsupported_dash:
+        # The SVG paths are solid on both sides, but the classic renderer
+        # still forces a butt cap on the open arc when a dash is active.
+        subject = _StyleSubject(None, target_type, patch['overrides'], {})
+        key = 'stroke_linecap'
+        if (resolve(compiled.classic, classic_subject, 'sector_sides', False) is not True
+                and resolve(compiled.native, subject, 'sector_sides', False) is not True
+                and resolve(compiled.native, subject, key, _fallback(
+                    compiled.native, compiled.rendering, target_type, key)) != 'butt'
+                and not _dash_keys_in_use(compiled.native, subject, compiled.rendering)):
+            source = patch['sources'].get(unsupported_dash[0], 'style')
+            if source == 'style' and trace(compiled.classic, classic_subject, unsupported_dash[0])[0] == 'ggb_style':
+                # The cap is derived from the import policy, not its literal
+                # dash target (which is never stored).
+                source = 'policy'
+            if source == 'style':
+                diagnostic('ggb_style_projection', key, 'classic sector dash forces a butt cap')
+            else:
+                # This is the effect of the dash on the cap, not a projection
+                # of the unrepresentable dash or of a cap rule it overrides.
+                patch['sources'][key] = source
+                patch['overrides'][key] = 'butt'
     return patch

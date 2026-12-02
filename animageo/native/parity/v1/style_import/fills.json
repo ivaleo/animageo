@@ -1866,7 +1866,14 @@
           }
         },
         "P0": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.0,
@@ -1888,6 +1895,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -1896,7 +1904,14 @@
           }
         },
         "P1": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -1918,6 +1933,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -1926,7 +1942,14 @@
           }
         },
         "S": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -1948,6 +1971,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -4198,7 +4222,14 @@
           }
         },
         "P0": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "presets.color.tint",
             "fill_opacity": 0.0,
@@ -4220,6 +4251,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -4228,7 +4260,14 @@
           }
         },
         "P1": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
@@ -4249,6 +4288,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "table",
             "stroke_width_px": "per_name",
             "z_index": "style",
@@ -4257,7 +4297,14 @@
           }
         },
         "S": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
@@ -4278,6 +4325,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -6640,6 +6688,12 @@
               "key": "stroke",
               "name": "P0",
               "reason": "literal color target is not pinned in native"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6662,6 +6716,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -6688,6 +6743,12 @@
               "key": "fill_opacity",
               "name": "P1",
               "reason": "opacity belongs to an omitted literal color target"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6708,6 +6769,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -6728,6 +6790,12 @@
               "key": "fill_opacity",
               "name": "S",
               "reason": "opacity belongs to an omitted literal color target"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6749,6 +6817,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -9062,7 +9131,14 @@
           }
         },
         "P0": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.0,
@@ -9092,6 +9168,7 @@
             "hatch_width_px": "per_name",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "per_name",
@@ -9100,7 +9177,14 @@
           }
         },
         "P1": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -9122,6 +9206,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -9131,6 +9216,12 @@
         },
         "S": {
           "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
+            },
             {
               "code": "ggb_style_value_invalid",
               "key": "hatch_spacing_px",
@@ -9161,6 +9252,7 @@
             "hatch_width_px": "per_name",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -11807,6 +11899,12 @@
               "key": "fill_opacity",
               "name": "P0",
               "reason": "classic style winner differs from the native style stack"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11826,6 +11924,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -11858,6 +11957,12 @@
               "key": "fill_opacity",
               "name": "P1",
               "reason": "classic style winner differs from the native style stack"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11877,6 +11982,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -11903,6 +12009,12 @@
               "key": "fill",
               "name": "S",
               "reason": "classic style winner differs from the native style stack"
+            },
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11923,6 +12035,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",

@@ -61,15 +61,39 @@ def test_classic_patch_paints_the_saved_marker_and_leaves_the_square_on_its_angl
     assert painted['right']['fill']['opacity'] == 0.1
 
 
-@pytest.mark.parametrize('name', ['P0', 'S', 'corner'])
-def test_solid_classic_types_do_not_report_an_unsupported_legacy_dash(imported, name):
+@pytest.mark.parametrize('name', ['P0', 'S'])
+@pytest.mark.parametrize('style', [{}, {'import': {'policy': {'stroke_dash_ratio': 'const:0.65'}}}])
+def test_tikz_dash_loss_is_reported_for_solid_native_contours(imported, name, style):
     doc, rows = imported
     row = rows[name]
-    record = {**row['ggb_style_input'], 'line_type': 20}
-    patch = resolve_ggb_appearance(record, {'import': {'policy': {'stroke_dash_ratio': 'scale:0.03'}}},
-                                   native_type=style_type_of(doc, row['native_ids'][0]))
+    kind = style_type_of(doc, row['native_ids'][0])
+    patch = resolve_ggb_appearance(row['ggb_style_input'], style, native_type=kind)
     assert 'stroke_dash_ratio' not in patch['overrides']
-    assert not any(d['key'] == 'stroke_dash_ratio' for d in patch['diagnostics'])
+    assert ('ggb_style_key_unsupported', 'stroke_dash_ratio') in {
+        (d['code'], d['key']) for d in patch['diagnostics']}
+
+
+@pytest.mark.parametrize('name', ['P0', 'S'])
+@pytest.mark.parametrize('rule', [{'stroke_dash_pattern_px': []}, {'stroke_dash_ratio': 0}])
+def test_solid_winner_has_no_dash_loss(imported, name, rule):
+    doc, rows = imported
+    row = rows[name]
+    style = {'overlay': {'per_name': {name: rule}}}
+    patch = resolve_ggb_appearance(row['ggb_style_input'], style, native_type=style_type_of(doc, row['native_ids'][0]))
+    assert not any(d['key'].startswith('stroke_dash_') for d in patch['diagnostics'])
+
+
+@pytest.mark.parametrize(('closed', 'line_code', 'cap', 'expected'), [
+    (False, 20, 'round', 'butt'), (False, 0, 'round', 'round'),
+    (True, 20, 'round', None),
+])
+def test_sector_transfers_the_effective_cap_of_its_open_arc(imported, closed, line_code, cap, expected):
+    doc, rows = imported
+    rows['S']['ggb_style_input']['line_type'] = line_code
+    style = {'overlay': {'per_type': {'circlesector': {'stroke_linecap': cap, 'sector_sides': closed}}}}
+    painted = project(doc, rows, style)['S']
+    assert painted['stroke']['cap'] == expected
+    assert 'dash' not in painted['stroke']
 
 
 @pytest.mark.parametrize(('kind', 'code', 'flip', 'expected'), [
@@ -162,3 +186,58 @@ def test_explicit_native_mark_keeps_its_color_separate_from_imported_angle(impor
     assert painted['decoration']['kind'] == 'square'
     assert painted['decoration']['color'] == '#9743a2'
     assert painted['decoration']['owner'] == 'manual'
+
+
+@pytest.mark.parametrize(('key', 'literal', 'miss', 'miss_value'), [
+    ('arc_size_px', 'remap:{15: 22}', 'remap:{18: 22}', 15),
+    ('angle_range', "remap:{2: 'minor'}", "remap:{1: 'minor'}", None),
+    ('tick_count', 'remap:{6: 3}', 'remap:{5: 3}', 6),
+])
+def test_mark_projection_does_not_pin_literal_remap_hits(imported, key, literal, miss, miss_value):
+    _, rows = imported
+    record = rows['corner']['ggb_style_input']
+    style = {'import': {'policy': {key: literal}}}
+    patch = resolve_ggb_appearance(record, style, native_type='angle')
+    assert key not in patch['overrides']
+    assert patch['sources'][key] == 'policy'
+    assert ('ggb_style_literal_remap_omitted', key) in {(d['code'], d['key']) for d in patch['diagnostics']}
+    style['import']['policy'][key] = miss
+    patch = resolve_ggb_appearance(record, style, native_type='angle')
+    assert patch['overrides'].get(key) == miss_value
+    assert not any(d['code'] == 'ggb_style_literal_remap_omitted' for d in patch['diagnostics'])
+
+
+def test_mark_projection_keeps_a_resolving_remap_preset(imported):
+    _, rows = imported
+    style = {'presets': {'angle_radius': {'large': 22}},
+             'import': {'policy': {'arc_size_px': "remap:{15: 'presets.angle_radius.large'}"}}}
+    patch = resolve_ggb_appearance(rows['corner']['ggb_style_input'], style, native_type='angle')
+    assert patch['overrides']['arc_size_px'] == 'presets.angle_radius.large'
+    assert patch['sources']['arc_size_px'] == 'policy'
+    assert not patch['diagnostics']
+
+
+@pytest.mark.parametrize(('segment_code', 'angle_code', 'segment_count', 'angle_count'), [
+    (0, 0, 0, 1), (7, 8, None, None),
+])
+def test_direct_report_distinguishes_explicit_zero_and_unknown_decoration(
+        tmp_path, segment_code, angle_code, segment_count, angle_count):
+    from xml.etree import ElementTree as ET
+    from zipfile import ZipFile
+
+    path = tmp_path / 'marks.ggb'
+    write_style_import_ggb(path)
+    with ZipFile(path) as archive:
+        root = ET.fromstring(archive.read('geogebra.xml'))
+    for name, code in [('s00', segment_code), ('right', angle_code)]:
+        elem = root.find(f".//element[@label='{name}']")
+        ET.SubElement(elem, 'decoration', type=str(code))
+    with ZipFile(path, 'w') as archive:
+        archive.writestr('geogebra.xml', ET.tostring(root, encoding='utf-8'))
+    _, report = native.from_ggb(path, id_namespace='f18e58a8-07a0-4b24-b68a-353f0311b347')
+    styles = {row['ggb_name']: row['ggb_style'] for row in report['elements'] if 'ggb_style' in row}
+    for name, count in [('s00', segment_count), ('right', angle_count)]:
+        if count is None:
+            assert 'tick_count' not in styles[name]
+        else:
+            assert styles[name]['tick_count'] == count
