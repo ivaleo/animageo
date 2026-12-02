@@ -240,12 +240,14 @@ def _delta(expected: dict, actual: dict, scale: float):
             return None
         if other is None:
             return math.inf
-        return max(abs(ev[0] - other[0]) * scale, abs(ev[1] - other[1]) * scale, abs(ev[2] - other[2]))
+        # A normal with an almost zero leading coefficient can change
+        # canonical sign under rounding without changing the saved line.
+        return min(max(abs(ev[0] - sign * other[0]) * scale,
+                       abs(ev[1] - sign * other[1]) * scale, abs(ev[2] - sign * other[2]))
+                   for sign in (1, -1))
     if ek == 'vector' and ak == ek and expected.get('components'):
         return _dist([ev[1][i] - ev[0][i] for i in range(2)],
                      [av[1][i] - av[0][i] for i in range(2)])
-    if ek == 'segment_length' and ak == 'segment':
-        return abs(ev - _dist(*av))
     if ek in ('segment', 'vector') and ak == ek:
         ends = max(_dist(ev[0], av[0]), _dist(ev[1], av[1]))
         return max(ends, abs(_dist(*ev) - _dist(*av))) if ek == 'segment' else ends

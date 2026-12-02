@@ -1,0 +1,1154 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_indexed_two_circle_contacts",
+  "registry": "1.12",
+  "generatedBy": "animageo 1.30.0",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_indexed_two_circle_contacts",
+    "operationRegistryVersion": "1.10",
+    "operations": {
+      "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf": {
+        "id": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "4c92d719-9afb-5248-9ad1-f5008e4e5184"
+          }
+        ],
+        "seq": 1
+      },
+      "a602bd3f-ef10-501b-96fc-4f0b3a651add": {
+        "id": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "0d178f00-10cc-5e64-b3a7-004058ad2948"
+          }
+        ],
+        "seq": 2
+      },
+      "16776152-92ab-51a2-9143-dc6d2a939449": {
+        "id": "16776152-92ab-51a2-9143-dc6d2a939449",
+        "op": "circle.center_radius",
+        "args": {
+          "center": {
+            "kind": "ref",
+            "elementId": "4c92d719-9afb-5248-9ad1-f5008e4e5184"
+          },
+          "radius": {
+            "kind": "number",
+            "value": 2.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "circle",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          }
+        ],
+        "seq": 3
+      },
+      "7fc5d567-6884-5e4d-8dac-d0a18696164e": {
+        "id": "7fc5d567-6884-5e4d-8dac-d0a18696164e",
+        "op": "circle.center_radius",
+        "args": {
+          "center": {
+            "kind": "ref",
+            "elementId": "0d178f00-10cc-5e64-b3a7-004058ad2948"
+          },
+          "radius": {
+            "kind": "number",
+            "value": 1.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "circle",
+            "elementId": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408"
+          }
+        ],
+        "seq": 4
+      },
+      "c8e2d8fd-a851-5323-8e59-9547b17e05b8": {
+        "id": "c8e2d8fd-a851-5323-8e59-9547b17e05b8",
+        "op": "intersect.circle_circle",
+        "args": {
+          "first": {
+            "kind": "ref",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          },
+          "second": {
+            "kind": "ref",
+            "elementId": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "first",
+            "elementId": "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f"
+          }
+        ],
+        "seq": 5
+      },
+      "18363afa-2e81-5285-b852-fa083b47fea7": {
+        "id": "18363afa-2e81-5285-b852-fa083b47fea7",
+        "op": "point.expression",
+        "args": {
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "op": "+",
+              "args": [
+                {
+                  "ref": 0
+                },
+                {
+                  "ref": 1
+                }
+              ]
+            }
+          },
+          "refs": {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "ref",
+                "elementId": "0342ea17-e604-5604-9958-50ac2061bcbe"
+              },
+              {
+                "kind": "ref",
+                "elementId": "7ba3318e-42bb-5526-8fe2-d3c6ce374242"
+              }
+            ]
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "be59797c-5fec-5c3f-9322-ad1e91f125cb"
+          }
+        ],
+        "seq": 6
+      },
+      "25a9194d-8007-5628-9201-92186510c816": {
+        "id": "25a9194d-8007-5628-9201-92186510c816",
+        "op": "intersect.circle_circle",
+        "args": {
+          "first": {
+            "kind": "ref",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          },
+          "second": {
+            "kind": "ref",
+            "elementId": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "second",
+            "elementId": "0342ea17-e604-5604-9958-50ac2061bcbe"
+          }
+        ]
+      },
+      "b47cf729-fe2e-55ce-aa7c-df76f4cc9eac": {
+        "id": "b47cf729-fe2e-55ce-aa7c-df76f4cc9eac",
+        "op": "point.expression",
+        "args": {
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "pair": [
+                {
+                  "num": 0.0
+                },
+                {
+                  "num": 0.0
+                }
+              ]
+            }
+          },
+          "refs": {
+            "kind": "list",
+            "items": []
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c"
+          }
+        ]
+      },
+      "ecd45216-af83-57be-a993-391cad87ef23": {
+        "id": "ecd45216-af83-57be-a993-391cad87ef23",
+        "op": "point.center",
+        "args": {
+          "of": {
+            "kind": "ref",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "center",
+            "elementId": "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91"
+          }
+        ]
+      },
+      "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec": {
+        "id": "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec",
+        "op": "point.center",
+        "args": {
+          "of": {
+            "kind": "ref",
+            "elementId": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "center",
+            "elementId": "c112cf51-a967-508d-9d14-cfdd8774a0a8"
+          }
+        ]
+      },
+      "7162f657-a4fa-5288-afda-363856860c0a": {
+        "id": "7162f657-a4fa-5288-afda-363856860c0a",
+        "op": "measure.radius",
+        "args": {
+          "of": {
+            "kind": "ref",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60"
+          }
+        ]
+      },
+      "adba999a-a5d8-507e-ab1d-b35ee74e8703": {
+        "id": "adba999a-a5d8-507e-ab1d-b35ee74e8703",
+        "op": "measure.radius",
+        "args": {
+          "of": {
+            "kind": "ref",
+            "elementId": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "3fdc85a2-0680-5118-8b4b-69c5360c7f18"
+          }
+        ]
+      },
+      "d9363cb7-ce30-5796-8b22-b847c7930c2f": {
+        "id": "d9363cb7-ce30-5796-8b22-b847c7930c2f",
+        "op": "measure.distance",
+        "args": {
+          "point": {
+            "kind": "ref",
+            "elementId": "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91"
+          },
+          "to": {
+            "kind": "ref",
+            "elementId": "c112cf51-a967-508d-9d14-cfdd8774a0a8"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade"
+          }
+        ]
+      },
+      "5f3aef35-4e0f-53b7-ac63-80215a627ea3": {
+        "id": "5f3aef35-4e0f-53b7-ac63-80215a627ea3",
+        "op": "point.expression",
+        "args": {
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "pair": [
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "fn": "abs",
+                      "args": [
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "ref": 2
+                            },
+                            {
+                              "op": "+",
+                              "args": [
+                                {
+                                  "ref": 0
+                                },
+                                {
+                                  "ref": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "abs",
+                      "args": [
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "fn": "abs",
+                              "args": [
+                                {
+                                  "op": "-",
+                                  "args": [
+                                    {
+                                      "ref": 0
+                                    },
+                                    {
+                                      "ref": 1
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "ref": 2
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "num": 0.0
+                }
+              ]
+            }
+          },
+          "refs": {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "ref",
+                "elementId": "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60"
+              },
+              {
+                "kind": "ref",
+                "elementId": "3fdc85a2-0680-5118-8b4b-69c5360c7f18"
+              },
+              {
+                "kind": "ref",
+                "elementId": "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade"
+              }
+            ]
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "eb47e446-7550-5d2e-b474-a7cff501e668"
+          }
+        ]
+      },
+      "bd8d95b6-832b-5b5b-8b08-4567e6ecdf39": {
+        "id": "bd8d95b6-832b-5b5b-8b08-4567e6ecdf39",
+        "op": "point.at_distance",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "eb47e446-7550-5d2e-b474-a7cff501e668"
+          },
+          "distance": {
+            "kind": "number",
+            "value": 0.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "7ba3318e-42bb-5526-8fe2-d3c6ce374242"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "id": "4c92d719-9afb-5248-9ad1-f5008e4e5184",
+        "type": "point",
+        "producer": {
+          "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
+          "slot": "point"
+        },
+        "displayName": "A"
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
+        "type": "point",
+        "producer": {
+          "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
+          "slot": "point"
+        },
+        "displayName": "B"
+      },
+      "ad958bda-23b7-5bca-a975-a12535038a18": {
+        "id": "ad958bda-23b7-5bca-a975-a12535038a18",
+        "type": "circle",
+        "producer": {
+          "operationId": "16776152-92ab-51a2-9143-dc6d2a939449",
+          "slot": "circle"
+        },
+        "displayName": "c"
+      },
+      "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
+        "id": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408",
+        "type": "circle",
+        "producer": {
+          "operationId": "7fc5d567-6884-5e4d-8dac-d0a18696164e",
+          "slot": "circle"
+        },
+        "displayName": "d"
+      },
+      "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
+        "id": "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f",
+        "type": "point",
+        "producer": {
+          "operationId": "c8e2d8fd-a851-5323-8e59-9547b17e05b8",
+          "slot": "first"
+        },
+        "displayName": "I"
+      },
+      "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
+        "id": "be59797c-5fec-5c3f-9322-ad1e91f125cb",
+        "type": "point",
+        "producer": {
+          "operationId": "18363afa-2e81-5285-b852-fa083b47fea7",
+          "slot": "point"
+        },
+        "displayName": "J"
+      },
+      "0342ea17-e604-5604-9958-50ac2061bcbe": {
+        "id": "0342ea17-e604-5604-9958-50ac2061bcbe",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "25a9194d-8007-5628-9201-92186510c816",
+          "slot": "second"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c": {
+        "id": "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "b47cf729-fe2e-55ce-aa7c-df76f4cc9eac",
+          "slot": "point"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91": {
+        "id": "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "ecd45216-af83-57be-a993-391cad87ef23",
+          "slot": "center"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "c112cf51-a967-508d-9d14-cfdd8774a0a8": {
+        "id": "c112cf51-a967-508d-9d14-cfdd8774a0a8",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec",
+          "slot": "center"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60": {
+        "id": "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60",
+        "type": "number",
+        "displayName": "",
+        "producer": {
+          "operationId": "7162f657-a4fa-5288-afda-363856860c0a",
+          "slot": "number"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "3fdc85a2-0680-5118-8b4b-69c5360c7f18": {
+        "id": "3fdc85a2-0680-5118-8b4b-69c5360c7f18",
+        "type": "number",
+        "displayName": "",
+        "producer": {
+          "operationId": "adba999a-a5d8-507e-ab1d-b35ee74e8703",
+          "slot": "number"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade": {
+        "id": "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade",
+        "type": "number",
+        "displayName": "",
+        "producer": {
+          "operationId": "d9363cb7-ce30-5796-8b22-b847c7930c2f",
+          "slot": "number"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "eb47e446-7550-5d2e-b474-a7cff501e668": {
+        "id": "eb47e446-7550-5d2e-b474-a7cff501e668",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "5f3aef35-4e0f-53b7-ac63-80215a627ea3",
+          "slot": "point"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      },
+      "7ba3318e-42bb-5526-8fe2-d3c6ce374242": {
+        "id": "7ba3318e-42bb-5526-8fe2-d3c6ce374242",
+        "type": "point",
+        "displayName": "",
+        "producer": {
+          "operationId": "bd8d95b6-832b-5b5b-8b08-4567e6ecdf39",
+          "slot": "point"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "18363afa-2e81-5285-b852-fa083b47fea7"
+        }
+      }
+    },
+    "inputs": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "kind": "point",
+        "value": [
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "appearance": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "ad958bda-23b7-5bca-a975-a12535038a18": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "0342ea17-e604-5604-9958-50ac2061bcbe": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "c112cf51-a967-508d-9d14-cfdd8774a0a8": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "3fdc85a2-0680-5118-8b4b-69c5360c7f18": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "eb47e446-7550-5d2e-b474-a7cff501e668": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "7ba3318e-42bb-5526-8fe2-d3c6ce374242": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -8.0,
+        -6.0,
+        8.0,
+        6.0
+      ]
+    },
+    "bindings": {
+      "legacyNames": {
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": "A",
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": "B",
+        "ad958bda-23b7-5bca-a975-a12535038a18": "c",
+        "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": "d",
+        "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": "I",
+        "be59797c-5fec-5c3f-9322-ad1e91f125cb": "J"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 16.0,
+      "expect": {
+        "0342ea17-e604-5604-9958-50ac2061bcbe": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          },
+          "detail": {
+            "multiplicity": 2
+          }
+        },
+        "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.0,
+            "unit": "length"
+          }
+        },
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              1.0,
+              0.0
+            ],
+            "r": 1.0
+          }
+        },
+        "3fdc85a2-0680-5118-8b4b-69c5360c7f18": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.0,
+            "unit": "length"
+          }
+        },
+        "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "length"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "7ba3318e-42bb-5526-8fe2-d3c6ce374242": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "coincident_points"
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 2.0
+          }
+        },
+        "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "upstream",
+          "cause": "7ba3318e-42bb-5526-8fe2-d3c6ce374242"
+        },
+        "c112cf51-a967-508d-9d14-cfdd8774a0a8": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          },
+          "detail": {
+            "multiplicity": 2
+          }
+        },
+        "eb47e446-7550-5d2e-b474-a7cff501e668": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      },
+      "checks": {
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed",
+        "25a9194d-8007-5628-9201-92186510c816:on_both": "passed",
+        "7fc5d567-6884-5e4d-8dac-d0a18696164e:matches": "passed",
+        "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec:matches": "passed",
+        "c8e2d8fd-a851-5323-8e59-9547b17e05b8:on_both": "passed",
+        "ecd45216-af83-57be-a993-391cad87ef23:matches": "passed"
+      }
+    },
+    {
+      "name": "secant",
+      "inputs": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "kind": "point",
+          "value": [
+            2.0,
+            0.0
+          ]
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0342ea17-e604-5604-9958-50ac2061bcbe": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.75,
+            "y": -0.9682458365518543
+          }
+        },
+        "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "length"
+          }
+        },
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          }
+        },
+        "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              2.0,
+              0.0
+            ],
+            "r": 1.0
+          }
+        },
+        "3fdc85a2-0680-5118-8b4b-69c5360c7f18": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.0,
+            "unit": "length"
+          }
+        },
+        "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "length"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "7ba3318e-42bb-5526-8fe2-d3c6ce374242": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 2.0
+          }
+        },
+        "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.75,
+            "y": -0.9682458365518543
+          }
+        },
+        "c112cf51-a967-508d-9d14-cfdd8774a0a8": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          }
+        },
+        "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.75,
+            "y": 0.9682458365518543
+          }
+        },
+        "eb47e446-7550-5d2e-b474-a7cff501e668": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        }
+      },
+      "checks": {
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed",
+        "25a9194d-8007-5628-9201-92186510c816:on_both": "passed",
+        "7fc5d567-6884-5e4d-8dac-d0a18696164e:matches": "passed",
+        "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec:matches": "passed",
+        "bd8d95b6-832b-5b5b-8b08-4567e6ecdf39:distance": "passed",
+        "c8e2d8fd-a851-5323-8e59-9547b17e05b8:on_both": "passed",
+        "ecd45216-af83-57be-a993-391cad87ef23:matches": "passed"
+      }
+    },
+    {
+      "name": "external_contact",
+      "inputs": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "kind": "point",
+          "value": [
+            3.0,
+            0.0
+          ]
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0342ea17-e604-5604-9958-50ac2061bcbe": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          },
+          "detail": {
+            "multiplicity": 2
+          }
+        },
+        "06f5021e-d5c4-5bb0-a7a4-4d30522d3ade": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 3.0,
+            "unit": "length"
+          }
+        },
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 3.0,
+            "y": 0.0
+          }
+        },
+        "21b0a274-3d1a-55ec-a6a5-97c3a1d85f91": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              3.0,
+              0.0
+            ],
+            "r": 1.0
+          }
+        },
+        "3fdc85a2-0680-5118-8b4b-69c5360c7f18": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.0,
+            "unit": "length"
+          }
+        },
+        "416d9cdb-d2a4-5346-a6fb-f337fcb1fe60": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "length"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "58b2c2b5-5b85-5edf-8a5a-1cc6565ac06c": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "7ba3318e-42bb-5526-8fe2-d3c6ce374242": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "coincident_points"
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 2.0
+          }
+        },
+        "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "upstream",
+          "cause": "7ba3318e-42bb-5526-8fe2-d3c6ce374242"
+        },
+        "c112cf51-a967-508d-9d14-cfdd8774a0a8": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 3.0,
+            "y": 0.0
+          }
+        },
+        "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          },
+          "detail": {
+            "multiplicity": 2
+          }
+        },
+        "eb47e446-7550-5d2e-b474-a7cff501e668": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      },
+      "checks": {
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed",
+        "25a9194d-8007-5628-9201-92186510c816:on_both": "passed",
+        "7fc5d567-6884-5e4d-8dac-d0a18696164e:matches": "passed",
+        "8dfa38b5-df9f-55b1-ab48-f43d56a6d4ec:matches": "passed",
+        "c8e2d8fd-a851-5323-8e59-9547b17e05b8:on_both": "passed",
+        "ecd45216-af83-57be-a993-391cad87ef23:matches": "passed"
+      }
+    }
+  ]
+}

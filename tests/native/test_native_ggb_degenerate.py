@@ -43,23 +43,47 @@ def tangent_body():
             + coords('line', 'i2', -2, 0, 2) + coords('line', 'bottom', 0, -1, -1))
 
 
-def test_common_tangents_match_as_a_group_and_split_after_motion():
+def test_common_tangents_report_the_absent_branch_and_recover_after_motion():
     doc, items = imported(tangent_body())
     names = ('i1', 'top', 'i2', 'bottom')
-    checked(items, *names)
+    checked(items, 'top', 'bottom', 'i2')
+    assert items['i1']['category'] == 'differs' and items['i1']['reason'] == 'value_mismatch'
     assert len({producer(doc, items, n)['id'] for n in names}) == 4
     assert {producer(doc, items, n)['op'] for n in names} == {'line.common_tangents'}
     saved = evaluate(doc, items)
-    assert coefficients(saved, items, 'i1') == pytest.approx([1, 0, -1])
+    assert saved.elements[eid(items, 'i1')]['reason'] == 'branch_absent'
     assert coefficients(saved, items, 'i2') == pytest.approx([1, 0, -1])
     moved = evaluate(doc, items, B=(4, 0))
     assert coefficients(moved, items, 'top') == pytest.approx([0, 1, -1])
     assert coefficients(moved, items, 'bottom') == pytest.approx([0, 1, 1])
-    slopes = sorted(coefficients(moved, items, n)[1] for n in ('i1', 'i2'))
-    assert slopes == pytest.approx([-math.sqrt(3)/2, math.sqrt(3)/2])
+    assert coefficients(moved, items, 'i1') == pytest.approx([.5, -math.sqrt(3)/2, -1])
+    assert coefficients(moved, items, 'i2') == pytest.approx([.5, math.sqrt(3)/2, -1])
     overlapping = evaluate(doc, items, B=(1, 0))
     assert all(overlapping.elements[eid(items, n)]['state'] == 'undefined' for n in ('i1', 'i2'))
     assert coefficients(overlapping, items, 'top') == pytest.approx([0, 1, -1])
+
+
+@pytest.mark.parametrize('top_x', [0., -1e-14])
+def test_common_tangent_match_minimizes_residual_before_using_ordinal(top_x):
+    d = 1e7
+    q, h = 2/d, math.sqrt(1 - (2/d)**2)
+    body = (point('A', 0., 0.) + point('B', d, 0.)
+            + command('Circle', ['A', '1'], ['c']) + circle('c', 0, 0, 1)
+            + command('Circle', ['B', '1'], ['d']) + circle('d', d, 0, 1)
+            + command('Tangent', ['c', 'd'], ['i0', 'bottom', 'top', 'i1'])
+            + coords('line', 'i0', q, h, -1) + coords('line', 'bottom', 0, 1, 1)
+            + coords('line', 'top', top_x, 3, -3) + coords('line', 'i1', q, -h, -1))
+    doc, items = imported(body)
+    checked(items, 'i0', 'bottom', 'top', 'i1')
+    expected = {'i0': ('internal', 0), 'i1': ('internal', 1),
+                'top': ('external', 0), 'bottom': ('external', 1)}
+    for name, branch in expected.items():
+        args = producer(doc, items, name)['args']
+        assert (args['kind']['value'], args['index']['value']) == branch
+    moved = evaluate(doc, items, B=(1, 0))
+    assert coefficients(moved, items, 'top') == pytest.approx([0, 1, -1])
+    assert coefficients(moved, items, 'bottom') == pytest.approx([0, 1, 1])
+    assert all(moved.elements[eid(items, n)]['reason'] == 'branch_absent' for n in ('i0', 'i1'))
 
 
 def indexed_body(*, left=-2., height=1.):
@@ -91,6 +115,21 @@ def test_indexed_intersection_does_not_hide_unexpected_defined_value():
     assert items['J']['category'] == 'differs' and items['J']['reason'] == 'value_mismatch'
 
 
+@pytest.mark.parametrize('linear', ['Line', 'Segment', 'Ray'])
+def test_rounded_world_coordinates_do_not_turn_an_indexed_secant_into_contact(linear):
+    x, radius = 8388609., 2.2e-9
+    body = (point('O', x, 0.) + point('P', x-10.5, 0.) + point('Q', x+10.5, 0.)
+            + command('Circle', ['O', '0.0000000022'], ['c']) + circle('c', x, 0, radius)
+            + command(linear, ['P', 'Q'], ['g']) + coords(linear.lower(), 'g', 0, 1, 0)
+            + command('Intersect', ['g', 'c', '2'], ['J']) + coords('point', 'J', 'NaN', 'NaN', 'NaN'))
+    doc, items = imported(body)
+    saved = evaluate(doc, items)
+    root = saved.elements[eid(items, 'J')]
+    assert items['J']['reason'] == 'value_mismatch' and root['state'] == 'defined'
+    assert root['value']['x'] == x + radius
+    assert root['value']['x'] - x < saved.tolerances.decide_length < radius
+
+
 def test_indexed_intersection_preserves_a_finite_saved_contact_witness():
     body = indexed_body()
     for label in ('J', 'M'):
@@ -102,14 +141,17 @@ def test_indexed_intersection_preserves_a_finite_saved_contact_witness():
     assert secant.elements[eid(items, 'J')]['value'] == {'x': 1., 'y': 0.}
 
 
-@pytest.mark.parametrize('distance', [1., 3.])
-def test_indexed_circle_intersection_keeps_only_the_first_slot_at_contact(distance):
-    body = (point('A', 0., 0.) + point('B', distance, 0.)
+def two_circles_body(distance=1.):
+    return (point('A', 0., 0.) + point('B', distance, 0.)
             + command('Circle', ['A', '2'], ['c']) + circle('c', 0, 0, 2)
             + command('Circle', ['B', '1'], ['d']) + circle('d', distance, 0, 1)
             + command('Intersect', ['c', 'd', '1'], ['I']) + point('I', 2., 0.)
             + command('Intersect', ['c', 'd', '2'], ['J']) + coords('point', 'J', 'NaN', 'NaN', 'NaN'))
-    doc, items = imported(body)
+
+
+@pytest.mark.parametrize('distance', [1., 3.])
+def test_indexed_circle_intersection_keeps_only_the_first_slot_at_contact(distance):
+    doc, items = imported(two_circles_body(distance))
     checked(items, 'I', 'J')
     saved = evaluate(doc, items)
     assert saved.elements[eid(items, 'I')]['value'] == {'x': 2., 'y': 0.}
@@ -138,14 +180,13 @@ def point_circle_body():
             + command('Segment', ['A', 'P'], ['s']) + coords('segment', 's', 0, 0, 0))
 
 
-def test_point_circle_is_defined_only_for_three_exactly_coincident_inputs():
+def test_coincident_circle_remains_undefined_and_recovers():
     doc, items = imported(point_circle_body())
-    checked(items, 'c', 'O', 'P', 's')
+    assert all(items[n]['reason'] == 'value_mismatch' for n in ('c', 'O', 'P'))
+    checked(items, 's')  # the carrier remains undefined with its upstream circle
     saved = evaluate(doc, items)
-    assert saved.elements[eid(items, 'c')]['value'] == {'c': [2., 3.], 'r': 0.}
-    assert saved.elements[eid(items, 'O')]['value'] == saved.elements[eid(items, 'P')]['value'] == {
-        'x': 2., 'y': 3.}
-    assert saved.elements[eid(items, 's')]['value']['length'] == 0.
+    assert saved.elements[eid(items, 'c')]['reason'] == 'collinear_points'
+    assert all(saved.elements[eid(items, n)]['state'] == 'undefined' for n in ('O', 'P', 's'))
     for b, c in [((2. + 1e-12, 3), (2, 3)), ((4, 3), (6, 3))]:
         collinear = evaluate(doc, items, B=b, C=c)
         assert collinear.elements[eid(items, 'c')]['reason'] == 'collinear_points'
@@ -156,12 +197,15 @@ def test_point_circle_is_defined_only_for_three_exactly_coincident_inputs():
     assert moved.elements[eid(items, 'P')]['state'] == 'defined'
 
 
-def test_zero_carrier_segment_still_checks_the_length_of_a_rebuilt_segment():
-    body = (point('A', 0., 0.) + point('B', 2., 0.)
+@pytest.mark.parametrize('ends', [('A', 'M'), ('M', 'M')])
+def test_zero_carrier_segment_checks_length_and_absolute_position(ends):
+    body = (point('A', 0., 0.) + point('B', 4., 0.)
             + command('Midpoint', ['A', 'B'], ['M']) + point('M', 0., 0.)
-            + command('Segment', ['A', 'M'], ['s']) + coords('segment', 's', 0, 0, 0))
-    _, items = imported(body)
+            + command('Segment', ends, ['s']) + coords('segment', 's', 0, 0, 0))
+    doc, items = imported(body)
     assert all(items[n]['reason'] == 'value_mismatch' for n in ('M', 's'))
+    moved = evaluate(doc, items, B=(0, 0))
+    assert moved.elements[eid(items, 's')]['value'] == {'a': [0., 0.], 'b': [0., 0.], 'length': 0.}
 
 
 def collapsed_polygon_body():
@@ -175,15 +219,13 @@ def collapsed_polygon_body():
             + point('C', -8., 0.) + point('D', -8., 0.))
 
 
-def test_collapsed_polygon_checks_vertices_and_side_endpoints_instead_of_noisy_carriers():
+def test_collapsed_polygon_retains_legacy_diagnostics_and_live_branches():
     doc, items = imported(collapsed_polygon_body())
     sides = ('s1', 's2', 's3', 's4')
-    checked(items, 'p', *sides, 'C', 'D')
-    assert items['s1']['ggb_value'] == {'kind': 'segment', 'value': [[-8., 0.], [-8., -1e-16]]}
+    assert all(items[n]['reason'] == 'value_mismatch' for n in ('p', 's1', 's2', 'C', 'D'))
+    checked(items, 's3', 's4')
     saved = evaluate(doc, items)
-    assert saved.elements[eid(items, 'p')]['value'] == {'vertices': [[-8., 0.]] * 4, 'area': 0.}
-    for n in sides:
-        assert saved.elements[eid(items, n)]['value'] == {'a': [-8., 0.], 'b': [-8., 0.], 'length': 0.}
+    assert all(saved.elements[eid(items, n)]['reason'] == 'coincident_points' for n in ('p', *sides, 'C', 'D'))
     moved = native.evaluate(doc, inputs={eid(items, 'B'): {'kind': 'pathParameter', 'value': 1.}})
     vertices = ((-8., 0.), (-8., 2.), (-10., 2.), (-10., 0.))
     for k, n in enumerate(sides):
@@ -191,14 +233,6 @@ def test_collapsed_polygon_checks_vertices_and_side_endpoints_instead_of_noisy_c
         assert value['a'] == pytest.approx(vertices[k])
         assert value['b'] == pytest.approx(vertices[(k+1) % 4])
         assert value['length'] == pytest.approx(2.)
-
-
-def test_regular_polygon_side_does_not_override_an_explicitly_undefined_carrier():
-    body = collapsed_polygon_body().replace(coords('segment', 's3', 0, 0, 0),
-        coords('segment', 's3', 'NaN', 'NaN', 'NaN'))
-    _, items = imported(body)
-    assert items['s3']['ggb_value']['value'] is None
-    assert items['s3']['reason'] == 'value_mismatch'
 
 
 PARITY_CASES = {
@@ -209,6 +243,10 @@ PARITY_CASES = {
     'ggb_indexed_circle_contact': (indexed_body, {
         'secant': {'P': ('point', [-2., 0.]), 'Q': ('point', [2., 0.])},
         'first_root_outside': {'P': ('point', [.25, 0.]), 'Q': ('point', [2., 0.])},
+    }),
+    'ggb_indexed_two_circle_contacts': (two_circles_body, {
+        'secant': {'B': ('point', [2., 0.])},
+        'external_contact': {'B': ('point', [3., 0.])},
     }),
     'ggb_point_circle': (point_circle_body, {
         'collinear': {'B': ('point', [4., 3.]), 'C': ('point', [6., 3.])},
@@ -223,7 +261,6 @@ PARITY_CASES = {
 def parity_scene(name):
     body, changes = PARITY_CASES[name]
     doc, items = imported(body())
-    assert all(e['category'] == 'editable' for e in items.values())
     doc['documentId'] = name
     cases = [{'name': 'saved'}] + [
         {'name': label, 'inputs': {eid(items, key): {'kind': kind, 'value': value}

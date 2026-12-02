@@ -6,7 +6,9 @@ identify output slots and check values; they never define a free tangent.
 from __future__ import annotations
 
 import copy
+import math
 from dataclasses import dataclass, field
+from itertools import permutations
 from types import SimpleNamespace
 
 from .ggb_expr import ExprError, parse_typed
@@ -242,9 +244,9 @@ def _emit(builder, operation, args, outs, recs, ordinals, capacity):
         builder.by_value[owner] = {'tangency': True, 'capacity': capacity, 'outputs': bound}
 
 
-def _common_args(args, branch, *, with_multiplicity):
+def _common_args(args, branch):
     kind, index = _COMMON_BRANCHES[branch]
-    return {**args, 'kind': {'kind': 'string', 'value': kind + (':with_multiplicity' if with_multiplicity else '')},
+    return {**args, 'kind': {'kind': 'string', 'value': kind},
             'index': {'kind': 'number', 'value': index}}
 
 
@@ -256,12 +258,11 @@ def _emit_common(builder, args, outs, recs, ordinals):
     if len(set(ordinals.values())) != len(outs) or any(
             not 0 <= i < len(_COMMON_BRANCHES) for i in ordinals.values()):
         raise _Untranslated('unsupported_signature', 'invalid common tangent branch')
-    with_multiplicity = builder.ctx.prefix == 'ggb'
     for name, rec in zip(outs, recs):
         oid = operation_id(builder.ns, rec.key)
         eid = builder.add_element(name, rec, oid, 'line', 'line')
         builder.doc['operations'][oid] = {
-            'id': oid, 'op': _COMMON, 'args': _common_args(args, ordinals[name], with_multiplicity=with_multiplicity),
+            'id': oid, 'op': _COMMON, 'args': _common_args(args, ordinals[name]),
             'outputs': [{'slot': 'line', 'elementId': eid}],
         }
         rec.op_id = oid
@@ -269,12 +270,11 @@ def _emit_common(builder, args, outs, recs, ordinals):
     # first in the evaluator's topological order, before any consumer.
     builder.by_value[min(rec.op_id for rec in recs)] = {
         'common_tangency': True, 'args': args, 'outputs': [(name, ordinals[name]) for name in outs],
-        'with_multiplicity': with_multiplicity,
     }
 
 
 def resolve_common_slots(builder, info, scale):
-    from .construction import _expected, _match_outputs
+    from .construction import _expected
     from ..kernel.evaluate import evaluate
 
     probe = copy.deepcopy(builder.doc)
@@ -283,7 +283,7 @@ def resolve_common_slots(builder, info, scale):
         oid, eid = f'common-tangent-probe-op-{i}', f'common-tangent-probe-{i}'
         probe['operations'][oid] = {
             'id': oid, 'op': _COMMON,
-            'args': _common_args(info['args'], i, with_multiplicity=info['with_multiplicity']),
+            'args': _common_args(info['args'], i),
             'outputs': [{'slot': 'line', 'elementId': eid}],
         }
         probe['elements'][eid] = {'id': eid, 'type': 'line', 'displayName': '',
@@ -294,9 +294,17 @@ def resolve_common_slots(builder, info, scale):
               if ev.elements[eid]['state'] == 'defined' else None for i, eid in ids.items()}
     outputs = info['outputs']
     expected = [_expected(builder, builder.records[name]) for name, _ in outputs]
-    for (name, _), i in zip(outputs, _match_outputs(outputs, expected, values, scale)):
-        builder.doc['operations'][builder.records[name].op_id]['args'] = _common_args(
-            info['args'], i, with_multiplicity=info['with_multiplicity'])
+    comparisons = [{i: compare(saved, value, scale) for i, value in values.items()} for saved in expected]
+
+    def score(assignment):
+        pairs = [row[i] for row, i in zip(comparisons, assignment)]
+        return (sum(status == 'passed' for status, _ in pairs),
+                -math.fsum(delta / len(_COMMON_BRANCHES) for _, delta in pairs if delta is not None),
+                sum(i == ordinal for (_, ordinal), i in zip(outputs, assignment)))
+
+    selected = max(permutations(values, len(outputs)), key=score)
+    for (name, _), i in zip(outputs, selected):
+        builder.doc['operations'][builder.records[name].op_id]['args'] = _common_args(info['args'], i)
 
 
 def build_tangency(builder, plan, outs, recs):

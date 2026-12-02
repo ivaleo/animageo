@@ -88,7 +88,7 @@
           },
           "kind": {
             "kind": "string",
-            "value": "internal:with_multiplicity"
+            "value": "internal"
           },
           "index": {
             "kind": "number",
@@ -117,7 +117,7 @@
           },
           "kind": {
             "kind": "string",
-            "value": "external:with_multiplicity"
+            "value": "external"
           },
           "index": {
             "kind": "number",
@@ -146,7 +146,7 @@
           },
           "kind": {
             "kind": "string",
-            "value": "internal:with_multiplicity"
+            "value": "internal"
           },
           "index": {
             "kind": "number",
@@ -175,7 +175,7 @@
           },
           "kind": {
             "kind": "string",
-            "value": "external:with_multiplicity"
+            "value": "external"
           },
           "index": {
             "kind": "number",
@@ -413,21 +413,9 @@
           }
         },
         "6ace3025-cd15-5a80-91dd-949d2660884c": {
-          "state": "defined",
+          "state": "undefined",
           "type": "line",
-          "value": {
-            "p": [
-              1.0,
-              0.0
-            ],
-            "dir": [
-              0.0,
-              -1.0
-            ]
-          },
-          "detail": {
-            "multiplicity": 2
-          }
+          "reason": "branch_absent"
         },
         "ad958bda-23b7-5bca-a975-a12535038a18": {
           "state": "defined",
@@ -462,7 +450,6 @@
         "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed",
         "1a101722-0389-5c19-a3d9-58cdf7b00664:tangent_both": "passed",
         "3a329692-ff41-5e91-a81c-614c9d5d21c5:tangent_both": "passed",
-        "5aa0cd3c-f14b-5293-b75b-ec0a9f226937:tangent_both": "passed",
         "7fc5d567-6884-5e4d-8dac-d0a18696164e:matches": "passed",
         "9e13bce8-f246-5738-9580-ce46b196612e:tangent_both": "passed"
       }

@@ -362,14 +362,14 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             if v is not None and t != 'text':
                 ctx.expected[n] = v
         elif t in ('segment', 'ray'):
-            ctx.expected[n] = ggb_value(info, point_of if 'saved_vertices' in info else None)
+            ctx.expected[n] = ggb_value(info)
             if t == 'segment' and command == 'Segment' and all(
                     (info.get('coords') or {}).get(k) == 0 for k in ('x', 'y', 'z')):
                 saved = ggb_value(info, point_of)
-                if saved['kind'] == 'segment' and saved['value'][0] == saved['value'][1]:
-                    # The zero carrier supplies no position to check. The
-                    # input points have their own saved-coordinate checks.
-                    ctx.expected[n] = {'kind': 'segment_length', 'value': 0.0}
+                if saved['kind'] == 'segment':
+                    # Check endpoints when the segment exists. With an
+                    # undefined dependency, retain the saved carrier state.
+                    ctx.zero_segment_ends[n] = saved
         if t == 'point' and info.get('coords') is not None:
             v = ggb_value(info)
             if v and v['value'] is not None:

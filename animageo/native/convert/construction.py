@@ -85,6 +85,7 @@ class Context:
     keys: dict = field(default_factory=dict)          # classic name → key given by the caller (key_of)
     order: dict = field(default_factory=dict)         # classic name → position in the source
     expected: dict = field(default_factory=dict)      # classic name → report value (GGB XML)
+    zero_segment_ends: dict = field(default_factory=dict)  # saved endpoints of zero-carrier Segment commands
     saved_conic_matrices: dict = field(default_factory=dict)  # raw XML evidence for native conics
     free_points: dict = field(default_factory=dict)   # classic name → [x, y] of a free point
     free_numbers: dict = field(default_factory=dict)  # classic name → {value, min?, max?, step?, angle?}
@@ -781,8 +782,8 @@ class _Builder:
         if isinstance(out_spec, dict) and 'byValue' in out_spec:
             match = {'slots': list(out_spec['byValue']), 'outputs': bound}
             if self.ctx.prefix == 'ggb' and index == 1 and len(bound) == 1:
-                from .ggb_indexed_intersection import SUPPORTED
-                match['distinct_second'] = op_name in SUPPORTED
+                from .ggb_indexed_intersection import supports
+                match['distinct_second'] = supports(self, op_name, args)
             self.by_value[op_id] = match
         if row.get('input') == 'pathParameter':
             eid = op['outputs'][0]['elementId']
@@ -855,6 +856,8 @@ def _validate(builder: _Builder):
 def _expected(builder: _Builder, rec: Record):
     ctx = builder.ctx
     exp = ctx.expected.get(rec.name)
+    if rec.native_value is not None and rec.name in ctx.zero_segment_ends:
+        return ctx.zero_segment_ends[rec.name]
     if rec.type == 'conic' and rec.name in ctx.saved_conic_matrices:
         return {'kind': 'conic', 'value': ctx.saved_conic_matrices[rec.name]}
     if rec.name in ctx.conic_transforms:
