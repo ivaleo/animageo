@@ -82,3 +82,53 @@ def test_ink_can_have_a_saved_copy_but_cannot_feed_native_geometry():
     items = _by_name(report)
     assert items['ink1']['category'] == items['ink2']['category'] == 'ink'
     assert items['P']['category'] == 'closure' and not items['P']['native_ids']
+
+
+@pytest.mark.parametrize('limit, maximum, resource', [
+    ('_FILE_MAX_POINTS', 4, 'points'),
+    ('_FILE_MAX_PARTS', 1, 'parts'),
+])
+def test_pen_budget_is_shared_across_paths_in_one_file(monkeypatch, tmp_path, limit, maximum, resource):
+    from animageo.native.convert import ggb_ink
+
+    monkeypatch.setattr(ggb_ink, limit, maximum, raising=False)
+    data = ggb_bytes(point('A', 1., 2.)
+                     + pen('short', 'strokeCoords', '1,2,2,3', layer=0)
+                     + pen('curve', 'strokeBezierCoords', '0,0,1,0,4,4,4,4,4,4,0,3', layer=0)
+                     + pen('last', 'strokeCoords', '3,4', layer=0))
+    _, report = _import(data)
+    items = _by_name(report)
+    assert items['short']['category'] == 'ink' and report['summary']['ink'] == 1
+    for name in ('curve', 'last'):
+        assert items[name]['category'] == 'unsupported'
+        assert items[name]['reason'] == 'ink_budget_exceeded'
+        assert resource in items[name]['detail'] and 'ink' not in items[name]
+    assert {'kind': 'ink', 'count': 2, 'names': ['curve', 'last']} in report['dropped']
+    file = tmp_path / 'over-budget.ggb'
+    file.write_bytes(data)
+    row, = audit([file])['files']
+    assert row['picture_full'] is False and row['lost'] == 2
+
+
+@pytest.mark.parametrize('attrs, field', [
+    ('type="0" opacity="NaN"', 'opacity'),
+    ('type="NaN" opacity="255"', 'type'),
+    ('type="0.5" opacity="255"', 'type'),
+])
+def test_pen_rejects_explicitly_invalid_line_style(tmp_path, attrs, field):
+    body = point('A', 1., 2.) + pen('ink1', 'strokeCoords', '1,2,2,3', layer=0)
+    data = ggb_bytes(body.replace('type="0" opacity="204"', attrs))
+    _, report = _import(data)
+    stroke = _by_name(report)['ink1']
+    assert stroke['category'] == 'unsupported' and stroke['reason'] == 'ink_style_invalid'
+    assert field in stroke['detail'] and 'ink' not in stroke
+    file = tmp_path / 'invalid-style.ggb'
+    file.write_bytes(data)
+    row, = audit([file])['files']
+    assert row['picture_full'] is False and row['lost'] == 1
+
+
+def test_pen_uses_defaults_when_style_attributes_are_absent():
+    body = pen('ink1', 'strokeCoords', '1,2,2,3', layer=0).replace(' type="0" opacity="204"', '')
+    _, report = _import(ggb_bytes(body))
+    assert _by_name(report)['ink1']['ink']['opacity'] == 1.

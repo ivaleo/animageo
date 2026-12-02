@@ -51,7 +51,7 @@
         "additionalProperties": false,
         "required": ["kind", "count"],
         "properties": {
-          "kind": {"enum": ["script", "animation", "conditional_visibility", "dynamic_color", "layers", "3d", "spreadsheet", "cas", "image"]},
+          "kind": {"enum": ["script", "animation", "conditional_visibility", "dynamic_color", "layers", "3d", "spreadsheet", "cas", "image", "ink"]},
           "count": {"type": "integer", "minimum": 1},
           "names": {"type": "array", "maxItems": 50, "items": {"type": "string", "minLength": 1, "maxLength": 200}, "description": "objects that carried it (the first 50); none — a file-level item (global script, CAS cell)"}
         }
@@ -170,7 +170,7 @@
             null, "no_registry_op", "random_point", "formula_unsupported", "dynamic_topology", "style_only",
             "script", "3d", "cas", "spreadsheet", "latex_macros", "fixed_text", "web_capability_missing",
             "depends_on_unsupported", "value_mismatch", "image", "unsupported_signature", "list", "macro",
-            "ui_object", "parse_error", "slot_ambiguous", "value_unchecked"
+            "ui_object", "parse_error", "slot_ambiguous", "value_unchecked", "ink_budget_exceeded", "ink_style_invalid"
           ]
         },
         "detail": {"type": "string", "maxLength": 300, "description": "what exactly is missing (in Russian)"},

@@ -28,9 +28,9 @@ CATEGORIES = (*_BASE_CATEGORIES, 'interactive', 'ink')
 REASONS = ('no_registry_op', 'random_point', 'formula_unsupported', 'dynamic_topology', 'style_only', 'script',
            '3d', 'cas', 'spreadsheet', 'image', 'latex_macros', 'fixed_text', 'web_capability_missing',
            'depends_on_unsupported', 'value_mismatch', 'unsupported_signature', 'list', 'macro', 'ui_object',
-           'parse_error', 'slot_ambiguous', 'value_unchecked')
+           'parse_error', 'slot_ambiguous', 'value_unchecked', 'ink_budget_exceeded', 'ink_style_invalid')
 DROPPED_KINDS = ('script', 'animation', 'conditional_visibility', 'dynamic_color', 'layers', '3d', 'spreadsheet',
-                 'cas', 'image')
+                 'cas', 'image', 'ink')
 
 
 def categorize(entries: list) -> list:

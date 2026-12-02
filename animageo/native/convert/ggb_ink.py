@@ -8,7 +8,34 @@ from .keys import element_id
 
 _MAX_POINTS = 20_000
 _MAX_PARTS = 2_000
+_FILE_MAX_POINTS = 200_000
+_FILE_MAX_PARTS = 2_000
 _NAN = object()
+
+
+class PenStrokeRefused(ValueError):
+    """A saved pen stroke could not be carried, but the file can be imported."""
+
+    def __init__(self, reason, detail):
+        super().__init__(detail)
+        self.reason = reason
+
+
+class InkBudget:
+    """One budget for all pen paths in an import, including discarded work."""
+
+    def __init__(self):
+        self.points = _FILE_MAX_POINTS
+        self.parts = _FILE_MAX_PARTS
+
+    def take_point(self, *, new_part):
+        if self.points == 0:
+            raise PenStrokeRefused('ink_budget_exceeded', 'Исчерпан лимит файла на точки пера (points).')
+        if new_part:
+            if self.parts == 0:
+                raise PenStrokeRefused('ink_budget_exceeded', 'Исчерпан лимит файла на части штрихов (parts).')
+            self.parts -= 1
+        self.points -= 1
 
 
 def _flatten(start, control1, control2, end, tolerance, append, depth=0):
@@ -31,7 +58,7 @@ def _flatten(start, control1, control2, end, tolerance, append, depth=0):
     _flatten(m, e, c, end, tolerance, append, depth + 1)
 
 
-def _paths(raw, bezier, tolerance):
+def _paths(raw, bezier, tolerance, budget):
     if len(raw) > 1_000_000:
         raise ValueError('stroke source is too long')
     if not raw.strip():
@@ -45,9 +72,10 @@ def _paths(raw, bezier, tolerance):
 
     def append(point):
         nonlocal count
-        count += 1
-        if count > _MAX_POINTS:
+        if count == _MAX_POINTS:
             raise ValueError('stroke exceeds the point limit')
+        budget.take_point(new_part=not current)
+        count += 1
         current.append(point)
 
     def cut():
@@ -83,8 +111,8 @@ def _paths(raw, bezier, tolerance):
     return paths
 
 
-def pen_stroke(info, view, namespace, index):
-    """Return a pen payload or None when the saved path/style is unusable."""
+def pen_stroke(info, view, namespace, index, budget):
+    """Return a pen payload or report a budget or invalid-style refusal."""
     if 'stroke' not in info:
         return None
     scale = view.find('coordSystem') if view is not None else None
@@ -95,6 +123,11 @@ def pen_stroke(info, view, namespace, index):
     line = info.get('line_style') or {}
     rgb = (info.get('color') or {}).get('rgb')
     thickness = line.get('thickness')
+    if 'type' in line and line['type'] is None:
+        raise PenStrokeRefused('ink_style_invalid', 'Некорректный целочисленный тип пера (lineStyle type).')
+    opacity = line.get('opacity', 255)
+    if opacity is None or not 0 <= opacity <= 255:
+        raise PenStrokeRefused('ink_style_invalid', 'Некорректная непрозрачность пера (lineStyle opacity).')
     if sx is None or sy is None or min(sx, sy) <= 0 or thickness is None or thickness <= 0:
         return None
     if rgb is None or not all(0 <= c <= 255 for c in rgb) or line.get('type') != 0:
@@ -103,14 +136,11 @@ def pen_stroke(info, view, namespace, index):
     width = px / sx
     if not math.isfinite(width) or not width:
         return None
-    opacity = line.get('opacity')
-    if opacity is None:
-        opacity = 255
-    if not 0 <= opacity <= 255:
-        return None
     kind, raw = info['stroke']
     try:
-        paths = _paths(raw, kind == 'strokeBezierCoords', 0.25 / max(sx, sy))
+        paths = _paths(raw, kind == 'strokeBezierCoords', 0.25 / max(sx, sy), budget)
+    except PenStrokeRefused:
+        raise
     except ValueError:
         return None
     layer = info.get('layer', 0)

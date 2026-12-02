@@ -300,9 +300,16 @@ def scan(root) -> dict:
                     pass
             ls = node.find('lineStyle')
             if ls is not None:
-                info['line_style'] = {'thickness': _float(ls.attrib.get('thickness')),
-                                      'type': int(_float(ls.attrib.get('type')) or 0),
-                                      'opacity': _float(ls.attrib.get('opacity'))}
+                if type_ == 'penstroke':
+                    try:
+                        line_type = int(ls.get('type', '0'))
+                    except ValueError:
+                        line_type = None
+                else:
+                    line_type = int(_float(ls.get('type')) or 0)
+                info['line_style'] = {'thickness': _float(ls.get('thickness')), 'type': line_type}
+                if type_ != 'penstroke' or 'opacity' in ls.attrib:
+                    info['line_style']['opacity'] = _float(ls.get('opacity'))
             for key, tagname in (('point_size', 'pointSize'), ('point_style', 'pointStyle'),
                                  ('decoration', 'decoration'), ('angle_style', 'angleStyle')):
                 sub = node.find(tagname)
@@ -470,19 +477,28 @@ def text_extras(info: dict, by_label: dict, point_of, view, decimals, classic_of
             if p is not None:
                 out['anchor'], out['screen'] = p, True
     if info.get('positioned_text'):
-        from .ggb_text import positioned_source
-        source = positioned_source(info, by_label, point_of)
-        if source is None:
+        from .ggb_text import literal_anchor, positioned_anchor, positioned_literal
+        if 'anchor' not in out and 'start_ref' in info:
+            saved = literal_anchor(info['start_ref'].strip())
+            if saved is not None:
+                out['anchor'] = saved
+        literal = positioned_literal(info)
+        if literal is None:
             return out
-        out.update(source)
-    elif info.get('command') != 'Expression' or not info.get('inputs'):
-        return out
-    if split is None:
+        out['shown'] = literal
+        anchor = positioned_anchor(info, by_label, point_of)
+        if anchor is None:
+            return out
+        out.update(anchor)
+        parts = [('str', literal)]
+    elif info.get('command') == 'Expression' and info.get('inputs') and split is not None:
+        parts = split(info['inputs'][0])
+    else:
         return out
     from ..expr.template import format_value, template_problems
     pieces, shown, refs, index = [], [], [], {}
     places = 2 if decimals is None or not 0 <= decimals <= 10 else int(decimals)
-    for kind, piece in split(info['inputs'][0]):
+    for kind, piece in parts:
         if kind == 'str':
             pieces.append(piece.replace('{', '{{').replace('}', '}}'))
             if shown is not None:

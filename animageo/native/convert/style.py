@@ -170,7 +170,7 @@ def property_warnings(info, view):
     if 'label_offset' in info and _label_offset(info, view) is None:
         warn('label_offset_dropped', 'Смещение подписи не переносится: нет корректного масштаба вида или координат.')
     line = info.get('line_style', {})
-    if line.get('type', 0) not in (0, 10, 15, 20, 30):
+    if info['type'] != 'penstroke' and line.get('type', 0) not in (0, 10, 15, 20, 30):
         warn('line_style_unsupported', f'Неизвестный вид линии GeoGebra {line["type"]}; используется сплошная линия.')
     elif line.get('type', 0) and info['type'] in ('polygon', 'angle', 'sector'):
         warn('line_style_unsupported', f'Пунктир для {info["type"]} не поддерживается рендерером; используется сплошная линия.')

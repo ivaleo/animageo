@@ -413,9 +413,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 return found
         return None
 
-    from .ggb_ink import pen_stroke
+    from .ggb_ink import InkBudget, PenStrokeRefused, pen_stroke
     from .ggb_report import boolean_dependents_of, classify_controls, interactivity_of
     entries = []
+    ink_budget = InkBudget()
     for index, info in enumerate(infos):
         label, t = info['label'], info['type']
         n = norm[label]
@@ -436,6 +437,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 value['text'] = value['shown']
         placeable = t in PLACEABLE and value is not None and (value.get('value') is not None or t == 'text') \
             and (t != 'segment' or value['kind'] == 'segment')
+        if t == 'text' and info.get('positioned_text'):
+            anchor = value.get('anchor')
+            placeable = 'shown' in value or (isinstance(anchor, list) and len(anchor) == 2
+                                            and all(v is not None and math.isfinite(v) for v in anchor))
         e = {'name': label, 'info': info, 'depends_on': deps, 'free': False, 'value_check': 'not_checked',
              'placeable': placeable, 'native_ids': [], 'ggb_value': value}
         if t == 'text':
@@ -473,9 +478,14 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             e['native_ids'] = list(rec.native_ids)
         if 'condition' in info:
             e['visibility_condition'] = condition_report(info, by_label, label in unresolved_visibility)
-        ink = pen_stroke(info, sc['view'], ns, index)
-        if ink is not None:
-            e['ink'] = ink
+        try:
+            ink = pen_stroke(info, sc['view'], ns, index, ink_budget)
+        except PenStrokeRefused as exc:
+            e.update(status='untranslated', reason=exc.reason, detail=str(exc))
+            sc['dropped'].setdefault('ink', []).append(label)
+        else:
+            if ink is not None:
+                e['ink'] = ink
         entries.append(e)
     doc = tr.document
     from .ggb_text import promote_texts
@@ -644,6 +654,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                     diagnostic['detail'] = unresolved_visibility[label]
                 warnings.append(diagnostic)
     summary = {c: sum(1 for e in elements if e['category'] == c) for c in CATEGORIES}
+    for category in ('interactive', 'ink'):
+        if not summary[category]:
+            del summary[category]
     report = {
         'format': REPORT_FORMAT,
         'version': REPORT_VERSION,
@@ -656,11 +669,13 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         'summary': summary,
         'elements': elements,
         'dropped': drop_list,
-        'interactivity': interactivity_of(elements, dropped),
-        'boolean_dependents': boolean_dependents_of(elements),
         'warnings': warnings,
         'document_hash': content_hash(document) if document is not None else None,
     }
+    if interactivity := interactivity_of(elements, dropped):
+        report['interactivity'] = interactivity
+    if boolean_dependents := boolean_dependents_of(elements):
+        report['boolean_dependents'] = boolean_dependents
     if mode == 'strict':
         bad = [{'name': e['ggb_name'], 'command': e.get('command'), 'signature': e.get('signature'),
                 'reason': e.get('reason')} for e in elements if e['category'] != 'editable']
