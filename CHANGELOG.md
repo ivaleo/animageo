@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   source definition when the file has no saved samples. The saved position
   of a glider on that locus allows for the local native chord's sag without
   changing its parameter, drag or the sampled geometry.
+- Native GeoGebra import keeps constant-parameter points on segments,
+  segments with area-scaled endpoints, minor angles between segments, and
+  indexed arc–ray intersections live.
+- Native GeoGebra text import tolerates roundoff in live anchors and
+  completes a literal trailing numeric radical without expanding macros.
 
 ## [1.31.0] - 2026-12-02
 

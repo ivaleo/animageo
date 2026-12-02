@@ -479,9 +479,28 @@ Some GGB signatures lower directly from XML without adding registry operations:
   the saved lines by geometry, as for two lines or two segments.
 - `Angle(segment, line)` uses `angle.between_lines` and checks the raw
   saved value. `Angle(segment, segment)` uses the same operation only
-  when both the raw value and the directed sector agree. A saved reflex
-  angle displayed as a minor angle is not interchangeable with a native
-  minor angle: the raw values differ even when the displayed sweep agrees.
+  when the saved directions and sector verify. With `angleStyle=1`,
+  GeoGebra saves the raw counterclockwise sweep but uses the minor angle
+  for display and calculations. The report retains the raw source sweep,
+  while the native angle, text inserts and rotations use the live minor
+  angle. Parallel carriers and unsupported ranges are not inferred.
+- `Point(segment, t)` accepts finite constant expressions and clamps
+  the parameter to `[0, 1]`. It interpolates the live ordered endpoints
+  without adding a draggable path parameter. Named numeric inputs are
+  not treated as constants.
+- `Segment(A, B * Polygon(P, Q, R))` uses the second argument as a point,
+  not as a length. It scales `B` about the origin by the triangle's
+  unsigned area. The saved start and unnormalized carrier coefficients
+  check both ordered endpoints. The triangle and calculations stay hidden.
+
+An indexed `Intersect(arc, ray, n)` (either argument order) uses
+`intersect.line_circle`. The saved point identifies the native branch,
+which then follows the ray and arc filters. The second indexed point
+uses the same tangency rule as an indexed line–circle intersection.
+
+A line formula with a saved zero normal and nonzero constant does not
+define a drawable line. An unsupported formula of this kind is not
+reinterpreted as a segment, even when it contains a segment expression.
 
 Every op and free row has three cases in `tests/native/test_native_l5_convert.py`
 (1.10.0a2): the general one, another configuration (the next variant of
@@ -1188,10 +1207,15 @@ The anchor is `anchor_ref` or a hidden fixed point at `anchor`; segment lengths,
 polygon areas and geometric angles use hidden measure operations. A text becomes
 `editable` only when its evaluated string and anchor match the saved values.
 Ordinary TeX becomes native inline math, including `\[...\]` as
-`$\displaystyle ...$`; literal braces survive template escaping. Unknown user
-macros, unsupported expressions or delimiters remain `picture` with a reason
-and detail. Visibility is retained. The web may build remaining supported text
-templates from the report after its own value check.
+`$\displaystyle ...$`. Literal braces survive template escaping.
+A literal formula ending in an open numeric `\sqrt{…` group gets its
+closing brace, matching GeoGebra's end-of-input group handling. No macros
+are expanded. Unknown macros, other unsupported expressions and invalid
+delimiters remain `picture` with a reason and detail. The shown string
+must match exactly after normalization, while a live anchor is checked
+with the standard geometry import tolerance. Visibility is retained.
+The web may build remaining supported text templates from the report
+after its own value check.
 
 `depends_on` of every object names the objects of the file its definition
 refers to outside the string literals (1.10.0a3,
