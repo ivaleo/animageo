@@ -409,13 +409,13 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
     return _CompiledAppearanceStyle(classic, native, imported, style_keys()['types'], rendering)
 
 
-# Color precedes its opacity, and stroke precedes a fill that follows it.
+# Stroke precedes a fill that follows it.
 _PROJECTION_KEYS = (
     'stroke', 'stroke_opacity', 'stroke_width_px', 'stroke_linecap',
     'fill', 'fill_opacity', 'label_color', 'point_shape', 'point_fill', 'size_px', 'font_size_px',
     'stroke_dash_ratio', 'stroke_dash_period_px', 'stroke_dash_pattern_px',
     'fill_pattern', 'hatch_angle_deg', 'hatch_spacing_px', 'hatch_width_px', 'hatch_color', 'hatch_opacity',
-    'z_index', 'z_index_fill',
+    'z_index', 'z_index_fill', 'z_index_label',
 )
 _TYPE_ALIASES = {frozenset(('circle', 'conic')), frozenset(('implicitcurve', 'locuscurve'))}
 _HEX_COLOR = re.compile(r'#[0-9a-fA-F]{6}')
@@ -499,7 +499,7 @@ def _same_value(first, second, key):
 def _representable(value, definition, key):
     unit = definition['unit']
     if value is None:
-        return key in ('stroke_dash_ratio', 'z_index', 'z_index_fill')
+        return key in ('stroke_dash_ratio', 'z_index', 'z_index_fill', 'z_index_label')
     if unit == 'color':
         return isinstance(value, str) and (_HEX_COLOR.fullmatch(value) is not None
                                            or (key == 'hatch_color' and value == 'stroke'))
@@ -510,7 +510,7 @@ def _representable(value, definition, key):
     if unit in ('number', 'deg'):
         return _finite(value)
     if unit == 'px':
-        return _nonnegative(value) and (value > 0 or key != 'stroke_dash_period_px')
+        return _nonnegative(value) and (value > 0 or key not in ('stroke_dash_period_px', 'hatch_spacing_px'))
     if unit == 'px[]':
         from ...dash import explicit_dash_px
 
@@ -564,6 +564,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
     or decoration semantics.
     """
     from ... import __version__
+    from ...style.colorspace import normalize_hex
     from ...style.ggb_import import resolve_ggb_import_layer
     from ...style.resolver import _StyleSubject, resolve, trace
 
@@ -613,7 +614,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
     for source, mapping in (
         ('per_name', compiled.classic.overlay.per_name.get(name, {})),
         ('style', compiled.classic.overlay.per_type.get(classic_type, {})),
-        ('policy', layer.values if layer.sources.get('visible') not in (None, 'baseline') else {}),
+        ('policy', layer.values if layer.sources.get('visible') in ('style', 'policy', 'policy.remap') else {}),
     ):
         if 'visible' in mapping:
             visible = compiled.classic.resolve_ref(mapping['visible'])
@@ -623,7 +624,6 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             else:
                 diagnostic('ggb_style_value_invalid', 'visible', 'expected a boolean visibility winner')
             break
-    omitted_map_colors = set()
     for key in _PROJECTION_KEYS:
         original, rule = trace(compiled.classic, classic_subject, key)
         definition = native['keys'].get(key)
@@ -637,7 +637,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                 source = 'table'
             elif phase in ('baseline', 'font'):
                 source = 'ggb'
-            elif phase == 'policy.remap':
+            elif phase in ('policy.remap', 'policy.remap_miss'):
                 source = 'policy'
             else:
                 source = phase
@@ -658,6 +658,9 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
         patch['sources'][key] = source
         value = resolve(compiled.classic, classic_subject, key,
                         _fallback(compiled.classic, compiled.rendering, classic_type, key))
+        if key == 'hatch_spacing_px' and not _representable(value, definition, key):
+            diagnostic('ggb_style_value_invalid', key, 'hatch spacing must be positive')
+            continue
         subject = native_subject
         if (key == 'fill' and source == 'style' and 'stroke' in patch['overrides']
                 and _follows_stroke(rule) and _follows_stroke(trace(compiled.native, native_subject, key)[1])):
@@ -671,6 +674,11 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             if not same:
                 diagnostic('ggb_style_projection', key, 'classic style winner differs from the native style stack')
             continue
+        if key == 'hatch_color' and value != 'stroke':
+            try:
+                value = normalize_hex(value)
+            except ValueError:
+                pass  # The normal representability diagnostic applies.
         if not _representable(value, definition, key):
             diagnostic('ggb_style_value_invalid', key, 'winner cannot be represented by this native paint key')
         elif token is not None:
@@ -684,12 +692,9 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                     diagnostic('ggb_style_projection', key, 'native preset token does not resolve to the classic value')
         elif key in _IMPORT_COLOR_KEYS and phase in ('map.colors', 'policy.remap'):
             diagnostic('ggb_style_literal_color_omitted', key, 'literal color target is not pinned in native')
-            if phase == 'map.colors':
-                omitted_map_colors.add(key)
-        elif phase == 'map.colors' and key.removesuffix('_opacity') in omitted_map_colors:
-            # A color table can author both channels. A color-only target
-            # leaves the raw opacity alone, and a separate opacity directive
-            # or named overlay retains its own precedence.
+        elif phase == 'map.colors' and key in layer.literal_table_opacities:
+            # The opacity came from a literal target, even if a different
+            # rule now supplies the color.
             diagnostic('ggb_style_literal_color_omitted', key, 'opacity belongs to an omitted literal color target')
         elif definition['unit'] == 'color':
             patch['overrides'][key] = value.lower()
@@ -697,16 +702,4 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             patch['overrides'][key] = list(value)
         else:
             patch['overrides'][key] = value
-    if classic_type == target_type == 'conic' and compiled.classic.rendering.get('fill_order') == 'construction':
-        # Classic puts an un-split conic on its body layer. Bind the native
-        # split fill to that layer using the existing independent z key.
-        # Other native documents keep their usual automatic fill layer.
-        from ...constants import Z_FILL, Z_LINE
-
-        if resolve(compiled.classic, classic_subject, 'z_index_fill') is None:
-            body_z = resolve(compiled.classic, classic_subject, 'z_index', Z_LINE)
-            body_z = Z_FILL if body_z is None else body_z
-            if _finite(body_z) and body_z != Z_FILL:
-                patch['overrides']['z_index_fill'] = body_z
-                patch['sources']['z_index_fill'] = 'classic_layer'
     return patch

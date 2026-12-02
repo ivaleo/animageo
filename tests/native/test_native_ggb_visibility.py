@@ -7,6 +7,30 @@ from tests.native.ggb_synth import command, element, expression, ggb_bytes, poin
 from tests.native.test_native_l5_ggb import _import
 
 
+@pytest.mark.parametrize(('raw', 'policy', 'expected'), [
+    (True, 'remap:{False: True}', None),   # saved condition beats a raw remap miss
+    (False, 'remap:{False: True}', True),  # a hit is an explicit decision
+    (True, 'const:None', None),
+])
+def test_appearance_visibility_only_patches_explicit_decisions(raw, policy, expected):
+    from animageo import native
+    from animageo.native.convert import resolve_ggb_appearance
+
+    data = ggb_bytes(point('V', 4., 7., show=raw, extra='<condition showObject="false"/>'))
+    doc, report = native.from_ggb(data, id_namespace='02e35446-8fa4-4f2c-aaa1-04e7d95de25a', style_input=True)
+    row = report['elements'][0]
+    eid = row['native_ids'][0]
+    assert doc['appearance'][eid]['visible'] is False
+    patch = resolve_ggb_appearance(row['ggb_style_input'], {'import': {'policy': {'visible': policy}}},
+                                   native_type='point')
+    if expected is None:
+        assert 'visible' not in patch and 'visible' not in patch['sources']
+    else:
+        assert patch['visible'] is expected and patch['sources']['visible'] == 'policy'
+        doc['appearance'][eid]['visible'] = patch['visible']
+    assert native.resolve_paint(doc)['elements'][eid]['drawn'] is bool(expected)
+
+
 @pytest.mark.parametrize('condition, raw, expected', [
     ('gate', True, False),
     ('!gate', False, True),

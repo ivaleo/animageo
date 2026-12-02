@@ -88,7 +88,7 @@ def test_projection_materializes_import_and_named_winners_but_not_type_defaults(
         'stroke': 'ggb', 'stroke_opacity': 'ggb', 'stroke_width_px': 'style',
         'stroke_linecap': 'style', 'font_size_px': 'ggb', 'label_color': 'ggb',
         'stroke_dash_ratio': 'per_name', 'stroke_dash_period_px': 'style', 'stroke_dash_pattern_px': 'style',
-        'z_index': 'style',
+        'z_index': 'style', 'z_index_label': 'style',
     }
     assert (r, style) == original
 
@@ -145,6 +145,58 @@ def test_literal_color_remap_does_not_drop_a_separate_opacity_rule():
     assert patch['overrides']['fill_opacity'] == 0
     assert {(d['code'], d['key']) for d in patch['diagnostics']} == {
         ('ggb_style_literal_color_omitted', 'fill')}
+
+
+def test_literal_map_opacity_keeps_its_origin_when_fill_is_overridden():
+    r = record('arc', obj_color=COLOR)
+    style = {'import': {'colors': {'#204060 0.1': '#a7bcd1 0'}},
+             'overlay': {'per_type': {'arc': {'fill': '#111111'}}}}
+    patch = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert not {'fill', 'fill_opacity'} & patch['overrides'].keys()
+    assert patch['sources']['fill_opacity'] == 'table'
+    assert [(d['code'], d['key']) for d in patch['diagnostics']] == [
+        ('ggb_style_literal_color_omitted', 'fill_opacity')]
+
+    style['overlay']['per_name'] = {'L': {'fill_opacity': 0.3}}
+    patch = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert patch['overrides']['fill_opacity'] == 0.3
+    assert patch['sources']['fill_opacity'] == 'per_name'
+    assert patch['diagnostics'] == []
+    del style['overlay']['per_name']
+
+    style['import']['policy'] = {'fill_opacity': 'remap:{0.1:0.35}'}
+    patch = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert patch['overrides']['fill_opacity'] == 0.35
+    assert patch['sources']['fill_opacity'] == 'policy'
+
+
+@pytest.mark.parametrize('given', [-30, None])
+def test_named_label_layer_transfers_but_type_style_is_not_pinned(given):
+    r = record('point')
+    style = {'overlay': {'per_type': {'point': {'z_index_label': 42}}}}
+    default = convert.resolve_ggb_appearance(r, style, native_type='point')
+    assert default['sources']['z_index_label'] == 'style'
+    assert 'z_index_label' not in default['overrides']
+    style['overlay']['per_name'] = {'L': {'z_index_label': given}}
+    patch = convert.resolve_ggb_appearance(r, style, native_type='point')
+    assert patch['sources']['z_index_label'] == 'per_name'
+    assert patch['overrides']['z_index_label'] == given
+
+
+@pytest.mark.parametrize(('given', 'color'), [('#a3F', '#aa33ff'), ('stroke', 'stroke')])
+def test_hatch_color_is_normalized_and_zero_spacing_is_rejected(given, color):
+    style = {'overlay': {'per_name': {'L': {'fill_pattern': 'hatch', 'hatch_color': given,
+                                            'hatch_spacing_px': 0}}}}
+    patch = convert.resolve_ggb_appearance(record('polygon'), style, native_type='polygon')
+    assert patch['overrides']['hatch_color'] == color
+    assert 'hatch_spacing_px' not in patch['overrides']
+    assert [(d['code'], d['key']) for d in patch['diagnostics']] == [
+        ('ggb_style_value_invalid', 'hatch_spacing_px')]
+
+
+def test_polygon_boundary_layer_is_in_the_rendering_contract():
+    keys = native.style_keys()['rendering']['keys']
+    assert keys['polygon_boundary_layer'] == {'unit': 'enum', 'values': ['top', None], 'default': None}
 
 
 @pytest.mark.parametrize('r, code', [(None, 'ggb_style_input_missing'),

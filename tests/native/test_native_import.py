@@ -164,8 +164,7 @@ LAZY_ALLOWED = {
     'animageo/native/convert/mapping.py': (GEO,),
     # Appearance transfer calls the shared style and dash rules lazily.
     # Record construction uses the same name normalization as the parser.
-    'animageo/native/convert/style.py': ('animageo.style', 'animageo.dash', 'animageo.geo.construction',
-                                         'animageo.constants'),
+    'animageo/native/convert/style.py': ('animageo.style', 'animageo.dash', 'animageo.geo.construction'),
     # The fixture producer (not the facade) also evaluates the classic scene.
     'animageo/native/style_import_fixtures.py': (CLASSIC, 'animageo.geo.construction', 'animageo.parsers',
                                                 'animageo.style', 'animageo.dash'),
@@ -252,7 +251,8 @@ p = resolve_ggb_appearance(r, s, native_type='line')
 assert p['overrides']['stroke'] == 'presets.color.accent'
 c = dict(r, elem_type='conic', classic_style_type='conic')
 p = resolve_ggb_appearance(c, {'rendering': {'fill_order': 'construction'}}, native_type='conic')
-assert p['overrides']['z_index_fill'] == 4
+assert 'z_index_fill' not in p['overrides']
+assert set(p['sources'].values()) <= {'ggb', 'table', 'policy', 'style', 'per_name'}
 assert not any(k == 'manim' or k.startswith('manim.') for k in sys.modules)
 """
     import importlib.util

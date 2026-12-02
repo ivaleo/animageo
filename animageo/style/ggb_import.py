@@ -29,6 +29,7 @@ class GgbImportLayer:
     values: dict
     sources: dict
     tokens: dict
+    literal_table_opacities: frozenset[str] = frozenset()
 
 
 def select_import_policy(import_config, import_policy=None):
@@ -123,6 +124,7 @@ def resolve_ggb_import_layer(record, compiled_style, *, baseline=None, font_size
         values = dict(baseline)
     sources = dict.fromkeys(values, 'baseline')
     tokens = {}
+    literal_table_opacities = set()
 
     def put(key, value, source, token=None):
         values[key] = value
@@ -150,6 +152,8 @@ def resolve_ggb_import_layer(record, compiled_style, *, baseline=None, font_size
                     put(channel, target.color, 'map.colors', token)
                     if target.opacity is not None:
                         put(opacity, target.opacity, 'map.colors')
+                        if token is None:
+                            literal_table_opacities.add(opacity)
         for section, mapping, raw_key, style_key in (
             ('point_size', compiled_style.point_size, 'point_size', 'size_px'),
             ('line_width', compiled_style.line_width, 'line_thickness', 'stroke_width_px'),
@@ -174,7 +178,8 @@ def resolve_ggb_import_layer(record, compiled_style, *, baseline=None, font_size
                 targets = getattr(getattr(compiled_style.policy, key, None), '_remap_targets', None)
                 if targets is not None:
                     raw_key, _ = _FIELD_MAP[key]
-                    if (None if raw_key is None else _get_raw_value(raw, raw_key)) in targets:
-                        source = 'policy.remap'
+                    arg = None if raw_key is None else _get_raw_value(raw, raw_key)
+                    source = 'policy.remap' if arg in targets else 'policy.remap_miss'
+            literal_table_opacities.discard(key)
             put(key, value, source, token)
-    return GgbImportLayer(values, sources, tokens)
+    return GgbImportLayer(values, sources, tokens, frozenset(literal_table_opacities))
