@@ -2249,238 +2249,94 @@
           "reason": "coincident_points"
         },
         "pen": {
-          "state": "defined",
+          "state": "undefined",
           "type": "polygon",
-          "value": {
-            "vertices": [
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ]
-            ],
-            "area": 0.0
-          }
+          "reason": "coincident_points"
         },
         "pens1": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "pens2": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "pens3": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "pens4": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "pens5": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "penv1": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "penv2": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "penv3": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "penv4": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "penv5": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "tri": {
-          "state": "defined",
+          "state": "undefined",
           "type": "polygon",
-          "value": {
-            "vertices": [
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ],
-              [
-                -2.0,
-                -2.0
-              ]
-            ],
-            "area": 0.0
-          }
+          "reason": "coincident_points"
         },
         "tris1": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "tris2": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "tris3": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -2.0,
-              -2.0
-            ],
-            "b": [
-              -2.0,
-              -2.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "triv1": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "triv2": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "triv3": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -2.0,
-            "y": -2.0
-          }
+          "reason": "coincident_points"
         },
         "two": {
           "state": "undefined",
@@ -2508,10 +2364,7 @@
           "reason": "invalid_parameter"
         }
       },
-      "checks": {
-        "op_pen:regular": "passed",
-        "op_tri:regular": "passed"
-      }
+      "checks": {}
     }
   ]
 }

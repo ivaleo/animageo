@@ -178,10 +178,6 @@ def test_every_reason_of_every_op_is_covered():
     # defensive adapter is exercised with zero decide.scalar in tangency tests.
     assert 1 / native.registry().numeric['tolerances']['decide']['scalar'] < 1e308
     missing['line.slope'] = [r for r in missing['line.slope'] if r != 'non_finite']
-    # Exact coincidence now defines a collapsed polygon. The remaining
-    # coincident_points case is nonzero and inside the parity decision
-    # margin, so test_regular_coincident covers it directly.
-    missing['polygon.regular'] = [r for r in missing['polygon.regular'] if r != 'coincident_points']
     # A degenerate conic producer has no defined value to pass downstream:
     # document fixtures cover upstream/cause. Defensive canonical-value
     # refusals are exercised directly by the conic tangency adapter tests.

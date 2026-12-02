@@ -265,18 +265,12 @@ class TestThreePoints:
         v2 = ev(self.doc((5, 2), (2, 6), (1, 1)))['w']['value']
         assert close(v1['c'], v2['c']) and abs(v1['r'] - v2['r']) <= 1e-12
 
-    @pytest.mark.parametrize('pts', [((0, 0), (1, 1), (3, 3)), ((0, 0), (2, 0), (2, 0))])
+    @pytest.mark.parametrize('pts', [((0, 0), (1, 1), (3, 3)), ((0, 0), (2, 0), (2, 0)),
+                                     ((1, 1), (1, 1), (1, 1))])
     def test_collinear(self, pts):
         out = ev(self.doc(*pts))
         assert out['w'] == undefined('circle', 'collinear_points')
         assert out['O'] == undefined('point', 'collinear_points')
-
-    def test_exact_coincidence_is_a_point_circle(self):
-        doc = self.doc((1, 1), (1, 1), (1, 1))
-        out = ev(doc)
-        assert out['w']['value'] == {'c': [1., 1.], 'r': 0.}
-        assert xy(out['O']) == (1., 1.)
-        all_checks_pass(doc)
 
 
 # ── number.free ──────────────────────────────────────────────────────────

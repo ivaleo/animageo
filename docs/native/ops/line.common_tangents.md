@@ -15,7 +15,4 @@ second branch at tangency: `undefined/branch_absent`. Coincident circles:
 `undefined/coincident`. Tangency within the kernel length tolerance gives
 one line at index 0 with `detail: {"multiplicity": 2}`; its direction is
 unit and its normal points along the line of centers (with the sign of
-delta). The kinds `external:with_multiplicity` and
-`internal:with_multiplicity` also define index 1 with the same line and detail
-at contact. Away from contact they use the same branches as the unsuffixed
-kinds. Invalid kind or index: `undefined/invalid_parameter`.
+delta). Invalid kind or index: `undefined/invalid_parameter`.

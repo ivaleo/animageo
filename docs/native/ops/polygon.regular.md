@@ -22,7 +22,6 @@ the left of `a → b`, as the classic `polygon_ppi`), its sides and vertices
 ## Value
 
     n not whole, n < 3 or n > 100:   → all slots "invalid_parameter"
-    if a = b (exact coordinates):   → every vertex at a, zero area and side lengths
     v = b − a,  L = hypot(v)
     if L ≤ tol.decide:               → all slots "coincident_points"
     h = L / (2·tan(π/n)),  O = (a + b)/2 + h·(−vy, vx)/L

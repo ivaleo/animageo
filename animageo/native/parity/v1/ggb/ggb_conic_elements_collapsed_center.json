@@ -213,12 +213,10 @@
       "scale": 16.0,
       "expect": {
         "1cc2e827-1641-5f53-b275-592edc8a15fa": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": 1.0,
-            "y": -2.0
-          }
+          "reason": "upstream",
+          "cause": "ad958bda-23b7-5bca-a975-a12535038a18"
         },
         "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
           "state": "defined",
@@ -237,15 +235,9 @@
           }
         },
         "ad958bda-23b7-5bca-a975-a12535038a18": {
-          "state": "defined",
+          "state": "undefined",
           "type": "circle",
-          "value": {
-            "c": [
-              1.0,
-              -2.0
-            ],
-            "r": 0.0
-          }
+          "reason": "collinear_points"
         },
         "e20eed7d-9c12-51dc-a7c0-9d9d09206c1d": {
           "state": "defined",
@@ -256,10 +248,7 @@
           }
         }
       },
-      "checks": {
-        "16776152-92ab-51a2-9143-dc6d2a939449:through_all": "passed",
-        "ca3d91d1-1713-56ca-9846-368fe2c825be:matches": "passed"
-      }
+      "checks": {}
     },
     {
       "name": "separated",
@@ -440,8 +429,9 @@
       {
         "ggb_name": "c",
         "ggb_type": "conic",
-        "category": "editable",
-        "value_check": "passed",
+        "category": "differs",
+        "reason": "value_mismatch",
+        "value_check": "failed",
         "native_ids": [
           "ad958bda-23b7-5bca-a975-a12535038a18"
         ]
@@ -449,8 +439,9 @@
       {
         "ggb_name": "Q",
         "ggb_type": "point",
-        "category": "editable",
-        "value_check": "passed",
+        "category": "differs",
+        "reason": "value_mismatch",
+        "value_check": "failed",
         "native_ids": [
           "1cc2e827-1641-5f53-b275-592edc8a15fa"
         ]

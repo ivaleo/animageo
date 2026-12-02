@@ -362,42 +362,19 @@
           }
         },
         "18329413-078e-5d85-8c30-87304097f613": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -8.0,
-              0.0
-            ],
-            "b": [
-              -8.0,
-              0.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "33d9171c-fd6b-5e0b-8b9d-d8a529013db3": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -8.0,
-              0.0
-            ],
-            "b": [
-              -8.0,
-              0.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "44da8d70-d764-5e62-88a2-9bb031882ec8": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -8.0,
-            "y": 0.0
-          }
+          "reason": "coincident_points"
         },
         "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
           "state": "defined",
@@ -408,42 +385,19 @@
           }
         },
         "59a7766c-e0bb-5d47-a2bf-e8ca08fa9882": {
-          "state": "defined",
+          "state": "undefined",
           "type": "point",
-          "value": {
-            "x": -8.0,
-            "y": 0.0
-          }
+          "reason": "coincident_points"
         },
         "76cd7853-c1ec-5d03-b56d-274f54d97138": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -8.0,
-              0.0
-            ],
-            "b": [
-              -8.0,
-              0.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "a39f5bcc-ffeb-5d1b-b6ac-e6d46e723f10": {
-          "state": "defined",
+          "state": "undefined",
           "type": "segment",
-          "value": {
-            "a": [
-              -8.0,
-              0.0
-            ],
-            "b": [
-              -8.0,
-              0.0
-            ],
-            "length": 0.0
-          }
+          "reason": "coincident_points"
         },
         "c7b18bfa-fb79-522a-ac3f-f8dea023bfdd": {
           "state": "defined",
@@ -454,33 +408,12 @@
           }
         },
         "eab8d370-5bdc-5240-859d-addbb3a65f7b": {
-          "state": "defined",
+          "state": "undefined",
           "type": "polygon",
-          "value": {
-            "vertices": [
-              [
-                -8.0,
-                0.0
-              ],
-              [
-                -8.0,
-                0.0
-              ],
-              [
-                -8.0,
-                0.0
-              ],
-              [
-                -8.0,
-                0.0
-              ]
-            ],
-            "area": 0.0
-          }
+          "reason": "coincident_points"
         }
       },
       "checks": {
-        "4e819440-ca16-563d-a5d1-82bca00d0d83:regular": "passed",
         "80a2c862-e465-51f8-ae72-fd439625606c:ends": "passed",
         "a602bd3f-ef10-501b-96fc-4f0b3a651add:on_path": "passed"
       }

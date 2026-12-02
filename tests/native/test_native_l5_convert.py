@@ -517,7 +517,7 @@ for _order in ('KK', 'Kc', 'cK', 'KC', 'CK'):
 # reported as differs — never editable — so «zero falsely editable» holds:
 # at a tangency the classic gives one point (the second output is undefined),
 # the kernel a double point; a zero factor, a zero vector of a ray, coincident
-# points of a semicircle — the classic builds a point-like
+# points of a regular polygon or a semicircle — the classic builds a point-like
 # figure, the kernel is undefined; parallel lines — the classic leaves both
 # bisectors undefined, the kernel gives the midline; a flat polygon — the
 # classic averages the vertices, the kernel's centroid is undefined.
@@ -527,7 +527,7 @@ DEGENERATE_DIFFERS = {
     'intersect_cl', 'intersect_cli', 'intersect_cr', 'intersect_cri', 'intersect_cs', 'intersect_csi',
     'intersect_lc', 'intersect_lci', 'intersect_rc', 'intersect_rci', 'intersect_sc', 'intersect_sci',
     # The classic keeps a point on a stationary locus; native reports degenerate_locus.
-    'point_L', 'point_r', 'ray_pp', 'ray_pv', 'semicircle_pp', 'tangent_pc', 'tangent_pci',
+    'point_L', 'point_r', 'polygon_ppi', 'ray_pp', 'ray_pv', 'semicircle_pp', 'tangent_pc', 'tangent_pci',
     # the classic keeps the dimension of a measure: a sum of a length and an area, a length
     # plus a number, a cube of a length are undefined there; the kernel has no dimension
     'add_mi', 'add_mm', 'pow_mi', 'sub_mm',
