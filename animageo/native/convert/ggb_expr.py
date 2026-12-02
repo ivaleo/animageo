@@ -319,6 +319,11 @@ class _Reader:
         self.depth -= 1
         return args
 
+    def reference(self, name):
+        if name not in self.labels:
+            self.labels.append(name)
+        return {'ref': self.labels.index(name)}
+
     def name(self, name):
         call = self.is_op('(', '[')
         if name in self.variables:
@@ -330,15 +335,13 @@ class _Reader:
                 what = 'функция' if kind in ('function', 'functionnvar') else 'не число'
                 raise ExprError('formula_unsupported', f'в выражении {name[:40]} — {what}: в формулу входят '
                                                        'только числа и углы')
-            if name not in self.labels:
-                self.labels.append(name)
-            index = self.labels.index(name)
+            ref = self.reference(name)
             if self.typed and kind == 'function' and call:
                 args = self.arguments()
                 if len(args) != 1:
                     raise ExprError('formula_unsupported', 'функция должна иметь один аргумент')
-                return {'call': index, 'args': args}
-            return {'ref': index}
+                return {'call': ref['ref'], 'args': args}
+            return ref
         if self.typed and call and name in ('x', 'y'):
             args = self.arguments()
             if len(args) != 1:
@@ -392,7 +395,20 @@ def parse_number(text: str, kinds: dict, *, variables=()):
     return ast, reader.labels
 
 
-def parse_typed(text: str, kinds: dict, *, result: str):
+class _VectorReader(_Reader):
+    """Source-only Vector constructors inside vector formulas."""
+
+    def name(self, name):
+        if name != 'Vector' or name in self.kinds or not self.is_op('(', '['):
+            return super().name(name)
+        args = self.arguments()
+        if not 1 <= len(args) <= 2 or any(
+                'ref' not in arg or self.kinds[self.labels[arg['ref']]] != 'point' for arg in args):
+            raise ExprError('formula_unsupported', 'Vector expects one or two point references')
+        return args[0] if len(args) == 1 else {'op': '-', 'args': [args[1], args[0]]}
+
+
+def parse_typed(text: str, kinds: dict, *, result: str, vector_calls: bool = False):
     """Read the typed language of a ``num`` or ``vec`` slot (registry 1.10).
 
     Source kinds supply operand types; the kernel checks the tree. Refusals
@@ -409,7 +425,7 @@ def parse_typed(text: str, kinds: dict, *, result: str):
         tokens = _tokens(text)
         if any(k == 'sup' and abs(v) > MAX_INTEGER_POWER for k, v in tokens):
             raise ExprError('formula_unsupported', 'степень выходит за пределы формул (expr.md §2)')
-        reader = _Reader(tokens, kinds, typed=True)
+        reader = (_VectorReader if vector_calls else _Reader)(tokens, kinds, typed=True)
         ast = reader.read()
         # Lowerings such as log(base, value) reorder children. References
         # follow the emitted tree's pre-order, including the target of call.

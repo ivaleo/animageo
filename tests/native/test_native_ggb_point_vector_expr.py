@@ -113,3 +113,26 @@ def test_numeric_expression_cannot_define_a_vector():
     assert items['w']['reason'] == 'formula_unsupported'
     assert '2a' in items['w']['detail']
     assert not items['w']['native_ids']
+
+
+@pytest.mark.parametrize('formula', ['a * Vector[P,Q]', 'a * (Vector(Q) - Vector[P])'])
+def test_nested_vector_follows_both_points_and_factor(formula):
+    body = (point('P', 1., 2.) + point('Q', 1., 2.)
+            + element('numeric', 'a', extra='<value val="1"/>')
+            + expression('u', formula, 'vector')
+            + element('vector', 'u', extra='<coords x="0" y="0" z="0"/>'))
+    doc, items = imported(body)
+    assert items['u']['category'] == 'editable', items['u']
+    uid = eid(items, 'u')
+    assert producer(doc, uid)['op'] == 'vector.expression'
+    assert native.evaluate(doc).elements[uid]['value']['b'] == [0., 0.]
+
+    q = native.drag(doc, {}, eid(items, 'Q'), (4., 0.))
+    assert q['status'] == 'ok'
+    p = native.drag(doc, q['inputs'], eid(items, 'P'), (3., -1.))
+    assert p['status'] == 'ok'
+    edits = [(q['inputs'], [3., -2.]), (p['inputs'], [1., 1.])]
+    edits += [({**p['inputs'], eid(items, 'a'): {'kind': 'number', 'value': factor}}, [factor, factor])
+              for factor in (0., -2.)]
+    for inputs, value in edits:
+        assert native.evaluate(doc, inputs=inputs).elements[uid]['value']['b'] == value

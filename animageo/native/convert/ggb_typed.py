@@ -49,7 +49,7 @@ def read_expressions(infos, norm, ctx, constr):
         try:
             if wrapper and _two_arguments(source):
                 return  # The existing Vector(A, B) lowering owns this form.
-            ast, refs = parse_typed(source, kinds, result='vec')
+            ast, refs = parse_typed(source, kinds, result='vec', vector_calls=kind == 'vector')
         except ExprError as exc:
             ctx.typed_errors[name] = ('formula_unsupported', f'{text[:180]} ({exc.detail})')
         else:

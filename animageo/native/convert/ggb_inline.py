@@ -104,7 +104,7 @@ def inline_arguments(doc, entries, records, refs_of):
             for eid in entry['native_ids'] if eid in doc['elements'])
         conic_transform = info.get('command') in ('Dilate', 'Mirror', 'Reflect') and any(
             doc['elements'][eid]['type'] == 'conic' for eid in entry['native_ids'] if eid in doc['elements'])
-        supported = info.get('command') in allowed or tangency or conic_elements or conic_transform or info['type'] == 'text' or \
+        supported = info.get('command') in allowed or tangency or conic_elements or conic_transform or info['type'] in ('text', 'function') or \
             info.get('command') == 'Expression' and (info['type'] in ('point', 'vector', 'conic') or any(
                 doc['operations'][doc['elements'][eid]['producer']['operationId']]['op'] == 'function.value'
                 for eid in entry['native_ids'] if eid in doc['elements']))

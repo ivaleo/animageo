@@ -189,6 +189,9 @@ function arguments and the root are checked by the typed kernel language
 (`expr.md` §6); `x(A)` alone is numeric and cannot define a point.
 References retain their first-occurrence order and identity, so changing
 an input recomputes the formula. A formula vector starts at the origin.
+Inside a vector formula, `Vector[P,Q]` (or `Vector(P,Q)`) lowers to
+`Q - P`, and `Vector[P]` uses the coordinates of `P`. These constructors
+take named points, so an initially zero vector still follows its operands.
 An unsupported formula is `formula_unsupported`, with its source expression
 in `detail`: lists, polar or 3D coordinates, commands inside coordinates,
 vector division, mixed point/number addition and unsupported functions
@@ -494,8 +497,8 @@ and `If[condition, then[, else]]`, comparisons `< <= > >= ≤ ≥`, chained
 comparisons, `&&`, `||`, `!`, and parentheses. Conditions are allowed only in an
 If condition. Evaluation is lazy: unchosen branches and short-circuited
 conditions are not evaluated. If without an else has no value where its
-condition is false. Equality, inequality, CAS commands, lists, coordinates,
-calls to source functions and unknown math functions remain unsupported.
+condition is false. Equality, inequality, CAS commands, lists and unknown
+math functions remain unsupported.
 The text is never executed, and existing expression work limits apply.
 
 Each definition becomes `function.expr`, retaining numeric source objects as
@@ -503,6 +506,15 @@ ordered references, including live `number.expression` results. Equal current
 values never merge two source objects or replace a named number with a literal.
 An angle may be a reference only if its native element is a number with angle
 units; an angle of a figure is not coerced to a number.
+
+Named graph definitions also accept `x(A)` and `y(A)` for a named point.
+These are live scalar references backed by private geometry, not saved
+coordinates or the formal variable `x`. A named graph can call an earlier
+unbounded coordinate-dependent graph at its own formal variable, as in
+`f(t) = g(t) + t`. Import expands the callee's body under the same expression
+limits. Both graphs follow the source points and numbers, but replacing the
+callee's formula after import does not rewrite the caller. Other source
+function calls and coordinates in anonymous graph arguments are unsupported.
 
 Ordinary functions omit `min` and `max`, giving domain `[null, null]`.
 Saved view bounds, zoom, sampling and renderer bounds do not restrict the
@@ -515,7 +527,7 @@ is refused. Restricting an existing function object is also outside this subset.
 Function report values have the form
 `{"kind":"function","value":{"expr":AST,"refs":[numbers],"domain":[min,max]}}`.
 `ggb_value` comes from the independently parsed source definition and saved
-source numbers. Verification requires exact AST and variable normalization,
+source numbers or point coordinates. Verification requires exact AST and variable normalization,
 exact ordered source-to-native reference IDs, exact literal domain, and numeric
 reference values within the existing import tolerance. Merely evaluating the
 operation does not prove the definition was preserved. Missing source evidence
@@ -524,6 +536,12 @@ a mismatch gives `failed` and `value_mismatch`. This establishes preservation
 within the supported source language, not equivalence to arbitrary GeoGebra
 expressions. The GGB-specific reader does not extend `from_construction`, change
 `dsl_map.json` promises, or add support for Root, Extremum or function intersections.
+
+Classic import accepts the GeoGebra `label:=` prefix on implicit equations and
+rebuilds the contour when referenced points move. The classic JSXGraph
+export of that contour remains static. General implicit equations remain
+unsupported in native import. Their dependent points are reported as
+unavailable through the construction, not imported as independent snapshots.
 
 An XML `Point(f)` on an accepted function becomes `point.on_function`
 (since `mapVersion` 6 also on a literal domain and on an `If` — a change of

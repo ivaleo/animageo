@@ -748,5 +748,53 @@ def test_imported_graph_with_label_header_is_editable_and_live():
     assert evaluator(moved)(-2.0) == -1.0
 
 
+def coordinate_graph():
+    # Keep x as the formal variable even when x(A) occurs in the same scope.
+    return (point('A', -2., 3.) + number('a', 2.)
+            + function_source('g(x) = If(x < x(A), y[A], a*x + x(A) + y(A))', 'g'))
+
+
+def test_point_coordinate_function_follows_drag_with_private_scalar_refs():
+    from animageo.native.edit import delete
+
+    doc, items = imported(coordinate_graph())
+    assert items['g']['category'] == 'editable', items['g']
+    assert items['g']['value_check'] == 'passed'
+    assert items['g']['depends_on'] == ['A', 'a']
+    op = operation(doc, items, 'g')
+    assert op['op'] == 'function.expr'
+    refs = op['args']['refs']['items']
+    assert len(refs) == 3  # x(A), y(A) (reused), and a
+    assert items['g']['ggb_value']['value']['refs'] == [-2., 3., 2.]
+    for ref in (refs[0], refs[1]):
+        el = doc['elements'][ref['elementId']]
+        assert el['type'] == 'number'
+        assert el['origin'] == {'kind': 'auto', 'source': op['id']}
+    assert evaluator(function_value(doc, items, 'g'))(-3.) == 3.
+    assert evaluator(function_value(doc, items, 'g'))(2.) == 5.
+
+    moved = native.drag(doc, {}, eid(items, 'A'), (0., -4.))
+    assert moved['status'] == 'ok'
+    fn = evaluator(function_value(doc, items, 'g', inputs=moved['inputs']))
+    assert fn(-3.) == -4.
+    assert fn(2.) == 0.
+    deleted = delete(doc, [eid(items, 'g')]).document
+    assert all(ref['elementId'] not in deleted.elements for ref in refs[:2])
+    assert eid(items, 'A') in deleted.elements
+
+
+def test_function_calling_a_coordinate_graph_follows_the_same_point():
+    doc, items = imported(coordinate_graph() + point('B', 2., 4.) + function_source(
+        'f(t) = g(t) + x(B) - y(A)*t', 'f'))
+    assert items['g']['category'] == 'editable', items['g']
+    assert items['f']['category'] == 'editable', items['f']
+    assert set(items['f']['depends_on']) == {'g', 'A', 'B'}
+    assert evaluator(function_value(doc, items, 'f'))(2.) == 1.
+    moved = native.drag(doc, {}, eid(items, 'A'), (1., -4.))
+    assert moved['status'] == 'ok'
+    fn = evaluator(function_value(doc, items, 'f', inputs=moved['inputs']))
+    assert fn(2.) == 11.
+
+
 if __name__ == '__main__':
     FUNCTION_FIXTURE.write_text(json.dumps(function_fixture(), ensure_ascii=False, indent=2, allow_nan=False) + '\n')

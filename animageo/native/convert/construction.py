@@ -441,7 +441,8 @@ class _Builder:
         from ..expr.validate import problems
         function = self.ctx.functions.get(name)
         if function is not None:
-            from .ggb_function import source_ref_names
+            from .ggb_function import coordinate_suffix, source_ref_names
+            from .ggb_tangency import point_coordinate
             ast, names = function.ast, source_ref_names(function, self.ctx)
         else:
             ast, names = self.ctx.formulas[name]
@@ -450,11 +451,13 @@ class _Builder:
         rec.status, rec.reason, rec.detail, rec.free = 'translated', None, None, False
         try:
             items = []
-            for ref in names:
+            for index, ref in enumerate(names):
                 eid = self.element_of.get(ref)
                 if eid is None:
                     raise _Untranslated('depends_on_unsupported', deps=[ref])
-                if self.doc['elements'][eid]['type'] != 'number':      # an angle of a figure, …
+                binding = function.refs[index] if function is not None else ref
+                expected_type = 'point' if isinstance(binding, tuple) else 'number'
+                if self.doc['elements'][eid]['type'] != expected_type:      # an angle of a figure, …
                     raise _Untranslated('formula_unsupported', NOTE_DETAILS[
                         'arithmetic of points, vectors, angles or segments (number.expression takes numbers only)'])
                 items.append(_ref(eid))
@@ -466,6 +469,10 @@ class _Builder:
             rec.reason, rec.detail = exc.reason, exc.detail
             return
         op_id = operation_id(self.ns, rec.key)
+        if function is not None:
+            for index, binding in enumerate(function.refs):
+                if isinstance(binding, tuple):
+                    items[index] = point_coordinate(self, rec, op_id, items[index], binding[1], coordinate_suffix(index))
         equation = name in self.ctx.equations
         op = {'id': op_id, 'op': 'function.expr' if function is not None else
               self.ctx.equations[name] + '.equation' if equation else 'number.expression',
@@ -1011,10 +1018,12 @@ def translate(constr, ctx: Context) -> Translation:
         rec.native_value = native_report_value(rec.type, value)
         conic = value if rec.type == 'conic' else None
         if rec.type == 'function':
-            from .ggb_function import source_ref_names, source_ref_values, verify_function
+            from .ggb_function import coordinate_suffix, source_ref_names, source_ref_values, verify_function
             spec = ctx.functions.get(rec.name)
             names = source_ref_names(spec, ctx) if spec is not None else []
-            expected_ids = [builder.element_of.get(n) for n in names]
+            expected_ids = [element_id(builder.ns, f'{rec.key}/inline/{coordinate_suffix(i)}/signed')
+                            if isinstance(spec.refs[i], tuple) else builder.element_of.get(n)
+                            for i, n in enumerate(names)]
             op = builder.doc['operations'][rec.op_id]
             actual_ids = [item.get('elementId') for item in op['args']['refs']['items']]
             rec.expected = ctx.expected.get(rec.name)

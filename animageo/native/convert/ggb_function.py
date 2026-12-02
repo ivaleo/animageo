@@ -7,16 +7,21 @@ import math
 import re
 
 from .ggb_expr import ExprError, MAX_CHARS, _NAME, _Reader, _tokens
-from ..expr.validate import MAX_INTEGER_POWER
+from ..expr.validate import MAX_INTEGER_POWER, MAX_NODES
 
 
 @dataclass
 class FunctionSpec:
-    """Source AST, ordered source labels and explicit literal domain only."""
+    """Source AST and ordered scalar bindings (label or (point, axis))."""
 
     ast: dict
     refs: list
     domain: list = field(default_factory=lambda: [None, None])
+    dependencies: list = field(default_factory=list)
+
+
+def _label(binding):
+    return binding[0] if isinstance(binding, tuple) else binding
 
 
 class _BoundedReader(_Reader):
@@ -51,9 +56,31 @@ class _BoundedReader(_Reader):
 
 
 class _FunctionReader(_BoundedReader):
-    def __init__(self, tokens, kinds, formal):
+    def __init__(self, tokens, kinds, formal, coordinate_graphs):
         super().__init__(tokens, kinds, variables=(formal,))
         self.in_condition = False
+        self.coordinate_graphs = coordinate_graphs
+        self.dependencies = {}
+        self.expanded = 0
+
+    def reference(self, binding):
+        self.dependencies[_label(binding)] = None
+        return super().reference(binding)
+
+    def _single_name_argument(self):
+        opening = self.peek()[1]
+        kind, name = self.peek(1)
+        if self.is_op('(', '[') and kind == 'name' and self.is_op(')' if opening == '(' else ']', k=2):
+            return name
+
+    def _inline(self, node, refs):
+        self.expanded += 1
+        if self.expanded > MAX_NODES:
+            raise ExprError('formula_unsupported', 'expanded function exceeds expression limits')
+        if 'ref' in node:
+            return super().reference(refs[node['ref']])
+        return {key: [self._inline(child, refs) for child in value] if isinstance(value, list) else value
+                for key, value in node.items()}
 
     def primary(self):
         if self.in_condition and self.is_op('('):
@@ -66,6 +93,18 @@ class _FunctionReader(_BoundedReader):
         return super().primary()
 
     def name(self, name):
+        if self.coordinate_graphs is not None and self.is_op('(', '['):
+            arg = self._single_name_argument()
+            if name in ('x', 'y') and arg not in self.variables and self.kinds.get(arg) == 'point':
+                self.i += 3
+                return self.reference((arg, name))
+            if name not in self.variables and arg in self.variables and name in self.coordinate_graphs:
+                # The same formal argument and an unbounded callee need no
+                # argument evaluation or domain handling in the imported body.
+                spec = self.coordinate_graphs[name]
+                self.i += 3
+                self.dependencies[name] = None
+                return self._inline(spec.ast, spec.refs)
         if name in self.variables:
             return {'var': 'x'}
         if name != 'If' or not self.is_op('(', '['):
@@ -124,11 +163,13 @@ _Y_HEADER = re.compile(r'^\s*y\s*=(?!=)(.*)$', re.DOTALL)
 _LABEL_HEADER = re.compile(r'^\s*([^\s:=(),]+)\s*:(?![:=])(.*)$', re.DOTALL)
 
 
-def parse_function(text, kinds, *, label) -> FunctionSpec:
+def parse_function(text, kinds, *, label, coordinate_graphs=None) -> FunctionSpec:
     """Read a bare body, matching ``f(x)=``/``f(t)=``, or ``y=`` graph,
     each optionally after the source label ``f:`` (another label is refused).
 
     If and comparisons are opt-in here; parse_number retains its language.
+    Named graph imports pass prior unbounded coordinate graphs and accept
+    point coordinates. Anonymous graph arguments retain the scalar grammar.
     Only variable nodes normalize to x. Source object names remain unchanged.
     Parsing never evaluates the function or executes source text.
     """
@@ -152,31 +193,37 @@ def parse_function(text, kinds, *, label) -> FunctionSpec:
         header = _Y_HEADER.match(text)
         if header:
             text = header.group(1)
-    reader = _FunctionReader(_tokens(text, conditions=True), kinds, formal)
+    reader = _FunctionReader(_tokens(text, conditions=True), kinds, formal, coordinate_graphs)
     ast = reader.read()
     if problems(ast, len(reader.labels), vars=('x',)):
         raise ExprError('formula_unsupported', 'function exceeds expression limits or condition grammar')
-    return FunctionSpec(ast, reader.labels)
+    return FunctionSpec(ast, reader.labels, dependencies=list(reader.dependencies))
 
 
 def source_ref_names(spec, ctx):
     """Translate source labels by identity, never by their current values."""
     normalized = {source: name for name, source in ctx.display.items()}
-    return [normalized.get(source, source) for source in spec.refs]
+    return [normalized.get(label, label) for label in map(_label, spec.refs)]
 
 
 def source_ref_values(spec, ctx):
-    """Original XML numbers, independently of emitted or evaluated operations."""
+    """Original XML numbers and point coordinates, independent of the native graph."""
     out = []
-    for name in source_ref_names(spec, ctx):
+    for binding, name in zip(spec.refs, source_ref_names(spec, ctx)):
         expected = ctx.expected.get(name)
-        if not expected or expected.get('kind') not in ('number', 'angle'):
-            return None
-        value = expected.get('value')
+        if isinstance(binding, tuple):
+            xy = expected.get('value') if expected and expected.get('kind') == 'point' else None
+            value = xy['xy'.index(binding[1])] if xy is not None else None
+        else:
+            value = expected.get('value') if expected and expected.get('kind') in ('number', 'angle') else None
         if not isinstance(value, (float, int)) or isinstance(value, bool) or not math.isfinite(value):
             return None
         out.append(float(value))
     return out
+
+
+def coordinate_suffix(index):
+    return f'coordinate/{index}'
 
 
 def source_report_value(spec, ctx):
@@ -207,6 +254,7 @@ def read_functions(infos, norm, ctx) -> None:
     from ..expr.evaluate import ExprError as EvaluationError
 
     kinds = {info['label']: info['type'] for info in infos}
+    coordinate_graphs = {}
     for info in infos:
         if info['type'] != 'function':
             continue
@@ -219,11 +267,11 @@ def read_functions(infos, norm, ctx) -> None:
             continue
         try:
             if command == 'Expression' and len(inputs) == 1:
-                spec = parse_function(inputs[0], kinds, label=info['label'])
+                spec = parse_function(inputs[0], kinds, label=info['label'], coordinate_graphs=coordinate_graphs)
             elif command == 'Function' and len(inputs) == 3:
                 if inputs[0].strip() in kinds:
                     raise ExprError('formula_unsupported', 'Function of a source object is not an inline definition')
-                spec = parse_function(inputs[0], kinds, label=info['label'])
+                spec = parse_function(inputs[0], kinds, label=info['label'], coordinate_graphs=coordinate_graphs)
                 domain = []
                 for text in inputs[1:]:
                     ast, refs = _parse_domain(text, kinds)
@@ -239,6 +287,8 @@ def read_functions(infos, norm, ctx) -> None:
             continue
         ctx.forced.pop(name, None)
         ctx.functions[name] = spec
+        if spec.domain == [None, None] and any(isinstance(binding, tuple) for binding in spec.refs):
+            coordinate_graphs[info['label']] = spec
         expected = source_report_value(spec, ctx)
         if expected is not None:
             ctx.expected[name] = expected

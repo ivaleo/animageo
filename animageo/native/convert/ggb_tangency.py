@@ -152,14 +152,29 @@ def _private(builder, rec, owner, operation, kind, args, suffix):
     return {'kind': 'ref', 'elementId': eid}
 
 
-def _scalar(builder, rec, owner, ast, refs):
-    """Lower coordinates without changing the frozen numeric-expression op.
+def point_coordinate(builder, rec, owner, source, axis, suffix):
+    """Produce a private signed coordinate without changing the scalar op.
 
     For x(A), H=(0,y(A)), r=distance(A,H), B=(r,y(A)). Then
     x(A)=r-distance(A,B), including negative and zero coordinates. Projecting
     first avoids subtracting squared distances or depending on y(A)'s scale.
     The same construction with swapped coordinates gives y(A).
     """
+    other = {'fn': 'y' if axis == 'x' else 'x', 'args': [{'ref': 0}]}
+
+    def pair(value):
+        return {'pair': [value, other] if axis == 'x' else [other, value]}
+
+    h = _helper(builder, rec, owner, 'point', pair({'num': 0.}), [source], suffix+'/projection')
+    r = _private(builder, rec, owner, 'measure.distance', 'number', {'point': source, 'to': h}, suffix+'/magnitude')
+    b = _helper(builder, rec, owner, 'point', pair({'ref': 1}), [source, r], suffix+'/positive')
+    distance = _private(builder, rec, owner, 'measure.distance', 'number', {'point': source, 'to': b}, suffix+'/distance')
+    return _helper(builder, rec, owner, 'number',
+                   {'op': '-', 'args': [{'ref': 0}, {'ref': 1}]}, [r, distance], suffix+'/signed')
+
+
+def _scalar(builder, rec, owner, ast, refs):
+    """Lower a typed abscissa to existing scalar expression operations."""
     items, coordinates = [], {}
 
     def operand(ref):
@@ -176,15 +191,7 @@ def _scalar(builder, rec, owner, ast, refs):
                 suffix = f'coordinate/{len(coordinates)}'
                 source = refs[target['ref']] if 'ref' in target else _helper(
                     builder, rec, owner, 'point', target, refs, suffix+'/input')
-                other = {'fn': 'y' if axis == 'x' else 'x', 'args': [{'ref': 0}]}
-                def pair(value):
-                    return {'pair': [value, other] if axis == 'x' else [other, value]}
-                h = _helper(builder, rec, owner, 'point', pair({'num': 0.}), [source], suffix+'/projection')
-                r = _private(builder, rec, owner, 'measure.distance', 'number', {'point': source, 'to': h}, suffix+'/magnitude')
-                b = _helper(builder, rec, owner, 'point', pair({'ref': 1}), [source, r], suffix+'/positive')
-                distance = _private(builder, rec, owner, 'measure.distance', 'number', {'point': source, 'to': b}, suffix+'/distance')
-                coordinates[key] = _helper(builder, rec, owner, 'number',
-                    {'op': '-', 'args': [{'ref': 0}, {'ref': 1}]}, [r, distance], suffix+'/signed')
+                coordinates[key] = point_coordinate(builder, rec, owner, source, axis, suffix)
             return operand(coordinates[key])
         if 'ref' in node:
             return operand(refs[node['ref']])

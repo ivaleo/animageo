@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Native GeoGebra import keeps nested point-based `Vector` expressions and
+  point coordinates in function graphs live. A graph calling an earlier
+  unbounded coordinate-dependent graph at its own variable follows the same inputs.
+- Classic GeoGebra import reads `label:=` on implicit equations and keeps their
+  contours live across construction rebuilds when referenced points move.
+
 ## [1.30.0] - 2026-12-02
 
 ### Fixed
