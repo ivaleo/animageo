@@ -292,15 +292,14 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         norm[label] = constr.name_mapping.get(label) or normalize_name(label)
     display = {n: lab for lab, n in norm.items()}
     by_label = {i['label']: i for i in infos}
+    # Use the first classic element of each name, as Construction.element
+    # does. Arrow direction needs the classic element even in the direct report.
+    classic_elements = {}
+    for elem in constr.elements:
+        classic_elements.setdefault(elem.name, elem)
     style_records = None
     if style_input:
         from .style import _wire_ggb_style_input
-
-        # Use the first classic element of each name, as Construction.element
-        # does, without a construction scan for every report entry.
-        classic_elements = {}
-        for elem in constr.elements:
-            classic_elements.setdefault(elem.name, elem)
         # Capture the XML style before resolving conditional visibility.
         style_records = {
             label: _wire_ggb_style_input(info, name=norm[label],
@@ -659,7 +658,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 item['delta'] = rec.delta
         if 'label' in e:
             item['label'] = e['label']
-        st = ggb_style(info)
+        elem = classic_elements.get(norm[e['name']])
+        raw = getattr(elem, 'ggb_raw', {}) or {}
+        st = ggb_style(info, decoration_flipped=raw.get('decoration_flipped', False))
         if st:
             item['ggb_style'] = st
         if style_records is not None and (raw_style := style_records.get(e['name'])) is not None:

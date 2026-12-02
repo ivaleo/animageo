@@ -1,15 +1,9 @@
-"""GGB style of an object → keys of ``appearance.overrides`` for the report (plan L5 §3.7).
+"""Project direct or classic-backed GeoGebra paint into native style keys.
 
-Visibility and the label go to the document (``appearance.visible``,
-``appearance.label``) always; colour, thickness, dash, point size and shape,
-fill opacity go to ``elements[].ggb_style`` of the import report only — the
-web decides whether to take the colours of GeoGebra (decision 8). The
-conversions are those of the classic ``loadGGB`` (``ggb_parser.parse_constr``
-→ ``elem.ggb_style``): thickness / 2 px, point size × 2 px, a dashed line
-style → exact ``stroke_dash_pattern_px``, the point style through
-``ggb_point_style_to_elem_style``, the fill of a polygon, angle, conic or arc
-with its alpha — 0 as well (1.10.0a2: the shape stays without fill instead of
-taking the default fill of the style). Colours are 6-digit hex only.
+The report's direct appearance keeps exact GeoGebra dash patterns. The
+classic-backed facade instead resolves paint through the shared import
+layer and the caller's style snapshot. Neither path applies paint to the
+document on its own.
 """
 from __future__ import annotations
 
@@ -26,6 +20,7 @@ __all__ = ['ggb_style', 'appearance', 'layer_overrides', 'property_warnings',
 _FILLED = ('angle', 'polygon', 'arc', 'conic', 'conicpart', 'sector')
 _GGB_PLACEMENT_TYPES = ('point', 'segment', 'line', 'ray', 'vector', 'polygon',
                         'circle', 'conic', 'conicpart', 'arc', 'sector', 'angle')
+_GGB_DECORATION_CODES = {'angle': range(8), 'segment': range(7), 'vector': range(4)}
 
 
 def _label_offset(info, view):
@@ -47,7 +42,7 @@ def _hex(rgb) -> str:
     return '#{:02x}{:02x}{:02x}'.format(r, g, b)
 
 
-def ggb_style(info: dict) -> dict:
+def ggb_style(info: dict, *, decoration_flipped=False) -> dict:
     """``{key: value}`` of ``appearance.overrides`` for the scanned element ``info``."""
     out: dict = {}
     type_ = info.get('type')
@@ -88,12 +83,17 @@ def ggb_style(info: dict) -> dict:
                 out['stroke_dash_period_px'] = sum(pattern[:2])
     if type_ == 'point' and info.get('point_size') is not None:
         out['size_px'] = float(info['point_size']) * 2.0
-    if info.get('decoration') and type_ in ('segment', 'angle'):
+    if type_ in ('segment', 'angle') and info.get('decoration') in _GGB_DECORATION_CODES[type_]:
         # ticks or arcs, ticks across an arc, a head on it, chevrons (as the classic loadGGB)
         from ...style.ggb_resolver import ggb_decoration_style
-        out.update(ggb_decoration_style(type_, info['decoration']))
-    if type_ == 'angle' and info.get('angle_style') is not None:
-        out['angle_range'] = 'reflex' if info['angle_style'] == 2 else 'minor'     # as the classic loadGGB
+        out.update(ggb_decoration_style(type_, info['decoration'], decoration_flipped))
+    if type_ == 'angle':
+        if _nonnegative(info.get('arc_size')):
+            from ...style.scaling import ggb_arc_size_px
+
+            out['arc_size_px'] = ggb_arc_size_px(info['arc_size'])
+        if info.get('angle_style') is not None:
+            out['angle_range'] = 'reflex' if info['angle_style'] == 2 else 'minor'
     return {k: out[k] for k in sorted(out)}
 
 
@@ -365,11 +365,26 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
     return _CompiledAppearanceStyle(classic, native, imported, style_keys()['types'], rendering)
 
 
+_DASH_KEYS = ('stroke_dash_ratio', 'stroke_dash_period_px', 'stroke_dash_pattern_px')
+# These paint paths apply the dash of the owner; polygon edges are separate
+# segment objects. A sector may use the computed cap, but not the dash.
+_CLASSIC_DASH_TYPES = frozenset({
+    'segment', 'line', 'ray', 'vector', 'circle', 'arc', 'conic', 'region',
+    'function', 'implicitcurve', 'locuscurve',
+})
+_MARK_KEYS = (
+    'angle_range', 'arc_size_px', 'auto_radius', 'right_angle_marker',
+    'right_angle_size_px', 'right_angle_joint', 'arc_shift_px', 'tick_count',
+    'arc_style', 'arc_tick_count', 'tick_style', 'tick_length_px', 'tick_width_px',
+    'tick_shift_px', 'tick_radius_px', 'arrow_head', 'arrow_length_px', 'arrow_width_px',
+    'parallel_count', 'parallel_size_px', 'parallel_shift_px', 'parallel_direction',
+)
+
 # Stroke precedes a fill that follows it.
 _PROJECTION_KEYS = (
     'stroke', 'stroke_opacity', 'stroke_width_px', 'stroke_linecap',
     'fill', 'fill_opacity', 'label_color', 'point_shape', 'point_fill', 'size_px', 'font_size_px',
-    'stroke_dash_ratio', 'stroke_dash_period_px', 'stroke_dash_pattern_px',
+    *_DASH_KEYS, *_MARK_KEYS,
     'fill_pattern', 'hatch_angle_deg', 'hatch_spacing_px', 'hatch_width_px', 'hatch_color', 'hatch_opacity',
     'z_index', 'z_index_fill', 'z_index_label',
 )
@@ -452,10 +467,17 @@ def _same_value(first, second, key):
     return first == second
 
 
+def _paint_value(value, key):
+    # A numeric policy can return a fractional number of ticks. Classic and
+    # native both draw the integral part, not an unrepresentable count.
+    return int(value) if key == 'tick_count' and _finite(value) else value
+
+
 def _representable(value, definition, key):
     unit = definition['unit']
     if value is None:
-        return key in ('stroke_dash_ratio', 'z_index', 'z_index_fill', 'z_index_label')
+        return key in ('stroke_dash_ratio', 'right_angle_marker', 'tick_radius_px',
+                       'z_index', 'z_index_fill', 'z_index_label')
     if unit == 'color':
         return isinstance(value, str) and (_HEX_COLOR.fullmatch(value) is not None
                                            or (key == 'hatch_color' and value == 'stroke'))
@@ -463,6 +485,10 @@ def _representable(value, definition, key):
         return isinstance(value, str) and value in definition['values']
     if unit in ('opacity', 'ratio'):
         return _between(value, 1)
+    if unit == 'bool':
+        return type(value) is bool
+    if unit == 'count':
+        return _integer(value) and value >= 0 and ('values' not in definition or value in definition['values'])
     if unit in ('number', 'deg'):
         return _finite(value)
     if unit == 'px':
@@ -516,8 +542,8 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
     Pass a JSON style snapshot or the result of
     :func:`compile_ggb_appearance_style` for repeated calls. This only returns
     a patch. Explicit visibility rules are returned separately from paint.
-    It neither edits the document nor transfers label placement, the view,
-    or decoration semantics.
+    The decoration is applied to its owner, not to a new mark operation.
+    This does not edit the document, transfer label placement or set the view.
     """
     from ... import __version__
     from ...style.colorspace import normalize_hex
@@ -558,6 +584,10 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
         diagnostic('style_type_alias', 'classic_style_type', f'{classic_type} uses {target_type} in native')
 
     raw = _validated_raw(record, diagnostic)
+    if ('decoration_lines' in raw and raw['elem_type'] in _GGB_DECORATION_CODES
+            and raw['decoration_lines'] not in _GGB_DECORATION_CODES[raw['elem_type']]):
+        diagnostic('ggb_style_input_invalid', 'decoration_lines', 'unsupported decoration code')
+        del raw['decoration_lines']
     # A corrupt code is not an absent tag (which has the default marker).
     layer = resolve_ggb_import_layer(
         raw, compiled.import_layer,
@@ -581,8 +611,16 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                 diagnostic('ggb_style_value_invalid', 'visible', 'expected a boolean visibility winner')
             break
     for key in _PROJECTION_KEYS:
-        original, rule = trace(compiled.classic, classic_subject, key)
         definition = native['keys'].get(key)
+        if key in _DASH_KEYS and classic_type not in _CLASSIC_DASH_TYPES:
+            # Only the dedicated dashed angle marker can use an exact pattern.
+            if not (classic_type == 'angle' and key == 'stroke_dash_pattern_px'):
+                continue
+        if definition is None and key in _MARK_KEYS:
+            # The classic import policy can give e.g. tick_count to any element.
+            # It changes nothing on types without that mark channel.
+            continue
+        original, rule = trace(compiled.classic, classic_subject, key)
         token = None
         phase = None
         if original == 'overlay.per_name':
@@ -614,6 +652,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
         patch['sources'][key] = source
         value = resolve(compiled.classic, classic_subject, key,
                         _fallback(compiled.classic, compiled.rendering, classic_type, key))
+        value = _paint_value(value, key)
         if key == 'hatch_spacing_px' and not _representable(value, definition, key):
             diagnostic('ggb_style_value_invalid', key, 'hatch spacing must be positive')
             continue
@@ -625,7 +664,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             subject = _StyleSubject(None, target_type, {'stroke': patch['overrides']['stroke']}, {})
         current = resolve(compiled.native, subject, key,
                           _fallback(compiled.native, compiled.rendering, target_type, key))
-        same = _same_value(value, current, key)
+        same = _same_value(value, _paint_value(current, key), key)
         if source == 'style':
             if not same:
                 diagnostic('ggb_style_projection', key, 'classic style winner differs from the native style stack')
@@ -642,7 +681,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                 proposed = _StyleSubject(None, target_type, {**patch['overrides'], key: token}, {})
                 resolved = resolve(compiled.native, proposed, key,
                                    _fallback(compiled.native, compiled.rendering, target_type, key))
-                if _same_value(value, resolved, key):
+                if _same_value(value, _paint_value(resolved, key), key):
                     patch['overrides'][key] = token
                 else:
                     diagnostic('ggb_style_projection', key, 'native preset token does not resolve to the classic value')

@@ -39,7 +39,7 @@ from ..style.scaling import (
     ggb_label_offset_to_style,
 )
 from ..style.enums import ggb_point_style_to_elem_style
-from ..style.ggb_resolver import ggb_decoration_style
+from ..style.ggb_resolver import ggb_decoration_style, ggb_legacy_dash_style
 from ..labels import geogebra_label_mode_to_style
 def _ggb_parse(constr, code, debug=False):
     """Thin wrapper around ``dsl.run`` so the two call sites below
@@ -718,7 +718,7 @@ def parse_constr(constr: Construction, constr_xelem: XElement, debug = False):
                     style[name]['stroke'] = hex_color
                     style[name]['stroke_opacity'] = op / 255
                     style[name]['stroke_width_px'] = ggb_thickness_to_stroke_width(thick)
-                    if int(tt) > 0: style[name]['stroke_dash_ratio'] = 0.65
+                    style[name].update(ggb_legacy_dash_style(raw[name]['line_type']))
                         
         if xelems_left_to_pass:
             xelems_left_to_pass -= 1

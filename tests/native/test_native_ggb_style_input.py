@@ -43,16 +43,22 @@ def _report_bytes(report):
     return (json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + '\n').encode()
 
 
-def _assert_release_report_with_label_fixes(report):
+def _assert_release_report_with_native_fixes(report):
     baseline = json.loads(_BASELINE.read_bytes())
     del baseline['library']
-    # Preserve the release's wire contract except for the deliberate
-    # native fixes to a point's value and caption+value fallbacks.
+    # Preserve the release's wire contract except for deliberate
+    # label-mode and angle-marker fixes.
     labels = {'B': {'visible': True, 'mode': 'name'},
               'D': {'visible': True, 'mode': 'caption', 'caption': 'K'}}
     for item in baseline['elements']:
         if item['ggb_name'] in labels:
             item['label'] = labels[item['ggb_name']]
+        if item['ggb_name'] in ('corner', 'right'):
+            item['ggb_style']['arc_size_px'] = 15.0
+        if item['ggb_name'] == 'corner':
+            item['ggb_style']['arrow_head'] = 'start'
+        if item['ggb_name'] in ('corner', 'right'):
+            item['ggb_style'] = dict(sorted(item['ggb_style'].items()))
     baseline['warnings'] = [w for w in baseline['warnings'] if not (
         w['code'] == 'label_mode_unsupported' and w['ggb_name'] in labels)]
     baseline['document_hash'] = 'sha256:47170b5f2c7ce2d3411a2873e56c05564a4407e6c6c7e05f197c93b18bc37b41'
@@ -77,7 +83,7 @@ def test_default_report_retains_release_wire_contract(tmp_path, monkeypatch, lib
     data = _matrix_bytes(tmp_path)
     _, default = _import(data)
     assert default['library'] == library
-    _assert_release_report_with_label_fixes(default)
+    _assert_release_report_with_native_fixes(default)
     _, disabled = _import(data, style_input=False)
     assert _report_bytes(disabled) == _report_bytes(default)
 
@@ -125,7 +131,7 @@ def test_opt_in_records_replay_the_import_matrix(tmp_path, monkeypatch):
             assert result['sources'] == case['expect'][name]['sources'], (case['id'], name)
     for item in report['elements']:
         item.pop('ggb_style_input')
-    _assert_release_report_with_label_fixes(report)
+    _assert_release_report_with_native_fixes(report)
 
 
 def test_wire_records_omit_nonfinite_and_oversized_raw_fields(tmp_path):

@@ -349,7 +349,7 @@ def test_style_and_labels():
 # the keys of ggb_style and the classic elem.ggb_style they come from
 STYLE_KEYS = ('fill', 'fill_opacity', 'stroke', 'stroke_opacity', 'stroke_width_px',
               'size_px', 'point_shape', 'label_color', 'tick_count', 'arc_tick_count', 'arrow_head',
-              'parallel_count', 'angle_range')
+              'parallel_count', 'angle_range', 'arc_size_px')
 
 
 @pytest.mark.parametrize('rel', REAL_FILES + sorted(f'tests/native/import/synthetic/{n}.ggb' for n in (

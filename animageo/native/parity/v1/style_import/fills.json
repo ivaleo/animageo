@@ -658,11 +658,11 @@
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
+              "radiusPx": 15.0,
               "range": "minor",
               "right": true,
               "rightSizePx": 17.0,
@@ -1052,30 +1052,40 @@
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.179347826,
+                    0.065090545,
+                    0.141753912,
+                    0.074592121,
+                    0.188626662
+                  ]
+                ],
+                "widthPx": 4.0
+              },
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
-              "range": "minor",
-              "right": true,
-              "rightSizePx": 17.0,
-              "shownSize": 1.570796327,
-              "square": [
-                [
-                  0.0,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.0
-                ]
-              ]
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
             },
             "drawn": true,
             "fill": {
@@ -1682,6 +1692,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -1706,6 +1720,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -1730,6 +1748,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -1754,6 +1776,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -1778,6 +1804,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -1836,14 +1866,7 @@
           }
         },
         "P0": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P0",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.0,
@@ -1865,7 +1888,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -1874,14 +1896,7 @@
           }
         },
         "P1": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P1",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -1903,7 +1918,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -1912,14 +1926,7 @@
           }
         },
         "S": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "S",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -1941,7 +1948,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -1981,15 +1987,28 @@
         "corner": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
             "fill": "#204060",
             "fill_opacity": 0.1,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke": "#204060",
             "stroke_opacity": 0.6,
-            "stroke_width_px": 2.5
+            "stroke_width_px": 2.5,
+            "tick_count": 1
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "ggb",
             "fill_opacity": "ggb",
             "fill_pattern": "style",
@@ -2000,10 +2019,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -2044,6 +2069,8 @@
         "right": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
             "fill": "#204060",
             "fill_opacity": 0.1,
             "font_size_px": 16.0,
@@ -2053,6 +2080,15 @@
             "stroke_width_px": 2.5
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "ggb",
             "fill_opacity": "ggb",
             "fill_pattern": "style",
@@ -2063,10 +2099,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -2083,8 +2125,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2092,6 +2141,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2107,8 +2162,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2116,6 +2178,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2131,8 +2199,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2140,6 +2215,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2155,8 +2236,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2164,6 +2252,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2179,8 +2273,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2188,6 +2289,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2203,8 +2310,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -2212,6 +2326,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -2881,11 +3001,11 @@
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
+              "radiusPx": 15.0,
               "range": "minor",
               "right": true,
               "rightSizePx": 17.0,
@@ -3275,30 +3395,40 @@
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.179347826,
+                    0.065090545,
+                    0.141753912,
+                    0.074592121,
+                    0.188626662
+                  ]
+                ],
+                "widthPx": 4.0
+              },
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
-              "range": "minor",
-              "right": true,
-              "rightSizePx": 17.0,
-              "shownSize": 1.570796327,
-              "square": [
-                [
-                  0.0,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.0
-                ]
-              ]
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
             },
             "drawn": true,
             "fill": {
@@ -3895,6 +4025,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -3919,6 +4053,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "table",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -3943,6 +4081,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "table",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -3967,6 +4109,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -3991,6 +4137,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4048,14 +4198,7 @@
           }
         },
         "P0": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P0",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "presets.color.tint",
             "fill_opacity": 0.0,
@@ -4077,7 +4220,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -4086,14 +4228,7 @@
           }
         },
         "P1": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P1",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
@@ -4114,7 +4249,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "table",
             "stroke_width_px": "per_name",
             "z_index": "style",
@@ -4123,14 +4257,7 @@
           }
         },
         "S": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "S",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
@@ -4151,7 +4278,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -4190,14 +4316,27 @@
         "corner": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke": "presets.color.outline",
             "stroke_opacity": 0.3,
-            "stroke_width_px": 2.5
+            "stroke_width_px": 2.5,
+            "tick_count": 1
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "table",
             "fill_opacity": "table",
             "fill_pattern": "style",
@@ -4208,10 +4347,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "table",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -4252,6 +4397,8 @@
         "right": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
             "fill": "#689abc",
             "fill_opacity": 0.4,
             "font_size_px": 16.0,
@@ -4261,6 +4408,15 @@
             "stroke_width_px": 2.5
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "per_name",
             "fill_opacity": "table",
             "fill_pattern": "style",
@@ -4271,10 +4427,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -4291,8 +4453,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4300,6 +4469,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -4315,8 +4490,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4324,6 +4506,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -4339,8 +4527,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4348,6 +4543,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -4363,8 +4564,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "per_name",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4372,6 +4580,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "per_name",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -4387,8 +4601,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4396,6 +4617,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -4411,8 +4638,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -4420,6 +4654,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -5163,11 +5403,11 @@
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
+              "radiusPx": 15.0,
               "range": "minor",
               "right": true,
               "rightSizePx": 17.0,
@@ -5557,30 +5797,40 @@
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.179347826,
+                    0.065090545,
+                    0.141753912,
+                    0.074592121,
+                    0.188626662
+                  ]
+                ],
+                "widthPx": 4.0
+              },
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
-              "range": "minor",
-              "right": true,
-              "rightSizePx": 17.0,
-              "shownSize": 1.570796327,
-              "square": [
-                [
-                  0.0,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.0
-                ]
-              ]
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
             },
             "drawn": true,
             "fill": {
@@ -6193,6 +6443,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6217,6 +6471,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6247,6 +6505,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "table",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6271,6 +6533,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6295,6 +6561,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6370,12 +6640,6 @@
               "key": "stroke",
               "name": "P0",
               "reason": "literal color target is not pinned in native"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P0",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6398,7 +6662,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -6425,12 +6688,6 @@
               "key": "fill_opacity",
               "name": "P1",
               "reason": "opacity belongs to an omitted literal color target"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P1",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6451,7 +6708,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -6472,12 +6728,6 @@
               "key": "fill_opacity",
               "name": "S",
               "reason": "opacity belongs to an omitted literal color target"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "S",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -6499,7 +6749,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -6568,12 +6817,25 @@
             }
           ],
           "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke_opacity": 0.6,
-            "stroke_width_px": 2.5
+            "stroke_width_px": 2.5,
+            "tick_count": 1
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "table",
             "fill_opacity": "table",
             "fill_pattern": "style",
@@ -6584,10 +6846,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "table",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -6641,6 +6909,8 @@
             }
           ],
           "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke": "#204060",
@@ -6648,6 +6918,15 @@
             "stroke_width_px": 2.5
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "table",
             "fill_opacity": "table",
             "fill_pattern": "style",
@@ -6658,10 +6937,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -6678,8 +6963,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6687,6 +6979,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -6702,8 +7000,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6711,6 +7016,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -6726,8 +7037,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6735,6 +7053,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -6750,8 +7074,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6759,6 +7090,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -6774,8 +7111,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6783,6 +7127,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -6798,8 +7148,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -6807,6 +7164,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -7467,11 +7830,11 @@
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
+              "radiusPx": 15.0,
               "range": "minor",
               "right": true,
               "rightSizePx": 17.0,
@@ -7878,30 +8241,40 @@
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.179347826,
+                    0.065090545,
+                    0.141753912,
+                    0.074592121,
+                    0.188626662
+                  ]
+                ],
+                "widthPx": 4.0
+              },
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
-              "range": "minor",
-              "right": true,
-              "rightSizePx": 17.0,
-              "shownSize": 1.570796327,
-              "square": [
-                [
-                  0.0,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.0
-                ]
-              ]
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
             },
             "drawn": true,
             "fill": {
@@ -8513,6 +8886,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8537,6 +8914,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8561,6 +8942,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8585,6 +8970,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8609,6 +8998,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8669,14 +9062,7 @@
           }
         },
         "P0": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P0",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.0,
@@ -8706,7 +9092,6 @@
             "hatch_width_px": "per_name",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "per_name",
@@ -8715,14 +9100,7 @@
           }
         },
         "P1": {
-          "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P1",
-              "reason": "native type does not read this paint key"
-            }
-          ],
+          "diagnostics": [],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -8744,7 +9122,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -8754,12 +9131,6 @@
         },
         "S": {
           "diagnostics": [
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "S",
-              "reason": "native type does not read this paint key"
-            },
             {
               "code": "ggb_style_value_invalid",
               "key": "hatch_spacing_px",
@@ -8790,7 +9161,6 @@
             "hatch_width_px": "per_name",
             "label_color": "ggb",
             "stroke": "ggb",
-            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -8830,15 +9200,28 @@
         "corner": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
             "fill": "#204060",
             "fill_opacity": 0.1,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke": "#204060",
             "stroke_opacity": 0.6,
-            "stroke_width_px": 2.5
+            "stroke_width_px": 2.5,
+            "tick_count": 1
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "ggb",
             "fill_opacity": "ggb",
             "fill_pattern": "style",
@@ -8849,10 +9232,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -8893,6 +9282,8 @@
         "right": {
           "diagnostics": [],
           "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
             "fill": "#204060",
             "fill_opacity": 0.1,
             "fill_pattern": "none",
@@ -8903,6 +9294,15 @@
             "stroke_width_px": 2.5
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "ggb",
             "fill_opacity": "ggb",
             "fill_pattern": "per_name",
@@ -8913,10 +9313,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -8934,8 +9340,15 @@
             "z_index": 8
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8943,6 +9356,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "per_name",
             "z_index_label": "style"
           }
@@ -8958,8 +9377,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8967,6 +9393,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -8982,8 +9414,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -8991,6 +9430,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -9006,8 +9451,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -9015,6 +9467,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "visible": "per_name",
             "z_index": "style",
             "z_index_label": "style"
@@ -9032,8 +9490,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -9041,6 +9506,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -9056,8 +9527,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "ggb",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -9065,6 +9543,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -9909,11 +10393,11 @@
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
+              "radiusPx": 15.0,
               "range": "minor",
               "right": true,
               "rightSizePx": 17.0,
@@ -10303,30 +10787,40 @@
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
+              "arcRadiiPx": [
+                15.0
+              ],
               "arcShiftPx": 1.5,
-              "arcSizePx": 17.0,
+              "arcSizePx": 15.0,
               "arcs": 1,
+              "arrow": {
+                "drawnLengthPx": 6.0,
+                "drawnWidthPx": 4.0,
+                "head": "start",
+                "lengthPx": 6.0,
+                "stemEndAngles": [
+                  3.141592654,
+                  7.453981634
+                ],
+                "tips": [
+                  [
+                    0.0,
+                    0.179347826,
+                    0.065090545,
+                    0.141753912,
+                    0.074592121,
+                    0.188626662
+                  ]
+                ],
+                "widthPx": 4.0
+              },
               "autoRadius": true,
               "joint": "auto",
-              "radiusPx": 17.0,
-              "range": "minor",
-              "right": true,
-              "rightSizePx": 17.0,
-              "shownSize": 1.570796327,
-              "square": [
-                [
-                  0.0,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.143727139
-                ],
-                [
-                  -0.143727139,
-                  0.0
-                ]
-              ]
+              "overhangPx": 2.0,
+              "radiusPx": 15.0,
+              "range": "reflex",
+              "right": false,
+              "shownSize": 4.71238898
             },
             "drawn": true,
             "fill": {
@@ -11050,6 +11544,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11085,6 +11583,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11120,6 +11622,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11155,6 +11661,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11190,6 +11700,10 @@
           "sources": {
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11293,12 +11807,6 @@
               "key": "fill_opacity",
               "name": "P0",
               "reason": "classic style winner differs from the native style stack"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P0",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11318,7 +11826,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -11351,12 +11858,6 @@
               "key": "fill_opacity",
               "name": "P1",
               "reason": "classic style winner differs from the native style stack"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "P1",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11376,7 +11877,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
-            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -11403,12 +11903,6 @@
               "key": "fill",
               "name": "S",
               "reason": "classic style winner differs from the native style stack"
-            },
-            {
-              "code": "ggb_style_key_unsupported",
-              "key": "stroke_dash_ratio",
-              "name": "S",
-              "reason": "native type does not read this paint key"
             }
           ],
           "overrides": {
@@ -11429,7 +11923,6 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "style",
-            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
@@ -11515,11 +12008,24 @@
             }
           ],
           "overrides": {
+            "angle_range": "reflex",
+            "arc_size_px": 15.0,
+            "arrow_head": "start",
             "font_size_px": 16.0,
             "label_color": "#204060",
-            "stroke_width_px": 2.5
+            "stroke_width_px": 2.5,
+            "tick_count": 1
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "ggb",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "style",
             "fill_opacity": "style",
             "fill_pattern": "style",
@@ -11530,10 +12036,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -11609,11 +12121,22 @@
             }
           ],
           "overrides": {
+            "angle_range": "minor",
+            "arc_size_px": 15.0,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke_width_px": 2.5
           },
           "sources": {
+            "angle_range": "ggb",
+            "arc_shift_px": "style",
+            "arc_size_px": "ggb",
+            "arc_style": "style",
+            "arc_tick_count": "style",
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "auto_radius": "style",
             "fill": "style",
             "fill_opacity": "style",
             "fill_pattern": "style",
@@ -11624,10 +12147,16 @@
             "hatch_spacing_px": "style",
             "hatch_width_px": "style",
             "label_color": "ggb",
+            "right_angle_joint": "style",
+            "right_angle_marker": "style",
+            "right_angle_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_shift_px": "style",
             "z_index": "style",
             "z_index_fill": "style",
             "z_index_label": "style"
@@ -11655,8 +12184,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11664,6 +12200,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -11690,8 +12232,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11699,6 +12248,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -11725,8 +12280,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11734,6 +12296,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -11760,8 +12328,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11769,6 +12344,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -11795,8 +12376,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11804,6 +12392,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }
@@ -11830,8 +12424,15 @@
             "stroke_width_px": 3.5
           },
           "sources": {
+            "arrow_head": "style",
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
             "font_size_px": "ggb",
             "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
             "stroke": "style",
             "stroke_dash_pattern_px": "style",
             "stroke_dash_period_px": "style",
@@ -11839,6 +12440,12 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
+            "tick_count": "style",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
             "z_index": "style",
             "z_index_label": "style"
           }

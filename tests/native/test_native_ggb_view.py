@@ -42,11 +42,13 @@ def source_file(tmp_path, settings=SETTINGS, *, extra='', body=BODY, coords=COOR
     return path
 
 
-def test_default_wire_unchanged(tmp_path):
+def test_default_wire_unchanged_except_for_saved_arc_size(tmp_path):
     path = source_file(tmp_path)
     doc, report = native.from_ggb(path, id_namespace=NS)
     report.pop('library')
     assert set(doc['viewDefaults']) == {'bounds'}
+    angle = next(row for row in report['elements'] if row['ggb_name'] == 'alpha')
+    assert angle['ggb_style'].pop('arc_size_px') == 24
     data = json.dumps([doc, report], ensure_ascii=False, indent=2).encode()
     assert hashlib.sha256(data).hexdigest() == BASELINE
 

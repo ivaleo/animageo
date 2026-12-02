@@ -15,6 +15,11 @@ from .scaling import (
 from .enums import ggb_point_style_to_elem_style
 
 
+def ggb_legacy_dash_style(line_type) -> dict:
+    """The classic GGB dash baseline, not the direct GeoGebra pixel pattern."""
+    return {'stroke_dash_ratio': 0.65} if line_type > 0 else {}
+
+
 def ggb_decoration_style(elem_type, decoration, flipped=False) -> dict:
     """The style keys of a GeoGebra ``<decoration type>`` (``GeoElement.
     DECORATION_*``). An angle: 0–2 → ``tick_count`` 1–3 arcs; 3–5 (one, two,
@@ -107,7 +112,6 @@ def resolve_ggb_style(ggb_raw: dict, *, include_point_marker=True) -> dict:
                 style['stroke_opacity'] = ggb_raw['line_opacity'] / 255
             if 'line_thickness' in ggb_raw:
                 style['stroke_width_px'] = ggb_thickness_to_stroke_width(ggb_raw['line_thickness'])
-            if ggb_raw.get('line_type', 0) > 0:
-                style['stroke_dash_ratio'] = 0.65
+            style.update(ggb_legacy_dash_style(ggb_raw.get('line_type', 0)))
 
     return style

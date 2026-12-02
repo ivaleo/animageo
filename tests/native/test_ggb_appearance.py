@@ -88,6 +88,8 @@ def test_projection_materializes_import_and_named_winners_but_not_type_defaults(
         'stroke': 'ggb', 'stroke_opacity': 'ggb', 'stroke_width_px': 'style',
         'stroke_linecap': 'style', 'font_size_px': 'ggb', 'label_color': 'ggb',
         'stroke_dash_ratio': 'per_name', 'stroke_dash_period_px': 'style', 'stroke_dash_pattern_px': 'style',
+        'parallel_count': 'style', 'parallel_size_px': 'style',
+        'parallel_shift_px': 'style', 'parallel_direction': 'style',
         'z_index': 'style', 'z_index_label': 'style',
     }
     assert (r, style) == original
