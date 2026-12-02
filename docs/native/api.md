@@ -156,10 +156,23 @@ Rendering needs manim; label layout does not (kernel.md §9).
 
 From a `.ggb` and from the classic graph (import.md).
 
-- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`.
+- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`.
+  With `style_input=True`, include optional v1 raw style records under `elements[].ggb_style_input`. The construction and the legacy `ggb_style` field are unchanged.
 - `exception ImportRefused(code, detail='')` — The file is refused before parsing: `code` — `import_too_large`, `import_not_ggb`, `import_too_many_objects` or `ggb_invalid`.
 - `from_construction(constr, *, mode='strict', id_namespace, key_of=None, origin_of=None)` — A classic `Construction` (a DSL scene) as a document and a report.
 - `exception ConvertError(items)` — `mode="strict"`: something does not translate; `items` — the records.
+
+### GeoGebra appearance helpers
+
+These names are exported by `animageo.native.convert`, not by
+`animageo.native`. See [the GeoGebra style input contract](import.md#version-1-style-input).
+
+| Name | What it does |
+|---|---|
+| `GgbAppearancePatch` | Typed dictionary returned by the appearance resolver. It contains `overrides`, winning `sources`, `diagnostics`, and `library_version`. |
+| `build_ggb_style_input(info=None, *, raw=None, name=None, classic_style_type=None, font_size_px=None)` | Build a standalone v1 raw style record from scanned source attributes, classic raw metadata, or both. |
+| `compile_ggb_appearance_style(style_config, *, source_background=None)` | Prepare a JSON style snapshot for reuse across objects. The optional applet background is used for classic reference resolution. |
+| `resolve_ggb_appearance(record, style_config, *, native_type)` | Return the sparse native appearance patch for one object. Accepts a JSON style snapshot or a compiled style and leaves the input and document unchanged. |
 
 ## Command line
 
@@ -171,7 +184,7 @@ From a `.ggb` and from the classic graph (import.md).
 | `evaluate DOC` | `animageo-evaluated/v1` |
 | `commands print DOC` / `commands parse TEXT` | «Команды» of a document, and back |
 | `steps DOC`, `describe DOC`, `timeline DOC` | `steps()`, `describe()`, `steps_timeline()` / `sample_timeline()` |
-| `from-ggb FILE.ggb` | the document and `import_report.v1` |
+| `from-ggb FILE.ggb [--style-input]` | the document and `import_report.v1`, with raw style records on request |
 | `import-audit PATHS…` | the import totals of a corpus of `.ggb` files (`import.md` §7) |
 | `convert map --check` | the GGB command → operation table (`convert/dsl_map.json`) |
 | `registry index --check` | `ops/v1/INDEX.json` matches the records |
