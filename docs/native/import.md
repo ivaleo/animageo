@@ -866,10 +866,28 @@ access) and control characters hide the caption with a specific
 simplifying their geometry. Coordinate/equation labels, caption+value
 (mode 9) without a resolved dynamic caption, and `%n`/`%v`/coordinate
 caption substitutions also have explicit warnings and a hidden label.
-Visibility is retained. `labelOffset` becomes `label.offsetWorld`, divided
+Visibility is retained. By default, `labelOffset` becomes `label.offsetWorld`, divided
 by the source view's x/y scales with its screen Y inverted. A missing or
 invalid scale has `label_offset_dropped`; the displacement is relative to
 the native label anchor, not a claim of pixel-identical GeoGebra placement.
+
+To keep the original position instead, use
+`from_ggb(..., label_placement="ggb")`, or:
+
+```sh
+python -m animageo.native from-ggb construction.ggb --label-placement ggb -o construction.json
+```
+
+For geometry labels this stores `appearance[id].label.ggbPlacement` instead
+of a world lock. It stores the source pixels (right and up), the source
+scale, and relevant font, point size and vector thickness metadata. An
+absent `labelOffset` is a zero offset from the classic type-specific base.
+The source unit is the GeoGebra view's `scale` for both axes, matching the
+classic renderer even when its XML also contains a different `yscale`.
+The original position is replayed with the selected style and export view.
+This option does not import label text, colors or marker styling differently.
+See [Appearance](kernel.md#93-appearance) for the field and the precedence
+of manual edits and style anchors.
 
 Numeric slider bounds come from `<slider min max>` and their step from
 `<animation step>` (the legacy `slider step` is also accepted). Numeric

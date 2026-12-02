@@ -1041,7 +1041,7 @@ this rectangle.
 ### 9.3 Appearance
 
 `appearance` is `{elementId: {visible?, label?: {mode?, text?,
-offsetWorld?}, overrides?}}`. Each element gets:
+offsetWorld?, ggbPlacement?}, overrides?}}`. Each element gets:
 
 - `visible` (default `true`); an invisible element is not drawn;
 - the label: `mode` defaults to `name` for a point and `none` otherwise
@@ -1064,6 +1064,19 @@ offsetWorld?}, overrides?}}`. Each element gets:
 - `offsetWorld: [dx, dy]` (world units, y up) → `label_offset_px =
   [dx·ptUnit, dy·ptUnit]` of the source view, and the label is locked
   against automatic placement;
+- `ggbPlacement`: optional source placement for GeoGebra labels, with
+  `version: 1`, `offsetPx: [dx, dyUp]`, and positive
+  `sourceUnitPxPerWorld`. Optional `sourceFontSizePx` is positive,
+  `sourcePointSizePx` (the GeoGebra point radius) and
+  `sourceLineThickness` (raw GeoGebra thickness) are non-negative. All
+  numbers are finite. A missing source font uses 16 for type-specific
+  placement, and missing point size and thickness each use 5.
+  `[0, 0]` keeps the type-specific base. `offsetWorld` replaces this
+  placement. A resolved element, per-name, per-type or defaults anchor
+  selects ordinary anchor placement instead. The global
+  `rendering.label_anchor` fallback does not override a type-specific base.
+  Labels with no such base, such as lines and angles, retain their ordinary
+  spot and anchor with the source offset;
 - `overrides`: element style keys (stroke, fill, points, labels, ticks,
   arrows, angles, `z_index`, `z_index_fill`; the list is
   `rendering.APPEARANCE_STYLE_KEYS`). Other keys are not applied.
@@ -1347,6 +1360,12 @@ solver (`label_placement.compute_label_layout`) runs on a
   (`overlay.label_placement.label_overflow = "leader"`, off by default;
   `null` otherwise); `placed` says the solver placed it; `locked` that it
   is pinned.
+- With `ggbPlacement` and no solver placement, the library reports the
+  resolved attachment spot, box centre offset (`anchor: "MC"` for a
+  type-specific base), and ink box. At a different zoom it reattaches to the
+  element at the source scale, then replays the residual in style pixels.
+  With placement enabled, `respect_current_position` uses that position as
+  input to the solver, never as a lock.
 - `overlaps`: the other labels whose box covers at least `0.15` of the
   smaller box; `pointOverlaps`: the drawn points whose marker the box
   enters (§9.5), its own point included. Both sorted; they are the
@@ -1355,7 +1374,9 @@ solver (`label_placement.compute_label_layout`) runs on a
   pins it: `appearance.<id>.label.offsetWorld = offsetWorld` and
   `appearance.<id>.overrides.label_anchor = anchor`; `native.render` then
   draws the label at `box` (tested within `0.01` px) and `layout_labels`
-  reports it `locked`.
+  reports it `locked`. When pinning an unplaced GeoGebra label with a
+  type-specific spot, calculate the world offset relative to the ordinary
+  anchor spot, since pinning switches away from source reattachment.
 - `export_layout.content.source = "rendered_bounds"`: the renderer crops to
   the measured bounds of its drawing; here the crop is computed from the
   geometry (point markers, segment and arrow ends, lines and rays clipped
@@ -1634,6 +1655,9 @@ breaking ties by `1e-6`) and, by type:
   upright; `null` for a caption or TeX the runs do not cover), `spotWorld`,
   `offsetWorld` (the placement solver is not run: `layout_labels` does); a
   text has only `color`, `fontSizePx` and `halo`;
+- An active `ggbPlacement` also gives `label.boxWorld` in
+  `[left, bottom, right, top]` order, measured with the metrics backend.
+  `anchor`, `spotWorld` and `offsetWorld` describe that resolved placement.
 - `value` (types with a value): `precision`, `stripZeros`, `separator`,
   `angleUnit`.
 

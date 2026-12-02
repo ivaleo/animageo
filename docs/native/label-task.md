@@ -77,6 +77,18 @@ the `autoPlaced` flag. For movable labels it also includes the existing
 `ggbOffsetPx`. The latter preserves the applet's downward y-axis. Non-angle
 labels include `luminance` when fill contrast is enabled.
 
+For a document `ggbPlacement`, `manual.offsetPx` is the original y-up
+offset and `manual.sourceUnitPxPerWorld` is its source scale. A type-specific
+base also adds `manual.centerWorld`, the already resolved glyph centre.
+The solver uses this centre to choose the side for substantial offsets,
+retaining its normal sector selection, distance cap and
+`keep_current_if_free` rules. A small nonzero raw offset only suggests
+direction, and zero has no solver preference. When there is no type-specific
+base, the ordinary anchor path can also receive `manual.sourceFontSizePx`
+for the source descender correction. These facts are only collected when
+`respect_current_position` is enabled. They do not set `hintPx` or pin the
+label.
+
 ### Obstacles
 
 - `segments`: `[start, end, dashed]` records. Clipped lines and rays,
@@ -135,6 +147,9 @@ pass `view.inputs`, the style selected by `view.style`, and
 `view.exportLayout` to the document builder. These variants use a reference
 canvas with decoration prominence `(4/3) × markScale` in output pixels.
 The other files cover classic GeoGebra constructions and synthetic ties.
+The synthetic `ggb_placement.json` also has `manualLayout` and
+`placedLayout`, the canvas label entries with placement off and on
+respectively. Both contain the resolved boxes and attachment spots.
 
 From the source checkout, regenerate and verify the checked-in fixtures:
 

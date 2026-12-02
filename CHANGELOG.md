@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Opt in to GeoGebra label placement at native import with
+  `label_placement="ggb"` or `--label-placement ggb`. Native rendering,
+  paint and label layout replay the original placement as geometry and
+  export scale change. Manual world offsets still take precedence, and
+  the default import remains unchanged.
+
 ## [1.25.0] - 2026-12-02
 
 ### Added

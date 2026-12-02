@@ -156,7 +156,7 @@ Rendering needs manim; label layout does not (kernel.md §9).
 
 From a `.ggb` and from the classic graph (import.md).
 
-- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`.
+- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False, label_placement='world')` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`. Pass `label_placement='ggb'` to retain the source label position.
   With `style_input=True`, include optional v1 raw style records under `elements[].ggb_style_input` and omit non-finite report values. The construction and valid legacy `ggb_style` values are unchanged.
 - `exception ImportRefused(code, detail='')` — The file is refused before parsing: `code` — `import_too_large`, `import_not_ggb`, `import_too_many_objects` or `ggb_invalid`.
 - `from_construction(constr, *, mode='strict', id_namespace, key_of=None, origin_of=None)` — A classic `Construction` (a DSL scene) as a document and a report.
