@@ -152,8 +152,7 @@ def test_unsupported_and_closure():
     assert e['e']['detail']                       # a Russian line for the web
     assert (e['P']['category'], e['P']['reason'], e['P']['depends_on']) == ('closure', 'depends_on_unsupported', ['e'])
     assert e['s']['category'] == 'closure' and e['s']['native_ids'] == []
-    assert rep['summary'] == {'editable': 3, 'picture': 0, 'unsupported': 1, 'closure': 2, 'differs': 0,
-                              'interactive': 0, 'ink': 0}
+    assert rep['summary'] == {'editable': 3, 'picture': 0, 'unsupported': 1, 'closure': 2, 'differs': 0}
     assert len(doc['elements']) == 3
 
 

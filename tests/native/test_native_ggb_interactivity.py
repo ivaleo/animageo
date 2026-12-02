@@ -1,5 +1,7 @@
 """A complete saved picture does not imply live GeoGebra controls."""
 import hashlib
+import json
+from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
 import pytest
@@ -7,7 +9,7 @@ import pytest
 from animageo.native.convert import ConvertError, from_ggb
 from animageo.native.convert.audit import audit
 from tests.native.ggb_synth import command, element, expression, ggb_bytes, point
-from tests.native.test_native_l5_ggb import NS, _by_name, _check, _import
+from tests.native.test_native_l5_ggb import NS, _by_name, _import, jsonschema
 
 
 def controls(condition):
@@ -67,10 +69,9 @@ def test_checkbox_with_untransferred_geometry_and_computed_boolean_stay_unsuppor
     assert 'checkbox' not in report.get('interactivity', [])
 
 
-def test_legacy_report_without_new_fields_still_validates():
-    doc, report = _import(ggb_bytes(point('A', 1., 2.)))
-    for key in ('interactivity', 'boolean_dependents'):
-        report.pop(key, None)
-    for key in ('interactive', 'ink'):
-        report['summary'].pop(key, None)
-    _check(doc, report)
+def test_simple_report_validates_against_released_and_current_schemas():
+    _, report = _import(ggb_bytes(point('A', 1., 2.)))
+    path = Path(__file__).parent / 'import' / 'schema' / 'import_report-1.23.0.json'
+    jsonschema.Draft202012Validator(json.loads(path.read_text(encoding='utf-8'))).validate(report)
+    assert not {'interactivity', 'boolean_dependents'} & report.keys()
+    assert not {'interactive', 'ink'} & report['summary'].keys()

@@ -181,7 +181,7 @@ def audit_file(path, *, weight: int = 1, web_registry=None) -> dict:
     dropped = sorted({d['kind'] for d in report['dropped']})
     elements = report['elements']
     row.update(outcome='report', document=document is not None, dropped=dropped,
-               interactivity=report['interactivity'], **_counts(elements, document, dropped))
+               interactivity=report.get('interactivity', []), **_counts(elements, document, dropped))
     row['elements'] = [[e['ggb_name'], e['ggb_type'], e['category'], e.get('reason'), e.get('command'),
                         e.get('signature')] for e in elements]
     if web_registry is not None:
