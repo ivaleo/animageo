@@ -1,0 +1,9362 @@
+{
+ "format": "animageo-label-parity/v1",
+ "id": "classic",
+ "generatedBy": "animageo 1.23.0",
+ "cases": [
+  {
+   "name": "sample_triangle",
+   "sourceGgb": "docs/guide/assets/ggb/sample_triangle.ggb",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 50.0,
+     "ptUnit_ggb": 50.0,
+     "outputPtUnit": 50.0,
+     "ggbFontSizePx": 16,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.58,
+     -6.57,
+     6.58,
+     6.57
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -5.06,
+       -1.85
+      ],
+      "text": "$A$",
+      "size": [
+       0.2278123702786176,
+       0.2377750103782656
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -28.0,
+        -32.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -1.86,
+       3.85
+      ],
+      "text": "$B$",
+      "size": [
+       0.23711083437162236,
+       0.22681610626865278
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "C",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       3.8,
+       -1.79
+      ],
+      "text": "$C$",
+      "size": [
+       0.23578248235833596,
+       0.24142797841480318
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        4.0,
+        -32.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "D",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -1.82154806428273,
+       -1.8280691742502213
+      ],
+      "text": "$D$",
+      "size": [
+       0.25371523453770234,
+       0.22681610626865278
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 8.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        7.0,
+        -30.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 4.0
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -5.06,
+        -1.85
+       ],
+       [
+        -1.86,
+        3.85
+       ],
+       false
+      ],
+      [
+       [
+        -1.86,
+        3.85
+       ],
+       [
+        3.8,
+        -1.79
+       ],
+       false
+      ],
+      [
+       [
+        3.8,
+        -1.79
+       ],
+       [
+        -5.06,
+        -1.85
+       ],
+       false
+      ],
+      [
+       [
+        -5.06,
+        -1.85
+       ],
+       [
+        -1.86,
+        3.85
+       ],
+       false
+      ],
+      [
+       [
+        -1.86,
+        3.85
+       ],
+       [
+        3.8,
+        -1.79
+       ],
+       false
+      ],
+      [
+       [
+        3.8,
+        -1.79
+       ],
+       [
+        -5.06,
+        -1.85
+       ],
+       false
+      ],
+      [
+       [
+        -2.0619588573170957,
+        -1.829697238311402
+       ],
+       [
+        -2.0635869213782767,
+        -1.5892864452770363
+       ],
+       false
+      ],
+      [
+       [
+        -2.0635869213782767,
+        -1.5892864452770363
+       ],
+       [
+        -1.8231761283439107,
+        -1.5876583812158556
+       ],
+       false
+      ],
+      [
+       [
+        -1.86,
+        3.85
+       ],
+       [
+        -1.82154806428273,
+        -1.8280691742502213
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -5.06,
+       -1.85
+      ],
+      [
+       -1.86,
+       3.85
+      ],
+      [
+       3.8,
+       -1.79
+      ],
+      [
+       -1.82154806428273,
+       -1.8280691742502213
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -5.06,
+       -1.85,
+       0.1
+      ],
+      [
+       -1.86,
+       3.85,
+       0.1
+      ],
+      [
+       3.8,
+       -1.79,
+       0.1
+      ],
+      [
+       -1.82154806428273,
+       -1.8280691742502213,
+       0.08
+      ]
+     ],
+     "angleWedges": [
+      [
+       [
+        -1.82154806428273,
+        -1.8280691742502213
+       ],
+       1.5775682323054059,
+       3.1483645591003024
+      ]
+     ]
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -10.524947256599182,
+       -9.231765012488435
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       9.191232746812283,
+       -10.560361764349068
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       -1.9231830776900272,
+       13.867276836123455
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       0.088034098778067,
+       -12.999701919561558
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": [
+         -0.7517819468999405,
+         -0.659411786606317
+        ],
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         -0.13737021983500158,
+         0.9905197740088197
+        ],
+        "angleParams": null
+       },
+       "C": {
+        "currentCenter": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 7,
+        "bisectorDirection": [
+         0.6565166247723057,
+         -0.7543115545963615
+        ],
+        "angleParams": null
+       },
+       "D": {
+        "currentCenter": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         0.006771853752158713,
+         -0.9999770707355041
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.345677139821977,
+         -2.1005764789104004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         4.062606649908922,
+         -2.091724621838545
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8195165081570823,
+         -2.1280622954708726
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "A",
+       "C",
+       "B",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.270498945131983,
+         -2.034635300249769
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         3.9838246549362455,
+         -2.0012072352869814
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -1.8984636615538006,
+         4.127345536722469
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -1.8197873823071686,
+         -2.0880632126414524
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "label_anchor_types",
+   "sourceGgb": "tests/fixtures/label_anchor_types.ggb",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 40.0,
+     "ptUnit_ggb": 40.0,
+     "outputPtUnit": 40.0,
+     "ggbFontSizePx": 16,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -8.7125,
+     -8.725,
+     8.7125,
+     8.725
+    ],
+    "labels": [
+     {
+      "id": "P1",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -9.0,
+       6.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "P2",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -7.0,
+       6.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "s1",
+      "kind": "Segment",
+      "isPoint": false,
+      "anchor": [
+       -3.5,
+       5.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "s2",
+      "kind": "Segment",
+      "isPoint": false,
+      "anchor": [
+       -0.25,
+       5.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "v1",
+      "kind": "Vector",
+      "isPoint": false,
+      "anchor": [
+       3.5,
+       5.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "v2",
+      "kind": "Vector",
+      "isPoint": false,
+      "anchor": [
+       7.0,
+       5.25
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "r1",
+      "kind": "Ray",
+      "isPoint": false,
+      "anchor": [
+       -4.5875,
+       4.4125
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "r2",
+      "kind": "Ray",
+      "isPoint": false,
+      "anchor": [
+       1.237499999999998,
+       -5.4125
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "poly1",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       -1.3333333333333333,
+       -0.16666666666666666
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "poly2",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       2.6666666666666665,
+       -0.3333333333333333
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "c1",
+      "kind": "Circle",
+      "isPoint": false,
+      "anchor": [
+       6.5,
+       0.5
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "c2",
+      "kind": "Circle",
+      "isPoint": false,
+      "anchor": [
+       9.0,
+       -1.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "arc1",
+      "kind": "Arc",
+      "isPoint": false,
+      "anchor": [
+       -8.0,
+       -6.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "arc2",
+      "kind": "Arc",
+      "isPoint": false,
+      "anchor": [
+       -5.0,
+       -6.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "sec1",
+      "kind": "CircleSector",
+      "isPoint": false,
+      "anchor": [
+       -1.0,
+       -6.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "e1",
+      "kind": "Conic",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "e2",
+      "kind": "Conic",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$1$",
+      "size": [
+       0.13698630137016002,
+       0.276463262765232
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        30.0,
+        20.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -5.0,
+        4.0
+       ],
+       [
+        -2.0,
+        6.0
+       ],
+       false
+      ],
+      [
+       [
+        -1.0,
+        6.5
+       ],
+       [
+        0.5,
+        3.5
+       ],
+       false
+      ],
+      [
+       [
+        2.0,
+        4.0
+       ],
+       [
+        5.0,
+        6.0
+       ],
+       false
+      ],
+      [
+       [
+        6.0,
+        6.5
+       ],
+       [
+        8.0,
+        4.0
+       ],
+       false
+      ],
+      [
+       [
+        -9.0,
+        0.0
+       ],
+       [
+        -0.17500000000000093,
+        8.825
+       ],
+       false
+      ],
+      [
+       [
+        -9.0,
+        -2.0
+       ],
+       [
+        11.474999999999996,
+        -8.825
+       ],
+       false
+      ],
+      [
+       [
+        -3.0,
+        -1.0
+       ],
+       [
+        0.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        0.0,
+        -1.0
+       ],
+       [
+        -1.0,
+        1.5
+       ],
+       false
+      ],
+      [
+       [
+        -1.0,
+        1.5
+       ],
+       [
+        -3.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        -3.0,
+        -1.0
+       ],
+       [
+        0.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        0.0,
+        -1.0
+       ],
+       [
+        -1.0,
+        1.5
+       ],
+       false
+      ],
+      [
+       [
+        -1.0,
+        1.5
+       ],
+       [
+        -3.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        1.0,
+        -1.0
+       ],
+       [
+        4.0,
+        -1.5
+       ],
+       false
+      ],
+      [
+       [
+        4.0,
+        -1.5
+       ],
+       [
+        3.0,
+        1.5
+       ],
+       false
+      ],
+      [
+       [
+        3.0,
+        1.5
+       ],
+       [
+        1.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        1.0,
+        -1.0
+       ],
+       [
+        4.0,
+        -1.5
+       ],
+       false
+      ],
+      [
+       [
+        4.0,
+        -1.5
+       ],
+       [
+        3.0,
+        1.5
+       ],
+       false
+      ],
+      [
+       [
+        3.0,
+        1.5
+       ],
+       [
+        1.0,
+        -1.0
+       ],
+       false
+      ],
+      [
+       [
+        -6.0,
+        -6.0
+       ],
+       [
+        -6.019679549537765,
+        -5.720123395974135
+       ],
+       false
+      ],
+      [
+       [
+        -6.019679549537765,
+        -5.720123395974135
+       ],
+       [
+        -6.078330913481051,
+        -5.4457546374416586
+       ],
+       false
+      ],
+      [
+       [
+        -6.078330913481051,
+        -5.4457546374416586
+       ],
+       [
+        -6.174799859407678,
+        -5.1822931779777255
+       ],
+       false
+      ],
+      [
+       [
+        -6.174799859407678,
+        -5.1822931779777255
+       ],
+       [
+        -6.307187921917427,
+        -4.934923820425149
+       ],
+       false
+      ],
+      [
+       [
+        -6.307187921917427,
+        -4.934923820425149
+       ],
+       [
+        -6.47288976357593,
+        -4.708514682310009
+       ],
+       false
+      ],
+      [
+       [
+        -6.47288976357593,
+        -4.708514682310009
+       ],
+       [
+        -6.668644446781768,
+        -4.507521393481644
+       ],
+       false
+      ],
+      [
+       [
+        -6.668644446781768,
+        -4.507521393481644
+       ],
+       [
+        -6.890599607549541,
+        -4.335899411324313
+       ],
+       false
+      ],
+      [
+       [
+        -3.0,
+        -6.0
+       ],
+       [
+        -3.019679549537765,
+        -5.720123395974135
+       ],
+       false
+      ],
+      [
+       [
+        -3.019679549537765,
+        -5.720123395974135
+       ],
+       [
+        -3.078330913481051,
+        -5.4457546374416586
+       ],
+       false
+      ],
+      [
+       [
+        -3.078330913481051,
+        -5.4457546374416586
+       ],
+       [
+        -3.1747998594076776,
+        -5.1822931779777255
+       ],
+       false
+      ],
+      [
+       [
+        -3.1747998594076776,
+        -5.1822931779777255
+       ],
+       [
+        -3.307187921917427,
+        -4.934923820425149
+       ],
+       false
+      ],
+      [
+       [
+        -3.307187921917427,
+        -4.934923820425149
+       ],
+       [
+        -3.4728897635759295,
+        -4.708514682310009
+       ],
+       false
+      ],
+      [
+       [
+        -3.4728897635759295,
+        -4.708514682310009
+       ],
+       [
+        -3.6686444467817676,
+        -4.507521393481644
+       ],
+       false
+      ],
+      [
+       [
+        -3.6686444467817676,
+        -4.507521393481644
+       ],
+       [
+        -3.8905996075495417,
+        -4.335899411324313
+       ],
+       false
+      ],
+      [
+       [
+        1.0,
+        -6.0
+       ],
+       [
+        0.9803204504622349,
+        -5.720123395974135
+       ],
+       false
+      ],
+      [
+       [
+        0.9803204504622349,
+        -5.720123395974135
+       ],
+       [
+        0.9216690865189492,
+        -5.4457546374416586
+       ],
+       false
+      ],
+      [
+       [
+        0.9216690865189492,
+        -5.4457546374416586
+       ],
+       [
+        0.8252001405923222,
+        -5.1822931779777255
+       ],
+       false
+      ],
+      [
+       [
+        0.8252001405923222,
+        -5.1822931779777255
+       ],
+       [
+        0.6928120780825728,
+        -4.934923820425149
+       ],
+       false
+      ],
+      [
+       [
+        0.6928120780825728,
+        -4.934923820425149
+       ],
+       [
+        0.5271102364240705,
+        -4.708514682310009
+       ],
+       false
+      ],
+      [
+       [
+        0.5271102364240705,
+        -4.708514682310009
+       ],
+       [
+        0.3313555532182326,
+        -4.507521393481644
+       ],
+       false
+      ],
+      [
+       [
+        0.3313555532182326,
+        -4.507521393481644
+       ],
+       [
+        0.1094003924504583,
+        -4.335899411324313
+       ],
+       false
+      ],
+      [
+       [
+        -1.0,
+        -6.0
+       ],
+       [
+        1.0,
+        -6.0
+       ],
+       false
+      ],
+      [
+       [
+        -1.0,
+        -6.0
+       ],
+       [
+        0.1094003924504583,
+        -4.335899411324313
+       ],
+       false
+      ]
+     ],
+     "circles": [
+      [
+       [
+        6.5,
+        0.5
+       ],
+       1.2,
+       false
+      ],
+      [
+       [
+        9.0,
+        -1.0
+       ],
+       0.9,
+       false
+      ]
+     ],
+     "arcPoints": [
+      [
+       -9.0,
+       6.0
+      ],
+      [
+       -7.0,
+       6.0
+      ],
+      [
+       -5.0,
+       4.0
+      ],
+      [
+       -2.0,
+       6.0
+      ],
+      [
+       -1.0,
+       6.5
+      ],
+      [
+       0.5,
+       3.5
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       5.0,
+       6.0
+      ],
+      [
+       6.0,
+       6.5
+      ],
+      [
+       8.0,
+       4.0
+      ],
+      [
+       -9.0,
+       0.0
+      ],
+      [
+       -7.0,
+       2.0
+      ],
+      [
+       -9.0,
+       -2.0
+      ],
+      [
+       -6.0,
+       -3.0
+      ],
+      [
+       -3.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0
+      ],
+      [
+       -1.0,
+       1.5
+      ],
+      [
+       1.0,
+       -1.0
+      ],
+      [
+       4.0,
+       -1.5
+      ],
+      [
+       3.0,
+       1.5
+      ],
+      [
+       6.5,
+       0.5
+      ],
+      [
+       9.0,
+       -1.0
+      ],
+      [
+       -8.0,
+       -6.0
+      ],
+      [
+       -6.0,
+       -6.0
+      ],
+      [
+       -7.0,
+       -4.5
+      ],
+      [
+       -5.0,
+       -6.0
+      ],
+      [
+       -3.0,
+       -6.0
+      ],
+      [
+       -4.0,
+       -4.5
+      ],
+      [
+       -1.0,
+       -6.0
+      ],
+      [
+       1.0,
+       -6.0
+      ],
+      [
+       0.0,
+       -4.5
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -9.0,
+       6.0,
+       0.125
+      ],
+      [
+       -7.0,
+       6.0,
+       0.125
+      ],
+      [
+       -5.0,
+       4.0,
+       0.125
+      ],
+      [
+       -2.0,
+       6.0,
+       0.125
+      ],
+      [
+       -1.0,
+       6.5,
+       0.125
+      ],
+      [
+       0.5,
+       3.5,
+       0.125
+      ],
+      [
+       2.0,
+       4.0,
+       0.125
+      ],
+      [
+       5.0,
+       6.0,
+       0.125
+      ],
+      [
+       6.0,
+       6.5,
+       0.125
+      ],
+      [
+       8.0,
+       4.0,
+       0.125
+      ],
+      [
+       -9.0,
+       0.0,
+       0.125
+      ],
+      [
+       -7.0,
+       2.0,
+       0.125
+      ],
+      [
+       -9.0,
+       -2.0,
+       0.125
+      ],
+      [
+       -6.0,
+       -3.0,
+       0.125
+      ],
+      [
+       -3.0,
+       -1.0,
+       0.125
+      ],
+      [
+       0.0,
+       -1.0,
+       0.125
+      ],
+      [
+       -1.0,
+       1.5,
+       0.125
+      ],
+      [
+       1.0,
+       -1.0,
+       0.125
+      ],
+      [
+       4.0,
+       -1.5,
+       0.125
+      ],
+      [
+       3.0,
+       1.5,
+       0.125
+      ],
+      [
+       6.5,
+       0.5,
+       0.125
+      ],
+      [
+       9.0,
+       -1.0,
+       0.125
+      ],
+      [
+       -8.0,
+       -6.0,
+       0.125
+      ],
+      [
+       -6.0,
+       -6.0,
+       0.125
+      ],
+      [
+       -7.0,
+       -4.5,
+       0.125
+      ],
+      [
+       -5.0,
+       -6.0,
+       0.125
+      ],
+      [
+       -3.0,
+       -6.0,
+       0.125
+      ],
+      [
+       -4.0,
+       -4.5,
+       0.125
+      ],
+      [
+       -1.0,
+       -6.0,
+       0.125
+      ],
+      [
+       1.0,
+       -6.0,
+       0.125
+      ],
+      [
+       0.0,
+       -4.5,
+       0.125
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "P1": {
+      "name": "P1",
+      "offset_ggb": [
+       12.124355652982146,
+       6.999999999999993
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "P2": {
+      "name": "P2",
+      "offset_ggb": [
+       10.06389376364055,
+       9.732319472466813
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "poly1": {
+      "name": "poly1",
+      "offset_ggb": [
+       5.9999999999999964,
+       0.0
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "poly2": {
+      "name": "poly2",
+      "offset_ggb": [
+       4.455464616752423,
+       4.018561315802857
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "e1": {
+      "name": "e1",
+      "offset_ggb": [
+       -1.640673375467347,
+       4.242640687119285
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "e2": {
+      "name": "e2",
+      "offset_ggb": [
+       8.38861059456793,
+       3.2605539855525523
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "arc1": {
+      "name": "arc1",
+      "offset_ggb": [
+       -6.76148078402349,
+       -1.8117333157176319
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "arc2": {
+      "name": "arc2",
+      "offset_ggb": [
+       6.780789262908442,
+       4.24510270453208
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "c1": {
+      "name": "c1",
+      "offset_ggb": [
+       6.76148078402349,
+       1.8117333157176407
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "c2": {
+      "name": "c2",
+      "offset_ggb": [
+       -11.782001231476471,
+       5.494037402629095
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "r1": {
+      "name": "r1",
+      "offset_ggb": [
+       -10.392304845413278,
+       6.000000000000014
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "r2": {
+      "name": "r2",
+      "offset_ggb": [
+       3.7947331922020666,
+       11.384199576606164
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s1": {
+      "name": "s1",
+      "offset_ggb": [
+       8.485281374238554,
+       -8.485281374238554
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s2": {
+      "name": "s2",
+      "offset_ggb": [
+       9.838699100999067,
+       4.919349550499561
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "sec1": {
+      "name": "sec1",
+      "offset_ggb": [
+       -6.76148078402349,
+       -1.8117333157176319
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "v1": {
+      "name": "v1",
+      "offset_ggb": [
+       -5.0714191408883735,
+       10.875693444439811
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "v2": {
+      "name": "v2",
+      "offset_ggb": [
+       9.37042571331638,
+       7.496340570653075
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "P1",
+       "P2",
+       "s1",
+       "s2",
+       "v1",
+       "v2",
+       "r1",
+       "r2",
+       "poly1",
+       "poly2",
+       "c1",
+       "c2",
+       "arc1",
+       "arc2",
+       "sec1",
+       "e1",
+       "e2"
+      ],
+      "labels": {
+       "P1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "P2": {
+        "currentCenter": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7188495545457546,
+         0.6951656766047719
+        ],
+        "angleParams": null
+       },
+       "s1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 7,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "s2": {
+        "currentCenter": [
+         -0.11583592135001261,
+         5.067082039324994
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.894427190999916,
+         0.44721359549995776
+        ],
+        "angleParams": null
+       },
+       "v1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "v2": {
+        "currentCenter": [
+         7.117130321416455,
+         5.343704257133163
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7808688094430306,
+         0.6246950475544238
+        ],
+        "angleParams": null
+       },
+       "r1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 4,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "r2": {
+        "currentCenter": [
+         1.2849341649025239,
+         -5.270197505292423
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         0.31622776601683816,
+         0.9486832980505138
+        ],
+        "angleParams": null
+       },
+       "poly1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 0,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "poly2": {
+        "currentCenter": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7425774361254036,
+         0.6697602193004764
+        ],
+        "angleParams": null
+       },
+       "c1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "c2": {
+        "currentCenter": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7425774361254036,
+         0.6697602193004764
+        ],
+        "angleParams": null
+       },
+       "arc1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "arc2": {
+        "currentCenter": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7425774361254036,
+         0.6697602193004764
+        ],
+        "angleParams": null
+       },
+       "sec1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "e1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "e2": {
+        "currentCenter": [
+         0.2140343058423454,
+         0.19304608064415493
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": [
+         0.7425774361254036,
+         0.6697602193004764
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         0.10606601717798213,
+         0.10606601717798211
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.34398535716429113,
+         0.3102541190217384
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.5452933328929411
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.3323683298050497,
+         -5.1278950105848455
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.2878679656440357,
+         4.787867965644035
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023226,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.37321452147779,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.2342606428329095,
+         5.437408514266327
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         0.10606601717798213,
+         0.10606601717798211
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.11138661541881054,
+         0.10046403289507146
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.5452933328929411
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.2849341649025239,
+         -5.270197505292423
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.2878679656440357,
+         4.787867965644035
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023226,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.37321452147779,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.117130321416455,
+         5.343704257133163
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         0.10606601717798213,
+         0.10606601717798211
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.11138661541881054,
+         0.10046403289507146
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.5452933328929411
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.2849341649025239,
+         -5.270197505292423
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.2878679656440357,
+         4.787867965644035
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023226,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.37321452147779,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.117130321416455,
+         5.343704257133163
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         0.10606601717798213,
+         0.10606601717798211
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.11138661541881054,
+         0.10046403289507146
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.5452933328929411
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.2849341649025239,
+         -5.270197505292423
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.2878679656440357,
+         4.787867965644035
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023226,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.37321452147779,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.117130321416455,
+         5.343704257133163
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.64903490926546,
+         6.3394018723699475
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.880700972509012,
+         -0.14028725268917838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         -0.04101683438668367,
+         0.10606601717798211
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.25846946698347634,
+         0.10046403289507146
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.785965694157655,
+         -5.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.5452933328929411
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.214034305842345,
+         -0.806953919355845
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.2849341649025239,
+         -5.270197505292423
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.2878679656440357,
+         4.787867965644035
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023226,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.37321452147779,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.117130321416455,
+         5.343704257133163
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.748402655908986,
+         6.24330798681167
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.778053282085477,
+         -0.2328693004382619
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         -0.04101683438668367,
+         0.10606601717798211
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.20971526486419828,
+         0.0815138496388138
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.14488887394336,
+         -6.0388228567653774
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.8514845127749195,
+         -5.866047956139904
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.64488887394336,
+         0.538822856765378
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.148515487225081,
+         -0.8660479561399047
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.8256569860407215,
+         4.55
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.3165569415042078,
+         -5.175329175487371
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.3055456351737,
+         4.8055456351737
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.04875388202501915,
+         5.100623058987491
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.1448888739433603,
+         -6.0388228567653774
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.383779978021308,
+         5.249234641435079
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.195217202360758,
+         5.406173761888605
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.748402655908986,
+         6.24330798681167
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.778053282085477,
+         -0.2328693004382619
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         -0.04101683438668367,
+         0.10606601717798211
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.20971526486419828,
+         0.0815138496388138
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.830480268427289,
+         -5.893872432386698
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.545293332892941
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.169519731572711,
+         -0.8938724323866984
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.3323683298050497,
+         -5.1278950105848455
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.287867965644036,
+         4.787867965644036
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023337,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.1690370196005873,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.3732145214777907,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.2342606428329095,
+         5.437408514266327
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.752512626584709,
+         6.247487373415291
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.748402655908986,
+         6.24330798681167
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.778053282085477,
+         -0.2328693004382619
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         -0.04101683438668367,
+         0.10606601717798211
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.20971526486419828,
+         0.0815138496388138
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.830480268427289,
+         -5.893872432386698
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.545293332892941
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         9.169519731572711,
+         -0.8938724323866984
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.3323683298050497,
+         -5.1278950105848455
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.287867965644036,
+         4.787867965644036
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023337,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.1690370196005873,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.3732145214777907,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.2342606428329095,
+         5.437408514266327
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "P1",
+       "P2",
+       "poly1",
+       "poly2",
+       "e1",
+       "e2",
+       "arc1",
+       "arc2",
+       "c1",
+       "c2",
+       "r1",
+       "r2",
+       "s1",
+       "s2",
+       "sec1",
+       "v1",
+       "v2"
+      ],
+      "labels": {
+       "P1": {
+        "center": [
+         -8.696891108675446,
+         6.175
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "P2": {
+        "center": [
+         -6.748402655908986,
+         6.24330798681167
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "poly1": {
+        "center": [
+         -1.1833333333333333,
+         -0.16666666666666666
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         2.778053282085477,
+         -0.2328693004382619
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "e1": {
+        "center": [
+         -0.04101683438668367,
+         0.10606601717798211
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "e2": {
+        "center": [
+         0.20971526486419828,
+         0.0815138496388138
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "arc1": {
+        "center": [
+         -8.169037019600587,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "arc2": {
+        "center": [
+         -4.830480268427289,
+         -5.893872432386698
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "c1": {
+        "center": [
+         6.669037019600587,
+         0.545293332892941
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "c2": {
+        "center": [
+         8.705449969213088,
+         -0.8626490649342726
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r1": {
+        "center": [
+         -4.847307621135332,
+         4.5625
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "r2": {
+        "center": [
+         1.3323683298050497,
+         -5.1278950105848455
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s1": {
+        "center": [
+         -3.287867965644036,
+         4.787867965644036
+        ],
+        "directionIndex": 7,
+        "leader": null
+       },
+       "s2": {
+        "center": [
+         -0.004032522475023337,
+         5.122983738762489
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "sec1": {
+        "center": [
+         -1.1690370196005873,
+         -6.045293332892941
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "v1": {
+        "center": [
+         3.3732145214777907,
+         5.271892336110995
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "v2": {
+        "center": [
+         7.2342606428329095,
+         5.437408514266327
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "label_offset_points",
+   "sourceGgb": "tests/fixtures/label_offset_points.ggb",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 49.99999999999998,
+     "ptUnit_ggb": 49.99999999999998,
+     "outputPtUnit": 49.99999999999998,
+     "ggbFontSizePx": 16,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -11.6,
+     -5.580000000000003,
+     11.60000000000001,
+     5.580000000000003
+    ],
+    "labels": [
+     {
+      "id": "В",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -3.76,
+       -1.1
+      ],
+      "text": "$В$",
+      "size": [
+       0.20456621004610565,
+       0.22748028227529607
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -11.0,
+        -34.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "Г",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.58,
+       2.8
+      ],
+      "text": "$Г$",
+      "size": [
+       0.18231631382355848,
+       0.22681610626865287
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -20.0,
+        2.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "Д",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -0.36,
+       2.48
+      ],
+      "text": "$Д$",
+      "size": [
+       0.2613532586140993,
+       0.2912411789130433
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        2.0,
+        -1.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "Е",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -0.98,
+       0.34
+      ],
+      "text": "$Е$",
+      "size": [
+       0.20523038605274885,
+       0.22681610626865287
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -18.0,
+        -30.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "А",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -3.52,
+       1.84
+      ],
+      "text": "$А$",
+      "size": [
+       0.22748028227529607,
+       0.23777501037826568
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -6.0,
+        4.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "Б",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.3,
+       -0.1
+      ],
+      "text": "$Б$",
+      "size": [
+       0.20456621004610565,
+       0.22714819427197447
+      ],
+      "fontSizePx": 16.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        -11.0,
+        -34.0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -3.76,
+        -1.1
+       ],
+       [
+        -2.58,
+        2.8
+       ],
+       false
+      ],
+      [
+       [
+        -2.58,
+        2.8
+       ],
+       [
+        -0.36,
+        2.48
+       ],
+       false
+      ],
+      [
+       [
+        -0.36,
+        2.48
+       ],
+       [
+        -0.98,
+        0.34
+       ],
+       false
+      ],
+      [
+       [
+        -0.98,
+        0.34
+       ],
+       [
+        -2.58,
+        2.8
+       ],
+       false
+      ],
+      [
+       [
+        -0.35999999999999854,
+        2.4800000000000004
+       ],
+       [
+        -0.9793494833464584,
+        2.117050467837138
+       ],
+       false
+      ],
+      [
+       [
+        -0.9793494833464584,
+        2.117050467837138
+       ],
+       [
+        -1.5620226761706228,
+        1.6977437831982511
+       ],
+       false
+      ],
+      [
+       [
+        -1.5620226761706228,
+        1.6977437831982511
+       ],
+       [
+        -2.1029074217376524,
+        1.225758786157395
+       ],
+       false
+      ],
+      [
+       [
+        -2.1029074217376524,
+        1.225758786157395
+       ],
+       [
+        -2.597258199524409,
+        0.7052364966054583
+       ],
+       false
+      ],
+      [
+       [
+        -2.597258199524409,
+        0.7052364966054583
+       ],
+       [
+        -3.040737760642218,
+        0.14074378248992403
+       ],
+       false
+      ],
+      [
+       [
+        -3.040737760642218,
+        0.14074378248992403
+       ],
+       [
+        -3.4294551812369254,
+        -0.4627667081769431
+       ],
+       false
+      ],
+      [
+       [
+        -3.4294551812369254,
+        -0.4627667081769431
+       ],
+       [
+        -3.7599999999999985,
+        -1.1
+       ],
+       false
+      ],
+      [
+       [
+        -3.52,
+        1.84
+       ],
+       [
+        -2.3,
+        -0.1
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -3.76,
+       -1.1
+      ],
+      [
+       -2.58,
+       2.8
+      ],
+      [
+       -0.36,
+       2.48
+      ],
+      [
+       -0.98,
+       0.34
+      ],
+      [
+       -3.52,
+       1.84
+      ],
+      [
+       -2.3,
+       -0.1
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -3.76,
+       -1.1,
+       0.10000000000000005
+      ],
+      [
+       -2.58,
+       2.8,
+       0.10000000000000005
+      ],
+      [
+       -0.36,
+       2.48,
+       0.10000000000000005
+      ],
+      [
+       -0.98,
+       0.34,
+       0.10000000000000005
+      ],
+      [
+       -3.52,
+       1.84,
+       0.10000000000000005
+      ],
+      [
+       -2.3,
+       -0.1,
+       0.10000000000000005
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "А": {
+      "name": "А",
+      "offset_ggb": [
+       2.544981174631288,
+       13.766737842378367
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Б": {
+      "name": "Б",
+      "offset_ggb": [
+       -1.4334720730746258,
+       -13.926419418347102
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "В": {
+      "name": "В",
+      "offset_ggb": [
+       -1.4341151203125728,
+       -13.926353213303582
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Г": {
+      "name": "Г",
+      "offset_ggb": [
+       -7.518455337447768,
+       11.809861529196825
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Е": {
+      "name": "Е",
+      "offset_ggb": [
+       -7.368086062549803,
+       -11.904255868169976
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "Д": {
+      "name": "Д",
+      "offset_ggb": [
+       12.52198067399882,
+       -6.260990336999425
+      ],
+      "label_anchor": "TL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "В",
+       "Г",
+       "Д",
+       "Е",
+       "А",
+       "Б"
+      ],
+      "labels": {
+       "В": {
+        "currentCenter": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         -0.10243679430804016,
+         -0.9947395152359698
+        ],
+        "angleParams": null
+       },
+       "Г": {
+        "currentCenter": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 3,
+        "bisectorDirection": [
+         -0.5370325241034117,
+         0.8435615377997734
+        ],
+        "angleParams": null
+       },
+       "Д": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 7,
+        "bisectorDirection": [
+         0.8944271909999157,
+         -0.4472135954999582
+        ],
+        "angleParams": null
+       },
+       "Е": {
+        "currentCenter": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": [
+         -0.5262918616107004,
+         -0.8503039905835696
+        ],
+        "angleParams": null
+       },
+       "А": {
+        "currentCenter": [
+         -3.4937826853707894,
+         1.9818190833901879
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         0.18178436961651998,
+         0.9833384173127401
+        ],
+        "angleParams": null
+       },
+       "Б": {
+        "currentCenter": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         -0.10239086236247291,
+         -0.99474424416765
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.457425811447485,
+         2.178486766852736
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7927797741785727,
+         -1.4183166448755107
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7733317086772287,
+         3.1036821536079184
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.1799909074120662,
+         0.016884483578243348
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.340298391209285,
+         -0.49150556777950294
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.3286694414614924,
+         -0.37852838836694214
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.3286694414614924,
+         -0.37852838836694214
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.3286694414614924,
+         -0.37852838836694214
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "А",
+       "Б",
+       "В",
+       "Г",
+       "Е",
+       "Д"
+      ],
+      "labels": {
+       "А": {
+        "center": [
+         -3.4691003765073742,
+         2.1153347568475676
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "Б": {
+        "center": [
+         -2.3286694414614924,
+         -0.37852838836694214
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "В": {
+        "center": [
+         -3.7886823024062513,
+         -1.3785270642660719
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "Г": {
+        "center": [
+         -2.7303691067489555,
+         3.0361972305839364
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "Е": {
+        "center": [
+         -1.127361721250996,
+         0.1019148826366004
+        ],
+        "directionIndex": 5,
+        "leader": null
+       },
+       "Д": {
+        "center": [
+         -0.10956038652002348,
+         2.3547801932600114
+        ],
+        "directionIndex": 7,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "intersections",
+   "sourceGgb": "tests/native/import/synthetic/intersections.ggb",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 50.0,
+     "ptUnit_ggb": 50.0,
+     "outputPtUnit": 50.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -8.0,
+     -5.999999999999998,
+     8.0,
+     6.0
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -3.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.19933582399379038,
+       0.2080531340809824
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       3.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.20747198007516957,
+       0.19846409298507117
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "g",
+      "kind": "Line",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$g$",
+      "size": [
+       0.1333748443340376,
+       0.18800332088044078
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "O",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$O$",
+      "size": [
+       0.20078870900832238,
+       0.21124948111295277
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "k",
+      "kind": "Circle",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$k$",
+      "size": [
+       0.13163138231659918,
+       0.204856787049012
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "F",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -3.0,
+       0.0
+      ],
+      "text": "$F$",
+      "size": [
+       0.20718140307226318,
+       0.19759236197635197
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "E",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       3.0,
+       0.0
+      ],
+      "text": "$E$",
+      "size": [
+       0.2115400581158592,
+       0.19759236197635197
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "G",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -3.0,
+       0.0
+      ],
+      "text": "$G$",
+      "size": [
+       0.20630967206354398,
+       0.21124948111295277
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -10.766666666666664,
+        0.0
+       ],
+       [
+        10.766666666666664,
+        0.0
+       ],
+       false
+      ]
+     ],
+     "circles": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       3.0,
+       false
+      ]
+     ],
+     "arcPoints": [
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -3.0,
+       0.0,
+       0.1
+      ],
+      [
+       3.0,
+       0.0,
+       0.1
+      ],
+      [
+       0.0,
+       0.0,
+       0.1
+      ],
+      [
+       -3.0,
+       0.0,
+       0.1
+      ],
+      [
+       3.0,
+       0.0,
+       0.1
+      ],
+      [
+       -3.0,
+       0.0,
+       0.1
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "O": {
+      "name": "O",
+      "offset_ggb": [
+       -3.820259908672468,
+       21.665770566268584
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -8.128037275647504,
+       12.3971893319008
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       9.899494936611664,
+       9.899494936611665
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "E": {
+      "name": "E",
+      "offset_ggb": [
+       -10.724622203665701,
+       8.999026535611554
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "F": {
+      "name": "F",
+      "offset_ggb": [
+       10.724622203665701,
+       8.99902653561155
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "G": {
+      "name": "G",
+      "offset_ggb": [
+       -21.00404124683091,
+       -6.544482508298642
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       -9.572935135613294,
+       7.2359458876735925
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "k": {
+      "name": "k",
+      "offset_ggb": [
+       7.359310435343253,
+       6.770564962855602
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "g",
+       "O",
+       "k",
+       "F",
+       "E",
+       "G"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       },
+       "g": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "O": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       },
+       "k": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "F": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       },
+       "E": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       },
+       "G": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.7145055188062947e-17,
+         0.28
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.179980530712231,
+         0.21449244407331386
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.1979898987322333,
+         0.19798989873223333
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         0.031256671980047473,
+         0.17726539554219745
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.06840402866513377,
+         0.18793852415718168
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.7145055188062947e-17,
+         0.28
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.179980530712231,
+         0.21449244407331386
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.1979898987322333,
+         0.19798989873223333
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         0.031256671980047473,
+         0.17726539554219745
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.06840402866513377,
+         0.18793852415718168
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.7145055188062947e-17,
+         0.28
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.179980530712231,
+         0.21449244407331386
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.1979898987322333,
+         0.19798989873223333
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         0.031256671980047473,
+         0.17726539554219745
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.06840402866513377,
+         0.18793852415718168
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.7145055188062947e-17,
+         0.28
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.179980530712231,
+         0.21449244407331386
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.1979898987322333,
+         0.19798989873223333
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         0.031256671980047473,
+         0.17726539554219745
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.06840402866513377,
+         0.18793852415718168
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.7145055188062947e-17,
+         0.504648472817257
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.140628858211148,
+         0.21449244407331386
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.473451606239815,
+         0.19798989873223333
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         -0.08142120634006858,
+         0.15367888639965313
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.18108190698524984,
+         0.16659533873627458
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         -0.07640519817344936,
+         0.4333154113253717
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.16256074551295,
+         0.24794378663801597
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.420080824936618,
+         -0.13088965016597284
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         -0.1914587027122659,
+         0.14471891775347184
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.14718620870686505,
+         0.13541129925711204
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         -0.07640519817344936,
+         0.4333154113253717
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.16256074551295,
+         0.24794378663801597
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.420080824936618,
+         -0.13088965016597284
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         -0.1914587027122659,
+         0.14471891775347184
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.14718620870686505,
+         0.13541129925711204
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         -0.07640519817344936,
+         0.4333154113253717
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.16256074551295,
+         0.24794378663801597
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.420080824936618,
+         -0.13088965016597284
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         -0.1914587027122659,
+         0.14471891775347184
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.14718620870686505,
+         0.13541129925711204
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "O",
+       "A",
+       "B",
+       "E",
+       "F",
+       "G",
+       "g",
+       "k"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         -0.07640519817344936,
+         0.4333154113253717
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -3.16256074551295,
+         0.24794378663801597
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         3.1979898987322333,
+         0.1979898987322333
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "E": {
+        "center": [
+         2.785507555926686,
+         0.17998053071223108
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "F": {
+        "center": [
+         -2.785507555926686,
+         0.179980530712231
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "G": {
+        "center": [
+         -3.420080824936618,
+         -0.13088965016597284
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "g": {
+        "center": [
+         -0.1914587027122659,
+         0.14471891775347184
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "k": {
+        "center": [
+         0.14718620870686505,
+         0.13541129925711204
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "regular_polygon",
+   "sourceGgb": "tests/native/import/synthetic/regular_polygon.ggb",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 50.0,
+     "ptUnit_ggb": 50.0,
+     "outputPtUnit": 50.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -8.0,
+     -5.999999999999998,
+     8.0,
+     6.0
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.19933582399379038,
+       0.2080531340809824
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       1.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.20747198007516957,
+       0.19846409298507117
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 10.0,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null,
+       "ggbPointSize": 5.0
+      }
+     },
+     {
+      "id": "poly1",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       0.5,
+       0.6881909602355868
+      ],
+      "text": "$poly1$",
+      "size": [
+       0.66340717310231,
+       0.2612287256128536
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     },
+     {
+      "id": "poly2",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       0.4999999999999624,
+       -31.8283705814358
+      ],
+      "text": "$poly2$",
+      "size": [
+       0.672124483189502,
+       0.2612287256128536
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "manual": {
+       "autoPlaced": false,
+       "offsetPx": [
+        0,
+        0
+       ],
+       "anchor": null,
+       "ggbOffsetPx": null
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       false
+      ],
+      [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.3090169943749475,
+        0.9510565162951535
+       ],
+       false
+      ],
+      [
+       [
+        1.3090169943749475,
+        0.9510565162951535
+       ],
+       [
+        0.5000000000000001,
+        1.5388417685876266
+       ],
+       false
+      ],
+      [
+       [
+        0.5000000000000001,
+        1.5388417685876266
+       ],
+       [
+        -0.30901699437494745,
+        0.9510565162951536
+       ],
+       false
+      ],
+      [
+       [
+        -0.30901699437494745,
+        0.9510565162951536
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       false
+      ],
+      [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       false
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        -0.9995065603657316,
+        -0.031410759078127626
+       ],
+       false
+      ],
+      [
+       [
+        -0.9995065603657316,
+        -0.031410759078127626
+       ],
+       [
+        -1.9975332887940032,
+        -0.09420127860743932
+       ],
+       false
+      ],
+      [
+       [
+        -1.9975332887940032,
+        -0.09420127860743932
+       ],
+       [
+        -2.9930952533970836,
+        -0.18830959192595387
+       ],
+       false
+      ],
+      [
+       [
+        -2.9930952533970836,
+        -0.18830959192595387
+       ],
+       [
+        -3.9852099547115625,
+        -0.3136428254902519
+       ],
+       false
+      ],
+      [
+       [
+        -3.9852099547115625,
+        -0.3136428254902519
+       ],
+       [
+        -4.972898295306699,
+        -0.4700772905304831
+       ],
+       false
+      ],
+      [
+       [
+        -4.972898295306699,
+        -0.4700772905304831
+       ],
+       [
+        -5.955185546035389,
+        -0.6574586051162044
+       ],
+       false
+      ],
+      [
+       [
+        -5.955185546035389,
+        -0.6574586051162044
+       ],
+       [
+        -6.931102307974137,
+        -0.8756018465127475
+       ],
+       false
+      ],
+      [
+       [
+        -6.931102307974137,
+        -0.8756018465127475
+       ],
+       [
+        -7.899685469102768,
+        -1.1242917336776053
+       ],
+       false
+      ],
+      [
+       [
+        -7.899685469102768,
+        -1.1242917336776053
+       ],
+       [
+        -8.859979154779712,
+        -1.4032828397168302
+       ],
+       false
+      ],
+      [
+       [
+        -8.859979154779712,
+        -1.4032828397168302
+       ],
+       [
+        -9.811035671074865,
+        -1.7122998340917768
+       ],
+       false
+      ],
+      [
+       [
+        -9.811035671074865,
+        -1.7122998340917768
+       ],
+       [
+        -10.751916440029092,
+        -2.05103775433707
+       ],
+       false
+      ],
+      [
+       [
+        -10.751916440029092,
+        -2.05103775433707
+       ],
+       [
+        -11.681692925917343,
+        -2.4191623070217467
+       ],
+       false
+      ],
+      [
+       [
+        -11.681692925917343,
+        -2.4191623070217467
+       ],
+       [
+        -12.599447551601326,
+        -2.8163101976565237
+       ],
+       false
+      ],
+      [
+       [
+        -12.599447551601326,
+        -2.8163101976565237
+       ],
+       [
+        -13.504274604067348,
+        -3.242089489221595
+       ],
+       false
+      ],
+      [
+       [
+        -13.504274604067348,
+        -3.242089489221595
+       ],
+       [
+        -14.395281128255714,
+        -3.696079988961138
+       ],
+       false
+      ],
+      [
+       [
+        -14.395281128255714,
+        -3.696079988961138
+       ],
+       [
+        -15.271587808299579,
+        -4.177833663062856
+       ],
+       false
+      ],
+      [
+       [
+        -15.271587808299579,
+        -4.177833663062856
+       ],
+       [
+        -16.13232983530352,
+        -4.686875078813223
+       ],
+       false
+      ],
+      [
+       [
+        -16.13232983530352,
+        -4.686875078813223
+       ],
+       [
+        -16.976657760805537,
+        -5.2227018737922215
+       ],
+       false
+      ],
+      [
+       [
+        -16.976657760805537,
+        -5.2227018737922215
+       ],
+       [
+        -17.803738335080098,
+        -5.784785251644351
+       ],
+       false
+      ],
+      [
+       [
+        -17.803738335080098,
+        -5.784785251644351
+       ],
+       [
+        -18.612755329455048,
+        -6.372570503936817
+       ],
+       false
+      ],
+      [
+       [
+        -18.612755329455048,
+        -6.372570503936817
+       ],
+       [
+        -19.402910341830736,
+        -6.985477557589796
+       ],
+       false
+      ],
+      [
+       [
+        -19.402910341830736,
+        -6.985477557589796
+       ],
+       [
+        -20.173423584606528,
+        -7.622901547338486
+       ],
+       false
+      ],
+      [
+       [
+        -20.173423584606528,
+        -7.622901547338486
+       ],
+       [
+        -20.923534654236988,
+        -8.284213412662137
+       ],
+       false
+      ],
+      [
+       [
+        -20.923534654236988,
+        -8.284213412662137
+       ],
+       [
+        -21.6525032816584,
+        -8.968760518590823
+       ],
+       false
+      ],
+      [
+       [
+        -21.6525032816584,
+        -8.968760518590823
+       ],
+       [
+        -22.359610062844954,
+        -9.675867299777373
+       ],
+       false
+      ],
+      [
+       [
+        -22.359610062844954,
+        -9.675867299777373
+       ],
+       [
+        -23.04415716877364,
+        -10.404835927198782
+       ],
+       false
+      ],
+      [
+       [
+        -23.04415716877364,
+        -10.404835927198782
+       ],
+       [
+        -23.705469034097295,
+        -11.154946996829239
+       ],
+       false
+      ],
+      [
+       [
+        -23.705469034097295,
+        -11.154946996829239
+       ],
+       [
+        -24.342893023845985,
+        -11.92546023960503
+       ],
+       false
+      ],
+      [
+       [
+        -24.342893023845985,
+        -11.92546023960503
+       ],
+       [
+        -24.955800077498964,
+        -12.715615251980719
+       ],
+       false
+      ],
+      [
+       [
+        -24.955800077498964,
+        -12.715615251980719
+       ],
+       [
+        -25.543585329791437,
+        -13.524632246355669
+       ],
+       false
+      ],
+      [
+       [
+        -25.543585329791437,
+        -13.524632246355669
+       ],
+       [
+        -26.105668707643567,
+        -14.351712820630226
+       ],
+       false
+      ],
+      [
+       [
+        -26.105668707643567,
+        -14.351712820630226
+       ],
+       [
+        -26.641495502622565,
+        -15.196040746132244
+       ],
+       false
+      ],
+      [
+       [
+        -26.641495502622565,
+        -15.196040746132244
+       ],
+       [
+        -27.150536918372936,
+        -16.056782773136185
+       ],
+       false
+      ],
+      [
+       [
+        -27.150536918372936,
+        -16.056782773136185
+       ],
+       [
+        -27.632290592474657,
+        -16.93308945318005
+       ],
+       false
+      ],
+      [
+       [
+        -27.632290592474657,
+        -16.93308945318005
+       ],
+       [
+        -28.0862810922142,
+        -17.82409597736841
+       ],
+       false
+      ],
+      [
+       [
+        -28.0862810922142,
+        -17.82409597736841
+       ],
+       [
+        -28.51206038377928,
+        -18.72892302983443
+       ],
+       false
+      ],
+      [
+       [
+        -28.51206038377928,
+        -18.72892302983443
+       ],
+       [
+        -28.90920827441406,
+        -19.646677655518413
+       ],
+       false
+      ],
+      [
+       [
+        -28.90920827441406,
+        -19.646677655518413
+       ],
+       [
+        -29.27733282709874,
+        -20.576454141406664
+       ],
+       false
+      ],
+      [
+       [
+        -29.27733282709874,
+        -20.576454141406664
+       ],
+       [
+        -29.616070747344033,
+        -21.517334910360894
+       ],
+       false
+      ],
+      [
+       [
+        -29.616070747344033,
+        -21.517334910360894
+       ],
+       [
+        -29.92508774171898,
+        -22.46839142665604
+       ],
+       false
+      ],
+      [
+       [
+        -29.92508774171898,
+        -22.46839142665604
+       ],
+       [
+        -30.20407884775821,
+        -23.428685112332985
+       ],
+       false
+      ],
+      [
+       [
+        -30.20407884775821,
+        -23.428685112332985
+       ],
+       [
+        -30.452768734923065,
+        -24.397268273461616
+       ],
+       false
+      ],
+      [
+       [
+        -30.452768734923065,
+        -24.397268273461616
+       ],
+       [
+        -30.670911976319612,
+        -25.373185035400365
+       ],
+       false
+      ],
+      [
+       [
+        -30.670911976319612,
+        -25.373185035400365
+       ],
+       [
+        -30.858293290905337,
+        -26.355472286129054
+       ],
+       false
+      ],
+      [
+       [
+        -30.858293290905337,
+        -26.355472286129054
+       ],
+       [
+        -31.01472775594557,
+        -27.343160626724192
+       ],
+       false
+      ],
+      [
+       [
+        -31.01472775594557,
+        -27.343160626724192
+       ],
+       [
+        -31.140060989509873,
+        -28.335275328038666
+       ],
+       false
+      ],
+      [
+       [
+        -31.140060989509873,
+        -28.335275328038666
+       ],
+       [
+        -31.234169302828388,
+        -29.330837292641746
+       ],
+       false
+      ],
+      [
+       [
+        -31.234169302828388,
+        -29.330837292641746
+       ],
+       [
+        -31.296959822357703,
+        -30.328864021070018
+       ],
+       false
+      ],
+      [
+       [
+        -31.296959822357703,
+        -30.328864021070018
+       ],
+       [
+        -31.328370581435834,
+        -31.328370581435752
+       ],
+       false
+      ],
+      [
+       [
+        -31.328370581435834,
+        -31.328370581435752
+       ],
+       [
+        -31.328370581435834,
+        -32.328370581435756
+       ],
+       false
+      ],
+      [
+       [
+        -31.328370581435834,
+        -32.328370581435756
+       ],
+       [
+        -31.296959822357707,
+        -33.32787714180148
+       ],
+       false
+      ],
+      [
+       [
+        -31.296959822357707,
+        -33.32787714180148
+       ],
+       [
+        -31.234169302828395,
+        -34.32590387022975
+       ],
+       false
+      ],
+      [
+       [
+        -31.234169302828395,
+        -34.32590387022975
+       ],
+       [
+        -31.14006098950988,
+        -35.321465834832836
+       ],
+       false
+      ],
+      [
+       [
+        -31.14006098950988,
+        -35.321465834832836
+       ],
+       [
+        -31.01472775594558,
+        -36.31358053614731
+       ],
+       false
+      ],
+      [
+       [
+        -31.01472775594558,
+        -36.31358053614731
+       ],
+       [
+        -30.858293290905348,
+        -37.301268876742455
+       ],
+       false
+      ],
+      [
+       [
+        -30.858293290905348,
+        -37.301268876742455
+       ],
+       [
+        -30.670911976319626,
+        -38.283556127471144
+       ],
+       false
+      ],
+      [
+       [
+        -30.670911976319626,
+        -38.283556127471144
+       ],
+       [
+        -30.452768734923087,
+        -39.259472889409885
+       ],
+       false
+      ],
+      [
+       [
+        -30.452768734923087,
+        -39.259472889409885
+       ],
+       [
+        -30.20407884775823,
+        -40.22805605053852
+       ],
+       false
+      ],
+      [
+       [
+        -30.20407884775823,
+        -40.22805605053852
+       ],
+       [
+        -29.925087741719004,
+        -41.18834973621546
+       ],
+       false
+      ],
+      [
+       [
+        -29.925087741719004,
+        -41.18834973621546
+       ],
+       [
+        -29.616070747344057,
+        -42.13940625251062
+       ],
+       false
+      ],
+      [
+       [
+        -29.616070747344057,
+        -42.13940625251062
+       ],
+       [
+        -29.277332827098764,
+        -43.08028702146484
+       ],
+       false
+      ],
+      [
+       [
+        -29.277332827098764,
+        -43.08028702146484
+       ],
+       [
+        -28.909208274414087,
+        -44.01006350735309
+       ],
+       false
+      ],
+      [
+       [
+        -28.909208274414087,
+        -44.01006350735309
+       ],
+       [
+        -28.51206038377931,
+        -44.92781813303708
+       ],
+       false
+      ],
+      [
+       [
+        -28.51206038377931,
+        -44.92781813303708
+       ],
+       [
+        -28.08628109221424,
+        -45.8326451855031
+       ],
+       false
+      ],
+      [
+       [
+        -28.08628109221424,
+        -45.8326451855031
+       ],
+       [
+        -27.632290592474696,
+        -46.72365170969146
+       ],
+       false
+      ],
+      [
+       [
+        -27.632290592474696,
+        -46.72365170969146
+       ],
+       [
+        -27.150536918372975,
+        -47.59995838973533
+       ],
+       false
+      ],
+      [
+       [
+        -27.150536918372975,
+        -47.59995838973533
+       ],
+       [
+        -26.64149550262261,
+        -48.46070041673927
+       ],
+       false
+      ],
+      [
+       [
+        -26.64149550262261,
+        -48.46070041673927
+       ],
+       [
+        -26.10566870764361,
+        -49.30502834224129
+       ],
+       false
+      ],
+      [
+       [
+        -26.10566870764361,
+        -49.30502834224129
+       ],
+       [
+        -25.54358532979148,
+        -50.13210891651585
+       ],
+       false
+      ],
+      [
+       [
+        -25.54358532979148,
+        -50.13210891651585
+       ],
+       [
+        -24.955800077499017,
+        -50.94112591089079
+       ],
+       false
+      ],
+      [
+       [
+        -24.955800077499017,
+        -50.94112591089079
+       ],
+       [
+        -24.342893023846035,
+        -51.73128092326649
+       ],
+       false
+      ],
+      [
+       [
+        -24.342893023846035,
+        -51.73128092326649
+       ],
+       [
+        -23.70546903409735,
+        -52.501794166042274
+       ],
+       false
+      ],
+      [
+       [
+        -23.70546903409735,
+        -52.501794166042274
+       ],
+       [
+        -23.04415716877369,
+        -53.251905235672744
+       ],
+       false
+      ],
+      [
+       [
+        -23.04415716877369,
+        -53.251905235672744
+       ],
+       [
+        -22.359610062845007,
+        -53.980873863094146
+       ],
+       false
+      ],
+      [
+       [
+        -22.359610062845007,
+        -53.980873863094146
+       ],
+       [
+        -21.652503281658465,
+        -54.6879806442807
+       ],
+       false
+      ],
+      [
+       [
+        -21.652503281658465,
+        -54.6879806442807
+       ],
+       [
+        -20.92353465423705,
+        -55.37252775020939
+       ],
+       false
+      ],
+      [
+       [
+        -20.92353465423705,
+        -55.37252775020939
+       ],
+       [
+        -20.1734235846066,
+        -56.03383961553304
+       ],
+       false
+      ],
+      [
+       [
+        -20.1734235846066,
+        -56.03383961553304
+       ],
+       [
+        -19.4029103418308,
+        -56.67126360528174
+       ],
+       false
+      ],
+      [
+       [
+        -19.4029103418308,
+        -56.67126360528174
+       ],
+       [
+        -18.612755329455116,
+        -57.28417065893471
+       ],
+       false
+      ],
+      [
+       [
+        -18.612755329455116,
+        -57.28417065893471
+       ],
+       [
+        -17.803738335080173,
+        -57.87195591122718
+       ],
+       false
+      ],
+      [
+       [
+        -17.803738335080173,
+        -57.87195591122718
+       ],
+       [
+        -16.976657760805605,
+        -58.43403928907932
+       ],
+       false
+      ],
+      [
+       [
+        -16.976657760805605,
+        -58.43403928907932
+       ],
+       [
+        -16.132329835303594,
+        -58.96986608405831
+       ],
+       false
+      ],
+      [
+       [
+        -16.132329835303594,
+        -58.96986608405831
+       ],
+       [
+        -15.271587808299646,
+        -59.478907499808685
+       ],
+       false
+      ],
+      [
+       [
+        -15.271587808299646,
+        -59.478907499808685
+       ],
+       [
+        -14.395281128255789,
+        -59.9606611739104
+       ],
+       false
+      ],
+      [
+       [
+        -14.395281128255789,
+        -59.9606611739104
+       ],
+       [
+        -13.504274604067412,
+        -60.414651673649956
+       ],
+       false
+      ],
+      [
+       [
+        -13.504274604067412,
+        -60.414651673649956
+       ],
+       [
+        -12.5994475516014,
+        -60.84043096521503
+       ],
+       false
+      ],
+      [
+       [
+        -12.5994475516014,
+        -60.84043096521503
+       ],
+       [
+        -11.681692925917424,
+        -61.237578855849804
+       ],
+       false
+      ],
+      [
+       [
+        -11.681692925917424,
+        -61.237578855849804
+       ],
+       [
+        -10.751916440029166,
+        -61.60570340853449
+       ],
+       false
+      ],
+      [
+       [
+        -10.751916440029166,
+        -61.60570340853449
+       ],
+       [
+        -9.811035671074944,
+        -61.944441328779774
+       ],
+       false
+      ],
+      [
+       [
+        -9.811035671074944,
+        -61.944441328779774
+       ],
+       [
+        -8.859979154779783,
+        -62.25345832315473
+       ],
+       false
+      ],
+      [
+       [
+        -8.859979154779783,
+        -62.25345832315473
+       ],
+       [
+        -7.899685469102846,
+        -62.53244942919396
+       ],
+       false
+      ],
+      [
+       [
+        -7.899685469102846,
+        -62.53244942919396
+       ],
+       [
+        -6.931102307974221,
+        -62.78113931635882
+       ],
+       false
+      ],
+      [
+       [
+        -6.931102307974221,
+        -62.78113931635882
+       ],
+       [
+        -5.955185546035466,
+        -62.999282557755365
+       ],
+       false
+      ],
+      [
+       [
+        -5.955185546035466,
+        -62.999282557755365
+       ],
+       [
+        -4.972898295306783,
+        -63.186663872341086
+       ],
+       false
+      ],
+      [
+       [
+        -4.972898295306783,
+        -63.186663872341086
+       ],
+       [
+        -3.985209954711637,
+        -63.34309833738132
+       ],
+       false
+      ],
+      [
+       [
+        -3.985209954711637,
+        -63.34309833738132
+       ],
+       [
+        -2.9930952533971653,
+        -63.468431570945626
+       ],
+       false
+      ],
+      [
+       [
+        -2.9930952533971653,
+        -63.468431570945626
+       ],
+       [
+        -1.997533288794091,
+        -63.56253988426414
+       ],
+       false
+      ],
+      [
+       [
+        -1.997533288794091,
+        -63.56253988426414
+       ],
+       [
+        -0.9995065603658109,
+        -63.625330403793456
+       ],
+       false
+      ],
+      [
+       [
+        -0.9995065603658109,
+        -63.625330403793456
+       ],
+       [
+        -8.526512829121202e-14,
+        -63.65674116287158
+       ],
+       false
+      ],
+      [
+       [
+        -8.526512829121202e-14,
+        -63.65674116287158
+       ],
+       [
+        0.9999999999999232,
+        -63.65674116287158
+       ],
+       false
+      ],
+      [
+       [
+        0.9999999999999232,
+        -63.65674116287158
+       ],
+       [
+        1.9995065603656492,
+        -63.625330403793456
+       ],
+       false
+      ],
+      [
+       [
+        1.9995065603656492,
+        -63.625330403793456
+       ],
+       [
+        2.9975332887939152,
+        -63.56253988426414
+       ],
+       false
+      ],
+      [
+       [
+        2.9975332887939152,
+        -63.56253988426414
+       ],
+       [
+        3.9930952533970037,
+        -63.468431570945626
+       ],
+       false
+      ],
+      [
+       [
+        3.9930952533970037,
+        -63.468431570945626
+       ],
+       [
+        4.985209954711475,
+        -63.343098337381335
+       ],
+       false
+      ],
+      [
+       [
+        4.985209954711475,
+        -63.343098337381335
+       ],
+       [
+        5.972898295306622,
+        -63.1866638723411
+       ],
+       false
+      ],
+      [
+       [
+        5.972898295306622,
+        -63.1866638723411
+       ],
+       [
+        6.955185546035306,
+        -62.99928255775538
+       ],
+       false
+      ],
+      [
+       [
+        6.955185546035306,
+        -62.99928255775538
+       ],
+       [
+        7.931102307974048,
+        -62.78113931635883
+       ],
+       false
+      ],
+      [
+       [
+        7.931102307974048,
+        -62.78113931635883
+       ],
+       [
+        8.899685469102689,
+        -62.532449429193974
+       ],
+       false
+      ],
+      [
+       [
+        8.899685469102689,
+        -62.532449429193974
+       ],
+       [
+        9.859979154779623,
+        -62.25345832315475
+       ],
+       false
+      ],
+      [
+       [
+        9.859979154779623,
+        -62.25345832315475
+       ],
+       [
+        10.811035671074787,
+        -61.9444413287798
+       ],
+       false
+      ],
+      [
+       [
+        10.811035671074787,
+        -61.9444413287798
+       ],
+       [
+        11.751916440029007,
+        -61.60570340853451
+       ],
+       false
+      ],
+      [
+       [
+        11.751916440029007,
+        -61.60570340853451
+       ],
+       [
+        12.681692925917265,
+        -61.23757885584983
+       ],
+       false
+      ],
+      [
+       [
+        12.681692925917265,
+        -61.23757885584983
+       ],
+       [
+        13.599447551601244,
+        -60.840430965215056
+       ],
+       false
+      ],
+      [
+       [
+        13.599447551601244,
+        -60.840430965215056
+       ],
+       [
+        14.504274604067259,
+        -60.414651673649985
+       ],
+       false
+      ],
+      [
+       [
+        14.504274604067259,
+        -60.414651673649985
+       ],
+       [
+        15.395281128255636,
+        -59.96066117391044
+       ],
+       false
+      ],
+      [
+       [
+        15.395281128255636,
+        -59.96066117391044
+       ],
+       [
+        16.271587808299493,
+        -59.47890749980873
+       ],
+       false
+      ],
+      [
+       [
+        16.271587808299493,
+        -59.47890749980873
+       ],
+       [
+        17.132329835303445,
+        -58.96986608405835
+       ],
+       false
+      ],
+      [
+       [
+        17.132329835303445,
+        -58.96986608405835
+       ],
+       [
+        17.976657760805455,
+        -58.43403928907936
+       ],
+       false
+      ],
+      [
+       [
+        17.976657760805455,
+        -58.43403928907936
+       ],
+       [
+        18.803738335080013,
+        -57.87195591122723
+       ],
+       false
+      ],
+      [
+       [
+        18.803738335080013,
+        -57.87195591122723
+       ],
+       [
+        19.61275532945497,
+        -57.284170658934755
+       ],
+       false
+      ],
+      [
+       [
+        19.61275532945497,
+        -57.284170658934755
+       ],
+       [
+        20.402910341830655,
+        -56.67126360528178
+       ],
+       false
+      ],
+      [
+       [
+        20.402910341830655,
+        -56.67126360528178
+       ],
+       [
+        21.17342358460645,
+        -56.0338396155331
+       ],
+       false
+      ],
+      [
+       [
+        21.17342358460645,
+        -56.0338396155331
+       ],
+       [
+        21.92353465423691,
+        -55.37252775020944
+       ],
+       false
+      ],
+      [
+       [
+        21.92353465423691,
+        -55.37252775020944
+       ],
+       [
+        22.652503281658316,
+        -54.687980644280756
+       ],
+       false
+      ],
+      [
+       [
+        22.652503281658316,
+        -54.687980644280756
+       ],
+       [
+        23.359610062844872,
+        -53.9808738630942
+       ],
+       false
+      ],
+      [
+       [
+        23.359610062844872,
+        -53.9808738630942
+       ],
+       [
+        24.04415716877356,
+        -53.2519052356728
+       ],
+       false
+      ],
+      [
+       [
+        24.04415716877356,
+        -53.2519052356728
+       ],
+       [
+        24.705469034097217,
+        -52.50179416604234
+       ],
+       false
+      ],
+      [
+       [
+        24.705469034097217,
+        -52.50179416604234
+       ],
+       [
+        25.342893023845903,
+        -51.73128092326655
+       ],
+       false
+      ],
+      [
+       [
+        25.342893023845903,
+        -51.73128092326655
+       ],
+       [
+        25.95580007749888,
+        -50.94112591089086
+       ],
+       false
+      ],
+      [
+       [
+        25.95580007749888,
+        -50.94112591089086
+       ],
+       [
+        26.543585329791348,
+        -50.13210891651592
+       ],
+       false
+      ],
+      [
+       [
+        26.543585329791348,
+        -50.13210891651592
+       ],
+       [
+        27.105668707643492,
+        -49.30502834224134
+       ],
+       false
+      ],
+      [
+       [
+        27.105668707643492,
+        -49.30502834224134
+       ],
+       [
+        27.641495502622487,
+        -48.46070041673933
+       ],
+       false
+      ],
+      [
+       [
+        27.641495502622487,
+        -48.46070041673933
+       ],
+       [
+        28.150536918372854,
+        -47.59995838973539
+       ],
+       false
+      ],
+      [
+       [
+        28.150536918372854,
+        -47.59995838973539
+       ],
+       [
+        28.63229059247457,
+        -46.72365170969154
+       ],
+       false
+      ],
+      [
+       [
+        28.63229059247457,
+        -46.72365170969154
+       ],
+       [
+        29.08628109221411,
+        -45.832645185503175
+       ],
+       false
+      ],
+      [
+       [
+        29.08628109221411,
+        -45.832645185503175
+       ],
+       [
+        29.5120603837792,
+        -44.927818133037135
+       ],
+       false
+      ],
+      [
+       [
+        29.5120603837792,
+        -44.927818133037135
+       ],
+       [
+        29.909208274413977,
+        -44.01006350735316
+       ],
+       false
+      ],
+      [
+       [
+        29.909208274413977,
+        -44.01006350735316
+       ],
+       [
+        30.277332827098654,
+        -43.08028702146491
+       ],
+       false
+      ],
+      [
+       [
+        30.277332827098654,
+        -43.08028702146491
+       ],
+       [
+        30.616070747343944,
+        -42.139406252510696
+       ],
+       false
+      ],
+      [
+       [
+        30.616070747343944,
+        -42.139406252510696
+       ],
+       [
+        30.925087741718894,
+        -41.18834973621554
+       ],
+       false
+      ],
+      [
+       [
+        30.925087741718894,
+        -41.18834973621554
+       ],
+       [
+        31.20407884775813,
+        -40.228056050538584
+       ],
+       false
+      ],
+      [
+       [
+        31.20407884775813,
+        -40.228056050538584
+       ],
+       [
+        31.45276873492298,
+        -39.259472889409956
+       ],
+       false
+      ],
+      [
+       [
+        31.45276873492298,
+        -39.259472889409956
+       ],
+       [
+        31.670911976319527,
+        -38.283556127471215
+       ],
+       false
+      ],
+      [
+       [
+        31.670911976319527,
+        -38.283556127471215
+       ],
+       [
+        31.85829329090525,
+        -37.30126887674253
+       ],
+       false
+      ],
+      [
+       [
+        31.85829329090525,
+        -37.30126887674253
+       ],
+       [
+        32.01472775594548,
+        -36.3135805361474
+       ],
+       false
+      ],
+      [
+       [
+        32.01472775594548,
+        -36.3135805361474
+       ],
+       [
+        32.140060989509784,
+        -35.3214658348329
+       ],
+       false
+      ],
+      [
+       [
+        32.140060989509784,
+        -35.3214658348329
+       ],
+       [
+        32.2341693028283,
+        -34.32590387022983
+       ],
+       false
+      ],
+      [
+       [
+        32.2341693028283,
+        -34.32590387022983
+       ],
+       [
+        32.296959822357614,
+        -33.32787714180156
+       ],
+       false
+      ],
+      [
+       [
+        32.296959822357614,
+        -33.32787714180156
+       ],
+       [
+        32.32837058143575,
+        -32.328370581435834
+       ],
+       false
+      ],
+      [
+       [
+        32.32837058143575,
+        -32.328370581435834
+       ],
+       [
+        32.32837058143575,
+        -31.32837058143584
+       ],
+       false
+      ],
+      [
+       [
+        32.32837058143575,
+        -31.32837058143584
+       ],
+       [
+        32.296959822357614,
+        -30.328864021070085
+       ],
+       false
+      ],
+      [
+       [
+        32.296959822357614,
+        -30.328864021070085
+       ],
+       [
+        32.234169302828306,
+        -29.33083729264182
+       ],
+       false
+      ],
+      [
+       [
+        32.234169302828306,
+        -29.33083729264182
+       ],
+       [
+        32.14006098950979,
+        -28.335275328038747
+       ],
+       false
+      ],
+      [
+       [
+        32.14006098950979,
+        -28.335275328038747
+       ],
+       [
+        32.01472775594549,
+        -27.343160626724273
+       ],
+       false
+      ],
+      [
+       [
+        32.01472775594549,
+        -27.343160626724273
+       ],
+       [
+        31.858293290905266,
+        -26.355472286129142
+       ],
+       false
+      ],
+      [
+       [
+        31.858293290905266,
+        -26.355472286129142
+       ],
+       [
+        31.67091197631954,
+        -25.373185035400432
+       ],
+       false
+      ],
+      [
+       [
+        31.67091197631954,
+        -25.373185035400432
+       ],
+       [
+        31.452768734922998,
+        -24.397268273461687
+       ],
+       false
+      ],
+      [
+       [
+        31.452768734922998,
+        -24.397268273461687
+       ],
+       [
+        31.204078847758144,
+        -23.428685112333064
+       ],
+       false
+      ],
+      [
+       [
+        31.204078847758144,
+        -23.428685112333064
+       ],
+       [
+        30.92508774171892,
+        -22.468391426656126
+       ],
+       false
+      ],
+      [
+       [
+        30.92508774171892,
+        -22.468391426656126
+       ],
+       [
+        30.616070747343976,
+        -21.517334910360976
+       ],
+       false
+      ],
+      [
+       [
+        30.616070747343976,
+        -21.517334910360976
+       ],
+       [
+        30.277332827098675,
+        -20.576454141406728
+       ],
+       false
+      ],
+      [
+       [
+        30.277332827098675,
+        -20.576454141406728
+       ],
+       [
+        29.909208274414,
+        -19.646677655518484
+       ],
+       false
+      ],
+      [
+       [
+        29.909208274414,
+        -19.646677655518484
+       ],
+       [
+        29.512060383779225,
+        -18.728923029834505
+       ],
+       false
+      ],
+      [
+       [
+        29.512060383779225,
+        -18.728923029834505
+       ],
+       [
+        29.086281092214158,
+        -17.824095977368493
+       ],
+       false
+      ],
+      [
+       [
+        29.086281092214158,
+        -17.824095977368493
+       ],
+       [
+        28.632290592474597,
+        -16.933089453180102
+       ],
+       false
+      ],
+      [
+       [
+        28.632290592474597,
+        -16.933089453180102
+       ],
+       [
+        28.150536918372886,
+        -16.056782773136245
+       ],
+       false
+      ],
+      [
+       [
+        28.150536918372886,
+        -16.056782773136245
+       ],
+       [
+        27.64149550262252,
+        -15.196040746132308
+       ],
+       false
+      ],
+      [
+       [
+        27.64149550262252,
+        -15.196040746132308
+       ],
+       [
+        27.105668707643524,
+        -14.351712820630294
+       ],
+       false
+      ],
+      [
+       [
+        27.105668707643524,
+        -14.351712820630294
+       ],
+       [
+        26.543585329791398,
+        -13.524632246355736
+       ],
+       false
+      ],
+      [
+       [
+        26.543585329791398,
+        -13.524632246355736
+       ],
+       [
+        25.955800077498917,
+        -12.715615251980768
+       ],
+       false
+      ],
+      [
+       [
+        25.955800077498917,
+        -12.715615251980768
+       ],
+       [
+        25.342893023845942,
+        -11.925460239605084
+       ],
+       false
+      ],
+      [
+       [
+        25.342893023845942,
+        -11.925460239605084
+       ],
+       [
+        24.70546903409726,
+        -11.154946996829299
+       ],
+       false
+      ],
+      [
+       [
+        24.70546903409726,
+        -11.154946996829299
+       ],
+       [
+        24.04415716877361,
+        -10.404835927198839
+       ],
+       false
+      ],
+      [
+       [
+        24.04415716877361,
+        -10.404835927198839
+       ],
+       [
+        23.359610062844926,
+        -9.675867299777437
+       ],
+       false
+      ],
+      [
+       [
+        23.359610062844926,
+        -9.675867299777437
+       ],
+       [
+        22.652503281658362,
+        -8.96876051859087
+       ],
+       false
+      ],
+      [
+       [
+        22.652503281658362,
+        -8.96876051859087
+       ],
+       [
+        21.923534654236956,
+        -8.284213412662183
+       ],
+       false
+      ],
+      [
+       [
+        21.923534654236956,
+        -8.284213412662183
+       ],
+       [
+        21.173423584606503,
+        -7.622901547338536
+       ],
+       false
+      ],
+      [
+       [
+        21.173423584606503,
+        -7.622901547338536
+       ],
+       [
+        20.40291034183072,
+        -6.985477557589849
+       ],
+       false
+      ],
+      [
+       [
+        20.40291034183072,
+        -6.985477557589849
+       ],
+       [
+        19.61275532945503,
+        -6.372570503936874
+       ],
+       false
+      ],
+      [
+       [
+        19.61275532945503,
+        -6.372570503936874
+       ],
+       [
+        18.803738335080066,
+        -5.7847852516443865
+       ],
+       false
+      ],
+      [
+       [
+        18.803738335080066,
+        -5.7847852516443865
+       ],
+       [
+        17.976657760805512,
+        -5.222701873792261
+       ],
+       false
+      ],
+      [
+       [
+        17.976657760805512,
+        -5.222701873792261
+       ],
+       [
+        17.132329835303498,
+        -4.686875078813262
+       ],
+       false
+      ],
+      [
+       [
+        17.132329835303498,
+        -4.686875078813262
+       ],
+       [
+        16.27158780829956,
+        -4.1778336630628985
+       ],
+       false
+      ],
+      [
+       [
+        16.27158780829956,
+        -4.1778336630628985
+       ],
+       [
+        15.395281128255704,
+        -3.6960799889611806
+       ],
+       false
+      ],
+      [
+       [
+        15.395281128255704,
+        -3.6960799889611806
+       ],
+       [
+        14.504274604067316,
+        -3.2420894892216268
+       ],
+       false
+      ],
+      [
+       [
+        14.504274604067316,
+        -3.2420894892216268
+       ],
+       [
+        13.599447551601305,
+        -2.816310197656552
+       ],
+       false
+      ],
+      [
+       [
+        13.599447551601305,
+        -2.816310197656552
+       ],
+       [
+        12.681692925917329,
+        -2.4191623070217716
+       ],
+       false
+      ],
+      [
+       [
+        12.681692925917329,
+        -2.4191623070217716
+       ],
+       [
+        11.751916440029081,
+        -2.051037754337095
+       ],
+       false
+      ],
+      [
+       [
+        11.751916440029081,
+        -2.051037754337095
+       ],
+       [
+        10.811035671074862,
+        -1.7122998340918052
+       ],
+       false
+      ],
+      [
+       [
+        10.811035671074862,
+        -1.7122998340918052
+       ],
+       [
+        9.859979154779687,
+        -1.403282839716848
+       ],
+       false
+      ],
+      [
+       [
+        9.859979154779687,
+        -1.403282839716848
+       ],
+       [
+        8.89968546910275,
+        -1.1242917336776195
+       ],
+       false
+      ],
+      [
+       [
+        8.89968546910275,
+        -1.1242917336776195
+       ],
+       [
+        7.931102307974124,
+        -0.8756018465127688
+       ],
+       false
+      ],
+      [
+       [
+        7.931102307974124,
+        -0.8756018465127688
+       ],
+       [
+        6.955185546035382,
+        -0.6574586051162221
+       ],
+       false
+      ],
+      [
+       [
+        6.955185546035382,
+        -0.6574586051162221
+       ],
+       [
+        5.9728982953067,
+        -0.4700772905304973
+       ],
+       false
+      ],
+      [
+       [
+        5.9728982953067,
+        -0.4700772905304973
+       ],
+       [
+        4.98520995471154,
+        -0.31364282549026257
+       ],
+       false
+      ],
+      [
+       [
+        4.98520995471154,
+        -0.31364282549026257
+       ],
+       [
+        3.9930952533970685,
+        -0.18830959192596097
+       ],
+       false
+      ],
+      [
+       [
+        3.9930952533970685,
+        -0.18830959192596097
+       ],
+       [
+        2.997533288793994,
+        -0.09420127860744643
+       ],
+       false
+      ],
+      [
+       [
+        2.997533288793994,
+        -0.09420127860744643
+       ],
+       [
+        1.9995065603657278,
+        -0.03141075907813118
+       ],
+       false
+      ],
+      [
+       [
+        1.9995065603657278,
+        -0.03141075907813118
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       0.0,
+       0.0,
+       0.1
+      ],
+      [
+       1.0,
+       0.0,
+       0.1
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "poly1": {
+      "name": "poly1",
+      "offset_ggb": [
+       0.0,
+       6.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "poly2": {
+      "name": "poly2",
+      "offset_ggb": [
+       4.242640687119284,
+       1291.4185290717899
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       0.21990244236548565,
+       -13.998272854743249
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       -0.21990244236551604,
+       -13.998272854743249
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "poly1",
+       "poly2"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         0.0157073173118204,
+         -0.9998766324816606
+        ],
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         -0.015707317311822545,
+         -0.9998766324816606
+        ],
+        "angleParams": null
+       },
+       "poly1": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "poly2": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -31.74351776769341
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "poly1",
+       "poly2",
+       "A",
+       "B"
+      ],
+      "labels": {
+       "poly1": {
+        "center": [
+         0.5,
+         0.8081909602355868
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "poly2": {
+        "center": [
+         0.5848528137423481,
+         -5.999999999999998
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         0.004398048847309713,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.9956019511526897,
+         -0.279965457094865
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

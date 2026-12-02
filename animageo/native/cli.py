@@ -8,6 +8,7 @@
     python -m animageo.native fixtures curves [-o <dir>] [--check]
     python -m animageo.native fixtures drag [-o <dir>] [--check]
     python -m animageo.native fixtures space [-o <dir>] [--check]
+    python -m animageo.native fixtures labels [-o <dir>] [--check]
     python -m animageo.native style export [-o <dir>] [--check]
     python -m animageo.native registry index [--check]
     python -m animageo.native evaluate <doc.json> [--inputs case.json] [--canonical]
@@ -169,6 +170,22 @@ def _cmd_fixtures_drag(args) -> int:
         _out(f'{files} fixtures, {cases} cases, {len(problems) + len(mismatches)} mismatches')
         return 1 if problems or mismatches else 0
     for path in write_fixtures(root):
+        _out(str(path))
+    return 0
+
+
+def _cmd_fixtures_labels(args) -> int:
+    from .labels.fixtures import DEFAULT_CLASSIC_ROOT, DEFAULT_DIR, check_fixtures, write_fixtures
+
+    directory = Path(args.out) if args.out else DEFAULT_DIR
+    classic_root = Path(args.classic_root) if args.classic_root else DEFAULT_CLASSIC_ROOT
+    if args.check:
+        problems = check_fixtures(directory, classic_root=classic_root)
+        for problem in problems:
+            _out(problem)
+        _out(f'{len(problems)} label fixture mismatches')
+        return int(bool(problems))
+    for path in write_fixtures(directory, classic_root=classic_root):
         _out(str(path))
     return 0
 
@@ -595,6 +612,12 @@ def build_parser() -> argparse.ArgumentParser:
     fd.add_argument('-o', '--out', help='directory (default: the shipped parity/v1/drag)')
     fd.add_argument('--check', action='store_true', help='compare with a fresh build and replay every case')
     fd.set_defaults(func=_cmd_fixtures_drag)
+
+    fl = fsub.add_parser('labels', help='write (or --check) label task and placement fixtures')
+    fl.add_argument('-o', '--out', help='directory (default: the shipped parity/v1/labels)')
+    fl.add_argument('--classic-root', help='source checkout containing the classic GeoGebra fixtures')
+    fl.add_argument('--check', action='store_true', help='compare without writing, exit 1 on mismatch')
+    fl.set_defaults(func=_cmd_fixtures_labels)
 
     fs = fsub.add_parser('space', help='write (or --check) the animageo-space-parity/v1 fixtures (experimental)')
     fs.add_argument('-o', '--out', help='directory (default: the shipped parity/v1/space)')

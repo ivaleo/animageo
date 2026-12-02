@@ -1,0 +1,6606 @@
+{
+ "format": "animageo-label-parity/v1",
+ "id": "ties",
+ "generatedBy": "animageo 1.23.0",
+ "cases": [
+  {
+   "name": "segment-midpoint-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": false,
+     "cluster_consistency": false,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "s",
+      "kind": "Segment",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$s$",
+      "size": [
+       0.08354088833559,
+       0.10283701743484312
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null
+     },
+     {
+      "id": "M",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$M$",
+      "size": [
+       0.2274673100876662,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -3.0,
+        0.0
+       ],
+       [
+        3.0,
+        0.0
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "M": {
+      "name": "M",
+      "offset_ggb": [
+       8.485281374238571,
+       8.48528137423857
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s": {
+      "name": "s",
+      "offset_ggb": [
+       3.6739403974420594e-16,
+       6.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "s",
+       "M"
+      ],
+      "labels": {
+       "s": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "M": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         5.740531871003218e-18,
+         0.09375
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "segment-midpoint-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "s",
+      "kind": "Segment",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$s$",
+      "size": [
+       0.08354088833559,
+       0.10283701743484312
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null
+     },
+     {
+      "id": "M",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$M$",
+      "size": [
+       0.2274673100876662,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -3.0,
+        0.0
+       ],
+       [
+        3.0,
+        0.0
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -3.0,
+       0.0,
+       0.046875
+      ],
+      [
+       3.0,
+       0.0,
+       0.046875
+      ],
+      [
+       0.0,
+       0.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "M": {
+      "name": "M",
+      "offset_ggb": [
+       -11.57017697435771,
+       13.788799976141604
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "s": {
+      "name": "s",
+      "offset_ggb": [
+       3.1380737330907738,
+       7.149478025121583
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "s",
+       "M"
+      ],
+      "labels": {
+       "s": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "M": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.0427525179157086,
+         0.11746157759823854
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.0427525179157086,
+         0.11746157759823854
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.0427525179157086,
+         0.11746157759823854
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.0427525179157086,
+         0.11746157759823854
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.3279091698082094
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.0427525179157086,
+         0.09740312476849435
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.1807840152243392,
+         0.21544999962721256
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.04903240207954334,
+         0.11171059414252474
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.1807840152243392,
+         0.21544999962721256
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.04903240207954334,
+         0.11171059414252474
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.1807840152243392,
+         0.21544999962721256
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.04903240207954334,
+         0.11171059414252474
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "M",
+       "s"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.1807840152243392,
+         0.21544999962721256
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "s": {
+        "center": [
+         0.04903240207954334,
+         0.11171059414252474
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "point-on-line-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": false,
+     "cluster_consistency": false,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "l",
+      "kind": "Line",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$l$",
+      "size": [
+       0.04858084267341375,
+       0.16004436488204063
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null
+     },
+     {
+      "id": "M",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$M$",
+      "size": [
+       0.2274673100876662,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -6.35,
+        -2.1166666666666667
+       ],
+       [
+        6.35,
+        2.1166666666666667
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -3.0,
+       -1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "M": {
+      "name": "M",
+      "offset_ggb": [
+       7.347880794884119e-16,
+       12.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "l": {
+      "name": "l",
+      "offset_ggb": [
+       5.51091059616309e-16,
+       9.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "l",
+       "M"
+      ],
+      "labels": {
+       "l": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "M": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         1.1481063742006436e-17,
+         0.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         8.610797806504827e-18,
+         0.140625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "point-on-line-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "l",
+      "kind": "Line",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$l$",
+      "size": [
+       0.04858084267341375,
+       0.16004436488204063
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null
+     },
+     {
+      "id": "M",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$M$",
+      "size": [
+       0.2274673100876662,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -6.35,
+        -2.1166666666666667
+       ],
+       [
+        6.35,
+        2.1166666666666667
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -3.0,
+       -1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -3.0,
+       -1.0,
+       0.046875
+      ],
+      [
+       3.0,
+       1.0,
+       0.046875
+      ],
+      [
+       0.0,
+       0.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "M": {
+      "name": "M",
+      "offset_ggb": [
+       -7.42902843253586,
+       9.423881182855277
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "l": {
+      "name": "l",
+      "offset_ggb": [
+       8.430661387099565,
+       11.176938246947078
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "l",
+       "M"
+      ],
+      "labels": {
+       "l": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "M": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         -0.31622776601683783,
+         0.9486832980505139
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.06423376497217019,
+         0.19270129491651064
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         1.0524308430172567e-17,
+         0.171875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.06423376497217019,
+         0.19270129491651064
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         1.0524308430172567e-17,
+         0.171875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.06423376497217019,
+         0.19270129491651064
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         1.0524308430172567e-17,
+         0.171875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.06423376497217019,
+         0.19270129491651064
+        ],
+        "directionIndex": 2,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         1.0524308430172567e-17,
+         0.171875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.1519101706763551,
+         0.19270129491651064
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         0.0876764057041849,
+         0.171875
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.11607856925837282,
+         0.1472481434821137
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         0.1317290841734307,
+         0.1746396601085481
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.11607856925837282,
+         0.1472481434821137
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         0.1317290841734307,
+         0.1746396601085481
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.11607856925837282,
+         0.1472481434821137
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         0.1317290841734307,
+         0.1746396601085481
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "M",
+       "l"
+      ],
+      "labels": {
+       "M": {
+        "center": [
+         -0.11607856925837282,
+         0.1472481434821137
+        ],
+        "directionIndex": 3,
+        "leader": null
+       },
+       "l": {
+        "center": [
+         0.1317290841734307,
+         0.1746396601085481
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "crossing-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": false,
+     "cluster_consistency": false,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "O",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -0.0,
+       0.0
+      ],
+      "text": "$O$",
+      "size": [
+       0.15686617891275187,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -4.7875,
+        -4.7875
+       ],
+       [
+        4.7875,
+        4.7875
+       ],
+       false
+      ],
+      [
+       [
+        -4.7875,
+        4.7875
+       ],
+       [
+        4.7875,
+        -4.7875
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       -2.0,
+       2.0
+      ],
+      [
+       2.0,
+       -2.0
+      ],
+      [
+       -0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "O": {
+      "name": "O",
+      "offset_ggb": [
+       15.0,
+       0.0
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         0.234375,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "crossing-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "O",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -0.0,
+       0.0
+      ],
+      "text": "$O$",
+      "size": [
+       0.15686617891275187,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -4.7875,
+        -4.7875
+       ],
+       [
+        4.7875,
+        4.7875
+       ],
+       false
+      ],
+      [
+       [
+        -4.7875,
+        4.7875
+       ],
+       [
+        4.7875,
+        -4.7875
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       -2.0,
+       2.0
+      ],
+      [
+       2.0,
+       -2.0
+      ],
+      [
+       -0.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -2.0,
+       -2.0,
+       0.046875
+      ],
+      [
+       2.0,
+       2.0,
+       0.046875
+      ],
+      [
+       -2.0,
+       2.0,
+       0.046875
+      ],
+      [
+       2.0,
+       -2.0,
+       0.046875
+      ],
+      [
+       -0.0,
+       0.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "O": {
+      "name": "O",
+      "offset_ggb": [
+       1.0409497792752501e-15,
+       17.0
+      ],
+      "label_anchor": "BC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         6.123233995736766e-17,
+         1.0
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.8178350924843523e-17,
+         0.296875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.8178350924843523e-17,
+         0.296875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.8178350924843523e-17,
+         0.296875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.8178350924843523e-17,
+         0.296875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.8178350924843523e-17,
+         0.296875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.6264840301175783e-17,
+         0.265625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.6264840301175783e-17,
+         0.265625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.6264840301175783e-17,
+         0.265625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "O"
+      ],
+      "labels": {
+       "O": {
+        "center": [
+         1.6264840301175783e-17,
+         0.265625
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "square-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": false,
+     "cluster_consistency": false,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 1.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.0,
+       -2.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": [
+       -10.0,
+       -10.0
+      ],
+      "pointSizePx": 6,
+      "luminance": 0.0
+     },
+     {
+      "id": "p",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$p$",
+      "size": [
+       0.11850093399776625,
+       0.14438044831911748
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "luminance": 0.0
+     },
+     {
+      "id": "g",
+      "kind": "Angle",
+      "isPoint": false,
+      "anchor": [
+       -2.0,
+       -2.0
+      ],
+      "text": "$g$",
+      "size": [
+       0.10419909713596685,
+       0.14687759443784434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": [
+       -20.0,
+       -20.0
+      ],
+      "angle": {
+       "range": "minor",
+       "radialOffsetPx": 0,
+       "arcSizePx": 17.0,
+       "autoRadius": true,
+       "arcCount": 1,
+       "rightMarker": null,
+       "forcesArcs": false,
+       "rightRadiusUsesArc": false,
+       "rightSizePx": 17,
+       "side1": [
+        4.0,
+        0.0
+       ],
+       "side2": [
+        0.0,
+        4.0
+       ],
+       "size": 1.5707963267948966
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        -2.0
+       ],
+       false
+      ],
+      [
+       [
+        2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       false
+      ],
+      [
+       [
+        2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        2.0
+       ],
+       false
+      ],
+      [
+       [
+        -2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        -2.0
+       ],
+       false
+      ],
+      [
+       [
+        -0.8,
+        -2.0
+       ],
+       [
+        -0.8122142697428809,
+        -1.8292221940720579
+       ],
+       false
+      ],
+      [
+       [
+        -0.8122142697428809,
+        -1.8292221940720579
+       ],
+       [
+        -0.8486084316626032,
+        -1.6619209317902843
+       ],
+       false
+      ],
+      [
+       [
+        -0.8486084316626032,
+        -1.6619209317902843
+       ],
+       [
+        -0.9084416055745779,
+        -1.5015019843977364
+       ],
+       false
+      ],
+      [
+       [
+        -0.9084416055745779,
+        -1.5015019843977364
+       ],
+       [
+        -0.9904957606025826,
+        -1.3512310190532828
+       ],
+       false
+      ],
+      [
+       [
+        -0.9904957606025826,
+        -1.3512310190532828
+       ],
+       [
+        -1.0931005107748901,
+        -1.214167119265658
+       ],
+       false
+      ],
+      [
+       [
+        -1.0931005107748901,
+        -1.214167119265658
+       ],
+       [
+        -1.214167119265658,
+        -1.0931005107748901
+       ],
+       false
+      ],
+      [
+       [
+        -1.214167119265658,
+        -1.0931005107748901
+       ],
+       [
+        -1.3512310190532828,
+        -0.9904957606025828
+       ],
+       false
+      ],
+      [
+       [
+        -1.3512310190532828,
+        -0.9904957606025828
+       ],
+       [
+        -1.5015019843977364,
+        -0.9084416055745781
+       ],
+       false
+      ],
+      [
+       [
+        -1.5015019843977364,
+        -0.9084416055745781
+       ],
+       [
+        -1.6619209317902843,
+        -0.8486084316626032
+       ],
+       false
+      ],
+      [
+       [
+        -1.6619209317902843,
+        -0.8486084316626032
+       ],
+       [
+        -1.8292221940720579,
+        -0.8122142697428809
+       ],
+       false
+      ],
+      [
+       [
+        -1.8292221940720579,
+        -0.8122142697428809
+       ],
+       [
+        -2.0,
+        -0.8
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       -2.0,
+       2.0
+      ]
+     ],
+     "fills": [
+      [
+       "poly",
+       [
+        [
+         -2.0,
+         -2.0
+        ],
+        [
+         2.0,
+         -2.0
+        ],
+        [
+         2.0,
+         2.0
+        ],
+        [
+         -2.0,
+         2.0
+        ]
+       ],
+       0.6,
+       0.19999999999999998
+      ]
+     ],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [
+      [
+       [
+        -2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        2.0
+       ]
+      ]
+     ],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       8.965596200734709,
+       8.965596200734709
+      ],
+      "label_anchor": "MC",
+      "kind": "dynamic_angle",
+      "angle_params": {
+       "arc_r_px": 17.0,
+       "half_w": 0.05209954856798343,
+       "half_h": 0.07343879721892217,
+       "gap_arc_px": 3,
+       "gap_sides_px": 3,
+       "angle_range": "minor",
+       "render_r_px": 12.020815280171307,
+       "exterior": false,
+       "max_arm_fraction": null
+      },
+      "leader": null
+     },
+     "p": {
+      "name": "p",
+      "offset_ggb": [
+       4.242640687119286,
+       4.242640687119285
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -12.02081528017132,
+       -12.02081528017132
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": true,
+      "order": [
+       "A",
+       "p",
+       "g"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": [
+         -0.7071067811865477,
+         -0.7071067811865475
+        ],
+        "angleParams": null
+       },
+       "p": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "g": {
+        "currentCenter": null,
+        "fixedCenter": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": {
+         "arc_r_px": 17.0,
+         "half_w": 0.05209954856798343,
+         "half_h": 0.07343879721892217,
+         "gap_arc_px": 3,
+         "gap_sides_px": 3,
+         "angle_range": "minor",
+         "render_r_px": 12.020815280171307,
+         "exterior": false,
+         "max_arm_fraction": null
+        }
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "square-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 1.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.0,
+       -2.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": [
+       -10.0,
+       -10.0
+      ],
+      "pointSizePx": 6,
+      "luminance": 0.0
+     },
+     {
+      "id": "p",
+      "kind": "Polygon",
+      "isPoint": false,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$p$",
+      "size": [
+       0.11850093399776625,
+       0.14438044831911748
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "luminance": 0.0
+     },
+     {
+      "id": "g",
+      "kind": "Angle",
+      "isPoint": false,
+      "anchor": [
+       -2.0,
+       -2.0
+      ],
+      "text": "$g$",
+      "size": [
+       0.10419909713596685,
+       0.14687759443784434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": [
+       -20.0,
+       -20.0
+      ],
+      "angle": {
+       "range": "minor",
+       "radialOffsetPx": 0,
+       "arcSizePx": 17.0,
+       "autoRadius": true,
+       "arcCount": 1,
+       "rightMarker": null,
+       "forcesArcs": false,
+       "rightRadiusUsesArc": false,
+       "rightSizePx": 17,
+       "side1": [
+        4.0,
+        0.0
+       ],
+       "side2": [
+        0.0,
+        4.0
+       ],
+       "size": 1.5707963267948966
+      }
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        -2.0
+       ],
+       false
+      ],
+      [
+       [
+        2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       false
+      ],
+      [
+       [
+        2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        2.0
+       ],
+       false
+      ],
+      [
+       [
+        -2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        -2.0
+       ],
+       false
+      ],
+      [
+       [
+        -1.8121747612473234,
+        -2.0
+       ],
+       [
+        -1.8121747612473234,
+        -1.8121747612473234
+       ],
+       false
+      ],
+      [
+       [
+        -1.8121747612473234,
+        -1.8121747612473234
+       ],
+       [
+        -2.0,
+        -1.8121747612473234
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       -2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       -2.0,
+       2.0
+      ]
+     ],
+     "fills": [
+      [
+       "poly",
+       [
+        [
+         -2.0,
+         -2.0
+        ],
+        [
+         2.0,
+         -2.0
+        ],
+        [
+         2.0,
+         2.0
+        ],
+        [
+         -2.0,
+         2.0
+        ]
+       ],
+       0.6,
+       0.19999999999999998
+      ]
+     ],
+     "pointMarkers": [
+      [
+       -2.0,
+       -2.0,
+       0.046875
+      ],
+      [
+       2.0,
+       -2.0,
+       0.046875
+      ],
+      [
+       2.0,
+       2.0,
+       0.046875
+      ],
+      [
+       -2.0,
+       2.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": [
+      [
+       [
+        -2.0,
+        -2.0
+       ],
+       0.0,
+       1.5707963267948966
+      ]
+     ]
+    },
+    "figureGeometry": {
+     "polygons": [
+      [
+       [
+        -2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        -2.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        -2.0,
+        2.0
+       ]
+      ]
+     ],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "g": {
+      "name": "g",
+      "offset_ggb": [
+       8.965596200734709,
+       8.965596200734709
+      ],
+      "label_anchor": "MC",
+      "kind": "dynamic_angle",
+      "angle_params": {
+       "arc_r_px": 17.0,
+       "half_w": 0.05209954856798343,
+       "half_h": 0.07343879721892217,
+       "gap_arc_px": 3,
+       "gap_sides_px": 3,
+       "angle_range": "minor",
+       "render_r_px": 12.020815280171307,
+       "exterior": false,
+       "max_arm_fraction": 0.45
+      },
+      "leader": null
+     },
+     "p": {
+      "name": "p",
+      "offset_ggb": [
+       4.242640687119286,
+       4.242640687119285
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -9.192388155425135,
+       -9.192388155425135
+      ],
+      "label_anchor": "TR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": true,
+      "order": [
+       "A",
+       "p",
+       "g"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 5,
+        "bisectorDirection": [
+         -0.7071067811865477,
+         -0.7071067811865475
+        ],
+        "angleParams": null
+       },
+       "p": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "g": {
+        "currentCenter": null,
+        "fixedCenter": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": {
+         "arc_r_px": 17.0,
+         "half_w": 0.05209954856798343,
+         "half_h": 0.07343879721892217,
+         "gap_arc_px": 3,
+         "gap_sides_px": 3,
+         "angle_range": "minor",
+         "render_r_px": 12.020815280171307,
+         "exterior": false,
+         "max_arm_fraction": 0.45
+        }
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.187825238752677,
+         -2.187825238752677
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.132582521472478,
+         -2.132582521472478
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.1436310649285177,
+         -2.1436310649285177
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.1436310649285177,
+         -2.1436310649285177
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "g",
+       "p",
+       "A"
+      ],
+      "labels": {
+       "g": {
+        "center": [
+         -1.7271000593635202,
+         -1.7271000593635202
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "p": {
+        "center": [
+         0.06629126073623884,
+         0.06629126073623882
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "A": {
+        "center": [
+         -2.1436310649285177,
+         -2.1436310649285177
+        ],
+        "directionIndex": 5,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "mirror-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": true,
+     "cluster_consistency": false,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       2.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.16208748443372623,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "C",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       -2.0
+      ],
+      "text": "$C$",
+      "size": [
+       0.1611794312996437,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "D",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       2.0
+      ],
+      "text": "$D$",
+      "size": [
+       0.17343814860975745,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -2.0,
+        0.0
+       ],
+       [
+        2.0,
+        0.0
+       ],
+       false
+      ],
+      [
+       [
+        0.0,
+        -2.0
+       ],
+       [
+        0.0,
+        2.0
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       2.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -12.0,
+       1.4695761589768238e-15
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       12.0,
+       0.0
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       -12.0,
+       0.0
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       -12.0,
+       0.0
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 4,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 0,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "C": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "D": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -3.444319122601931e-17,
+         -2.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         1.1481063742006436e-17,
+         2.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -3.444319122601931e-17,
+         -2.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         1.1481063742006436e-17,
+         2.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "mirror-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": true,
+     "cluster_consistency": true,
+     "label_overflow": "overplot",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 0.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       -2.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       2.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.16208748443372623,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "C",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       -2.0
+      ],
+      "text": "$C$",
+      "size": [
+       0.1611794312996437,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "D",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       2.0
+      ],
+      "text": "$D$",
+      "size": [
+       0.17343814860975745,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [
+      [
+       [
+        -2.0,
+        0.0
+       ],
+       [
+        2.0,
+        0.0
+       ],
+       false
+      ],
+      [
+       [
+        0.0,
+        -2.0
+       ],
+       [
+        0.0,
+        2.0
+       ],
+       false
+      ]
+     ],
+     "circles": [],
+     "arcPoints": [
+      [
+       -2.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       2.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       -2.0,
+       0.0,
+       0.046875
+      ],
+      [
+       2.0,
+       0.0,
+       0.046875
+      ],
+      [
+       0.0,
+       -2.0,
+       0.046875
+      ],
+      [
+       0.0,
+       2.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -12.0,
+       1.4695761589768238e-15
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       12.0,
+       0.0
+      ],
+      "label_anchor": "ML",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       -12.0,
+       0.0
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     },
+     "D": {
+      "name": "D",
+      "offset_ggb": [
+       -12.0,
+       0.0
+      ],
+      "label_anchor": "MR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 4,
+        "bisectorDirection": [
+         -1.0,
+         -0.0
+        ],
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 0,
+        "bisectorDirection": [
+         1.0,
+         -0.0
+        ],
+        "angleParams": null
+       },
+       "C": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 6,
+        "bisectorDirection": [
+         -0.0,
+         -1.0
+        ],
+        "angleParams": null
+       },
+       "D": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 2,
+        "bisectorDirection": [
+         -0.0,
+         1.0
+        ],
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -3.444319122601931e-17,
+         -2.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         1.1481063742006436e-17,
+         2.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -3.444319122601931e-17,
+         -2.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         1.1481063742006436e-17,
+         2.1875
+        ],
+        "directionIndex": 2,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -2.1875,
+         2.296212748401287e-17
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         2.1875,
+         0.0
+        ],
+        "directionIndex": 0,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         -0.1875,
+         -2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       },
+       "D": {
+        "center": [
+         -0.1875,
+         2.0
+        ],
+        "directionIndex": 4,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "coincident-leaders-default",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 0.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 0,
+     "consistent_placement": false,
+     "cluster_consistency": false,
+     "label_overflow": "leader",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 1.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": false,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 0.0,
+     "dashed_overlap_factor": 1.0,
+     "continuous_placement": false,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": null,
+     "angle_marker_obstacle": false,
+     "point_bisector": false,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": false,
+     "declutter_labels": false,
+     "label_gap_px": 2.0,
+     "compact_labels": false,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.16208748443372623,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "C",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       2.0,
+       0.0
+      ],
+      "text": "$C$",
+      "size": [
+       0.1611794312996437,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [],
+     "circles": [],
+     "arcPoints": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       -5.999999999999998,
+       10.392304845413264
+      ],
+      "label_anchor": "BR",
+      "kind": "static",
+      "angle_params": null,
+      "leader": {
+       "anchor": [
+        0.0,
+        0.0
+       ],
+       "attach": [
+        -0.04682830743460918,
+        0.08110900770919852
+       ]
+      }
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       9.192533317427737,
+       7.713451316238471
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": {
+       "anchor": [
+        0.0,
+        0.0
+       ],
+       "attach": [
+        0.06258959086794527,
+        0.052518902612829724
+       ]
+      }
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       8.485281374238582,
+       8.48528137423857
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "C": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.13258252147247768,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -0.09374999999999997,
+         0.16237976320958225
+        ],
+        "directionIndex": 3,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          -0.04682830743460918,
+          0.08110900770919852
+         ]
+        }
+       },
+       "B": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          0.06258959086794527,
+          0.052518902612829724
+         ]
+        }
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -0.09374999999999997,
+         0.16237976320958225
+        ],
+        "directionIndex": 3,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          -0.04682830743460918,
+          0.08110900770919852
+         ]
+        }
+       },
+       "B": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          0.06258959086794527,
+          0.052518902612829724
+         ]
+        }
+       },
+       "C": {
+        "center": [
+         2.132582521472478,
+         0.13258252147247765
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "coincident-leaders-recommended",
+   "task": {
+    "format": "animageo-label-task/v1",
+    "config": {
+     "distance_px": 6,
+     "padding_px": 2,
+     "point_gap_px": 3.0,
+     "geom_gap_px": 2.0,
+     "angle_gap_arc_px": 3,
+     "angle_gap_sides_px": 3,
+     "w_anchor": 1.0,
+     "w_label": 10.0,
+     "w_geom": 8.0,
+     "position_priority": null,
+     "w_pref": 0.0,
+     "soft_falloff_px": 0.0,
+     "w_soft": 1.0,
+     "repair_iterations": 6,
+     "consistent_placement": false,
+     "cluster_consistency": true,
+     "label_overflow": "leader",
+     "leader_max_push_px": 60.0,
+     "leader_coincident_px": 1.0,
+     "leader_min_clearance_px": 0.0,
+     "leader_points_only": true,
+     "respect_current_position": true,
+     "keep_current_if_free": true,
+     "w_inertia": 2.0,
+     "respect_min_offset_px": 6.0,
+     "w_fill": 0.0,
+     "w_assoc": 3.0,
+     "dashed_overlap_factor": 0.3,
+     "continuous_placement": true,
+     "continuous_steps": 72,
+     "direction_tolerance": null,
+     "angle_label_max_arm_fraction": 0.45,
+     "angle_marker_obstacle": true,
+     "point_bisector": true,
+     "directional_placement": false,
+     "directional_cap_px": 24.0,
+     "viewport_clamp": true,
+     "declutter_labels": true,
+     "label_gap_px": 2.5,
+     "compact_labels": true,
+     "compact_gap_px": 1.0,
+     "compact_max_push_px": 4.0,
+     "overlap_tol_px": 2.5,
+     "canonicalize_anchor": false,
+     "enabled": true
+    },
+    "style": {
+     "ptUnit": 64.0,
+     "ptUnit_ggb": 64.0,
+     "outputPtUnit": 64.0,
+     "ggbFontSizePx": null,
+     "angleArcShiftPx": 1.5,
+     "angleRadius": {
+      "enabled": false,
+      "exp": 0.25,
+      "pivot_rad": 1.5707963267948966,
+      "min_px": 12,
+      "max_arm_fraction": 0.65,
+      "apply_to_right": false
+     }
+    },
+    "bounds": [
+     -6.25,
+     -4.6875,
+     6.25,
+     4.6875
+    ],
+    "labels": [
+     {
+      "id": "A",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$A$",
+      "size": [
+       0.15573111249514873,
+       0.16254151100076747
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "B",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       0.0,
+       0.0
+      ],
+      "text": "$B$",
+      "size": [
+       0.16208748443372623,
+       0.15505007264458687
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     },
+     {
+      "id": "C",
+      "kind": "Point",
+      "isPoint": true,
+      "anchor": [
+       2.0,
+       0.0
+      ],
+      "text": "$C$",
+      "size": [
+       0.1611794312996437,
+       0.16503865711949434
+      ],
+      "fontSizePx": 14.0,
+      "hintPx": null,
+      "pointSizePx": 6
+     }
+    ],
+    "obstacles": {
+     "segments": [],
+     "circles": [],
+     "arcPoints": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ]
+     ],
+     "fills": [],
+     "pointMarkers": [
+      [
+       0.0,
+       0.0,
+       0.046875
+      ],
+      [
+       0.0,
+       0.0,
+       0.046875
+      ],
+      [
+       2.0,
+       0.0,
+       0.046875
+      ]
+     ],
+     "angleWedges": []
+    },
+    "figureGeometry": {
+     "polygons": [],
+     "segments": []
+    }
+   },
+   "expect": {
+    "placements": {
+     "A": {
+      "name": "A",
+      "offset_ggb": [
+       9.192533317427737,
+       7.713451316238471
+      ],
+      "label_anchor": "BL",
+      "kind": "static",
+      "angle_params": null,
+      "leader": {
+       "anchor": [
+        0.0,
+        0.0
+       ],
+       "attach": [
+        0.06576777683723402,
+        0.05518571728747271
+       ]
+      }
+     },
+     "B": {
+      "name": "B",
+      "offset_ggb": [
+       -2.204364238465236e-15,
+       -12.0
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": {
+       "anchor": [
+        0.0,
+        0.0
+       ],
+       "attach": [
+        -2.0202073088137467e-17,
+        -0.10997496367770657
+       ]
+      }
+     },
+     "C": {
+      "name": "C",
+      "offset_ggb": [
+       0.0,
+       -12.0
+      ],
+      "label_anchor": "TC",
+      "kind": "static",
+      "angle_params": null,
+      "leader": null
+     }
+    },
+    "checkpoints": [
+     {
+      "pass": "hints",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "B": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       },
+       "C": {
+        "currentCenter": null,
+        "fixedCenter": null,
+        "preferredDirectionIndex": 1,
+        "bisectorDirection": null,
+        "angleParams": null
+       }
+      }
+     },
+     {
+      "pass": "greedy",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.12052267681622614,
+         0.14363333308480838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.1436333330848085,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "repair",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.12052267681622614,
+         0.14363333308480838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.1436333330848085,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "consistency",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         0.12052267681622614,
+         0.14363333308480838
+        ],
+        "directionIndex": 1,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.1436333330848085,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "cluster_consistency",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "declutter",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.3827687188670079
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.12241042704433072
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "recompact",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.5279216082634384e-17,
+         -0.34375
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.12241042704433072
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "clearance_guard",
+      "applied": false,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         -5.5279216082634384e-17,
+         -0.34375
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.12241042704433072
+        ],
+        "directionIndex": 6,
+        "leader": null
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "leader",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          0.06576777683723402,
+          0.05518571728747271
+         ]
+        }
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          -2.0202073088137467e-17,
+          -0.10997496367770657
+         ]
+        }
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     },
+     {
+      "pass": "viewport_clamp",
+      "applied": true,
+      "order": [
+       "A",
+       "B",
+       "C"
+      ],
+      "labels": {
+       "A": {
+        "center": [
+         0.14363333308480838,
+         0.12052267681622611
+        ],
+        "directionIndex": 1,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          0.06576777683723402,
+          0.05518571728747271
+         ]
+        }
+       },
+       "B": {
+        "center": [
+         -3.444319122601931e-17,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": {
+         "anchor": [
+          0.0,
+          0.0
+         ],
+         "attach": [
+          -2.0202073088137467e-17,
+          -0.10997496367770657
+         ]
+        }
+       },
+       "C": {
+        "center": [
+         2.0,
+         -0.1875
+        ],
+        "directionIndex": 6,
+        "leader": null
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
