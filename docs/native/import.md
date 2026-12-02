@@ -539,8 +539,10 @@ coordinates or the formal variable `x`. A named graph can call an earlier
 unbounded coordinate-dependent graph at its own formal variable, as in
 `f(t) = g(t) + t`. Import expands the callee's body under the same expression
 limits. Both graphs follow the source points and numbers, but replacing the
-callee's formula after import does not rewrite the caller. Other source
-function calls and coordinates in anonymous graph arguments are unsupported.
+callee's formula or deleting the callee after import does not change the
+caller. The caller is reported as `differs/value_unchecked`, with a diagnostic
+that the call link was not preserved. Other source function calls and
+coordinates in anonymous graph arguments are unsupported.
 
 Ordinary functions omit `min` and `max`, giving domain `[null, null]`.
 Saved view bounds, zoom, sampling and renderer bounds do not restrict the

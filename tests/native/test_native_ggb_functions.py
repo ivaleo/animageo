@@ -783,17 +783,41 @@ def test_point_coordinate_function_follows_drag_with_private_scalar_refs():
     assert eid(items, 'A') in deleted.elements
 
 
-def test_function_calling_a_coordinate_graph_follows_the_same_point():
+def test_snapshot_of_coordinate_graph_call_still_follows_the_same_point():
     doc, items = imported(coordinate_graph() + point('B', 2., 4.) + function_source(
         'f(t) = g(t) + x(B) - y(A)*t', 'f'))
     assert items['g']['category'] == 'editable', items['g']
-    assert items['f']['category'] == 'editable', items['f']
+    assert items['f']['category'] == 'differs', items['f']
+    assert items['f']['value_check'] == 'not_checked'
+    assert items['f']['reason'] == 'value_unchecked'
     assert set(items['f']['depends_on']) == {'g', 'A', 'B'}
     assert evaluator(function_value(doc, items, 'f'))(2.) == 1.
     moved = native.drag(doc, {}, eid(items, 'A'), (1., -4.))
     assert moved['status'] == 'ok'
     fn = evaluator(function_value(doc, items, 'f', inputs=moved['inputs']))
     assert fn(2.) == 11.
+
+
+@pytest.mark.parametrize('edit', ['replace', 'delete'])
+def test_graph_call_snapshot_reports_that_it_will_not_follow_callee_edits(edit):
+    from animageo.native.edit import delete
+
+    doc, items = imported(coordinate_graph() + function_source('f(t) = g(t)', 'f'))
+    assert items['g']['value_check'] == 'passed'
+    assert evaluator(function_value(doc, items, 'f'))(2.) == 5.
+    if edit == 'replace':
+        graph = operation(doc, items, 'g')
+        graph['args']['expr']['ast'] = {'num': 100.}
+        assert evaluator(function_value(doc, items, 'g'))(2.) == 100.
+    else:
+        doc = delete(doc, [eid(items, 'g')]).document
+        assert eid(items, 'g') not in doc.elements
+        assert eid(items, 'f') in doc.elements
+    assert evaluator(function_value(doc, items, 'f'))(2.) == 5.
+    assert items['f']['value_check'] == 'not_checked'
+    assert 'снимок формулы без живой связи' in items['f']['detail'].lower()
+    assert 'g' in items['f']['detail']
+    assert items['f']['depends_on'] == ['g']
 
 
 if __name__ == '__main__':

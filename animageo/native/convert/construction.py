@@ -1054,6 +1054,9 @@ def translate(constr, ctx: Context) -> Translation:
             rec.expected = ctx.expected.get(rec.name)
             rec.value_check, rec.delta = verify_function(spec, st.get('value'), actual_ids, expected_ids,
                 source_ref_values(spec, ctx) if spec is not None else None, scale)
+            if spec is not None and spec.inlined_calls:
+                rec.detail = ('Снимок формулы без живой связи с вызываемыми графиками: '
+                              + ', '.join(spec.inlined_calls))
             continue
         if rec.free:
             rec.expected = builder.ctx.expected.get(rec.name) or rec.native_value

@@ -18,6 +18,7 @@ class FunctionSpec:
     refs: list
     domain: list = field(default_factory=lambda: [None, None])
     dependencies: list = field(default_factory=list)
+    inlined_calls: list = field(default_factory=list)
 
 
 def _label(binding):
@@ -61,6 +62,7 @@ class _FunctionReader(_BoundedReader):
         self.in_condition = False
         self.coordinate_graphs = coordinate_graphs
         self.dependencies = {}
+        self.inlined_calls = {}
         self.expanded = 0
 
     def reference(self, binding):
@@ -104,6 +106,7 @@ class _FunctionReader(_BoundedReader):
                 spec = self.coordinate_graphs[name]
                 self.i += 3
                 self.dependencies[name] = None
+                self.inlined_calls[name] = None
                 return self._inline(spec.ast, spec.refs)
         if name in self.variables:
             return {'var': 'x'}
@@ -197,7 +200,8 @@ def parse_function(text, kinds, *, label, coordinate_graphs=None) -> FunctionSpe
     ast = reader.read()
     if problems(ast, len(reader.labels), vars=('x',)):
         raise ExprError('formula_unsupported', 'function exceeds expression limits or condition grammar')
-    return FunctionSpec(ast, reader.labels, dependencies=list(reader.dependencies))
+    return FunctionSpec(ast, reader.labels, dependencies=list(reader.dependencies),
+                        inlined_calls=list(reader.inlined_calls))
 
 
 def source_ref_names(spec, ctx):
@@ -358,4 +362,7 @@ def verify_function(spec, native_value, actual_ref_ids, expected_ref_ids, expect
         if status != 'passed':
             return status, difference
         delta = max(delta, difference)
+    if spec.inlined_calls:
+        # Matching the expanded expression does not verify the source call edge.
+        return 'not_checked', None
     return 'passed', delta

@@ -10,8 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Native GeoGebra import keeps nested point-based `Vector` expressions and
-  point coordinates in function graphs live. A graph calling an earlier
-  unbounded coordinate-dependent graph at its own variable follows the same inputs.
+  point coordinates in function graphs live. Supported calls to other graphs
+  import as partial snapshots with live inputs but no link to the callee.
 - Classic GeoGebra import reads `label:=` on implicit equations and keeps their
   contours live across construction rebuilds when referenced points move.
 - GeoGebra import matches all four common tangent branches together and
