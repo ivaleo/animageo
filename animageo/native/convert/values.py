@@ -244,8 +244,11 @@ def _delta(expected: dict, actual: dict, scale: float):
     if ek == 'vector' and ak == ek and expected.get('components'):
         return _dist([ev[1][i] - ev[0][i] for i in range(2)],
                      [av[1][i] - av[0][i] for i in range(2)])
+    if ek == 'segment_length' and ak == 'segment':
+        return abs(ev - _dist(*av))
     if ek in ('segment', 'vector') and ak == ek:
-        return max(_dist(ev[0], av[0]), _dist(ev[1], av[1]))
+        ends = max(_dist(ev[0], av[0]), _dist(ev[1], av[1]))
+        return max(ends, abs(_dist(*ev) - _dist(*av))) if ek == 'segment' else ends
     if ek == 'ray' and ak == 'ray':
         return max(_dist(ev['origin'], av['origin']), _dist(ev['direction'], av['direction']) * scale)
     if ek == 'circle' and ak in ('circle', 'arc'):

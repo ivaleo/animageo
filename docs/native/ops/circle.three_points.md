@@ -14,6 +14,7 @@ needs `Center(c)` for it); a document may bind only `circle`.
 
 ## Value
 
+    if a = b = c (exact coordinates): → circle = {c: [ax, ay], r: 0}, center = a
     La = hypot(bx − cx, by − cy)
     Lb = hypot(cx − ax, cy − ay)
     Lc = hypot(ax − bx, ay − by)
@@ -33,7 +34,8 @@ needs `Center(c)` for it); a document may bind only `circle`.
     center = {x: ax + ux, y: ay + uy}
 
 Two coincident points with a third one apart are `collinear_points` (`h =
-0`); so are three coincident points.
+0`). Three exactly coincident points give a point circle. Its center and a
+point on its path both equal the common point.
 
 ## Degeneracy decisions
 

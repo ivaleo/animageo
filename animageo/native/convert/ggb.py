@@ -419,6 +419,7 @@ def scan(root) -> dict:
             if type_.lower() in TYPES_3D or info.get('is3d') or info.get('command') in COMMANDS_3D:
                 drop('3d', label)
             elements.append(info)
+    _regular_polygon_vertices(constr, elements)
     head = {k: root.attrib.get(k) for k in ('version', 'app', 'format')}
     if (head.get('app') or '').lower() == '3d':
         drop('3d')
@@ -435,6 +436,29 @@ def scan(root) -> dict:
             'font_size_px': font_size_px,
             'version': head.get('version'), 'decimals': decimals, 'outputs': list(producer),
             'duplicates': duplicates}
+
+
+def _regular_polygon_vertices(constr, elements):
+    """Keep ordered saved endpoints of regular polygon sides, even when collapsed."""
+    by_label = {info['label']: info for info in elements}
+    for node in constr.findall('./command'):
+        if node.get('name') != 'Polygon':
+            continue
+        args = command_arguments(node.find('input'))
+        out = node.find('output')
+        if args is None or len(args) != 3 or out is None:
+            continue
+        count = _float(args[2]) if args[2] not in by_label else None
+        if count is None or not 3 <= count <= 100 or count != int(count):
+            continue
+        n = int(count)
+        vertices = args[:2] + [out.get(f'a{i}') for i in range(n + 1, 2 * n - 1)]
+        for i in range(n + 1):
+            info = by_label.get(out.get(f'a{i}'))
+            if (info is None or info.get('command') != 'Polygon' or info.get('inputs') != args
+                    or info['type'] != ('segment' if i else 'polygon')):
+                continue
+            info.setdefault('saved_vertices', [vertices[i - 1], vertices[i % n]] if i else vertices)
 
 
 def view_bounds(view):
@@ -594,6 +618,13 @@ def ggb_value(info: dict, point_of=None):
         if z == 0:
             return {'kind': 'point', 'value': None}
         return {'kind': 'point', 'value': [x / z, y / z]}
+    if point_of is not None and type_ in ('polygon', 'segment') and 'saved_vertices' in info:
+        # An explicitly undefined segment is still undefined. Finite carriers
+        # of very short sides are not reliable evidence of their geometry.
+        if type_ != 'segment' or c is None or all(c.get(k) is not None for k in ('x', 'y', 'z')):
+            pts = [point_of(label) for label in info['saved_vertices']]
+            if all(p is not None for p in pts):
+                return {'kind': type_, 'value': pts}
     if type_ == 'segment' and point_of is not None and len(info.get('inputs') or ()) == 2:
         ends = [point_of(label) for label in info['inputs']]
         if all(p is not None for p in ends):

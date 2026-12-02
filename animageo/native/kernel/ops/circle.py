@@ -46,6 +46,8 @@ def three_points(args, ctx):
     tol = ctx.tol.decide_length
     ctx.decide('collinear_points', longest, tol)
     if longest <= tol:
+        if ax == b['x'] == c['x'] and ay == b['y'] == c['y']:
+            return {'circle': {'c': [ax, ay], 'r': 0.0}, 'center': {'x': ax, 'y': ay}}
         none = Undefined('collinear_points')
         return {'circle': none, 'center': none}
     bx = b['x'] - ax

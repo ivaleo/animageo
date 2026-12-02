@@ -115,6 +115,8 @@ def regular(args, ctx):
     tol = ctx.tol.decide_length
     ctx.decide('coincident_points', length, tol)
     if length <= tol:
+        if ax == bx and ay == by:
+            return _with_vertices([(ax, ay)] * n)
         return _regular_slots(args['n'], 'coincident_points')
     h = length / (2 * math.tan(math.pi / n))
     ox = (ax + bx) / 2 + h * (-vy / length)

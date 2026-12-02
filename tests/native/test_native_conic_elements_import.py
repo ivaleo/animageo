@@ -108,16 +108,16 @@ def test_center_uses_actual_circle_type_without_adapter_and_moves():
     assert ev.elements[eid(items, 'Q')]['value'] == {'x': -2., 'y': 3.}
 
 
-def test_center_of_collapsed_three_point_circle_keeps_upstream_and_recovers():
+def test_center_of_collapsed_three_point_circle_is_defined_and_moves():
     body = point('M', 1., -2.) + point('N', 1., -2.) + point('O', 1., -2.)
     body += command('Circle', ['M', 'N', 'O'], ['c'])
     body += element('conic', 'c', extra='<matrix A0="1" A1="1" A2="5" A3="0" A4="-1" A5="2"/>')
     doc, items = imported(body + command('Center', ['c'], ['Q']) + point('Q', 1., -2.))
     assert producer(doc, items, 'Q')['op'] == 'point.center'
-    assert items['Q']['category'] == 'differs' and items['Q']['reason'] == 'value_mismatch'
+    assert items['Q']['category'] == 'editable' and items['Q']['value_check'] == 'passed'
     saved = native.evaluate(doc)
-    assert saved.elements[eid(items, 'c')]['reason'] == 'collinear_points'
-    assert saved.elements[eid(items, 'Q')]['reason'] == 'upstream'
+    assert saved.elements[eid(items, 'c')]['value'] == {'c': [1., -2.], 'r': 0.}
+    assert saved.elements[eid(items, 'Q')]['value'] == {'x': 1., 'y': -2.}
     moved = native.evaluate(doc, inputs={eid(items, 'N'): {'kind': 'point', 'value': [2, -2]},
                                         eid(items, 'O'): {'kind': 'point', 'value': [1, -1]}})
     assert moved.elements[eid(items, 'Q')]['value'] == pytest.approx({'x': 1.5, 'y': -1.5})

@@ -443,17 +443,28 @@
           }
         },
         "O": {
-          "state": "undefined",
+          "state": "defined",
           "type": "point",
-          "reason": "collinear_points"
+          "value": {
+            "x": 2.0,
+            "y": 2.0
+          }
         },
         "k": {
-          "state": "undefined",
+          "state": "defined",
           "type": "circle",
-          "reason": "collinear_points"
+          "value": {
+            "c": [
+              2.0,
+              2.0
+            ],
+            "r": 0.0
+          }
         }
       },
-      "checks": {}
+      "checks": {
+        "op_k:through_all": "passed"
+      }
     }
   ]
 }

@@ -685,7 +685,11 @@ class TestPolygons:
 
     def test_regular_coincident(self):
         e = ev(self.regular_doc(5), {'Q': point_input(0, 0)})
-        assert reason(e['p']) == reason(e['v5']) == 'coincident_points'
+        assert value(e['p']) == {'vertices': [[0., 0.]] * 5, 'area': 0.}
+        assert xy(e['v5']) == (0., 0.)
+        assert value(e['s5']) == {'a': [0., 0.], 'b': [0., 0.], 'length': 0.}
+        near = ev(self.regular_doc(5), {'Q': point_input(1e-14, 0)})
+        assert reason(near['p']) == reason(near['v5']) == 'coincident_points'
 
     def test_parallelogram_and_centroid(self):
         b = B('parallelogram').free('A', 0, 0).free('Q', 4, 0).free('C', 5, 2)
