@@ -1,0 +1,146 @@
+"""Synthetic GeoGebra inputs for the style import parity fixtures."""
+from xml.etree.ElementTree import Element, SubElement, tostring
+from zipfile import ZipFile
+
+
+STYLES = {
+    'disabled': {'import': {'enabled': False, 'policy': {'size_px': 59}}},
+    'faithful': {},
+    'styled': {
+        'overlay': {'per_type': {
+            kind: {'stroke_width_px': 1.75} for kind in
+            ('line', 'segment', 'polygon', 'circle', 'conic', 'arc', 'circlesector')
+        }},
+        'import': {'policy': {
+            'size_px': 'const:8', 'font_size_px': 'const:18',
+            'point_shape': 'circle', 'stroke_opacity': 'const:1',
+            'stroke': '#314159', 'fill': '#527192', 'label_color': '#241815',
+        }},
+    },
+    'mixed': {
+        'overlay': {
+            'per_type': {'point': {'size_px': 12}, 'line': {'stroke_width_px': 3}},
+            'per_name': {'A': {'size_px': 14, 'fill': '#045678'},
+                         'L1': {'stroke_width_px': 2.5, 'stroke_dash_ratio': 0},
+                         'P0': {'fill': 'stroke'}, 'E': {'fill_opacity': 0}},
+        },
+    },
+    'references': {
+        'presets': {
+            'color': {'custom': '#b94410'}, 'line_width': {'custom': 4.5},
+            'point_size': {'custom': 11},
+            'tick': {'custom': {'stroke': 'color.custom', 'stroke_width_px': 'line_width.custom'}},
+        },
+        'import': {
+            'colors': {'#204060': 'color.custom'},
+            'point_size': {'5': 'point_size.custom'},
+            'line_width': {'7': 'line_width.custom'},
+            'policy': {'label_color': 'color.custom'},
+        },
+        'overlay': {'per_type': {'segment': {'$include': 'tick.custom'}}},
+    },
+    'maps': {
+        'import': {
+            'colors': {'#204060': '#123456', '#204060 0.1': '#aa6699 0.4',
+                       '#204060 0': '#7183ac 0.25', '#123456': '#a1b2c3',
+                       '#204060 0.91': '#000102'},
+            'point_size': {'5': 13, '10': 19},
+            'line_width': {'5': 3, '2.5': 6, '3.5': 4},
+        },
+    },
+    'policy': {
+        'rendering': {'dash_period_px': 12},
+        'import': {
+            'point_size': {'5': 14}, 'line_width': {'5': 8},
+            'policy': {'base': 'style_only', 'size_px': 'quantize:[3,7]',
+                       'stroke_width_px': 'scale:0.5',
+                       'stroke': 'remap:{"#204060":"#402060","#000001":"#c01234"}',
+                       'stroke_dash_period_px': 'const:16', 'font_size_px': 'const:19',
+                       'fill_opacity': 'remap:{0:0.2,0.1:0.35}'},
+        },
+    },
+    'no_raw': {'import': {'policy': {'size_px': 'const:16', 'font_size_px': 25}}},
+}
+LAYOUTS = {
+    'source': ({'source': 'ggb_view'}, {'size': [440, 320]}),
+    'cropped': ({'source': 'rendered_bounds', 'padding': 14}, {'size': [720, 480]}),
+}
+
+
+def write_style_import_ggb(path):
+    """Assemble a small construction that exercises every import channel."""
+    root = Element('geogebra', format='5.0')
+    SubElement(SubElement(root, 'gui'), 'font', size='16')
+    view = SubElement(root, 'euclidianView')
+    SubElement(view, 'size', width='440', height='320')
+    SubElement(view, 'coordSystem', xZero='220', yZero='160', scale='46', yscale='46')
+    SubElement(view, 'evSettings', axes='false', grid='false')
+    c = SubElement(root, 'construction')
+
+    def command(name, args, outputs):
+        cmd = SubElement(c, 'command', name=name)
+        for tag, values in [('input', args), ('output', outputs)]:
+            SubElement(cmd, tag, {f'a{i}': v for i, v in enumerate(values)})
+
+    def obj(kind, name, *, alpha=0, thickness=None, dash=0, opacity=None, mode=None):
+        e = SubElement(c, 'element', type=kind, label=name)
+        SubElement(e, 'show', object='true', label='true' if mode is not None else 'false')
+        r, g, b = ('90', '56', '28') if name == 'L4' else ('32', '64', '96')
+        SubElement(e, 'objColor', r=r, g=g, b=b, alpha=str(alpha))
+        if thickness is not None:
+            line = SubElement(e, 'lineStyle', thickness=str(thickness), type=str(dash))
+            if opacity is not None:
+                line.set('opacity', str(opacity))
+        if mode is not None:
+            SubElement(e, 'labelMode', val=str(mode))
+            if mode in (3, 9):
+                SubElement(e, 'caption', val='K')
+        return e
+
+    for name, x, y, code, mode in [
+        ('A', -1, 0, 0, 0), ('B', 0, 0, 1, 2),
+        ('C', 0, 1, 2, 3), ('D', 1, -1, 99, 9),
+    ]:
+        e = obj('point', name, mode=mode)
+        SubElement(e, 'coords', x=str(x), y=str(y), z='1')
+        SubElement(e, 'pointStyle', val=str(code))
+        SubElement(e, 'pointSize', val='5')
+        if name in ('A', 'C'):
+            SubElement(e, 'labelOffset', x='3', y='-5')
+
+    for i, (args, dash, opacity) in enumerate([
+        (('A', 'B'), 0, None), (('A', 'C'), 10, 0), (('C', 'D'), 15, 153),
+        (('B', 'D'), 20, None), (('A', 'D'), 30, 153),
+    ]):
+        name = f'L{i}'
+        command('Line', args, [name])
+        obj('line', name, thickness=5 if i < 3 else 7, dash=dash, opacity=opacity)
+
+    for i, points in enumerate([('A', 'B', 'C'), ('A', 'B', 'D')]):
+        name = f'P{i}'
+        edges = [f's{i}{j}' for j in range(3)]
+        command('Polygon', points, [name, *edges])
+        obj('polygon', name, alpha=i * 0.1, thickness=5, dash=10, opacity=153)
+        for edge in edges:
+            obj('segment', edge, thickness=7, dash=30)
+    command('Circle', ('B', 'C'), ['O'])
+    obj('conic', 'O', alpha=0.1, thickness=5, dash=10)
+    command('Ellipse', ('A', 'B', 'C'), ['E'])
+    obj('conic', 'E', alpha=0.1, thickness=7, dash=15, opacity=153)
+    command('CircleSector', ('B', 'D', 'C'), ['S'])
+    obj('conicpart', 'S', alpha=0.1, thickness=7, dash=20)
+    command('Angle', ('C', 'B', 'A'), ['corner'])
+    angle = obj('angle', 'corner', alpha=0.1, thickness=5, opacity=153)
+    SubElement(angle, 'arcSize', val='15')
+    SubElement(angle, 'angleStyle', val='2')
+    SubElement(angle, 'decoration', type='6')
+    command('Angle', ('C', 'B', 'A'), ['right'])
+    angle = obj('angle', 'right', alpha=0.1, thickness=5)
+    SubElement(angle, 'arcSize', val='15')
+    SubElement(angle, 'angleStyle', val='0')
+    SubElement(c, 'expression', label='Note', exp='"Note"')
+    note = obj('text', 'Note', thickness=None)
+    SubElement(note, 'startPoint', x='1', y='1', z='1')
+    SubElement(note, 'font', sizeM='1.25', size='2')
+    with ZipFile(path, 'w') as archive:
+        archive.writestr('geogebra.xml', tostring(root, encoding='utf-8'))
