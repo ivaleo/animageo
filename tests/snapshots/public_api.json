@@ -360,7 +360,7 @@
    },
    "from_ggb": {
     "kind": "function",
-    "signature": "(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False, label_placement='world')"
+    "signature": "(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False, label_placement='world', view_defaults=False)"
    },
    "has": {
     "kind": "function",

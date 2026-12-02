@@ -223,7 +223,7 @@ def _text_of(expr: str) -> str:
 
 def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None, name: str | None = None,
              empty_document: bool = False, style_input: bool = False,
-             label_placement: str = 'world'):
+             label_placement: str = 'world', view_defaults: bool = False):
     """A ``.ggb`` (path or bytes) as ``(document | None, import_report.v1)``.
 
     Limits refuse the file before parsing (:class:`ImportRefused`); each
@@ -238,6 +238,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
 
     ``label_placement='ggb'`` keeps the source label placement in the document.
     The default ``'world'`` retains the legacy world offsets.
+
+    ``view_defaults=True`` also carries the representable classic axes and grid
+    and the source background. View and omitted-part diagnostics are opt-in.
     """
     from .. import content_hash
     from ... import __version__
@@ -328,18 +331,25 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     ctx = Context(namespace=ns, prefix='ggb', mode=mode, display=display, bounds=view_bounds(sc['view']),
                   inline_formulas=True)
     ctx.xml_types = {i['label']: i['type'] for i in infos}
+    command_outputs = set()
     for node in root.findall('./construction/command'):
         inp, out = node.find('input'), node.find('output')
         if out is not None:
             for attr, label in out.attrib.items():
-                if label in norm and attr.startswith('a') and attr[1:].isdigit():
-                    ctx.output_positions[norm[label]] = int(attr[1:])
+                if attr.startswith('a') and attr[1:].isdigit():
+                    if label in norm:
+                        ctx.output_positions[norm[label]] = int(attr[1:])
+                    elif view_defaults:
+                        command_outputs.add(label)
     for label in sc['outputs']:
         if label not in labels:
             # defined by a command but without its <element>: not an object of the report, so its
             # dependents cannot refer to it in the document
             ctx.forced[constr.name_mapping.get(label) or normalize_name(label)] = (
                 'parse_error', f'у выхода команды {label[:40]} нет <element>')
+            if label in command_outputs:
+                properties.append({'code': 'command_output_dropped', 'ggb_name': label[:200],
+                                   'detail': 'The named command output has no source <element> and is not carried.'})
     for info in infos:
         n = norm[info['label']]
         ctx.order[n] = info['order']
@@ -520,6 +530,11 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 e['ink'] = ink
         entries.append(e)
     doc = tr.document
+    if view_defaults:
+        from .ggb_view import project_view
+        view, view_warnings = project_view(root, sc['view'], doc['viewDefaults']['bounds'])
+        doc['viewDefaults'].update(view)
+        properties.extend(view_warnings)
     from .ggb_text import promote_texts
     promote_texts(doc, entries, ns, label_placement=label_placement, view=sc['view'])
 
@@ -555,6 +570,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .ggb_labels import apply_labels
     properties.extend(apply_labels(doc, entries, classic_of, sc.get('decimals'), point_of=point_of,
                                    split_text=split_text_parts, label_placement=label_placement))
+    if view_defaults:
+        from .report import omitted_ggb_parts
+        properties.extend(w for e in entries if e['category'] in ('editable', 'differs')
+                          for w in omitted_ggb_parts(e['info']))
     keep = {nid for e in entries if e['category'] in ('editable', 'differs') for nid in e['native_ids']}
     # an editable/differs element produced together with a dropped one keeps only its own element
     _prune(doc, keep | {helper for nid in keep for helper in helpers.get(nid, ())})

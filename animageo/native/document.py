@@ -124,6 +124,12 @@ class NativeDocument:
         view = self._data.get('viewDefaults')
         return view.get('bounds') if isinstance(view, dict) else None
 
+    @property
+    def _source_background(self) -> str | None:
+        """The saved source color, before applying a style."""
+        view = self._data.get('viewDefaults')
+        return view.get('sourceBackground') if isinstance(view, dict) else None
+
     def __repr__(self):
         return (f'NativeDocument({self.document_id!r}, operations={len(self.operations)}, '
                 f'elements={len(self.elements)})')
@@ -697,6 +703,10 @@ class _Structure:
                         self.add('/viewDefaults/autoMarks/' + key, f'{key} must be a boolean')
         if isinstance(view, dict):
             self.view_axes_grid(view)
+            if 'sourceBackground' in view:
+                background = view['sourceBackground']
+                if not isinstance(background, str) or re.fullmatch(r'#[0-9a-f]{6}', background) is None:
+                    self.add('/viewDefaults/sourceBackground', 'sourceBackground must be a lowercase #rrggbb color')
         if 'viewDefaults' in doc and self.object(view, '/viewDefaults', 'viewDefaults') and 'bounds' in view:
             bounds = view['bounds']
             if self.numbers(bounds, '/viewDefaults/bounds', 'bounds', 4):

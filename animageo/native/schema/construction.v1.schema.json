@@ -88,6 +88,13 @@
     "viewDefaults": {
       "type": "object",
       "properties": {
+        "sourceBackground": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-f]{6}$",
+          "description": "Saved source background, used only when the style has no explicit background."
+        },
         "bounds": {
           "type": "array",
           "items": {

@@ -62,6 +62,20 @@ def _sanitize_report_element(item, warnings):
             drop_at(item, key, key)
 
 
+def omitted_ggb_parts(info):
+    """Named source parts absent from a carried object's native appearance."""
+    name = info['label']
+    kind = info['type']
+    decoration = info.get('decoration', 0)
+    if (kind == 'segment' and decoration in range(1, 7)
+            or kind == 'angle' and decoration in range(1, 8)):
+        yield {'code': 'decoration_dropped', 'ggb_name': name,
+               'detail': 'The source mark is not applied to the object in the candidate document.'}
+    if kind == 'angle' and info.get('arc_size') is not None:
+        yield {'code': 'arc_size_dropped', 'ggb_name': name,
+               'detail': 'The source arc size is not applied; native computes the angle marker size from the style.'}
+
+
 def categorize(entries: list) -> list:
     """Set ``category`` and ``reason`` of report ``entries`` in source order.
 
