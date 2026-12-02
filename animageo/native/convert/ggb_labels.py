@@ -8,7 +8,7 @@ _VALUE_TYPES = frozenset({
     'segment', 'vector', 'polygon', 'region', 'angle', 'circle', 'arc', 'sector', 'circlesegment',
 })
 _MODES = {1: 'name_value', 2: 'value'}
-_PLACEHOLDER = re.compile(r'(?<!\\)%([nvxyzcdf])')
+_CAPTION_TOKEN = re.compile(r'\\[\\%]|%[^\n]?')
 
 
 def value_precision(decimals):
@@ -16,10 +16,25 @@ def value_precision(decimals):
     return int(decimals) if decimals is not None and 0 <= decimals <= 15 and int(decimals) == decimals else None
 
 
+def _saved_undefined(info):
+    return info.get('value_undefined') or info.get('matrix_undefined')
+
+
+def _invalid_saved_scalar(info):
+    # A missing tag allows a geometry fallback. A present but invalid
+    # payload must not silently turn into the value of the rebuilt object.
+    return (('value' in info and info['value'] is None)
+            or ('matrix' in info and None in info['matrix'])
+            or (info['type'] in ('segment', 'vector')
+                and 'coords' in info and None in info['coords'].values()))
+
+
 def _scalar(entry, classic_of):
     """A saved scalar, preferring XML values to recomputed geometry."""
     from ...labels import label_value_of
 
+    if _invalid_saved_scalar(entry['info']):
+        return None
     saved = entry['ggb_value'] or {}
     kind, value = saved.get('kind'), saved.get('value')
     if value is not None:
@@ -46,16 +61,17 @@ def _angle_degrees(entry, value):
 
 
 def _formatted_scalar(entry, classic_of, precision):
-    from ...labels import DEFAULT_LABEL_VALUE_PRECISION, _format_number
+    from ...labels import _format_number
 
+    if _saved_undefined(entry['info']):
+        return '?'
     scalar = _scalar(entry, classic_of)
     if scalar is None or not math.isfinite(scalar[0]):
         return None
     value, kind = scalar
-    places = DEFAULT_LABEL_VALUE_PRECISION if precision is None else precision
     if kind == 'angle':
-        return _format_number(_angle_degrees(entry, value), places, True) + r'^{\circ}'
-    return _format_number(value, places, True)
+        return _format_number(_angle_degrees(entry, value), precision, True) + r'^{\circ}'
+    return _format_number(value, precision, True)
 
 
 def _placeholder_value(key, entry, classic_of, places):
@@ -68,13 +84,16 @@ def _placeholder_value(key, entry, classic_of, places):
         raise ValueError(f'Подстановка %{key} не поддерживается.')
     if key in 'xyz':
         axis = 'xyz'.index(key)
-        if kind == 'point' and value is not None:
-            return format_value((*value, 0.)[axis], places)
+        if kind in ('point', 'vector') and value is not None:
+            xy = value if kind == 'point' else [b - a for a, b in zip(*value)]
+            return format_value((*xy, 0.)[axis], places)
         if kind == 'line' and info.get('type') == 'line':
             coord = (info.get('coords') or {}).get(key)
             if coord is not None:
                 return format_value(coord, places)
     elif key == 'v':
+        if _saved_undefined(info):
+            return '?'
         if kind in ('point', 'vector') and value is not None:
             xy = value if kind == 'point' else [b - a for a, b in zip(*value)]
             return '(' + ', '.join(format_value(x, places) for x in xy) + ')'
@@ -91,38 +110,46 @@ def _placeholder_value(key, entry, classic_of, places):
 def _static_caption(raw, entry, classic_of, places):
     """Classic TeX for ordinary captions; GeoGebra semantics for placeholders."""
     from ...geo.lib_elements import latex_escape_text
-    from ...labels import name_tex
+    from ...labels import _split_math, name_tex
 
-    if not _PLACEHOLDER.search(raw):
-        return '$' + raw + '$', False
-    parts = re.split(r'(?<!\\)\$', raw)
-    if len(parts) % 2 == 0:
-        raise ValueError('Несогласованные разделители TeX после подстановки подписи.')
-    bare_math = len(parts) == 1 and re.search(r'\\[A-Za-z]+', raw)
+    parts = _split_math(raw)
+    has_math = any(is_math for is_math, _ in parts)
+    if '%' not in raw:
+        return (raw if has_math else '$' + raw + '$'), False
+    bare_math = not has_math and re.search(r'\\[A-Za-z]+', raw)
     frozen = False
 
     def expand(part, math_part):
         def replace(match):
             nonlocal frozen
-            key = match[1]
+            token = match[0]
+            if token == r'\\':
+                return token
+            if token in (r'\%', '%%'):
+                return r'\%' if math_part else '%'
+            key = token[1:]
             if key == 'n':
                 return name_tex(entry['name']) if math_part else entry['name']
-            frozen = True
-            return _placeholder_value(key, entry, classic_of, places)
+            if key and key in 'vxyzcdf':
+                frozen = True
+                return _placeholder_value(key, entry, classic_of, places)
+            return r'\%' + key if math_part else token
 
-        expanded = _PLACEHOLDER.sub(replace, part)
+        expanded = _CAPTION_TOKEN.sub(replace, part)
         return expanded if math_part else latex_escape_text(expanded)
 
     if bare_math:
         return '$' + expand(raw, True) + '$', frozen
-    expanded = '$'.join(expand(part, index % 2) for index, part in enumerate(parts))
+    expanded = ''.join(expand(part, is_math) for is_math, part in parts)
     return expanded, frozen
 
 
-def _dynamic_source(source, names):
+def _dynamic_source(source, names, point_of, classic_of, places, split_text):
     """A supported GeoText snapshot (which need not have a drawable anchor)."""
     from ...geo.lib_elements import Text, latex_escape_text, text_to_display_latex
     from ...labels import _math_inner, _math_wrap
+    from ..expr.template import format_value
+    from .ggb import TEXT_INSERTS, _shown_value
     from .ggb_text import _literal_only, _source_ok, _text_control_check, inline_tex
 
     info = source['info']
@@ -130,13 +157,31 @@ def _dynamic_source(source, names):
     inputs = info.get('inputs') or ()
     if info.get('positioned_text') and 'shown' in saved:
         constant = True
+        shown = saved['shown']
     elif info.get('command') == 'Expression' and inputs and _source_ok(inputs[0], names):
         constant = _literal_only(inputs[0])
+        parts = []
+        # A caption is frozen text, not a text.free operation. Do not inherit
+        # the editable template's decimal (or template size) limit.
+        for kind, token in split_text(inputs[0]):
+            if kind == 'str':
+                parts.append(token)
+                continue
+            ref = names.get(token.strip(), {}).get('info', {})
+            as_ = TEXT_INSERTS.get(ref.get('type'))
+            if as_ and _saved_undefined(ref):
+                value = '?'
+            elif as_ and not _invalid_saved_scalar(ref):
+                value = _shown_value(ref, as_, point_of, places, format_value, classic_of)
+            else:
+                value = None
+            if value is None:
+                raise ValueError('Текущее значение текста подписи не получено.')
+            parts.append(value)
+        shown = ''.join(parts)
     else:
         raise ValueError('Выражение текста подписи не поддерживается.')
-    if 'shown' not in saved:
-        raise ValueError('Текущее значение текста подписи не получено.')
-    shown = saved['shown'].replace('\xa0', ' ')
+    shown = shown.replace('\xa0', ' ')
     _text_control_check(shown)
     if not shown.strip():
         return '', constant
@@ -148,9 +193,19 @@ def _dynamic_source(source, names):
     return (_math_wrap(inner) if inner != content else content), constant
 
 
-def _label(entry, native_type, sources, classic_of, precision, caption_places, dynamic_cache, placement):
-    from ...labels import _math_inner, _math_wrap
+def _join_value(caption, value):
+    from ...labels import _math_inner, _math_wrap, _split_math
 
+    if not caption:
+        return _math_wrap(' = ' + value)
+    stripped = caption.strip()
+    parts = _split_math(stripped)
+    if parts == [(True, stripped)] and (inner := _math_inner(stripped)) != stripped:
+        return _math_wrap(inner + ' = ' + value)
+    return caption + ' ' + _math_wrap('= ' + value)
+
+
+def _label(entry, native_type, sources, classic_of, caption_places, dynamic_text, placement):
     info = entry['info']
     if not info.get('show_label'):
         return {'mode': 'none'}, None
@@ -160,7 +215,7 @@ def _label(entry, native_type, sources, classic_of, precision, caption_places, d
     if native_type in ('number', 'text') or info['type'] in ('numeric', 'text'):
         # Free texts and numbers have no separate geometry label. Keep
         # their source metadata for report consumers, without mode warnings.
-        if mode == 3 and info.get('caption') is not None:
+        if mode == 3 and (info.get('caption') or '').strip():
             return {'mode': 'caption', 'text': info['caption']}, None
         if mode in _MODES:
             return {'mode': 'none' if info['type'] == 'text' else _MODES[mode]}, None
@@ -169,7 +224,7 @@ def _label(entry, native_type, sources, classic_of, precision, caption_places, d
     value_type = native_type in _VALUE_TYPES
     if mode not in (3, 9):
         return {'mode': _MODES.get(mode, 'name') if value_type else 'name'}, None
-    raw = info.get('caption')
+    raw = info.get('caption') or ''
     caption = None
     reasons = []
     try:
@@ -177,28 +232,20 @@ def _label(entry, native_type, sources, classic_of, precision, caption_places, d
         source = sources.get(ref)
         # Missing or non-text references use the classic static/name fallback.
         if source is not None and source['info']['type'] == 'text':
-            if ref not in dynamic_cache:
-                try:
-                    dynamic_cache[ref] = _dynamic_source(source, sources)
-                except ValueError as exc:
-                    dynamic_cache[ref] = exc
-            result = dynamic_cache[ref]
-            if isinstance(result, ValueError):
-                raise result
-            caption, constant = result
+            caption, constant = dynamic_text(ref)
             if not constant:
                 reasons.append('динамический GeoText')
-        elif raw is not None:
+        elif raw.strip():
             caption, frozen = _static_caption(raw, entry, classic_of, caption_places)
             if frozen:
                 reasons.append('подстановка сохранённого значения GeoGebra')
         if caption is None:
             return {'mode': 'name_value' if mode == 9 and value_type else 'name'}, None
         if mode == 9 and value_type:
-            scalar = _formatted_scalar(entry, classic_of, precision)
+            scalar = _formatted_scalar(entry, classic_of, caption_places)
             if scalar is None:
                 raise ValueError('Нет сохранённого скалярного значения для режима caption+value.')
-            caption = _math_wrap(_math_inner(caption) + ' = ' + scalar)
+            caption = _join_value(caption, scalar)
             reasons.append('режим caption+value')
     except (ValueError, OverflowError) as exc:
         return {'mode': 'none'}, ('label_caption_unsupported', f'Подпись скрыта: {exc}')
@@ -207,17 +254,30 @@ def _label(entry, native_type, sources, classic_of, precision, caption_places, d
     return {'mode': 'caption', 'text': caption}, warning
 
 
-def apply_labels(document, entries, classic_of, decimals, *, label_placement):
+def apply_labels(document, entries, classic_of, decimals, *, point_of, split_text, label_placement):
     """Set imported labels and report warnings without changing geometry."""
     names = {e['name']: e for e in entries}
     precision = value_precision(decimals)
     caption_places = 2 if precision is None else precision
     dynamic_cache, warnings = {}, []
+
+    def dynamic_text(ref):
+        if ref not in dynamic_cache:
+            try:
+                dynamic_cache[ref] = _dynamic_source(names[ref], names, point_of, classic_of,
+                                                     caption_places, split_text)
+            except ValueError as exc:
+                dynamic_cache[ref] = exc
+        result = dynamic_cache[ref]
+        if isinstance(result, ValueError):
+            raise result
+        return result
+
     for e in entries:
         info = e['info']
         ids = e['native_ids'] if e['category'] in ('editable', 'differs') else []
         type_ = document['elements'][ids[0]]['type'] if ids else info['type']
-        label, warning = _label(e, type_, names, classic_of, precision, caption_places, dynamic_cache, label_placement)
+        label, warning = _label(e, type_, names, classic_of, caption_places, dynamic_text, label_placement)
         if warning is not None and ids:
             code, detail = warning
             warnings.append({'code': code, 'detail': detail[:500], 'ggb_name': e['name']})

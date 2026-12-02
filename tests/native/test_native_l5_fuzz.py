@@ -429,9 +429,10 @@ def test_markup_in_captions_and_texts(caption):
         assert t['native_ids'] == []
     if doc is not None:
         app = doc['appearance'][q['native_ids'][0]]
-        # Caption text stays data. Ordinary captions have classic math
-        # delimiters, and supported inserts use the saved point value.
-        assert app['label']['text'] == (expanded if expanded is not None else '$' + caption + '$')
+        # Caption text stays data. Do not wrap existing math syntax in a
+        # second TeX scope, and use the saved value for supported inserts.
+        original = caption if caption.startswith('$') else '$' + caption + '$'
+        assert app['label']['text'] == (expanded if expanded is not None else original)
 
 
 

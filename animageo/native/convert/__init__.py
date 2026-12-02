@@ -553,7 +553,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     settle(entries, refs_of)
     classify_controls(entries)
     from .ggb_labels import apply_labels
-    properties.extend(apply_labels(doc, entries, classic_of, sc.get('decimals'), label_placement=label_placement))
+    properties.extend(apply_labels(doc, entries, classic_of, sc.get('decimals'), point_of=point_of,
+                                   split_text=split_text_parts, label_placement=label_placement))
     keep = {nid for e in entries if e['category'] in ('editable', 'differs') for nid in e['native_ids']}
     # an editable/differs element produced together with a dropped one keeps only its own element
     _prune(doc, keep | {helper for nid in keep for helper in helpers.get(nid, ())})

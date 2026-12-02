@@ -70,7 +70,7 @@ def test_missing_show_disables_imported_point_label_but_not_its_geometry():
     (_mode(point('A', 1., 2.), 9, '<caption val="vertex"/>'), 'A', 'caption', '$vertex$', []),
     (_mode(point('A', 1., 2.), 9), 'A', 'name', '$A$', []),
     (_segment(9, '<dynamicCaption val="t"/>') + text('t', '"side"', latex=False, show=False),
-     's', 'caption', '$side = 1.414$', ['label_caption_simplified']),
+     's', 'caption', 'side $= 1.414$', ['label_caption_simplified']),
     (_segment(0, '<dynamicCaption val="t"/>') + text('t', '"side"', latex=False, show=False),
      's', 'name', '$s$', []),
     (_segment(3, '<dynamicCaption val="missing"/><caption val="fallback"/>'),
@@ -136,3 +136,149 @@ def test_file_precision_for_live_values_is_unchanged(decimals, expected):
     doc, rows, warnings = _import(_segment(2), decimals=decimals)
     assert _label(doc, rows, 's')[1]['text'] == expected
     assert _codes(warnings, 's') == []
+
+
+def _radial(kind, mode, caption, saved):
+    base = point('A', 0., 0.) + point('B', 1., 1.)
+    if kind == 'angle':
+        base += point('C', 0., 1.) + command('Angle', ['B', 'A', 'C'], ['obj'])
+        payload = '' if saved is None else f'<value val="{saved}"/>'
+    else:
+        base += command('Circle', ['A', 'B'], ['obj'])
+        payload = '' if saved is None else '<matrix ' + ' '.join(
+            f'A{i}="{x}"' for i, x in enumerate(saved)) + '/>'
+    return base + _mode(element(kind, 'obj', extra=payload), mode, f'<caption val="{caption}"/>')
+
+
+@pytest.mark.parametrize('kind, saved', [('angle', 'NaN'), ('conic', ['NaN'] * 6)])
+@pytest.mark.parametrize(('mode', 'caption', 'expected'), [(3, 'value %v', 'value ?'), (9, 'value', '$value = ?$')])
+def test_explicit_undefined_snapshot_is_never_rebuilt(kind, saved, mode, caption, expected):
+    doc, rows, warnings = _import(_radial(kind, mode, caption, saved))
+    assert _label(doc, rows, 'obj')[1]['text'] == expected
+    assert _codes(warnings, 'obj') == ['label_caption_simplified']
+
+
+@pytest.mark.parametrize('kind, saved', [('angle', 'invalid'), ('conic', ['NaN', '1', '-2', '0', '0', '0'])])
+def test_malformed_snapshot_is_not_treated_as_undefined_or_missing(kind, saved):
+    doc, rows, warnings = _import(_radial(kind, 9, 'value', saved))
+    assert _label(doc, rows, 'obj')[0] == {'mode': 'none'}
+    assert _codes(warnings, 'obj') == ['label_caption_unsupported']
+
+
+@pytest.mark.parametrize('kind, expected', [('angle', r'$value = 45^{\circ}$'), ('conic', '$value = 1.41$')])
+def test_absent_saved_scalar_can_use_classic_geometry(kind, expected):
+    doc, rows, warnings = _import(_radial(kind, 9, 'value', None))
+    assert _label(doc, rows, 'obj')[1]['text'] == expected
+    assert _codes(warnings, 'obj') == ['label_caption_simplified']
+
+
+@pytest.mark.parametrize(('caption', 'expected', 'warns'), [
+    ('%%n', r'\%n', []),
+    ('%%v', r'\%v', []),
+    ('%q', r'\%q', []),
+    ('%%n/%q/%%%n/%v', r'\%n/\%q/\%A/(1, 2)', ['label_caption_simplified']),
+    (r'$\frac{1}{2} %q %n$', r'$\frac{1}{2} \%q A$', []),
+])
+def test_caption_percent_pairs(caption, expected, warns):
+    doc, rows, warnings = _import(_mode(point('A', 1., 2.), 3, f'<caption val="{caption}"/>'))
+    assert _label(doc, rows, 'A')[1]['text'] == expected
+    assert _codes(warnings, 'A') == warns
+
+
+def test_caption_vector_components_are_saved_and_do_not_follow_inputs():
+    body = (point('A', 0., 0.) + point('B', 1., -2.) + command('Vector', ['A', 'B'], ['v'])
+            + _mode(element('vector', 'v', extra='<coords x="1" y="-2" z="0"/>'), 3,
+                    '<caption val="%x/%y/%z (%v)"/>'))
+    doc, rows, warnings = _import(body)
+    assert _label(doc, rows, 'v')[1]['text'] == '1/-2/0 ((1, -2))'
+    inputs = {rows['B']['native_ids'][0]: {'kind': 'point', 'value': [0., 4.]}}
+    assert _label(doc, rows, 'v', inputs)[1]['text'] == '1/-2/0 ((1, -2))'
+    assert _codes(warnings, 'v') == ['label_caption_simplified']
+
+
+@pytest.mark.parametrize(('mode', 'decimals', 'expected'), [
+    (3, 0, 'value 1'), (9, 0, 'value 1 $= 1$'),
+    (3, 13, 'value 1.2345678901235'), (9, 13, 'value 1.2345678901235 $= 1.4142135623731$'),
+    (3, 15, 'value 1.234567890123456'), (9, 15, 'value 1.234567890123456 $= 1.414213562373095$'),
+])
+def test_geotext_snapshot_precision_is_independent_of_live_template(mode, decimals, expected):
+    data = (_segment(mode, '<dynamicCaption val="t"/>')
+            + element('numeric', 'n', extra='<value val="1.234567890123456"/>')
+            + text('t', '"value " + n', latex=False, show=False))
+    doc, rows, warnings = _import(data, decimals)
+    assert _label(doc, rows, 's')[1]['text'] == expected
+    assert _codes(warnings, 's') == ['label_caption_simplified']
+    assert rows['t']['ggb_value']['decimals'] == (decimals if decimals <= 10 else 2)
+
+
+@pytest.mark.parametrize(('mode', 'expected_mode', 'expected'), [(3, 'name', '$s$'), (9, 'name_value', '$s = 1.41$')])
+@pytest.mark.parametrize('raw', ['', '   '])
+def test_blank_static_caption_falls_back_to_name_or_live_name_value(mode, expected_mode, expected, raw):
+    doc, rows, warnings = _import(_segment(mode, f'<caption val="{raw}"/>'))
+    label, paint = _label(doc, rows, 's')
+    assert label == {'mode': expected_mode}
+    assert paint['text'] == expected
+    assert not _codes(warnings, 's')
+
+
+def test_empty_geotext_does_not_fall_back_to_static_caption():
+    body = _segment(3, '<dynamicCaption val="t"/><caption val="alternative"/>')
+    doc, rows, warnings = _import(body + text('t', '""', latex=False, show=False))
+    assert _label(doc, rows, 's')[0] == {'mode': 'caption', 'text': ''}
+    assert not _codes(warnings, 's')
+
+
+_MIXED = r'Сумма $\frac{1}{2}$ и $b$'
+
+
+@pytest.mark.parametrize(('mode', 'dynamic', 'caption', 'expected'), [
+    (3, False, _MIXED, _MIXED),
+    (9, False, _MIXED, _MIXED + ' $= 1.41$'),
+    (9, True, _MIXED, _MIXED + ' $= 1.41$'),
+    (9, False, r'Точка %n $\frac{1}{2}$', r'Точка s $\frac{1}{2}$ $= 1.41$'),
+    (3, False, r'$\frac{1}{2} %q %n$', r'$\frac{1}{2} \%q s$'),
+])
+def test_mixed_and_percent_captions_compile_with_tex_metrics(mode, dynamic, caption, expected,
+                                                             tmp_path, caplog, monkeypatch):
+    import logging
+    import shutil
+    from xml.sax.saxutils import quoteattr
+
+    pytest.importorskip('manim')
+    if not shutil.which('latex') or not shutil.which('dvisvgm'):
+        pytest.skip('TeX toolchain unavailable')
+    from manim import tempconfig
+    from animageo import label_placement
+    from animageo.labels import correctedLabel
+    from animageo.native.labels import build_document_label_task
+    from animageo.ui import _measure_label_ink
+
+    if dynamic:
+        body = _segment(mode, '<dynamicCaption val="t"/>') + text('t', f'"{caption}"', show=False)
+    else:
+        body = _segment(mode, f'<caption val={quoteattr(caption)}/>')
+    doc, rows, _ = _import(body)
+    eid, = rows['s']['native_ids']
+    rendered = _label(doc, rows, 's')[1]['text']
+    # Layout's 'tex' backend measures through the renderer's real TeX path.
+    # An estimation or plain-text fallback alone cannot pass this assertion.
+    _measure_label_ink.cache_clear()
+    monkeypatch.setattr(label_placement, '_bbox_cache', {})
+    with tempconfig({'media_dir': str(tmp_path), 'verbosity': 'ERROR'}), caplog.at_level(logging.WARNING):
+        task = build_document_label_task(doc, backend='tex')
+    assert any(label['id'] == eid for label in task['labels'])
+    assert 'falling back to escaped plain text' not in caplog.text
+    assert rendered == expected
+    assert 'bbox measurement failed' not in caplog.text
+    assert any(correctedLabel(expected) in file.read_text() and file.with_suffix('.svg').is_file()
+               for file in tmp_path.rglob('*.tex'))
+
+
+def test_defined_equation_values_are_not_replaced_by_a_scalar():
+    body = _radial('conic', 3, '%v', ['1', '1', '-2', '0', '0', '0'])
+    body += command('Line', ['A', 'B'], ['line']) + _mode(
+        element('line', 'line', extra='<coords x="1" y="-1" z="0"/>'), 3, '<caption val="%v"/>')
+    doc, rows, warnings = _import(body)
+    for name in ('obj', 'line'):
+        assert _label(doc, rows, name)[0] == {'mode': 'none'}
+        assert _codes(warnings, name) == ['label_caption_unsupported']

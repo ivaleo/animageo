@@ -360,6 +360,8 @@ def scan(root) -> dict:
                 if type_ == 'boolean' and saved in ('true', 'false'):
                     info['boolean_value'] = saved == 'true'
                 info['value'] = _float(saved)
+                if saved is not None and saved.strip().lower() == 'nan':
+                    info['value_undefined'] = True
             matrix = node.find('matrix')
             if matrix is not None:
                 entries = [matrix.attrib.get(f'A{i}') for i in range(6)]
