@@ -1,12 +1,13 @@
 """Export scale invariant: every decoration of the file is its style value in
 px times the export scale ``S`` (``reference`` canvas → ``export.scale`` of
 ``fit: "manual"``, or the ``contain`` fit of a larger canvas), and the
-geometry scales with it. «Крупность» (``content.prominence``) multiplies only
+geometry scales with it. ``content.prominence`` multiplies only
 the decorations; ``decoration_scale_source: "output"`` pins them to their style
 px whatever ``S`` is (needs manim and LaTeX)."""
 import re
 
 import pytest
+from PIL import Image
 
 pytest.importorskip('manim')
 pytestmark = pytest.mark.manim
@@ -174,3 +175,53 @@ def test_world_per_style_px_reaches_native_still_formats(tmp_path, fmt):
     if fmt == 'tikz':
         # 0.16 world units at 800 px per 12 world units and 0.75 pt per px.
         assert '(-4,-2) circle (8pt)' in out.read_text(encoding='utf-8')
+
+
+@pytest.mark.parametrize('q', [1e-9, 9e8, 1e9])
+def test_native_paint_preserves_world_measure_precision(q):
+    from animageo.animageo import AnimaGeoScene
+
+    doc = DocBuilder('precision', bounds=(-6, -4, 6, 4)).free('A', 0, 0).doc
+    doc['appearance'] = {'A': {'label': {'mode': 'none'}, 'overrides': {'size_px': 2}}}
+    content = {'world_per_style_px': q}
+    scene = AnimaGeoScene()
+    scene.loadDocument(doc, content=content)
+    point = scene.mobject(scene.native_names.by_id['A'])
+    assert point.width == pytest.approx(2 * q, rel=1e-12, abs=0)
+
+    paint = native.resolve_paint(doc, export_layout={'content': content})
+    assert paint['elements']['A']['point']['sizePx'] / paint['ptUnitStyle'] == pytest.approx(
+        2 * q, rel=1e-12, abs=0)
+
+
+def test_native_paint_keeps_fixed_hollow_point_size():
+    doc = DocBuilder('hollow', bounds=(-6, -4, 6, 4)).free('A', 0, 0).doc
+    doc['appearance'] = {'A': {'overrides': {'size_px': 2, 'point_fill': 'hollow'}}}
+    layout = {'content': {'world_per_style_px': 0.02}, 'export': {'size': [50, 25]}}
+    paint = native.resolve_paint(doc, export_layout=layout)
+    point = paint['elements']['A']['point']
+    assert point['sizePx'] / paint['ptUnitStyle'] == pytest.approx(0.04)
+    assert point['hole']['radiusPx'] / paint['ptUnitStyle'] == pytest.approx(0.01)
+
+
+@pytest.mark.parametrize('size', [(300, 200), (400, 300)])
+@pytest.mark.parametrize('frame', [False, True], ids=['png', 'video-frame'])
+def test_world_per_style_px_sizes_hollow_points_in_written_rasters(tmp_path, size, frame):
+    doc = DocBuilder('raster', bounds=(-6, -4, 6, 4)).free('A', 0, 0).doc
+    doc['appearance'] = {'A': {'label': {'mode': 'none'},
+                               'overrides': {'size_px': 2, 'point_fill': 'hollow'}}}
+    width, height = size
+    layout = {'content': {'world_per_style_px': 0.06},
+              'export': {'size': size, 'ptWidth': width, 'ptHeight': height}}
+    options = dict(video={'fps': 10, 'quality': 'medium'},
+                   timeline={'version': 2, 'keyframes': [{'t': 0}]}, t=0) if frame else {}
+    out = tmp_path / 'point.png'
+    native.render(doc, fmt='png', out=out, export_layout=layout, report=False, **options)
+
+    with Image.open(out) as image:
+        assert image.size == size
+        dark = image.convert('L').point(lambda value: 255 if value < 128 else 0)
+        left, top, right, bottom = dark.getbbox()
+    # The 12-unit view fits the width. Allow one pixel of raster quantization.
+    expected = 0.12 * width / 12
+    assert (right - left, bottom - top) == pytest.approx((expected, expected), abs=1)

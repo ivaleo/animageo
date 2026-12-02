@@ -54,8 +54,8 @@ clears the wave and the ticks (:func:`angle_label_overhang_px`). With
 ``rendering.angle_marker_fit`` the fit moves the grown arcs in: it wins
 over the floors above.
 
-**Hollow points.** The hole is the shape at half the size; a hollow point
-is drawn at least so large that its hole holds a disc of
+**Hollow points.** The hole is the shape at half the size. Without fixed world
+sizing, a hollow point grows until its hole holds a disc of
 ``HOLLOW_MIN_HOLE_PX`` output pixels (:func:`hollow_size_px`).
 """
 from __future__ import annotations
@@ -623,8 +623,14 @@ def export_scale(scene) -> float:
 
 
 def scene_point_size_px(scene, elem, size_px) -> float:
-    """:func:`hollow_size_px` of the point ``elem`` of ``scene`` whose
-    ``size_px`` is given (resolved by the caller)."""
+    """Drawn size of a point with the given authored ``size_px``.
+
+    Fixed world sizing takes precedence over the output-pixel minimum for
+    hollow points.
+    """
+    export = getattr(getattr(scene, 'style', None), 'export', None) or {}
+    if export.get('worldPerStylePx') is not None:
+        return size_px
     value = _scene_value(scene, elem)
     return hollow_size_px(value('point_shape', 'circle'), size_px, value('point_fill', 'solid'),
                           export_scale(scene))

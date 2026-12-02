@@ -24,15 +24,14 @@ INFINITE_POLICIES = frozenset({'ignore', 'clip'})
 #                 them look smaller relative to the drawing than a wide `ggb_view`.
 #                 `fitView` relies on this (its source view is the previous crop).
 #   'reference' — fit the full source view onto the reference canvas, independent
-#                 of the chosen «Кадр»/crop. Requires a STABLE source view (a real
+#                 of the chosen crop. Requires a STABLE source view (a real
 #                 viewport, applied once — not an iterative fit). Keeps decoration
 #                 *proportion* (relative to the drawing) constant across sources —
 #                 but absolute px still grow as a tighter frame zooms the geometry.
 #   'output'    — anchor decoration size to the geometry's export zoom (`ptUnit`),
 #                 so point/stroke/label pixels are a fixed OUTPUT size that depends
-#                 ONLY on prominence — never on how the «Кадр» is sized/typed nor on
-#                 the output resolution. "Exact style pixels" ("Пиксели вывода").
-#   'ggb'       — «Как в GeoGebra»: decorations keep the relative size they have in
+#                 only on prominence, regardless of crop or output resolution.
+#   'ggb'       — decorations keep the relative size they have in
 #                 the GeoGebra applet and scale UNIFORMLY with the output (a wider
 #                 canvas ⇒ proportionally bigger decorations), while the frame/crop
 #                 does not change them. ptUnit_style is anchored so
@@ -251,8 +250,8 @@ def compute_reference_export_layout(
 def normalize_content_options(content: Mapping[str, Any] | None) -> dict:
     """Return canonical content-placement options.
 
-    ``world_per_style_px`` is a finite positive number of world units per
-    style pixel. It overrides ``prominence`` and ``decoration_scale_source``.
+    ``world_per_style_px`` gives world units per style pixel, in the inclusive
+    range [1e-9, 1e9]. It overrides ``prominence`` and ``decoration_scale_source``.
     Omit it or pass ``None`` to use the usual decoration settings.
     """
     raw = dict(content or {})
@@ -296,14 +295,14 @@ def normalize_content_options(content: Mapping[str, Any] | None) -> dict:
 
 
 def _normalize_world_per_style_px(value: Any) -> float:
-    message = 'content.world_per_style_px must be a finite positive number'
+    message = 'content.world_per_style_px must be a finite positive number in [1e-9, 1e9]'
     if isinstance(value, bool) or not isinstance(value, Real):
         raise ValueError(message)
     try:
         measure = float(value)
     except OverflowError:
         raise ValueError(message) from None
-    if not math.isfinite(measure) or measure <= 0:
+    if not 1e-9 <= measure <= 1e9:
         raise ValueError(message)
     return measure
 
@@ -568,8 +567,10 @@ def _apply_decoration_scale(out, content, *, source_view=None, reference_size=No
     density = _world_style_density(content)
     if density is not None:
         out['ptUnit_style'] = density
+        out['worldPerStylePx'] = content['world_per_style_px']
         out.pop('elementProminence', None)
         return
+    out.pop('worldPerStylePx', None)
     if not decoration:
         return
 
@@ -606,6 +607,12 @@ def _apply_decoration_scale(out, content, *, source_view=None, reference_size=No
         out['ptUnit_style'] = base / prominence
         if prominence != 1.0:
             out['elementProminence'] = prominence
+
+
+def _restore_nominal_style_density(export):
+    """Clear the fixed measure and recover the reference-to-world density."""
+    export.pop('worldPerStylePx', None)
+    export['ptUnit_style'] = export['ptUnit'] / (export.get('exportScale') or 1)
 
 
 def _validate_choice(name: str, value: str, choices: frozenset[str]) -> str:

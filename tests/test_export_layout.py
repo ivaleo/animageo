@@ -141,6 +141,12 @@ def test_static_world_per_style_px_rejects_invalid_values(value):
             normalize(content)
 
 
+@pytest.mark.parametrize('value', [1e-310, 9.99e-10, 1.001e9, 1e10, 1e306])
+def test_static_world_per_style_px_rejects_out_of_range_values(value):
+    with pytest.raises(ValueError, match=r'content\.world_per_style_px.*\[1e-9, 1e9\]'):
+        static_export_dict(SOURCE, content={'world_per_style_px': value})
+
+
 @pytest.mark.parametrize('value', [0.0001, 0.125, 3, 250])
 def test_world_per_style_px_sets_density_without_prominence_limits(value):
     content = {'world_per_style_px': value, 'prominence': 2, 'decoration_scale_source': 'output'}

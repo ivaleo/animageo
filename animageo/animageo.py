@@ -54,7 +54,7 @@ from .export_layout import normalize_content_options
 from .export_layout import normalize_export_options
 from .export_layout import resolve_auto_size
 from .export_layout import size_from_config
-from .export_layout import _apply_decoration_scale, _source_canvas_bounds
+from .export_layout import _apply_decoration_scale, _restore_nominal_style_density, _source_canvas_bounds
 from .export_layout import merge_reference as _merge_reference
 from .export_layout import reference_size_from_config as _reference_size_from_config
 from .export_layout import source_bounds_px_from_config as _source_bounds_px_from_config  # noqa: F401  (old name)
@@ -812,8 +812,8 @@ class AnimaGeoScene(MovingCameraScene):
 
         ``content`` controls which source rectangle is placed into the
         reference canvas (``source_view``/``ggb_view``/``rendered_bounds``).
-        Its optional ``world_per_style_px`` is a finite positive number of
-        world units per style pixel. It overrides ``prominence`` and
+        Its optional ``world_per_style_px`` gives world units per style pixel
+        in the inclusive range [1e-9, 1e9]. It overrides ``prominence`` and
         ``decoration_scale_source`` and applies during bounds measurement
         and label placement. Space exports ignore this option.
         ``export`` controls the final SVG/PNG/MP4 canvas. Construction
@@ -942,15 +942,16 @@ class AnimaGeoScene(MovingCameraScene):
                         # (`ImportPolicy.resolve_overrides_only` → `font_size_px`),
                         # and because this runs LAST only on the rendered_bounds path
                         # (repeated `_finalize_layout`) but the import override runs
-                        # last on ggb_view/source_view/manual, label size ended up
-                        # depending on the «Кадр» — a point/stroke-free divergence
-                        # that made «Крупность» of labels jump when the frame changed.
+                        # last on ggb_view/source_view/manual, label sizes jumped
+                        # between framing modes even when point and stroke sizes
+                        # stayed the same.
                         elem.ggb_style.setdefault('font_size_px', ggb_font_px)
 
         content_options = normalize_content_options(content)
         _validate_rendered_bounds_policy(content_options.get('infinite_policy', 'ignore'))
         use_rendered_bounds = content_options['source'] == 'rendered_bounds'
         world_per_style_px = content_options.get('world_per_style_px')
+        previous_measure = getattr(self, '_world_per_style_px', None)
         measure_at_source = (
             world_per_style_px is not None
             and use_rendered_bounds and content_options['bounds'] is None
@@ -959,9 +960,9 @@ class AnimaGeoScene(MovingCameraScene):
 
         policy_applied = False
         source_view = dict(self.style.export)
-        if getattr(self, '_world_per_style_px', None) is not None and world_per_style_px is None:
+        if previous_measure is not None and world_per_style_px is None:
             # Recover the nominal reference density before the next measurement.
-            source_view['ptUnit_style'] = source_view['ptUnit'] / (source_view.get('exportScale') or 1)
+            _restore_nominal_style_density(source_view)
         style_reference = getattr(self.style_config, 'reference', {})
         runtime_reference = _merge_reference(style_reference, reference)
         explicit_reference_size = size_from_config(_reference_size_from_config(runtime_reference))
@@ -1091,9 +1092,30 @@ class AnimaGeoScene(MovingCameraScene):
         self._export_source_view = source_view
         self._world_per_style_px = world_per_style_px
         self._place_labels_before_crop = measure_at_source
-        if measure_at_source and place_labels and self.mobjects:
-            self.remove(*self.mobjects)
-            self.addAllGeometry(show=True)
+        if world_per_style_px is not None or previous_measure is not None:
+            self._refresh_styled_geometry()
+
+    def _refresh_styled_geometry(self):
+        """Refresh drawn construction groups without rebuilding the scene."""
+        live_by_name = {mobj.name: mobj for mobj in self.mobjects
+                        if getattr(mobj, '_animageo_construction_group', False)}
+        for elem in self.geo.elements:
+            live = live_by_name.get(elem.name)
+            if live is None:
+                continue
+            fresh = self.CreateMObject(elem, z_auto=True)
+            if fresh is None:
+                self.remove(live)
+                continue
+            # Keep the live group's identity and updaters. Take the exact
+            # parts from the new group, including any added or removed labels.
+            live.submobjects = fresh.submobjects
+            live.z_index = fresh.z_index
+            for key in ('_animageo_fill_part', '_animageo_text_block'):
+                if key in vars(fresh):
+                    setattr(live, key, getattr(fresh, key))
+                elif key in vars(live):
+                    delattr(live, key)
 
     def _place_labels_for_measured_crop(self):
         """Place labels in the source viewport before measuring the crop."""
@@ -1218,7 +1240,7 @@ class AnimaGeoScene(MovingCameraScene):
         self._label_tracker = None
         self._construction_source = {'kind': 'unknown'}
         if getattr(self, '_world_per_style_px', None) is not None:
-            self.style.export.pop('ptUnit_style', None)
+            _restore_nominal_style_density(self.style.export)
         self._world_per_style_px = None
         self._place_labels_before_crop = False
         self.native_view = None
@@ -4640,7 +4662,7 @@ class AnimaGeoScene(MovingCameraScene):
         style = ctx.style
         ptUnit = ctx.ptUnit_style
         from .mark_shapes import point_hole, scene_point_size_px
-        # a hollow point is at least so large that its hole shows (mark_shapes.hollow_size_px)
+        # Without a fixed world size, a hollow point grows so its hole shows.
         radius = scene_point_size_px(self, elem, _resolve_style(self, elem, 'size_px', default=style.dot_size)) \
             / 2 / ptUnit
         point_shape = _resolve_style(self, elem, 'point_shape', default='circle')
@@ -5005,8 +5027,10 @@ class AnimaGeoScene(MovingCameraScene):
                 )
                 return None
             mobject = renderer(elem, ctx)
-            if mobject is not None and ctx.display_parts:
-                self._tag_display_parts(mobject, elem, ctx)
+            if mobject is not None:
+                mobject._animageo_construction_group = True
+                if ctx.display_parts:
+                    self._tag_display_parts(mobject, elem, ctx)
             return mobject
         except Exception as e:
             if hasattr(getattr(elem, 'data', None), '_native_text_block'):

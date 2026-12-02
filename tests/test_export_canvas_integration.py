@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -418,9 +419,8 @@ def _framed_scene():
 
 
 def test_decoration_scale_reference_is_frame_independent():
-    # «Кадр» must not change «Крупность»: with decoration_scale_source='reference'
-    # the decoration density resolves against the source view fit onto the
-    # reference canvas, so it is identical for rendered_bounds and ggb_view.
+    # With decoration_scale_source='reference', decorations use the full
+    # source view fitted to the reference canvas, regardless of framing.
     ref = dict(reference={'size': {'width': 480, 'height': 360}},
                export={'size': {'width': 480, 'height': 360}})
     rb = _framed_scene()
@@ -454,6 +454,105 @@ def test_decoration_scale_frame_tracks_the_crop():
 def test_scene_world_per_style_px_rejects_invalid_values(value):
     with pytest.raises(ValueError, match=r'content\.world_per_style_px.*positive'):
         _source_scene().applyStyle(content={'world_per_style_px': value})
+
+
+@pytest.mark.parametrize('value', [1e-310, 9.99e-10, 1.001e9, 1e10, 1e306])
+def test_scene_world_per_style_px_rejects_out_of_range_values(value):
+    with pytest.raises(ValueError, match=r'content\.world_per_style_px.*\[1e-9, 1e9\]'):
+        _source_scene().applyStyle(content={'world_per_style_px': value})
+
+
+@pytest.mark.parametrize('size', [[50, 25], [1200, 600]])
+def test_world_per_style_px_keeps_hollow_points_at_measured_size(size):
+    scene = _source_scene()
+    scene.putCode(
+        'A = Point(-1, 0)\nB = Point(1, 0)\n'
+        'for p in (A, B):\n'
+        '    p.style.size_px = 2\n'
+        '    p.style.point_fill = "hollow"\n'
+        '    p.style.label_visible = False\n'
+    )
+    scene.applyStyle(content={'source': 'rendered_bounds', 'world_per_style_px': 0.02},
+                     export={'size': size})
+
+    layout = scene.style.export
+    drawn = scene.CreateMObject(scene.element('A'))
+    assert (layout['sourceBottomPx'] - layout['sourceTopPx']) / 50 == pytest.approx(0.04)
+    assert drawn[0].width == pytest.approx(0.04)
+    assert drawn[1].width == pytest.approx(0.02)
+
+
+@pytest.mark.parametrize(('previous', 'next_measure', 'width'), [
+    (None, 0.08, 0.8), (0.04, 0.08, 0.8), (0.08, None, 0.2),
+], ids=['set', 'change', 'clear'])
+@pytest.mark.parametrize('source', ['ggb_view', 'rendered_bounds'])
+def test_apply_style_refreshes_live_points_without_auto_labels(tmp_path, previous, next_measure, width, source):
+    from tests.native.test_native_export_scale import paths
+
+    scene = _source_scene()
+    scene.applyStyle(content={'world_per_style_px': previous})
+    scene.putCode('A = Point(0, 0)\nA.style.size_px = 10\nA.style.label_visible = False')
+    live = scene.mobject('A')
+    scene.applyStyle(content={'world_per_style_px': next_measure, 'source': source, 'padding': 4})
+    out = tmp_path / 'live.svg'
+    scene.exportSVG(out)
+    (dot,) = paths(out.read_text(encoding='utf-8'))
+    assert (dot['box'][2] - dot['box'][0]) / scene.style.export['ptUnit'] == pytest.approx(width, abs=1e-4)
+    assert scene.mobject('A') is live
+    assert live[0].width == pytest.approx(width)
+
+
+def test_world_per_style_px_preserves_custom_mobjects_when_no_labels_are_placed():
+    from manim import Circle
+
+    scene = _source_scene()
+    scene.putCode('A = Point(0, 0)\nA.style.label_visible = False')
+    custom = Circle()
+
+    def updater(mobject):
+        mobject.set_x(1)
+
+    custom.add_updater(updater)
+    scene.add(custom)
+    scene.applyStyle(style={'overlay': {'label_placement': {'enabled': True}}},
+                     content={'source': 'rendered_bounds', 'world_per_style_px': 0.08})
+    assert custom in scene.mobjects
+    scene.update_mobjects(0)
+    assert custom.get_x() == pytest.approx(1)
+
+
+@pytest.mark.parametrize('size', [[300, 150], [1200, 600]])
+def test_reset_scene_restores_nominal_point_size_after_world_measure(size):
+    scene = _source_scene()
+    scene.applyStyle(content={'world_per_style_px': 0.08}, export={'size': size})
+    scene.resetScene()
+    scene.putCode('A = Point(0, 0)\nA.style.size_px = 10\nA.style.label_visible = False')
+    assert scene.mobject('A')[0].width == pytest.approx(0.2)
+
+
+@pytest.mark.parametrize('first_loader', ['ggb', 'document'])
+@pytest.mark.parametrize('next_loader', ['ggb', 'document'])
+def test_reloading_scene_without_measure_matches_nominal_layout(first_loader, next_loader):
+    from tests.native.conftest import DocBuilder
+
+    def load(scene, loader, **options):
+        if loader == 'ggb':
+            scene.loadGGB(Path(__file__).with_name('fixtures') / 'label_offset_points.ggb',
+                          generate_stubs=False, **options)
+            return scene.mobject('А')[0]
+        doc = DocBuilder('reload', bounds=(-3, -1.5, 3, 1.5)).free('A', 0, 0).free('B', 1, 0).doc
+        scene.loadDocument(doc, **options)
+        return scene.mobject(scene.native_names.by_id['A'])[0]
+
+    def reloaded(measure):
+        scene = _source_scene()
+        load(scene, first_loader, reference={'size': [2320, 1116]}, export={'size': [4640, 2232]},
+             content={'world_per_style_px': measure})
+        marker = load(scene, next_loader, content={'source': 'rendered_bounds', 'label_bounds': 'exclude'},
+                      export={'size': [1200, 600]})
+        return marker.width, scene.style.export['sourceLeftPx'], scene.style.export['sourceRightPx']
+
+    assert reloaded(0.08) == pytest.approx(reloaded(None))
 
 
 @pytest.mark.parametrize('size', [[480, 360], [1400, 900]])

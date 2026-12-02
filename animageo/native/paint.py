@@ -985,11 +985,9 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
                 fill['hatch'] = hatch
             entry['fill'] = fill
         if point:
-            from ..mark_shapes import hollow_size_px, point_hole
+            from ..mark_shapes import point_hole, scene_point_size_px
             given = _num(value('size_px', DOT_SIZE_PX), DOT_SIZE_PX)
-            # a hollow point is at least so large that its hole shows
-            size = hollow_size_px(value('point_shape', 'circle'), given, value('point_fill', 'solid'),
-                                  _num(export['ptUnit'], 1.0) / unit)
+            size = scene_point_size_px(final, elem, given)
             entry['point'] = {'sizePx': _r(size),
                               'shape': value('point_shape', 'circle'),
                               'display': (rendering or {}).get('points_display', 'auto') or 'auto'}
@@ -1088,7 +1086,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
         'format': PAINT_FORMAT,
         'background': _color(background),
         'ptUnit': _r(export['ptUnit']),
-        'ptUnitStyle': _r(unit),
+        'ptUnitStyle': unit if export.get('worldPerStylePx') is not None else _r(unit),
         't': None if sample is None else sample['t'],
         'elements': elements,
         'order': order,

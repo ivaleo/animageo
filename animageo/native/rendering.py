@@ -592,8 +592,8 @@ def render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
     file path, a packaged preset name or ``None`` (built-in);
     ``styleBinding`` of the document is not read. ``export_layout``: the
     placement keyword arguments of ``loadGGB`` — ``{reference?, content?,
-    export?}``. Plane renders accept ``content.world_per_style_px`` (a finite
-    positive number of world units per style pixel) in place of
+    export?}``. Plane renders accept ``content.world_per_style_px`` (world
+    units per style pixel, in the inclusive range [1e-9, 1e9]) in place of
     ``prominence`` and ``decoration_scale_source``. Space renders ignore it.
     ``fmt``: ``svg``, ``png``,
     ``pdf`` (96 dpi), ``eps`` (``exportEPS``), ``tikz`` (a ``tikzpicture``
