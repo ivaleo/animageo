@@ -11,7 +11,7 @@ _TYPES = ('point', 'segment', 'angle', 'polygon', 'conic', 'numeric', 'text')
 _CAPTIONS = {
     'NameInsert': ('geogebra-caption', 'Point NameInsert'),
     'ValueInsert': ('geogebra-caption', 'ValueInsert: (1, 2) / 1 / 2 / 0'),
-    'PercentPairs': ('import-policy', r'\%n / \%v / \%q / PercentPairs'),
+    'PercentPairs': ('geogebra-caption', r'\%\%n / \%\%v / \%q / PercentPairs'),
     'MixedTex': ('import-policy', r'Сумма $\frac{1}{2}$ и $b$'),
     'Undefined': ('geogebra-caption', 'angle ?'),
     'VectorComponents': ('geogebra-caption', '1/1/0'),

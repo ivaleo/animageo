@@ -3720,7 +3720,7 @@
     "visible": true,
     "label": {
      "mode": "caption",
-     "text": "\\%n / \\%v / \\%q / PercentPairs"
+     "text": "\\%\\%n / \\%\\%v / \\%q / PercentPairs"
     }
    },
    "41ec7889-bde7-597a-a2aa-f28a97dc69fb": {
@@ -5776,7 +5776,7 @@
   {
    "name": "PercentPairs",
    "elementId": "0831493f-972b-5ef0-9df1-a713e0e909cf",
-   "reference": "import-policy",
+   "reference": "geogebra-caption",
    "classic": {
     "visible": true,
     "text": "$%%n / %%v / %q / %n$"
@@ -5784,7 +5784,7 @@
    "native": {
     "mode": "caption",
     "visible": true,
-    "text": "\\%n / \\%v / \\%q / PercentPairs"
+    "text": "\\%\\%n / \\%\\%v / \\%q / PercentPairs"
    },
    "warnings": []
   },
