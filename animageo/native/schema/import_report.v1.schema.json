@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://animageo.ru/schema/import_report.v1.json",
   "title": "animageo.import_report v1",
-  "description": "Report of the .ggb import (animageo.native.from_ggb): what became editable, what is only a picture, what is not supported (with its closure) and what was carried over with a difference. Master copy; it is the draft of the web (plan W6, section 0, item 1) with additions only (mapVersion, warnings, signature, detail, delta, label, ggb_style, hidden, layer, dropped names, more reasons, the dynamic_color kind), except one rule: a translated dependent object whose value cannot be checked is differs with value_check not_checked and reason value_unchecked (decision 12). Every object of the file is in exactly one entry of elements; the rules not written here (the summary counts the entries, depends_on names entries, closure is exactly the dependents of unsupported objects, a native element belongs to one object, native_ids of editable and differs are in the candidate document) are checked by animageo.native.convert.report_problems.",
+  "description": "Report of a GGB import. Each XML element has one entry for editable or differing geometry, a static picture, an unsupported object or its closure, report-only controls, or saved ink. Cross-reference and summary consistency are checked by animageo.native.convert.report_problems.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "library", "registry", "source", "summary", "elements", "dropped", "document_hash"],
@@ -34,7 +34,9 @@
         "picture": {"type": "integer", "minimum": 0},
         "unsupported": {"type": "integer", "minimum": 0},
         "closure": {"type": "integer", "minimum": 0},
-        "differs": {"type": "integer", "minimum": 0}
+        "differs": {"type": "integer", "minimum": 0},
+        "interactive": {"type": "integer", "minimum": 0},
+        "ink": {"type": "integer", "minimum": 0}
       }
     },
     "elements": {
@@ -55,6 +57,16 @@
         }
       }
     },
+    "interactivity": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["checkbox", "button", "condition", "script", "animation"]},
+      "description": "Kinds of live behaviour not transferred. An unresolved visibility condition is not included."
+    },
+    "boolean_dependents": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/ggb_name"},
+      "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/boolean_target"}}
+    },
     "warnings": {
       "type": "array",
       "items": {
@@ -71,6 +83,77 @@
     "document_hash": {"type": ["string", "null"], "maxLength": 80, "description": "content_hash of the candidate document; null — no candidate (nothing to carry over)"}
   },
   "$defs": {
+    "ggb_name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "boolean_target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ggb_name", "native_ids"],
+      "properties": {
+        "ggb_name": {"$ref": "#/$defs/ggb_name"},
+        "native_ids": {"type": "array", "uniqueItems": true,
+                       "items": {"type": "string", "minLength": 1, "maxLength": 80}}
+      }
+    },
+    "visibility_condition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["expression", "refs", "value"],
+      "properties": {
+        "expression": {"type": "string"},
+        "refs": {
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["ggb_name", "ggb_type"],
+            "properties": {
+              "ggb_name": {"$ref": "#/$defs/ggb_name"},
+              "ggb_type": {"type": "string", "minLength": 1, "maxLength": 40}
+            }
+          }
+        },
+        "value": {"type": ["boolean", "null"], "description": "Saved condition result, or null if unresolved"}
+      }
+    },
+    "ink": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "color", "widthWorld", "widthGgbPx", "viewScale", "opacity", "layer",
+                   "zOrder", "renderLayer", "renderMode", "parts"],
+      "properties": {
+        "kind": {"const": "pen"},
+        "color": {
+          "type": "object", "additionalProperties": false, "required": ["hex"],
+          "properties": {"hex": {"type": "string", "pattern": "^#[0-9a-f]{6}$"}}
+        },
+        "widthWorld": {"type": "number", "exclusiveMinimum": 0},
+        "widthGgbPx": {"type": "number", "exclusiveMinimum": 0},
+        "viewScale": {
+          "type": "object", "additionalProperties": false, "required": ["x", "y"],
+          "properties": {
+            "x": {"type": "number", "exclusiveMinimum": 0},
+            "y": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "layer": {"type": "integer", "minimum": 0, "maximum": 9},
+        "zOrder": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+        "renderLayer": {"const": "over"},
+        "renderMode": {"const": "annotation"},
+        "parts": {
+          "type": "array", "maxItems": 2000,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "points"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$"},
+              "points": {
+                "type": "array", "minItems": 1, "maxItems": 20000,
+                "items": {
+                  "type": "array", "minItems": 3, "maxItems": 3,
+                  "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "integer", "minimum": 0}]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "element": {
       "type": "object",
       "additionalProperties": false,
@@ -81,7 +164,7 @@
         "command": {"type": ["string", "null"], "maxLength": 80, "description": "GGB command name; none — a free object or an expression"},
         "signature": {"type": "string", "minLength": 1, "maxLength": 80, "description": "classic dispatch key (midpoint_pp, …) or original signature of a GGB-only source command"},
         "description": {"type": ["string", "null"], "maxLength": 300, "description": "caption of the «Все объекты» row (in Russian); filled by the web"},
-        "category": {"enum": ["editable", "picture", "unsupported", "closure", "differs"]},
+        "category": {"enum": ["editable", "picture", "unsupported", "closure", "differs", "interactive", "ink"]},
         "reason": {
           "enum": [
             null, "no_registry_op", "random_point", "formula_unsupported", "dynamic_topology", "style_only",
@@ -95,6 +178,8 @@
         "depends_on": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}, "uniqueItems": true},
         "value_check": {"enum": ["passed", "failed", "not_checked"]},
         "ggb_value": {"description": "value from the GGB XML: {kind: point, value: [x, y]}, {kind: vector, value: [[0, 0], [x, y]], components: true} (saved displacement; compared with native b - a), {kind: number|angle, value} (an angle in radians; range minor | reflex — GGB shows it within 0–180° or 180–360°, native keeps the counter-clockwise size), {kind: line, value: [a, b, c]} (normalised coefficients, also of a ray and of a segment not between two points), {kind: segment, value: [[x, y], [x, y]]} (a segment between two points), {kind: circle, value: {center, radius}} (also of an arc and a sector), {kind: conic, value: [A0…A5]}, {kind: polygon, value: [[x, y], …]}, {kind: text, text, anchor: [x, y] | null, anchor_ref?, screen?, template?, refs?: [{ggb_name, as: point|number|angle|length|area}], decimals?, shown?} (a text: the GGB expression, its place — the point it is attached to, a pixel of the screen in drawing coordinates — and the template of text.free with its references; docs/native/import.md §5)"},
+        "visibility_condition": {"$ref": "#/$defs/visibility_condition"},
+        "ink": {"$ref": "#/$defs/ink"},
         "native_value": {"description": "value computed by native.evaluate in the same report form; functions use {kind: function, value: {expr: AST, refs: [number values], domain: [min|null, max|null]}}. Their ggb_value comes independently from the parsed XML definition and saved source numbers; passed requires exact source AST, variable normalization, ordered source-to-native reference IDs and domain, plus numeric references within the existing import tolerance (docs/native/import.md). Missing source evidence remains not_checked."},
         "delta": {"type": ["number", "null"], "minimum": 0, "description": "distance between ggb_value and native_value (differs)"},
         "label": {
@@ -112,6 +197,15 @@
         "layer": {"type": "integer", "description": "GGB layer other than 0; editable drawn objects carry its fill, stroke and label order in appearance overrides. Untranslated objects retain dropped: layers."}
       },
       "allOf": [
+        {
+          "if": {"properties": {"category": {"enum": ["interactive", "ink"]}}},
+          "then": {"properties": {"native_ids": {"maxItems": 0}, "value_check": {"const": "not_checked"}}}
+        },
+        {
+          "if": {"properties": {"category": {"const": "ink"}}},
+          "then": {"required": ["ink"]},
+          "else": {"not": {"required": ["ink"]}}
+        },
         {
           "if": {"properties": {"category": {"enum": ["unsupported", "closure"]}}},
           "then": {"required": ["reason"], "properties": {"reason": {"type": "string"}, "native_ids": {"maxItems": 0}}}

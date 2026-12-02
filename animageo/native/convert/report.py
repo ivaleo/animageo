@@ -10,7 +10,9 @@ not hold — is ``differs`` too, 1.10.0a2); ``picture`` — not
 translated, with a value the web can place statically (a point, a segment, a
 polygon, a text), unless it depends on an unsupported object; ``unsupported``
 — not translated, with a reason; ``closure`` — depends (through a chain) on an
-unsupported object (reason ``depends_on_unsupported``).
+object unavailable to native geometry (reason ``depends_on_unsupported``).
+``interactive`` and ``ink`` are report-only categories. An ink path may be
+kept as a picture of the saved stroke without a live producer.
 """
 from __future__ import annotations
 
@@ -21,7 +23,8 @@ __all__ = ['REPORT_FORMAT', 'REPORT_VERSION', 'CATEGORIES', 'REASONS', 'DROPPED_
 
 REPORT_FORMAT = 'animageo.import_report'
 REPORT_VERSION = 1
-CATEGORIES = ('editable', 'picture', 'unsupported', 'closure', 'differs')
+_BASE_CATEGORIES = ('editable', 'picture', 'unsupported', 'closure', 'differs')
+CATEGORIES = (*_BASE_CATEGORIES, 'interactive', 'ink')
 REASONS = ('no_registry_op', 'random_point', 'formula_unsupported', 'dynamic_topology', 'style_only', 'script',
            '3d', 'cas', 'spreadsheet', 'image', 'latex_macros', 'fixed_text', 'web_capability_missing',
            'depends_on_unsupported', 'value_mismatch', 'unsupported_signature', 'list', 'macro', 'ui_object',
@@ -44,12 +47,17 @@ def categorize(entries: list) -> list:
     by_name = {}
     tainted = set()             # names with an unsupported ancestor (through any chain, pictures included)
     for e in _dependency_order(entries):
+        if 'ink' in e:
+            e.update(category='ink', status='untranslated', reason=None, detail=None, native_ids=[],
+                     value_check='not_checked')
+            by_name[e['name']] = e
+            continue
         deps = [by_name[d] for d in e['depends_on'] if d in by_name]
-        unsupported_above = any(d['category'] == 'unsupported' or d['name'] in tainted for d in deps)
+        unsupported_above = any(d['category'] in ('unsupported', 'ink') or d['name'] in tainted for d in deps)
         if unsupported_above:
             tainted.add(e['name'])
         if e['status'] == 'translated':
-            if any(d['category'] in ('unsupported', 'closure', 'picture') for d in deps):
+            if any(d['category'] in ('unsupported', 'closure', 'picture', 'ink') for d in deps):
                 # its input is not in the document: it cannot be translated after all
                 e['status'] = 'untranslated'
                 e['reason'] = 'depends_on_unsupported'
@@ -139,7 +147,7 @@ def _drop(e: dict, category: str) -> None:
 
 
 def _closure_names(elements: list) -> set:
-    roots = {e['ggb_name'] for e in elements if e['category'] == 'unsupported'}
+    roots = {e['ggb_name'] for e in elements if e['category'] in ('unsupported', 'ink')}
     dependents: dict = {}
     for e in elements:
         for dep in e['depends_on']:
@@ -159,7 +167,7 @@ def report_problems(report: dict, document: dict | None = None) -> list:
     """Consistency of an ``import_report.v1`` (the rules of the web's
     ``import_report.py``, plus the categories of the library): every object
     once, the summary, known dependencies, the closure is exactly the
-    dependents of unsupported objects, zero falsely editable, a native element
+    dependents of unavailable native objects, zero falsely editable, a native element
     of one object only, every ``native_ids`` of editable/differs in the document."""
     out = []
     if report.get('format') != REPORT_FORMAT or report.get('version') != REPORT_VERSION:
@@ -173,7 +181,8 @@ def report_problems(report: dict, document: dict | None = None) -> list:
         out.append(f'{len(elements)} entries, {report["source"]["objects"]} objects')
     counted = Counter(e['category'] for e in elements)
     for cat in CATEGORIES:
-        if report['summary'].get(cat) != counted.get(cat, 0):
+        fallback = None if cat in _BASE_CATEGORIES else 0
+        if report['summary'].get(cat, fallback) != counted.get(cat, 0):
             out.append(f'summary {cat}')
     known = set(names)
     for e in elements:
@@ -193,12 +202,27 @@ def report_problems(report: dict, document: dict | None = None) -> list:
             out.append(f'{e["ggb_name"]}: editable without value_check passed')
         if e['category'] == 'differs' and e['value_check'] == 'passed':
             out.append(f'{e["ggb_name"]}: differs with value_check passed')
+        if e['category'] in ('interactive', 'ink') and (e['native_ids'] or e['value_check'] != 'not_checked'):
+            out.append(f'{e["ggb_name"]}: report-only object cannot have native geometry')
+        if (e['category'] == 'ink') != ('ink' in e):
+            out.append(f'{e["ggb_name"]}: ink category/payload mismatch')
+    from .ggb_report import boolean_dependents_of, interactivity_of
+    if 'boolean_dependents' in report and report['boolean_dependents'] != boolean_dependents_of(elements):
+        out.append('boolean_dependents does not match the visibility references')
+    if 'interactivity' in report and report['interactivity'] != interactivity_of(
+            elements, {d['kind'] for d in report['dropped']}):
+        out.append('interactivity does not match the report')
+    types = dict(zip(names, (e.get('ggb_type') for e in elements)))
+    for e in elements:
+        refs = e.get('visibility_condition', {}).get('refs', ())
+        if any(types.get(ref['ggb_name']) != ref['ggb_type'] for ref in refs):
+            out.append(f'{e["ggb_name"]}: unknown or mistyped visibility reference')
     expected = _closure_names(elements)
     for e in elements:
         if e['category'] == 'closure' and e['ggb_name'] not in expected:
-            out.append(f'{e["ggb_name"]}: closure without an unsupported ancestor')
+            out.append(f'{e["ggb_name"]}: closure without an unavailable native ancestor')
         if e['ggb_name'] in expected and e['category'] not in ('closure', 'picture'):
-            out.append(f'{e["ggb_name"]}: depends on unsupported, category {e["category"]}')
+            out.append(f'{e["ggb_name"]}: depends on unavailable native geometry, category {e["category"]}')
     owners: dict = {}
     for e in elements:
         for nid in e['native_ids']:

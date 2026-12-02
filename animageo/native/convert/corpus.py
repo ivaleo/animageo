@@ -51,7 +51,9 @@ def _expectation_of(sha: str, name: str, doc, report) -> dict:
     head = {'format': EXPECTATION_FORMAT, 'version': EXPECTATION_VERSION, 'file': name, 'sha256': sha}
     if not isinstance(report, dict):
         return {**head, 'outcome': 'refused', 'code': report.code}
-    return {**head, 'outcome': 'report', 'document': doc is not None, 'summary': dict(report['summary']),
+    # Keep older v1 expectations byte-compatible when no new category occurs.
+    summary = {k: v for k, v in report['summary'].items() if v or k not in ('interactive', 'ink')}
+    return {**head, 'outcome': 'report', 'document': doc is not None, 'summary': summary,
             'dropped': sorted({d['kind'] for d in report['dropped']}),
             'warnings': sorted({w['code'] for w in report['warnings']}),
             'elements': [[e['ggb_name'], e['category'], e.get('reason')] for e in report['elements']]}

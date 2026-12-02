@@ -152,13 +152,14 @@ def test_unsupported_and_closure():
     assert e['e']['detail']                       # a Russian line for the web
     assert (e['P']['category'], e['P']['reason'], e['P']['depends_on']) == ('closure', 'depends_on_unsupported', ['e'])
     assert e['s']['category'] == 'closure' and e['s']['native_ids'] == []
-    assert rep['summary'] == {'editable': 3, 'picture': 0, 'unsupported': 1, 'closure': 2, 'differs': 0}
+    assert rep['summary'] == {'editable': 3, 'picture': 0, 'unsupported': 1, 'closure': 2, 'differs': 0,
+                              'interactive': 0, 'ink': 0}
     assert len(doc['elements']) == 3
 
 
 @pytest.mark.parametrize('body, name, category, reason, kind', [
     (expression('L', '{1,2,3}') + element('list', 'L'), 'L', 'unsupported', 'list', None),
-    (element('button', 'b1', extra='<javascript val="alert(1)"/>'), 'b1', 'unsupported', 'script', 'script'),
+    (element('button', 'b1', extra='<javascript val="alert(1)"/>'), 'b1', 'interactive', None, 'script'),
     (element('textfield', 'tf'), 'tf', 'unsupported', 'ui_object', None),
     (element('point3d', 'P', extra='<coords x="1" y="2" z="3" w="1"/>'), 'P', 'unsupported', '3d', '3d'),
     (command('RandomPointIn', ['t1'], ['R']) + point('R', 1.0, 1.0), 'R', 'picture', 'random_point', None),
@@ -168,7 +169,7 @@ def test_unsupported_and_closure():
 def test_reasons(body, name, category, reason, kind):
     doc, rep = _import(ggb_bytes(body))
     entry = _by_name(rep)[name]
-    assert (entry['category'], entry['reason']) == (category, reason)
+    assert (entry['category'], entry.get('reason')) == (category, reason)
     if kind:
         assert kind in {d['kind'] for d in rep['dropped']}
 

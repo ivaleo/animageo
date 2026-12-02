@@ -8,7 +8,8 @@
  "summary": {
   "editable": 1,
   "picture": 0,
-  "unsupported": 2,
+  "unsupported": 1,
+  "interactive": 1,
   "closure": 0,
   "differs": 0
  },
@@ -18,7 +19,7 @@
  ],
  "elements": [
   ["tf", "unsupported", "ui_object"],
-  ["cb", "unsupported", "ui_object"],
+  ["cb", "interactive", null],
   ["n", "editable", null]
  ]
 }

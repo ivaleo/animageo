@@ -8,8 +8,11 @@ how often the file occurs (``weights``: ``{sha256: count}``, 1 when absent):
 - ``editable``, ``picture``, ``differs`` — the objects of these categories;
   ``value_unchecked`` — the part of ``differs`` whose value is not compared;
 - ``lost`` — ``unsupported`` + ``closure``;
-- ``full`` — a file with a document and without lost, picture or differing
-  objects and without dropped kinds; a refused file counts in ``files`` only.
+- ``interactive`` and ``ink`` are report-only categories, outside ``lost``;
+- ``full`` — a file with a document, only editable objects and no dropped kinds;
+- ``picture_full`` — a file with a document or saved ink, no lost, picture or
+  differing objects, and only interactive drops whose saved effects are retained.
+  A refused file counts in ``files`` only.
 
 ``web_registry`` adds the count of a consumer that knows the registry only
 up to that version (``"1.7"``): an operation whose ``since`` — or the
@@ -34,7 +37,7 @@ __all__ = ['AUDIT_FORMAT', 'AUDIT_VERSION', 'audit_files', 'audit_file', 'web_ca
 
 AUDIT_FORMAT = 'animageo.import_audit'
 AUDIT_VERSION = 1
-COUNTS = ('editable', 'picture', 'differs', 'value_unchecked', 'unsupported', 'closure')
+COUNTS = ('editable', 'picture', 'differs', 'value_unchecked', 'unsupported', 'closure', 'interactive', 'ink')
 
 
 def registry_version(text) -> tuple:
@@ -68,8 +71,16 @@ def _counts(elements, document, dropped) -> dict:
     out['value_unchecked'] = sum(1 for e in elements
                                  if e['category'] == 'differs' and e.get('reason') == 'value_unchecked')
     out['lost'] = out['unsupported'] + out['closure']
-    out['full'] = bool(document is not None and not out['lost'] and not out['picture'] and not out['differs']
-                       and not dropped)
+    no_visual_losses = not (out['lost'] or out['picture'] or out['differs'])
+    out['full'] = bool(document is not None and no_visual_losses and not dropped
+                       and not out['interactive'] and not out['ink'])
+    dropped_kinds = set(dropped)
+    conditions = [e['visibility_condition'] for e in elements if 'visibility_condition' in e]
+    unresolved = any(c['value'] is None for c in conditions) or (
+        'conditional_visibility' in dropped_kinds and not conditions)
+    has_picture = document is not None or any(e.get('ink', {}).get('parts') for e in elements)
+    out['picture_full'] = bool(has_picture and no_visual_losses and not unresolved and not (
+        dropped_kinds - {'script', 'animation', 'conditional_visibility'}))
     return out
 
 
@@ -153,7 +164,7 @@ def audit_file(path, *, weight: int = 1, web_registry=None) -> dict:
     """The row of one file: ``path``, ``sha256``, ``weight``, ``outcome``
     (``report`` | ``refused`` with ``code`` | ``error`` with ``code`` — an
     exception of the import), ``document``, the counts of :data:`COUNTS`
-    with ``lost`` and ``full``, ``dropped``, ``elements``
+    with ``lost``, ``full`` and ``picture_full``, ``dropped``, ``interactivity``, ``elements``
     (``[name, type, category, reason, command, signature]``) and, with
     ``web_registry``, ``web`` (the counts after the filter and ``changed``:
     ``[name, category, reason]`` of the objects whose category it changed)."""
@@ -170,7 +181,7 @@ def audit_file(path, *, weight: int = 1, web_registry=None) -> dict:
     dropped = sorted({d['kind'] for d in report['dropped']})
     elements = report['elements']
     row.update(outcome='report', document=document is not None, dropped=dropped,
-               **_counts(elements, document, dropped))
+               interactivity=report['interactivity'], **_counts(elements, document, dropped))
     row['elements'] = [[e['ggb_name'], e['ggb_type'], e['category'], e.get('reason'), e.get('command'),
                         e.get('signature')] for e in elements]
     if web_registry is not None:
@@ -183,9 +194,10 @@ def audit_file(path, *, weight: int = 1, web_registry=None) -> dict:
 
 def totals(rows, key: str | None = None) -> dict:
     """Weighted totals of the rows (``key="web"`` — of their web counts):
-    ``files``, ``full``, ``objects``, the counts of :data:`COUNTS`, ``lost``,
+    ``files``, ``full``, ``picture_full``, ``objects``, the counts of :data:`COUNTS`, ``lost``,
     ``refused`` and ``errors``."""
-    out = {'files': 0, 'full': 0, 'objects': 0, **{c: 0 for c in COUNTS}, 'lost': 0, 'refused': 0, 'errors': 0}
+    out = {'files': 0, 'full': 0, 'picture_full': 0, 'objects': 0, **{c: 0 for c in COUNTS},
+           'lost': 0, 'refused': 0, 'errors': 0}
     for row in rows:
         w = row['weight']
         out['files'] += w
@@ -196,10 +208,9 @@ def totals(rows, key: str | None = None) -> dict:
         if row['outcome'] != 'report':
             continue
         counts = row[key] if key else row
-        for c in COUNTS + ('lost',):
-            out[c] += w * counts[c]
-        out['objects'] += w * sum(counts[c] for c in CATEGORIES)
-        out['full'] += w * counts['full']
+        for c in COUNTS + ('lost', 'full', 'picture_full'):
+            out[c] += w * counts.get(c, 0)
+        out['objects'] += w * sum(counts.get(c, 0) for c in CATEGORIES)
     return out
 
 
@@ -231,4 +242,5 @@ def audit_line(label: str, t: dict) -> str:
     for key in ('refused', 'errors'):
         if t[key]:
             text += f' {key} {t[key]}'
-    return text
+    return (f"{text} picture_full {t.get('picture_full', 0)} "
+            f"interactive {t.get('interactive', 0)} ink {t.get('ink', 0)}")

@@ -20,7 +20,8 @@ from .construction import ConvertError, Context, translate
 from .ggb import ImportRefused, LIMITS
 from .keys import namespace_of
 from .mapping import MAP_FORMAT, dsl_map, map_problems
-from .report import REPORT_FORMAT, REPORT_VERSION, categorize, construction_report, report_problems, settle
+from .report import (CATEGORIES, REPORT_FORMAT, REPORT_VERSION, categorize, construction_report,
+                     report_problems, settle)
 
 __all__ = ['ConvertError', 'ImportRefused', 'LIMITS', 'MAP_FORMAT', 'REPORT_FORMAT', 'dsl_map', 'from_construction',
            'from_ggb', 'map_problems', 'report_problems']
@@ -282,7 +283,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         el = constr.element(norm[label]) if label in norm else None
         return getattr(el, 'data', None)
 
-    from .ggb_visibility import resolve_visibility
+    from .ggb_visibility import condition_report, resolve_visibility
     unresolved_visibility = resolve_visibility(infos, by_label, point_of)
     from .ggb_text import snapshot_captions
     snapshot_captions(infos, point_of, sc['view'], sc.get('decimals'), classic_of, split_text_parts)
@@ -403,8 +404,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 return found
         return None
 
+    from .ggb_ink import pen_stroke
+    from .ggb_report import boolean_dependents_of, classify_controls, interactivity_of
     entries = []
-    for info in infos:
+    for index, info in enumerate(infos):
         label, t = info['label'], info['type']
         n = norm[label]
         rec = tr.records.get(n)
@@ -459,6 +462,11 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             e['free'] = rec.free and info.get('command') in (None, 'Expression')
             e['value_check'] = rec.value_check
             e['native_ids'] = list(rec.native_ids)
+        if 'condition' in info:
+            e['visibility_condition'] = condition_report(info, by_label, label in unresolved_visibility)
+        ink = pen_stroke(info, sc['view'], ns, index)
+        if ink is not None:
+            e['ink'] = ink
         entries.append(e)
     doc = tr.document
     from .ggb_text import promote_texts
@@ -492,6 +500,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                            else f'аргумент задан выражением: {exprs[0]}')
     categorize(entries)
     settle(entries, refs_of)
+    classify_controls(entries)
     for e in entries:
         if e['category'] == 'editable' and e['info'].get('show_label') and 'caption_snapshot' in e['info'] \
                 and not e['info'].get('caption_static'):
@@ -511,7 +520,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                     if el and el['type'] not in ('number', 'expr', 'template', 'mark'):
                         doc['appearance'].setdefault(nid, {}).setdefault('overrides', {}).update(
                             layer_overrides(e['info'], el['type']))
-            elif e['info'].get('layer'):
+            elif e['category'] not in ('ink', 'interactive') and e['info'].get('layer'):
                 sc['dropped'].setdefault('layers', []).append(e['name'])
     # steps from breakpoints of the construction protocol
     steps = []
@@ -570,6 +579,11 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             item['detail'] = str(e['detail'])[:300]
         if e['ggb_value'] is not None:
             item['ggb_value'] = e['ggb_value']
+        elif 'boolean_value' in info:
+            item['ggb_value'] = {'kind': 'boolean', 'value': info['boolean_value']}
+        for key in ('visibility_condition', 'ink'):
+            if key in e:
+                item[key] = e[key]
         if rec is not None and e['category'] in ('editable', 'differs'):
             if rec.native_value is not None:
                 item['native_value'] = rec.native_value
@@ -620,8 +634,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 if kind == 'conditional_visibility' and label in unresolved_visibility:
                     diagnostic['detail'] = unresolved_visibility[label]
                 warnings.append(diagnostic)
-    summary = {c: sum(1 for e in elements if e['category'] == c)
-               for c in ('editable', 'picture', 'unsupported', 'closure', 'differs')}
+    summary = {c: sum(1 for e in elements if e['category'] == c) for c in CATEGORIES}
     report = {
         'format': REPORT_FORMAT,
         'version': REPORT_VERSION,
@@ -634,6 +647,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         'summary': summary,
         'elements': elements,
         'dropped': drop_list,
+        'interactivity': interactivity_of(elements, dropped),
+        'boolean_dependents': boolean_dependents_of(elements),
         'warnings': warnings,
         'document_hash': content_hash(document) if document is not None else None,
     }

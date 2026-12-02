@@ -8,7 +8,8 @@
  "summary": {
   "editable": 7,
   "picture": 0,
-  "unsupported": 1,
+  "unsupported": 0,
+  "interactive": 1,
   "closure": 0,
   "differs": 0
  },
@@ -24,6 +25,6 @@
   ["c", "editable", null],
   ["a", "editable", null],
   ["b", "editable", null],
-  ["b1", "unsupported", "script"]
+  ["b1", "interactive", null]
  ]
 }
