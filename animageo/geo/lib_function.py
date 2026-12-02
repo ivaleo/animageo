@@ -59,8 +59,8 @@ _SYMPY_FUNCS = {
 
 
 def _strip_label_prefix(s: str) -> str:
-    """Remove GGB's leading ``label:`` tag (e.g. ``"i: y = -|x| + 4"``)."""
-    m = re.match(r'^\s*[A-Za-z_][A-Za-z0-9_]*\s*:\s*(.*)$', s)
+    """Remove GGB's leading ``label:`` or ``label:=`` tag."""
+    m = re.match(r'^\s*[A-Za-z_][A-Za-z0-9_]*\s*:=?\s*(.*)$', s)
     if m:
         return m.group(1)
     return s
