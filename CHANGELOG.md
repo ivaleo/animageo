@@ -12,13 +12,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Native GGB import keeps literal triangle centers 1–4, equal nonzero
   trilinears, positioned literal text, mixed line/segment bisectors, and
   supported segment angles editable through existing operations.
+- GGB import reports include typed show-condition references, saved Boolean
+  results and a reverse index for visibility targets.
+- GGB pen strokes are carried as styled world-coordinate paths in import
+  reports without adding operations to the construction.
 
 ### Changed
 
 - Native GGB import uses saved values to resolve supported show conditions
   and reports conditions that could not be resolved. Conditions do not stay live.
 - GGB object scripts are dropped without dropping supported geometry or its
-  dependents. Scripted buttons remain unsupported and no scripts are run.
+  dependents. Button widgets are not put in the construction and no scripts
+  are run.
+- Import audits count report-only controls and ink separately from lost
+  objects and report `picture_full` alongside unchanged strict `full`.
 
 ## [1.23.0] - 2026-12-02
 

@@ -611,9 +611,18 @@ draft plus additions). Every `<element>` of the XML is exactly one entry:
 - `picture` — not translated, a value the web can place still (a point, a
   segment between two points, a polygon, a text);
 - `unsupported` — not translated, with a reason;
-- `closure` — depends (through any chain) on an unsupported object
-  (`depends_on_unsupported`); a dependent of a picture is a picture or
-  `unsupported` with `depends_on_unsupported`.
+- `closure` — depends (through any chain) on an object unavailable as
+  native geometry (`depends_on_unsupported`); a dependent of a picture is a
+  picture or `unsupported` with `depends_on_unsupported`;
+- `interactive` — an independent checkbox or button whose omission does not
+  leave an untransferred dependency in the saved picture. The widget itself is
+  not imported. Computed Booleans and controls still needed by unresolved
+  conditions or untransferred geometry remain unsupported;
+- `ink` — a saved pen stroke carried separately in the report. An ink
+  element has no native IDs and cannot supply live native geometry.
+
+The last two categories have their own `summary` counters and are not lost
+objects. They still prevent strict `full` and strict import.
 
 Reasons: `no_registry_op`, `random_point`, `formula_unsupported` (an argument
 is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
@@ -622,8 +631,9 @@ is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
 `value_mismatch`, `slot_ambiguous`, `value_unchecked`. Object handlers do not
 prevent the import of otherwise supported geometry, appearance, or live
 dependents. GGBScript and JavaScript handlers are never run or transferred
-and remain reported as `dropped: script`. Scripted UI objects such as
-buttons remain unsupported. An object the classic froze (a command it
+and remain reported as `dropped: script`. An otherwise independent
+scripted button is `interactive`, not a native object. An object the classic
+froze (a command it
 cannot run, an expression it cannot parse) is not editable unless a direct
 source lowering can rebuild and verify it.
 
@@ -655,6 +665,19 @@ Unknown or unavailable values and unsupported syntax leave the raw flag in
 place and include the condition in the `conditional_visibility_dropped`
 warning. The condition itself is always reported as dropped: visibility
 does not recompute when an input changes.
+
+Every conditioned entry has `visibility_condition`. Its `expression` is the
+original GGB text, `refs` lists known references in source order as
+`{ggb_name, ggb_type}`, and `value` is the saved Boolean result or `null`.
+These references do not become geometry edges in `depends_on`. The top-level
+`boolean_dependents` index maps each referenced Boolean's GGB name to its
+conditioned entries as `{ggb_name, native_ids}`, including unresolved
+conditions and entries with no native IDs. Saved Booleans carry
+`ggb_value: {kind: "boolean", value}`.
+
+The top-level `interactivity` list names the behaviours that did not transfer:
+`checkbox`, `button`, `condition` (resolved conditions only), `script` and
+`animation`. It may be empty. The original `dropped` entries are retained.
 
 `lineStyle` types 0, 10, 15, 20 and 30 use the pixel sequences of
 [GeoGebra's `EuclidianStatic.getStroke`](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/euclidian/EuclidianStatic.java).
@@ -764,6 +787,29 @@ cycle, the import keeps the geometry, omits the conflicting explicit groups
 and reports `protocol_steps_dropped`. `native.steps` then orders individual
 operations by their dependencies (1.11.0rc13).
 
+### Saved pen strokes
+
+A readable `PenStroke` is `ink` with a separate `ink` payload, not a document
+operation. `ink.parts` has one record per contiguous subpath. Each record
+has a stable `id` and `points` as `[x, y, t]` in world coordinates. `t` is
+the zero-based point index in that part, not captured time. A break starts
+a new part instead of joining paths or emitting non-finite coordinates.
+An empty defined stroke has no parts. `strokeCoords` supplies samples directly.
+For `strokeBezierCoords`, cubic segments are subdivided to a flatness
+bound of 0.25 saved-view pixels, rather than drawing the control polygon.
+Malformed paths and unsupported styles retain their previous refusal.
+
+Stroke styling uses `kind: "pen"`, `color: {hex: "#rrggbb"}`, `opacity` in
+`[0, 1]`, `widthGgbPx` (half the serialized line thickness), and
+`widthWorld = widthGgbPx / viewScale.x`. `viewScale: {x, y}` records saved
+pixels per world unit. `layer` is the GGB layer and `zOrder` orders pen strokes
+by layer and then construction order. `renderLayer: "over"` and
+`renderMode: "annotation"` identify the presentation. The element's `hidden`
+flag also applies to the stroke, including resolved show conditions. These
+fields describe the saved stroke. A consumer must still compare the rendered
+picture, especially for translucent ink, unequal x/y scales, or overlap with
+other layers.
+
 ## 6. Untrusted input (plan §7)
 
 A `.ggb` is data. `from_ggb` refuses before parsing (`native.ImportRefused`,
@@ -851,13 +897,20 @@ new expression operations yet.
 
 - `files` — the files, each counted with its weight: `--weights` is a JSON
   object `{sha256: count}`, a file not listed counts once;
-- `objects`, `editable`, `picture`, `differs` — the entries of the reports
-  by category; `value_unchecked` — the part of `differs` with that reason;
+- `objects`, `editable`, `picture`, `differs`, `interactive`, `ink` — the
+  entries of the reports by category; `value_unchecked` — the part of
+  `differs` with that reason;
   `lost` — `unsupported` + `closure`;
-- `full` — a file with a document and without lost, picture or differing
-  objects and without `dropped` kinds; a refused file counts in `files` only
-  (`refused N`); a file whose import fails with an exception is `errors N`
-  and the exit code is 1.
+- `full` — unchanged strict criterion: a document, only editable objects and
+  no `dropped` kinds;
+- `picture_full` — a document or nonempty saved ink, no unsupported, closure,
+  picture or differing objects, no unresolved conditions, and no dropped
+  features except scripts, animation and resolved show conditions. An
+  independent checkbox or button does not disqualify the saved picture.
+  This is a coverage indicator, not a rendered image comparison.
+
+A refused file counts in `files` only (`refused N`). A file whose import
+fails with an exception is `errors N` and the exit code is 1.
 
 `--web-registry X` adds the line `web at registry X` of a consumer that knows
 the registry up to `X`: an operation whose `since`, or the `familySince` of a
@@ -867,7 +920,8 @@ produces, is a `picture` (`web_capability_missing`); the editable and
 differing objects that depend on it (`depends_on`, any chain) are `closure`.
 `--json OUT` writes `animageo.import_audit` v1: `totals` (`library`, `web`)
 and a row per file — `path`, `sha256`, `weight`, `outcome` (`report`,
-`refused` or `error` with `code`), the counts, `dropped`, `elements`
+`refused` or `error` with `code`), the counts (including the
+`full` and `picture_full` flags), `interactivity`, `dropped`, `elements`
 (`[name, type, category, reason, command, signature]`) and `web` (the counts
 and `changed`: `[name, category, reason]` of the objects the filter moved).
 
