@@ -491,8 +491,8 @@ one (well-formed inputs in a degenerate configuration: coincident or
 collinear points, parallel lines, a tangency, a zero factor or vector).
 Fourteen rows have no degenerate configuration the classic can reach, with
 the reason (`NO_DEGENERACY`: a circle of radius 0 and a line through one
-point are undefined in the classic; a free point; a locus is never
-compared; a sum, a difference, the opposite, a copy, the sine and the cosine
+point are undefined in the classic; a free point; a DSL locus stays
+unchecked; a sum, a difference, the opposite, a copy, the sine and the cosine
 are defined for every number). The 24 formula rows have the same three
 cases (a division by zero, the root of a negative number, …). In some
 degenerate configurations of the classic graph the two kernels
@@ -707,6 +707,7 @@ dependents.
 | segment | the coefficients (the check); the two points in `ggb_value` when it is between two points | coefficients |
 | circle, arc, sector | `<matrix>` → centre and radius | centre and radius |
 | polygon | the vertices by label | vertices |
+| locus | no saved samples | source definition and verified inputs (see below) |
 | other | — | `not_checked` |
 
 `from_construction` compares with the classic values (`kernel/bridge.from_classic`).
@@ -717,6 +718,32 @@ displayed start point. Without `components`, classic vector comparisons
 still check both endpoints. Point and vector expressions with a value
 different from the saved coordinates are `differs` / `value_mismatch`.
 
+### Loci without saved samples (decision 12)
+
+A GeoGebra `Locus(T, P)` driven by `P = Point(path)` can pass by
+definition. Its native operation must reference the same trace and mover,
+and the mover must reference the same path. Both points must match their
+saved coordinates, and the path must pass its value check with source
+evidence for the whole path, not just its carrier. Supported evidence is
+the saved line, circle or polygon value, or both saved endpoints of a
+segment. The evaluated locus must also have a nondegenerate connected
+chord. Otherwise a translated locus remains `differs/value_unchecked`.
+This verifies the defining construction at the saved state. It does not
+compare polylines, certify GeoGebra's sampling order, or add locus values
+to the report. A locus from `from_construction` remains unchecked.
+
+For `Point(locus)`, the saved coordinate is projected as before. If its
+coordinate check fails but its locus passed by definition, the importer
+can allow the sag of the selected native chord. It evaluates the trace
+at the middle of that chord's mover-parameter interval and measures its
+perpendicular distance to the chord. The allowance applies only to
+interior projections on a continuous, nondegenerate chord when that
+midpoint is defined and projects inside the same chord. The effective
+tolerance is the larger of that local estimate and `tol.import`. A
+larger error still differs, and other objects, including
+`Point(locus, t)`, keep the ordinary check. Sampling density, saved
+input parameters, drag and kernel geometry do not change.
+
 ## 5. The report `import_report.v1`
 
 Schema: `schema/import_report.v1.schema.json` (the master copy; the web's
@@ -724,8 +751,8 @@ draft plus additions). Every `<element>` of the XML is exactly one entry:
 
 - `editable` — an op with `value_check = passed`, or a free input taken as is;
 - `differs` — translated, the value does not match (`value_mismatch`, `delta`)
-  or is not comparable (`value_unchecked`, `not_checked`: a locus — decision
-  12, «zero falsely editable»);
+  or there is not enough source evidence to check it
+  (`value_unchecked`, `not_checked`, decision 12);
 - `picture` — not translated, a value the web can place still (a point, a
   segment between two points, a polygon, a text);
 - `unsupported` — not translated, with a reason;

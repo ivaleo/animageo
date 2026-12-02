@@ -130,7 +130,7 @@ OVERRIDE = {
     # the classic adds a number to a dimensionless measure only (a ratio of lengths)
     'add_mi': 'X = Add(Div(Distance(Point(0, 0), Point(1.5, 0)), Distance(Point(1, 1), Point(3, 2))), 2)',
 }
-# a locus is a curve: its value is not compared (decision 12 — differs, value_unchecked)
+# DSL loci have no saved source evidence for the definition check.
 UNCHECKED_ROWS = {'locus_pp'}
 
 
@@ -443,7 +443,7 @@ NO_DEGENERACY = {
     'radius_c': _NO_CIRCLE,
     'point_l': 'a line through two coincident points is undefined in the classic, so Point(line) never gets one',
     'point_ii': 'a free point has no degenerate configuration',
-    'locus_pp': 'a locus is never compared (decision 12): differs with value_unchecked in every configuration',
+    'locus_pp': 'a DSL locus remains value_unchecked in every configuration',
     'add_ii': 'a sum of two numbers is defined for every pair',
     'sub_ii': 'a difference of two numbers is defined for every pair',
     'u_sub_i': 'the opposite of a number is defined for every number',

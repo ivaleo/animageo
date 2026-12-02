@@ -100,6 +100,8 @@ class Context:
     formulas: dict = field(default_factory=dict)
     functions: dict = field(default_factory=dict)     # source name → independently parsed FunctionSpec
     function_points: dict = field(default_factory=dict)  # source point → (function name, saved free x)
+    locus_definitions: dict = field(default_factory=dict)  # source locus → (trace, mover, path)
+    locus_segment_ends: dict = field(default_factory=dict)  # source mover path → saved segment endpoints
     locus_points: dict = field(default_factory=dict)     # source point → (locus name, explicit parameter)
     equations: dict = field(default_factory=dict)     # formula name → conic or line, variables x and y
     output_positions: dict = field(default_factory=dict)  # unindexed GGB output label → original slot index
@@ -1067,6 +1069,9 @@ def translate(constr, ctx: Context) -> Translation:
         rec.value_check, rec.delta = compare(rec.expected, rec.native_value, scale, conic=conic)
         if rec.name in ambiguous:
             rec.reason = 'slot_ambiguous'
+    if ctx.locus_definitions:
+        from .ggb_locus import check_loci
+        check_loci(builder, ev, scale)
     # assign seq by source order
     order = sorted(builder.records.values(), key=lambda r: (r.order, r.name))
     seq = 0

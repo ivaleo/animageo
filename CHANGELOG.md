@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Native GeoGebra import verifies a nondegenerate locus by its checked
+  source definition when the file has no saved samples. The saved position
+  of a glider on that locus allows for the local native chord's sag without
+  changing its parameter, drag or the sampled geometry.
+
 ## [1.31.0] - 2026-12-02
 
 ### Fixed
