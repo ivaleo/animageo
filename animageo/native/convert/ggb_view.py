@@ -15,6 +15,32 @@ _GRID_TYPES = {'-1': 'no grid', '1': 'isometric', '2': 'polar',
 _VIEW_TAGS = {'euclidianView', 'euclideanView', 'euclidianView2', 'euclideanView2'}
 
 
+def _source_number_flags(size, coords, grid_steps, tick_steps):
+    """Classic number gates at the saved scale and standard camera aspect."""
+    from ..labels.layout import frame_bounds
+
+    w, h = (_float(size.get(key)) for key in ('width', 'height'))
+    x, y, scale = (_float(coords.get(key)) for key in ('xZero', 'yZero', 'scale'))
+    if None in (w, h, x, y, scale) or min(w, h, scale) <= 0:
+        return None
+    left, bottom, right, top = frame_bounds({
+        'ptWidth': w, 'ptHeight': h, 'ptUnit': scale, 'ptXZero': x, 'ptYZero': y,
+    })
+    flags = []
+    for (lo, hi, drawn), grid, tick in zip(
+        ((left, right, bottom <= 0 <= top), (bottom, top, left <= 0 <= right)), grid_steps, tick_steps,
+    ):
+        start, end = lo / tick, hi / tick
+        if not (math.isfinite(start) and math.isfinite(end)):
+            return None
+        if drawn:
+            count = math.floor(end) - math.ceil(start) + 1
+            # Classic counts the zero tick too. If its 1000-line cap applies,
+            # the thinned count still exceeds the 40-division number limit.
+            flags.append(count <= 40 and scale * grid >= 24)
+    return flags
+
+
 def project_view(root, view, bounds):
     """Return optional view defaults and report warnings (no graph changes)."""
     fields, warnings = {}, []
@@ -82,10 +108,20 @@ def project_view(root, view, bounds):
         if tx != ty:
             warn('axes', 'Axes have different steps; the x-axis step is used on both axes.')
         nx, ny = (flag(axis, 'showNumbers', True) for axis in (x, y))
+        numbers = nx and ny
         if nx != ny:
             warn('axes', 'Per-axis numbers are not representable; numbers are hidden on both axes.')
+        if numbers:
+            flags = _source_number_flags(tags.get('size', {}), coords, (gx, gy), (tx, ty))
+            if flags is None:
+                warn('axes', 'The source frame or scale is unavailable; the classic number thresholds are not sampled.')
+            else:
+                numbers = bool(flags) and all(flags)
+                if len(flags) == 2 and flags[0] != flags[1]:
+                    warn('axes', 'Per-axis number thresholds differ; numbers are hidden on both axes.')
+                warn('axes', 'Classic number visibility is sampled in the source frame and does not track scale or crop.')
         # Classic numbers do not include titles, despite reading them from XML.
-        fields['axes'].update(step=tx, numbers=nx and ny, labels={'x': '', 'y': ''})
+        fields['axes'].update(step=tx, numbers=numbers, labels={'x': '', 'y': ''})
         density(tx, 'axes')
     if show_axes and (show_x or show_y):
         if any(axis.get('label') or axis.get('unitLabel') for axis in (x, y)):
