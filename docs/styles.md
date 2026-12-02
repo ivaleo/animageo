@@ -1214,8 +1214,10 @@ explicitly. The common built-in style leaves this key absent.
 and angle markers. For example, `scene.element('poly').style.z_index_fill = 7`
 raises only its fill; the outline and label retain their previous layers.
 A polygon/angle's explicit legacy `z_index` also fixes its fill. A circle, arc,
-sector, circle segment, ellipse/conic or region's `z_index` controls the outline
-and leaves its fill automatic. `z_index_label` never fixes a fill.
+sector, circle segment or region's `z_index` controls the outline and leaves
+its fill automatic. In native construction order a closed conic's automatic
+fill follows its body layer. An explicit `z_index_fill` still takes precedence.
+`z_index_label` never fixes a fill.
 
 A finite number, including zero or a negative/fractional value, is explicit.
 Missing/null fill z means automatic, unless a polygon/angle has a numeric legacy

@@ -686,11 +686,8 @@ color for classic reference resolution. It does not change the document's view.
 
 The result contains `overrides`, `sources`, `diagnostics`, and
 `library_version` (the value of `animageo.__version__`). To apply it, merge
-`overrides` into `appearance[id].overrides`. If the result includes `visible`,
-write it to `appearance[id].visible`, not into `overrides`. A named or type
-visibility rule takes precedence over import policy. Without a rule, keep
-the saved or evaluated visibility already in the document.
-The function does not change the document itself.
+`overrides` into `appearance[id].overrides`. The function does not change
+the document itself.
 
 | Source | Meaning | What the patch stores |
 |---|---|---|
@@ -699,7 +696,6 @@ The function does not change the document itself.
 | `policy` | Raw-derived directive or preset target | The derived value or a needed preset reference |
 | `style` | Defaults, per-type rules or a literal policy constant | Nothing |
 | `per_name` | Rule for the original normalized name | The resolved value, since native elements use different names |
-| `classic_layer` | The automatic body layer of a classic conic in construction order | The native split fill's `z_index_fill` |
 
 When a table, a `remap` hit, or an import-policy constant targets a preset,
 the patch keeps the `presets.*` reference instead of freezing its value.
@@ -710,11 +706,12 @@ needed if the unpatched native stack already yields the classic value.
 Otherwise the reference is written only if it resolves to the classic value
 in the target stack. The source remains `table` or `policy` either way.
 
-Literal color targets in tables or `remap` hits are not pinned.
-If the omitted table target supplied opacity too, neither channel is
-written and both keys report `ggb_style_literal_color_omitted`.
-Raw opacity and separate opacity rules can still transfer, including
-an explicit zero. A `remap` miss transfers the saved GeoGebra color.
+A literal color target in a table or `remap` hit is not pinned.
+Opacity supplied by that same literal target is not pinned either,
+even if a separate rule wins the color. Each omitted key reports
+`ggb_style_literal_color_omitted`. Raw opacity and separate opacity
+rules can still transfer, including an explicit zero. A color
+`remap` miss transfers the saved GeoGebra color.
 For a color-table target with opacity, use a preset color reference to
 transfer both channels.
 
@@ -803,6 +800,15 @@ The appearance resolver transfers paint, including label color and font
 size, but does not transfer label placement, text mode, decorations, or
 the view. It does not recalculate overrides when the style changes.
 
+#### Visibility
+
+The optional `visible: bool` result is a separate field, not a paint
+override. If present, copy it to `appearance[id].visible`.
+`sources.visible` indicates which explicit rule won, in precedence order.
+A named rule uses `per_name`, a type rule uses `style`, and an import-policy
+decision uses `policy`. If no rule produces an explicit boolean, including
+on a policy `remap` miss, keep the document's saved or evaluated visibility.
+
 #### Fills and boundaries
 
 The polygon's own fill and outline are independent of its named side
@@ -815,10 +821,10 @@ resolution without modifying the stored overrides.
 
 Use `rendering.fill_order: "construction"` in the shared style snapshot
 to select the classic fill layering instead of native area order. In
-this mode an imported closed conic gets a separate fill at its classic
-body layer unless the style already chooses a fill layer. Direct GeoGebra
-layer overrides remain in the document. Native uses its own deterministic
-tie-breaks within a layer.
+this mode a native closed conic's separate fill follows the effective
+body layer at render time. An explicit `z_index_fill`, including a
+preserved GeoGebra layer, takes precedence. The transfer does not pin the
+automatic layer. Native uses its own deterministic tie-breaks within a layer.
 
 Transfer reads the existing `fill_pattern` and `hatch_*` style keys for
 types that draw them, not hatch attributes in the GeoGebra XML. Hatch ink
@@ -831,8 +837,10 @@ The synthetic contract matrix ships as
 `animageo/native/parity/v1/style_import/matrix.json`. The companion
 `fills.json` includes the synthetic source XML, document, patches, classic
 values and native paint including the full part order. It identifies
-differences caused by the intentional color and style omissions. Check both with
-`python -m animageo.native.style_import_fixtures --check`.
+differences caused by intentional color and style omissions and includes
+world-space endpoints of hatch segments clipped to a concave polygon.
+Check both with `python -m animageo.native.style_import_fixtures --check`
+or check just the fills with `python -m animageo.native.fill_import_fixtures --check`.
 
 ### Imported appearance and sliders
 
