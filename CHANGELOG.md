@@ -7,19 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-02
+
 ### Added
 
 - Opt-in native GeoGebra view import (`view_defaults=True` or
   `--view-defaults`) carries the classic axes, major grid and source
   background where representable. The report separates view approximations
   from named omissions in the construction and its appearance.
-
-### Fixed
-
-- Native documents with a saved source background use the same effective
-  color for the sheet, hollow points and background fill references. An
-  explicit style color takes precedence over the saved color. Documents
-  without a saved color retain their previous paint and export behavior.
+- Native documents with a saved source background
+  (`viewDefaults.sourceBackground`) use the same effective color for the
+  sheet, hollow points and background fill references. An explicit style
+  color takes precedence over the saved color. Documents without a saved
+  color retain their previous paint and export behavior.
 
 ## [1.28.0] - 2026-12-02
 
@@ -4280,7 +4280,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.28.0...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.29.0...HEAD
+[1.29.0]: https://github.com/ivaleo/animageo/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/ivaleo/animageo/compare/v1.27.0...v1.28.0
 [1.27.0]: https://github.com/ivaleo/animageo/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/ivaleo/animageo/compare/v1.25.0...v1.26.0
