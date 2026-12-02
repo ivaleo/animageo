@@ -729,7 +729,12 @@ def build_construction(doc, *, inputs=None, seed=None):
                 input_names += [names.by_id[e[0]] for e in ends]
         for el_id in outs:              # elements in construction order, as a DSL would create them
             if el_id not in created:
-                construction.add(Element(names.by_id[el_id], None))
+                elem = Element(names.by_id[el_id], None)
+                if (op['op'].startswith('polygon.')
+                        and elements[el_id]['type'] == 'segment'
+                        and elements[el_id]['producer']['slot'].startswith('side.')):
+                    elem._native_polygon_side = True
+                construction.add(elem)
                 created.add(el_id)
         runner = _Runner(construction, op['op'], layout,
                          [elements[e]['producer']['slot'] for e in outs],

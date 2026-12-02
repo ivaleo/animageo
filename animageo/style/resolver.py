@@ -11,6 +11,9 @@ key ``K`` for element ``E``?". The chain, from highest to lowest priority:
 5. ``defaults.by_type[type][K]``  — package / JSON per-type baseline.
 6. Caller-supplied ``default``   — final fallback.
 
+For native polygon side outputs, ``rendering.polygon_boundary_layer="top"``
+changes only ``z_index`` and takes precedence over this chain.
+
 Consequence: DSL code like ``A.style.size_px = 99`` is never overridden by
 ``overlay.per_type.point.size_px`` in a style file, because step 1 wins.
 GeoGebra parser values are not explicit writes; they live in the import layer
@@ -101,13 +104,14 @@ def resolve(scene, elem, key: str, default: Any = None) -> Any:
 
 def _resolve_key(scene, elem, key: str, default: Any = None) -> Any:
     """Walk the style priority chain for ``key`` (no sentinel post-processing)."""
+    if key == 'z_index' and _native_boundary_on_top(scene, elem):
+        return 10
     if _has_explicit_style(elem, key):
         return _expand_ref(scene, elem.style[key])
 
     cfg = _config_of(scene)
     if cfg is None:
         return default
-
     name = getattr(elem, 'name', None)
     if name and name in cfg.overlay.per_name:
         if key in cfg.overlay.per_name[name]:
@@ -142,7 +146,7 @@ def resolved_style(scene, elem) -> Dict[str, Any]:
     Write order (lowest to highest priority):
         defaults → ggb_style → per_type → per_name → elem.style
 
-    so the final dict already reflects the :func:`resolve` priority chain.
+    The native polygon boundary setting, if active, overrides ``z_index``.
     """
     cfg = _config_of(scene)
     merged: Dict[str, Any] = {}
@@ -163,6 +167,8 @@ def resolved_style(scene, elem) -> Dict[str, Any]:
         else:
             intrinsic[k] = v
     merged = {**intrinsic, **merged, **explicit}
+    if _native_boundary_on_top(cfg, elem):
+        merged['z_index'] = 10
     return {k: _expand_ref(cfg, v) for k, v in merged.items()}
 
 
@@ -171,12 +177,15 @@ def trace(scene, elem, key: str) -> tuple[str, Any]:
 
     ``source`` is one of ``'elem.style'``, ``'overlay.per_name'``,
     ``'overlay.per_type'``, ``'ggb_style'``, ``'defaults'``,
-    ``'intrinsic.style'``, ``'missing'``. For ``visible`` it may also be
+    ``'intrinsic.style'``, ``'missing'`` or ``'rendering.polygon_boundary_layer'``.
+    For ``visible`` it may also be
     ``'elem.visible'``. Preset refs are expanded, just like :func:`resolve`.
     """
     if key == 'visible':
         return _trace_visible(scene, elem)
 
+    if key == 'z_index' and _native_boundary_on_top(scene, elem):
+        return 'rendering.polygon_boundary_layer', 10
     if _has_explicit_style(elem, key):
         return 'elem.style', _expand_ref(scene, elem.style[key])
     cfg = _config_of(scene)
@@ -201,6 +210,14 @@ def trace(scene, elem, key: str) -> tuple[str, Any]:
 
 
 # ── Internals ────────────────────────────────────────────────────────────
+
+def _native_boundary_on_top(scene, elem):
+    """Mirror classic applyStyle's side-layer write, even over projected name rules."""
+    if not getattr(elem, '_native_polygon_side', False):
+        return False
+    cfg = _config_of(scene)
+    return cfg is not None and cfg.rendering.get('polygon_boundary_layer') == 'top'
+
 
 def _config_of(scene_or_cfg) -> Optional[Any]:
     """Return a StyleConfig from a scene, or pass through an already-bare config."""

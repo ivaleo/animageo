@@ -164,10 +164,14 @@ LAZY_ALLOWED = {
     'animageo/native/convert/mapping.py': (GEO,),
     # Appearance transfer calls the shared style and dash rules lazily.
     # Record construction uses the same name normalization as the parser.
-    'animageo/native/convert/style.py': ('animageo.style', 'animageo.dash', 'animageo.geo.construction'),
+    'animageo/native/convert/style.py': ('animageo.style', 'animageo.dash', 'animageo.geo.construction',
+                                         'animageo.constants'),
     # The fixture producer (not the facade) also evaluates the classic scene.
     'animageo/native/style_import_fixtures.py': (CLASSIC, 'animageo.geo.construction', 'animageo.parsers',
                                                 'animageo.style', 'animageo.dash'),
+    # The fill contract uses the classic renderer as its independent reference.
+    'animageo/native/fill_import_fixtures.py': (CLASSIC, 'animageo.constants', 'animageo.fill_order',
+                                               'animageo.hatch', 'animageo.style'),
     # 1.11.0rc3: the defaults of style_keys from the built-in style; resolve_paint reads the
     # classic graph through the resolver, as layout_labels
     # 1.13.0: the angle marker fitted to its sides (``rendering.angle_marker_fit``)
@@ -246,6 +250,9 @@ s = compile_ggb_appearance_style({'import': {'colors': {'#204060': 'presets.colo
 assert not any(k == 'manim' or k.startswith('manim.') for k in sys.modules)
 p = resolve_ggb_appearance(r, s, native_type='line')
 assert p['overrides']['stroke'] == 'presets.color.accent'
+c = dict(r, elem_type='conic', classic_style_type='conic')
+p = resolve_ggb_appearance(c, {'rendering': {'fill_order': 'construction'}}, native_type='conic')
+assert p['overrides']['z_index_fill'] == 4
 assert not any(k == 'manim' or k.startswith('manim.') for k in sys.modules)
 """
     import importlib.util

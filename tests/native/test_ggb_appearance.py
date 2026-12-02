@@ -88,6 +88,7 @@ def test_projection_materializes_import_and_named_winners_but_not_type_defaults(
         'stroke': 'ggb', 'stroke_opacity': 'ggb', 'stroke_width_px': 'style',
         'stroke_linecap': 'style', 'font_size_px': 'ggb', 'label_color': 'ggb',
         'stroke_dash_ratio': 'per_name', 'stroke_dash_period_px': 'style', 'stroke_dash_pattern_px': 'style',
+        'z_index': 'style',
     }
     assert (r, style) == original
 
@@ -98,7 +99,6 @@ def test_projection_keeps_paired_color_alpha_and_classic_dash():
                     'policy': {'stroke_dash_period_px': 'const:16'}}}
     patch = convert.resolve_ggb_appearance(r, convert.compile_ggb_appearance_style(c), native_type='arc')
     assert patch['overrides'] == {
-        'fill_opacity': 0,
         'stroke_width_px': 2.5, 'stroke_opacity': 153 / 255,
         'stroke_dash_ratio': 0.65, 'label_color': '#204060',
     }
@@ -107,8 +107,44 @@ def test_projection_keeps_paired_color_alpha_and_classic_dash():
     assert [(d['code'], d['key']) for d in patch['diagnostics']] == [
         ('ggb_style_literal_color_omitted', 'stroke'),
         ('ggb_style_literal_color_omitted', 'fill'),
+        ('ggb_style_literal_color_omitted', 'fill_opacity'),
         ('ggb_style_projection', 'stroke_dash_period_px'),
     ]
+
+
+@pytest.mark.parametrize(('key', 'raw_alpha', 'given'), [('fill', 0.1, 0), ('stroke', 153 / 255, 0.4)])
+def test_literal_map_omits_only_its_own_opacity(key, raw_alpha, given):
+    r = record('arc', obj_color=COLOR, line_thickness=5, line_type=0, line_opacity=153)
+    opacity_key = f'{key}_opacity'
+    rule_key = f'#204060 {raw_alpha}'
+    style = {'import': {'colors': {rule_key: f'#ab3015 {given}'}}}
+    both = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert key not in both['overrides'] and opacity_key not in both['overrides']
+    assert {(d['code'], d['key']) for d in both['diagnostics']} == {
+        ('ggb_style_literal_color_omitted', key), ('ggb_style_literal_color_omitted', opacity_key)}
+
+    style['import']['colors'][rule_key] = '#ab3015'
+    color_only = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert key not in color_only['overrides']
+    assert color_only['overrides'][opacity_key] == raw_alpha
+    assert {(d['code'], d['key']) for d in color_only['diagnostics']} == {
+        ('ggb_style_literal_color_omitted', key)}
+
+    style['import']['colors'][rule_key] = f'presets.color.accent {given}'
+    token = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert token['overrides'][key] == 'presets.color.accent'
+    assert token['overrides'][opacity_key] == given
+    assert token['diagnostics'] == []
+
+
+def test_literal_color_remap_does_not_drop_a_separate_opacity_rule():
+    r = record('arc', obj_color=COLOR, line_thickness=5, line_type=0, line_opacity=153)
+    style = {'import': {'policy': {'fill': 'remap:{"#204060":"#990000"}', 'fill_opacity': 'remap:{0.1:0}'}}}
+    patch = convert.resolve_ggb_appearance(r, style, native_type='arc')
+    assert 'fill' not in patch['overrides']
+    assert patch['overrides']['fill_opacity'] == 0
+    assert {(d['code'], d['key']) for d in patch['diagnostics']} == {
+        ('ggb_style_literal_color_omitted', 'fill')}
 
 
 @pytest.mark.parametrize('r, code', [(None, 'ggb_style_input_missing'),
@@ -281,15 +317,14 @@ def test_shared_fill_follows_the_projected_stroke(tmp_path, kind, classic_kind, 
     assert native.resolve_paint(doc, style)['elements'][eid]['fill']['color'] == '#204060'
 
 
-def test_fill_following_an_unprojected_stroke_keeps_the_diagnostic():
+def test_fill_following_an_unprojected_policy_stroke_keeps_the_diagnostic():
     r = record('polygon', obj_color=COLOR, line_type=0, line_thickness=5, line_opacity=255)
     style = {'overlay': {'per_type': {'polygon': {'fill': 'stroke'}}},
              'import': {'policy': {'stroke': '#204060'}}}
     patch = convert.resolve_ggb_appearance(r, style, native_type='polygon')
     assert set(patch['overrides']).isdisjoint({'stroke', 'fill'})
     assert {(d['code'], d['key']) for d in patch['diagnostics']} == {
-        ('ggb_style_projection', 'stroke'), ('ggb_style_projection', 'fill'),
-    }
+        ('ggb_style_projection', 'stroke'), ('ggb_style_projection', 'fill')}
 
 
 @pytest.mark.parametrize('size', [13.5, 10.5, 16])
@@ -387,12 +422,13 @@ def test_remap_keeps_tokens_only_when_native_differs(key, rule, expected):
     ({'colors': {'#204060': '#990000'}}, 'table'),
     ({'policy': {'stroke': 'remap:{"#204060":"#990000"}'}}, 'policy'),
 ])
-def test_literal_color_targets_are_diagnosed_instead_of_pinned(section, expected_source):
+def test_literal_stroke_targets_are_not_pinned(section, expected_source):
     r = record(obj_color=COLOR, line_thickness=5, line_type=0, line_opacity=255)
     patch = convert.resolve_ggb_appearance(r, {'import': section}, native_type='line')
     assert 'stroke' not in patch['overrides']
+    assert patch['overrides']['stroke_opacity'] == 1
     assert patch['sources']['stroke'] == expected_source
-    assert ('ggb_style_literal_color_omitted', 'stroke') in [(d['code'], d['key']) for d in patch['diagnostics']]
+    assert [(d['code'], d['key']) for d in patch['diagnostics']] == [('ggb_style_literal_color_omitted', 'stroke')]
 
 
 def test_color_remap_miss_keeps_raw_color():
