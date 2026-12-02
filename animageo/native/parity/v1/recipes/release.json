@@ -11355,7 +11355,7 @@
   }
  ],
  "format": "animageo-recipes/v1",
- "generatedBy": "animageo 1.24.0",
+ "generatedBy": "animageo 1.25.0",
  "id": "release",
  "registry": "1.12"
 }
