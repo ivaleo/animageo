@@ -411,6 +411,11 @@ only the color and keeps the previous `fill_opacity`.
 
 **`policy`**: see §9.
 
+For native appearance transfer, prefer preset references for color targets
+in tables or `remap` directives. Classic rendering accepts literal color
+targets, but native import reports them without pinning the color. See
+[Transfer paint using a classic style](native/import.md#transfer-paint-using-a-classic-style).
+
 ### GGB Graphics View: grid and axes
 
 During `loadGGB()` the parser reads the `<euclidianView>` settings from `geogebra.xml`

@@ -10,13 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add a versioned GeoGebra style input and a native appearance resolver.
-  It shares classic import rules and keeps winning policy preset references
-  when the native style would give a different value. Literal policy
-  constants stay unpinned and mismatches are reported.
+  It shares classic import rules without loading Manim and keeps winning
+  table and policy preset references when needed and valid in the target
+  stack. Literal color targets and policy constants stay unpinned.
 - Add the optional `style_input` keyword to `native.from_ggb` and the
   `--style-input` flag to `from-ggb`. Both are off by default. When enabled,
-  the report includes `elements[].ggb_style_input` without changing the
-  legacy `ggb_style` field.
+  the report includes `elements[].ggb_style_input` and warns when it omits
+  a non-finite legacy value.
 
 ## [1.24.0] - 2026-12-02
 

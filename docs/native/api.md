@@ -157,7 +157,7 @@ Rendering needs manim; label layout does not (kernel.md §9).
 From a `.ggb` and from the classic graph (import.md).
 
 - `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`.
-  With `style_input=True`, include optional v1 raw style records under `elements[].ggb_style_input`. The construction and the legacy `ggb_style` field are unchanged.
+  With `style_input=True`, include optional v1 raw style records under `elements[].ggb_style_input` and omit non-finite report values. The construction and valid legacy `ggb_style` values are unchanged.
 - `exception ImportRefused(code, detail='')` — The file is refused before parsing: `code` — `import_too_large`, `import_not_ggb`, `import_too_many_objects` or `ggb_invalid`.
 - `from_construction(constr, *, mode='strict', id_namespace, key_of=None, origin_of=None)` — A classic `Construction` (a DSL scene) as a document and a report.
 - `exception ConvertError(items)` — `mode="strict"`: something does not translate; `items` — the records.
@@ -170,7 +170,7 @@ These names are exported by `animageo.native.convert`, not by
 | Name | What it does |
 |---|---|
 | `GgbAppearancePatch` | Typed dictionary returned by the appearance resolver. It contains `overrides`, winning `sources`, `diagnostics`, and `library_version`. |
-| `build_ggb_style_input(info=None, *, raw=None, name=None, classic_style_type=None, font_size_px=None)` | Build a standalone v1 raw style record from scanned source attributes, classic raw metadata, or both. |
+| `build_ggb_style_input(info=None, *, raw=None, name=None, classic_style_type=None, font_size_px=None)` | Build a standalone v1 raw style record. Classic raw data is authoritative when supplied; scanned attributes add metadata or serve as a fallback. |
 | `compile_ggb_appearance_style(style_config, *, source_background=None)` | Prepare a JSON style snapshot for reuse across objects. The optional applet background is used for classic reference resolution. |
 | `resolve_ggb_appearance(record, style_config, *, native_type)` | Return the sparse native appearance patch for one object. Accepts a JSON style snapshot or a compiled style and leaves the input and document unchanged. |
 

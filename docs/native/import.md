@@ -693,22 +693,25 @@ winner for each applicable paint key, even when there is no override.
 | Source | Meaning | What the patch stores |
 |---|---|---|
 | `ggb` | Raw GeoGebra paint, including the GUI font fallback | The derived paint value, including explicit zero |
-| `table` | Color, point-size or line-width table | The mapped value |
-| `policy` | Raw-derived directive or preset target | The derived value or a preset reference |
+| `table` | Color, point-size or line-width table | A needed preset reference, or a numeric target |
+| `policy` | Raw-derived directive or preset target | The derived value or a needed preset reference |
 | `style` | Defaults, per-type rules or a literal policy constant | Nothing |
 | `per_name` | Rule for the original normalized name | The resolved value, since native elements use different names |
 
-When an import-policy constant wins for a GeoGebra object and targets a
-preset, the patch keeps the `presets.*` reference instead of freezing its
-value. For example, `font_size_px: "presets.font_size.main"` can preserve the
+When a table, a `remap` hit, or an import-policy constant targets a preset,
+the patch keeps the `presets.*` reference instead of freezing its value.
+For example, `font_size_px: "presets.font_size.main"` can preserve the
 imported text size when it differs from the native style's text default.
-This applies to any preset group, including custom color slots. If the
-native stack already yields the same value, no override is needed.
-`sources[key]` is `policy` in both cases.
+This applies to any preset group, including custom slots. No override is
+needed if the unpatched native stack already yields the classic value.
+Otherwise the reference is written only if it resolves to the classic value
+in the target stack. The source remains `table` or `policy` either way.
 
-Color tables keep references to shared palette slots when needed and
-resolve snapshot-specific palette slots to colors. Opacity is resolved
-independently, so a color-only table target does not change alpha.
+Literal color targets in tables or `remap` hits are not written as
+overrides. They produce `ggb_style_literal_color_omitted`; use a preset
+reference to transfer the color. A `remap` miss still transfers the saved
+GeoGebra color. Opacity is resolved independently, so a color-only table
+target does not change alpha and a numeric alpha target can still transfer.
 
 Legacy imported dashes use a 0.65 ratio for positive GeoGebra line codes
 and the classic style period (default 10 style px). A zero code adds no
@@ -718,7 +721,10 @@ GeoGebra appearance candidate or its exact dash lengths described below.
 
 Each diagnostic has `code`, `key`, `name`, and `reason`.
 `ggb_style_projection` means the classic style winner differs from the native
-stack without an override for that key. It is not pinned. When both stacks
+stack or a proposed preset reference does not resolve to the classic value
+there. The key is not pinned. This can happen when a reference uses the
+source background in classic and a different rendering background in native.
+When both stacks
 use `fill: "stroke"`, the comparison uses the projected stroke, if any.
 The fill continues to follow the outline and gets no override of its own.
 
@@ -734,7 +740,9 @@ when the style should set the same value in both renderers.
 `ggb_style_value_invalid` cover individual inputs or paint values that
 cannot be transferred. A missing record or an unsupported version returns
 an empty patch with `ggb_style_input_missing` or `ggb_style_input_version`.
-Invalid style snapshots raise the normal style validation error. If the
+The compiler rejects arithmetic directives such as `scale:` on color
+keys with a style validation error naming the offending key. The compiler
+and resolver do not load Manim. If the
 record or library version differs between analysis and commit, analyze the
 source again instead of reusing the old patch.
 
@@ -742,7 +750,10 @@ source again instead of reusing the old patch.
 
 `build_ggb_style_input(info=None, *, raw=None, name=None, classic_style_type=None,
 font_size_px=None)` builds the record from scan metadata, classic
-`elem.ggb_raw`, or both. Classic raw wins where both specify a field. Supply
+`elem.ggb_raw`, or both. When a classic record is supplied, even its
+omissions are authoritative for the import layer; scanner values do not
+fill its gaps. The scan supplies additional metadata such as the local
+text size and is a fallback for objects without a classic record. Supply
 the actual lower-case classic resolver type, such as `circle` or
 `circlesector`, not a guess from an XML type such as `conicpart`. The builder normalizes the scanner's label when `name` is omitted.
 
@@ -765,7 +776,8 @@ CLI flag `from-ggb --style-input`. It appears as the optional
 `elements[].ggb_style_input` field. The report remains
 `import_report.v1`, and its existing `library` field identifies the
 version that produced the record. The flag defaults to false. With it
-off, the report and the legacy `elements[].ggb_style` are unchanged.
+off, the report and the legacy `elements[].ggb_style` are unchanged apart
+from the usual library version stamp across releases.
 Clients validating against an older closed schema should leave the flag
 off until they update it.
 
@@ -773,6 +785,9 @@ Records reuse the source scan and the parsed classic style. Raw visibility
 and caption fields are captured before evaluating conditions and dynamic
 captions. Invalid or non-finite raw fields are omitted, as are captions
 over 500 characters and dynamic caption references over 200 characters.
+The opt-in report is strict JSON. A legacy field that becomes non-finite
+during conversion is omitted, with a `nonfinite_report_value_dropped`
+warning identifying the field.
 The importer keeps its existing archive and object limits. No raw records
 are added to the construction document.
 
