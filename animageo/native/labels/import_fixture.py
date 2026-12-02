@@ -8,6 +8,15 @@ from zipfile import ZipFile, ZipInfo
 
 _NAMESPACE = 'ce0ac305-7682-4581-80fc-f6d02f749d07'
 _TYPES = ('point', 'segment', 'angle', 'polygon', 'conic', 'numeric', 'text')
+_CAPTIONS = {
+    'NameInsert': ('geogebra-caption', 'Point NameInsert'),
+    'ValueInsert': ('geogebra-caption', 'ValueInsert: (1, 2) / 1 / 2 / 0'),
+    'PercentPairs': ('import-policy', r'\%n / \%v / \%q / PercentPairs'),
+    'MixedTex': ('import-policy', r'Сумма $\frac{1}{2}$ и $b$'),
+    'Undefined': ('geogebra-caption', 'angle ?'),
+    'VectorComponents': ('geogebra-caption', '1/1/0'),
+    'CyclicSource': ('import-policy', None),
+}
 
 
 def _source():
@@ -87,10 +96,24 @@ def _source():
         geometry('segment', label, mode, 'fallback')
         ET.SubElement(body.find(f"element[@label='{label}']"), 'dynamicCaption', val=ref)
 
-    point('NameInsert', 1, 2, mode=3, caption='Point %n')
-    wanted['NameInsert'] = 'geogebra-caption'
-    point('ValueInsert', 1, 2, mode=3, caption='%n: %v / %x / %y / %z')
-    wanted['ValueInsert'] = 'geogebra-caption'
+    for label, caption in (
+        ('NameInsert', 'Point %n'), ('ValueInsert', '%n: %v / %x / %y / %z'),
+        ('PercentPairs', '%%n / %%v / %q / %n'), ('MixedTex', r'Сумма $\frac{1}{2}$ и $b$'),
+    ):
+        point(label, 1, 2, mode=3, caption=caption)
+
+    cmd('Angle', ['B', 'A', 'C'], ['Undefined'])
+    ET.SubElement(add('angle', 'Undefined', 3, 'angle %v'), 'value', val='NaN')
+    cmd('Vector', ['A', 'B'], ['VectorComponents'])
+    ET.SubElement(add('vector', 'VectorComponents', 3, '%x/%y/%z'), 'coords', x='1', y='1', z='0')
+
+    ET.SubElement(body, 'expression', label='cycleLeft', exp='"Left " + cycleRight')
+    add('text', 'cycleLeft', show=(False, False), wanted_label=False)
+    ET.SubElement(body, 'expression', label='cycleRight', exp='"Right " + cycleLeft')
+    add('text', 'cycleRight', show=(False, False), wanted_label=False)
+    ET.SubElement(add('point', 'CyclicSource', 3), 'coords', x='1', y='2', z='1')
+    ET.SubElement(body.find("element[@label='CyclicSource']"), 'dynamicCaption', val='cycleLeft')
+    wanted.update({label: ref for label, (ref, _) in _CAPTIONS.items()})
     return root, wanted
 
 
@@ -114,6 +137,12 @@ def build_import_fixture():
     scene = SimpleNamespace(geo=classic, style_config=StyleConfig.load())
     doc, report = from_ggb(archive.getvalue(), id_namespace=_NAMESPACE)
     paint = resolve_paint(doc)['elements']
+
+    def painted(element_id, frame):
+        label = frame[element_id].get('label', {})
+        shown = bool(label.get('shown'))
+        return {'visible': shown, 'text': label.get('text') if shown else None}
+
     rows = []
     items = {e['ggb_name']: e for e in report['elements']}
     for name, reference in wanted.items():
@@ -123,18 +152,24 @@ def build_import_fixture():
                    and resolve(scene, elem, 'label_visible', default=False) is True)
         before = {'visible': visible, 'text': resolve_label_text(scene, elem) if visible else None}
         eid, = items[name]['native_ids']
-        label = paint[eid].get('label', {})
-        shown = bool(label.get('shown'))
-        result = {'visible': shown, 'text': label.get('text') if shown else None}
+        result = painted(eid, paint)
         if reference == 'classic':
             assert before == result, (name, before, result)
         else:
-            assert result == {'visible': True, 'text': {
-                'NameInsert': 'Point NameInsert', 'ValueInsert': 'ValueInsert: (1, 2) / 1 / 2 / 0',
-            }[name]}, (name, result)
+            expected = _CAPTIONS[name][1]
+            assert result == {'visible': expected is not None, 'text': expected}, (name, result)
         mode = doc['appearance'][eid]['label']['mode']
         warnings = [w['code'] for w in report['warnings'] if w.get('ggb_name') == name]
         rows.append({'name': name, 'elementId': eid, 'reference': reference,
                      'classic': before, 'native': {'mode': mode, **result}, 'warnings': warnings})
+    inputs = {items['B']['native_ids'][0]: {'kind': 'point', 'value': [3., 0.]}}
+    moved = resolve_paint(doc, inputs=inputs)['elements']
+    moved_labels = []
+    for name, expected in (('NamedValue', '$NamedValue = 3$'), ('VectorComponents', '1/1/0')):
+        eid, = items[name]['native_ids']
+        result = painted(eid, moved)
+        assert result == {'visible': True, 'text': expected}, (name, result)
+        moved_labels.append({'name': name, 'elementId': eid, **result})
     return {'format': 'animageo-ggb-label-parity/v1', 'id': 'ggb_import', 'generatedBy': f'animageo {__version__}',
-            'sourceXml': xml, 'document': doc, 'labels': rows}
+            'sourceXml': xml, 'document': doc, 'labels': rows,
+            'frames': [{'name': 'moved', 'inputs': inputs, 'labels': moved_labels}]}
