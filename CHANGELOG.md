@@ -35,6 +35,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Import audits count report-only controls and ink separately from lost
   objects and report `picture_full` alongside unchanged strict `full`.
 
+### Fixed
+
+- Bound pen decoding across each GGB file and report strokes that exceed
+  the budget or contain invalid style values as losses.
+- Omit empty import-report extensions so simple reports remain compatible
+  with the previous schema.
+- Keep decoded text and saved positions for static `Text` fallbacks when
+  their live anchors cannot be imported.
+
 ## [1.23.0] - 2026-12-02
 
 ### Added

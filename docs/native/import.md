@@ -637,12 +637,14 @@ draft plus additions). Every `<element>` of the XML is exactly one entry:
 
 The last two categories have their own `summary` counters and are not lost
 objects. They still prevent strict `full` and strict import.
+Reports that use the new fields require the schema from AnimaGeo 1.24.0 or later.
 
 Reasons: `no_registry_op`, `random_point`, `formula_unsupported` (an argument
 is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
 `spreadsheet`, `image`, `latex_macros`, `fixed_text`, `unsupported_signature`,
 `list`, `macro`, `ui_object`, `parse_error`, `depends_on_unsupported`,
-`value_mismatch`, `slot_ambiguous`, `value_unchecked`. Object handlers do not
+`value_mismatch`, `slot_ambiguous`, `value_unchecked`, `ink_budget_exceeded`,
+`ink_style_invalid`. Object handlers do not
 prevent the import of otherwise supported geometry, appearance, or live
 dependents. GGBScript and JavaScript handlers are never run or transferred
 and remain reported as `dropped: script`. An otherwise independent
@@ -776,6 +778,8 @@ The importer builds `text.free` for supported literal/reference concatenations
 and for `Text("literal", (x, y))` or `Text("literal", A)`. The command's
 string follows the same text and TeX checks, and its position must be a
 literal pair of finite coordinates or a point reference.
+If the live anchor is rejected, a decoded literal and any saved position
+remain in the static report. A command with neither is not a `picture`.
 The anchor is `anchor_ref` or a hidden fixed point at `anchor`; segment lengths,
 polygon areas and geometric angles use hidden measure operations. A text becomes
 `editable` only when its evaluated string and anchor match the saved values.
@@ -812,6 +816,13 @@ An empty defined stroke has no parts. `strokeCoords` supplies samples directly.
 For `strokeBezierCoords`, cubic segments are subdivided to a flatness
 bound of 0.25 saved-view pixels, rather than drawing the control polygon.
 Malformed paths and unsupported styles retain their previous refusal.
+Each file has a budget of 200,000 decoded points and 2,000 subpaths.
+Subdivision spends it as points are produced, including work on a stroke
+that is later discarded. An over-budget stroke is reported as
+`ink_budget_exceeded` and `dropped: ink` instead of returning a partial path.
+Missing line-style attributes default to solid and opaque. An invalid
+explicit `type` or `opacity` is reported as `ink_style_invalid` and
+`dropped: ink`.
 
 Stroke styling uses `kind: "pen"`, `color: {hex: "#rrggbb"}`, `opacity` in
 `[0, 1]`, `widthGgbPx` (half the serialized line thickness), and
