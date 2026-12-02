@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import build_document_label_task, build_label_task, solve_label_task
 from ..rendering import _import_scene
+from .import_fixture import build_import_fixture
 from .layout import _as_metrics_input, layout_labels
 
 PARITY_FORMAT = 'animageo-label-parity/v1'
@@ -171,6 +172,7 @@ def build_fixtures(classic_root=DEFAULT_CLASSIC_ROOT) -> dict:
             name, rows, document=case['document'], styleConfigs=styles, size=sources['size'], backend='metrics',
         )
     result['ggb_placement.json'] = _ggb_placement_fixture(sources)
+    result['ggb_import.json'] = build_import_fixture()
 
     rows = []
     for path in CLASSIC_FILES:

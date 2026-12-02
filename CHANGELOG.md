@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Native GeoGebra import keeps classic label visibility, scalar values on
+  circles, name fallbacks, and caption text. Caption-and-value joins,
+  dynamic text references, and GeoGebra caption inserts retain their
+  saved text when they cannot stay live. The import report identifies
+  frozen or unsupported captions. Updated `ggb/ggb_labels.json`,
+  `ggb/ggb_function_saved_point_value.json`, their source scenes, and
+  `style_import/matrix.json`. Added `labels/ggb_import.json`. Classic
+  exporters are unchanged.
+
 ## [1.27.0] - 2026-12-02
 
 ### Fixed

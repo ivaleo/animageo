@@ -145,7 +145,7 @@ also depend on the chosen anchor and, for angles, the final renderer offset.
 
 ## Parity fixtures
 
-The package ships `animageo/native/parity/v1/labels/`. Every case has a
+The package ships `animageo/native/parity/v1/labels/`. Every layout case has a
 `task` and an `expect` with placements and checkpoints. The `document_*`
 files also contain the source document, style configs and view variants.
 Apply the variant's `view.bounds` to `document.viewDefaults.bounds`, then
@@ -156,6 +156,12 @@ The other files cover classic GeoGebra constructions and synthetic ties.
 The synthetic `ggb_placement.json` also has `manualLayout` and
 `placedLayout`, the canvas label entries with placement off and on
 respectively. Both contain the resolved boxes and attachment spots.
+
+The separate `ggb_import.json` fixture contains synthetic `sourceXml`, the
+imported native `document` and expectations in `labels`, keyed by geometry
+name and native element ID. It compares mode, visible text and visibility
+against classic resolution, except for rows marked `geogebra-caption`
+where the GeoGebra substitution is the reference.
 
 From the source checkout, regenerate and verify the checked-in fixtures:
 

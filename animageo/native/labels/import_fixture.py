@@ -1,0 +1,140 @@
+"""Generate a synthetic GGB-to-label fixture for Python and TS parity."""
+from __future__ import annotations
+
+from io import BytesIO
+from types import SimpleNamespace
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile, ZipInfo
+
+_NAMESPACE = 'ce0ac305-7682-4581-80fc-f6d02f749d07'
+_TYPES = ('point', 'segment', 'angle', 'polygon', 'conic', 'numeric', 'text')
+
+
+def _source():
+    root = ET.fromstring('''<geogebra format="5.0">
+      <euclidianView><size width="800" height="600"/>
+        <coordSystem xZero="400" yZero="300" scale="50" yscale="50"/>
+      </euclidianView>
+      <kernel><decimals val="1"/></kernel><construction/>
+    </geogebra>''')
+    body = root.find('construction')
+    wanted = {}
+
+    def add(kind, label, mode=0, caption=None, show=(True, True), wanted_label=True):
+        node = ET.SubElement(body, 'element', type=kind, label=label)
+        if show is not None:
+            ET.SubElement(node, 'show', object=str(show[0]).lower(), label=str(show[1]).lower())
+        ET.SubElement(node, 'labelMode', val=str(mode))
+        if caption is not None:
+            ET.SubElement(node, 'caption', val=caption)
+        if wanted_label:
+            wanted[label] = 'classic'
+        return node
+
+    def point(label, x, y, **kw):
+        ET.SubElement(add('point', label, **kw), 'coords', x=str(x), y=str(y), z='1')
+
+    def cmd(name, args, outputs):
+        node = ET.SubElement(body, 'command', name=name)
+        for tag, parts in (('input', args), ('output', outputs)):
+            ET.SubElement(node, tag, {f'a{i}': part for i, part in enumerate(parts)})
+
+    def geometry(kind, label, mode, caption):
+        kw = {'mode': mode, 'caption': caption}
+        if kind == 'point':
+            point(label, 1, 2, **kw)
+        elif kind == 'segment':
+            cmd('Segment', ['A', 'B'], [label])
+            add(kind, label, **kw)
+        elif kind == 'angle':
+            cmd('Angle', ['B', 'A', 'C'], [label])
+            ET.SubElement(add(kind, label, **kw), 'value', val='0.7853981633974483')
+        elif kind == 'polygon':
+            sides = [label + letter for letter in 'abc']
+            cmd('Polygon', ['A', 'B', 'C'], [label, *sides])
+            add(kind, label, **kw)
+            for s in sides:
+                add('segment', s, show=(True, False), wanted_label=False)
+        elif kind == 'conic':
+            cmd('Circle', ['A', 'B'], [label])
+            ET.SubElement(add(kind, label, **kw), 'matrix',
+                          A0='1', A1='1', A2='-2', A3='0', A4='0', A5='0')
+        elif kind == 'numeric':
+            ET.SubElement(add(kind, label, **kw), 'value', val='1.41421356')
+        elif kind == 'text':
+            ET.SubElement(body, 'expression', label=label, exp='"message"')
+            ET.SubElement(add(kind, label, **kw), 'startPoint', x='1', y='2', z='1')
+
+    for label, x, y in (('A', 0, 0), ('B', 1, 1), ('C', 0, 2)):
+        point(label, x, y, show=(True, False), wanted_label=False)
+    for mode in range(10):
+        for kind in _TYPES:
+            geometry(kind, f'{kind}{mode}', mode, 'caption')
+    point('MissingShow', 1, 2, show=None)
+    point('HiddenLabel', 1, 2, show=(True, False))
+    point('HiddenPoint', 1, 2, show=(False, True))
+    point('DefaultCaption', 1, 2, mode=3)
+    geometry('segment', 'NamedValue', 9, None)
+
+    geometry('text', 'texSource', 0, None)
+    expr = body.find("expression[@label='texSource']")
+    expr.set('exp', r'"\[\beta\]"')
+    source = body.find("element[@label='texSource']")
+    ET.SubElement(source, 'isLaTeX', val='true')
+    source.find('show').attrib.update(object='false', label='false')
+    for index, (mode, ref) in enumerate(((3, 'texSource'), (9, 'texSource'), (3, 'missing'))):
+        label = f'captionOwner{index}'
+        geometry('segment', label, mode, 'fallback')
+        ET.SubElement(body.find(f"element[@label='{label}']"), 'dynamicCaption', val=ref)
+
+    point('NameInsert', 1, 2, mode=3, caption='Point %n')
+    wanted['NameInsert'] = 'geogebra-caption'
+    point('ValueInsert', 1, 2, mode=3, caption='%n: %v / %x / %y / %z')
+    wanted['ValueInsert'] = 'geogebra-caption'
+    return root, wanted
+
+
+def build_import_fixture():
+    from ...geo.construction import Construction, is_drawn
+    from ...labels import resolve_label_text
+    from ...parsers.ggb_parser import parse_constr
+    from ...style.config import StyleConfig
+    from ...style.resolver import resolve
+    from ... import __version__
+    from .. import from_ggb, resolve_paint
+
+    root, wanted = _source()
+    xml = ET.tostring(root, encoding='unicode')
+    archive = BytesIO()
+    with ZipFile(archive, 'w') as stream:
+        stream.writestr(ZipInfo('geogebra.xml'), xml)
+    classic = Construction()
+    classic.ggb_decimals = 1
+    parse_constr(classic, root.find('construction'))
+    scene = SimpleNamespace(geo=classic, style_config=StyleConfig.load())
+    doc, report = from_ggb(archive.getvalue(), id_namespace=_NAMESPACE)
+    paint = resolve_paint(doc)['elements']
+    rows = []
+    items = {e['ggb_name']: e for e in report['elements']}
+    for name, reference in wanted.items():
+        elem = classic.objectByName(classic.name_mapping[name])
+        visible = (is_drawn(elem.data) and type(elem.data).__name__ != 'Text'
+                   and bool(resolve(scene, elem, 'visible', default=True))
+                   and resolve(scene, elem, 'label_visible', default=False) is True)
+        before = {'visible': visible, 'text': resolve_label_text(scene, elem) if visible else None}
+        eid, = items[name]['native_ids']
+        label = paint[eid].get('label', {})
+        shown = bool(label.get('shown'))
+        result = {'visible': shown, 'text': label.get('text') if shown else None}
+        if reference == 'classic':
+            assert before == result, (name, before, result)
+        else:
+            assert result == {'visible': True, 'text': {
+                'NameInsert': 'Point NameInsert', 'ValueInsert': 'ValueInsert: (1, 2) / 1 / 2 / 0',
+            }[name]}, (name, result)
+        mode = doc['appearance'][eid]['label']['mode']
+        warnings = [w['code'] for w in report['warnings'] if w.get('ggb_name') == name]
+        rows.append({'name': name, 'elementId': eid, 'reference': reference,
+                     'classic': before, 'native': {'mode': mode, **result}, 'warnings': warnings})
+    return {'format': 'animageo-ggb-label-parity/v1', 'id': 'ggb_import', 'generatedBy': f'animageo {__version__}',
+            'sourceXml': xml, 'document': doc, 'labels': rows}
