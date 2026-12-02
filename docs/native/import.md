@@ -116,10 +116,14 @@ accept angle sliders and geometric angles in radians. Native circle
 overloads and the fallback for functions and implicit curves are unchanged.
 
 The conic image is compared with the matrix saved in the XML, up to scale
-and sign. Missing or unreadable coefficients do not count as a successful
-comparison. A point on the image is initialized by projecting its own
-saved coordinates onto the image, not by borrowing a parameter from the
-original path.
+and sign. The comparison uses the image's center or vertex, axes, and
+local lengths rather than the scene scale. If missing coefficients or
+rounding prevent a reliable comparison, the value is marked unchecked.
+A point on the image is initialized by projecting its own saved
+coordinates onto the image, not by borrowing a parameter from the
+original path. Command inputs and their dependencies follow their XML
+indices (`a0`, `a1`, …), regardless of attribute order. Non-contiguous
+indices do not define a supported command signature.
 
 Since registry 1.10 (`mapVersion` 7; 1.14.0 already used version 6), the
 import reads `<expression type="point|vector">` from the XML into typed

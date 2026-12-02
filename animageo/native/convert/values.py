@@ -22,12 +22,14 @@ the difference of numbers, angles on the circle) and returns ``(status,
 delta)``: ``passed`` within ``tol``, ``failed`` otherwise, ``not_checked``
 when the kinds do not meet. ``tol.import = 1e-6·S`` (``S`` — scene scale,
 spike C2: GeoGebra writes doubles in full, the classic values agree to
-≤ 1e-12·S).
+≤ 1e-12·S). Saved conic matrices use the same relative tolerance in the
+dimensionless frame of the evaluated curve instead of the scene frame.
 """
 from __future__ import annotations
 
 import copy
 import math
+from fractions import Fraction
 
 __all__ = ['TOL_IMPORT', 'compare', 'native_report_value', 'line_coefficients', 'circle_from_matrix',
            'classic_report_value']
@@ -100,7 +102,8 @@ def native_report_value(type_: str, value):
         if type_ == 'conic':
             from ..kernel.conic import matrix
             m = matrix(value)
-            return {'kind': 'conic', 'value': [m[0][0], m[1][1], m[2][2], m[0][1], m[0][2], m[1][2]]}
+            entries = [m[0][0], m[1][1], m[2][2], m[0][1], m[0][2], m[1][2]]
+            return {'kind': 'conic', 'value': entries} if all(map(math.isfinite, entries)) else None
         if type_ == 'number':
             kind = 'angle' if value.get('unit') == 'angle' else 'number'
             return {'kind': kind, 'value': _f(value['value'])}
@@ -108,7 +111,7 @@ def native_report_value(type_: str, value):
             return {'kind': 'function', 'value': copy.deepcopy(value)}
         if type_ == 'angle':
             return {'kind': 'angle', 'value': _f(value['size'])}
-    except (KeyError, TypeError, ValueError, IndexError):
+    except (KeyError, TypeError, ValueError, IndexError, ArithmeticError):
         return None
     return None
 
@@ -148,6 +151,62 @@ def _angle_diff(a: float, b: float) -> float:
     return min(d, 2 * math.pi - d)
 
 
+def _compare_conic(saved, value, tol):
+    """Compare the saved polynomial in the dimensionless frame of the native curve."""
+    if not all(map(math.isfinite, saved)):
+        return 'not_checked', None
+    axis = value.get('axis', (1, 0))
+    ux, uy = map(Fraction, axis)
+    if value.get('kind') == 'parabola':
+        a = b = Fraction(value['p'])
+        center = value['vertex']
+        model = (0, 1, 0, 0, -1, 0)  # y² - 2x
+    else:
+        a = Fraction(value['r'] if 'r' in value else value['a'])
+        b = Fraction(value['r'] if 'r' in value else value['b'])
+        center = value['c']
+        model = (1, -1 if value.get('kind') == 'hyperbola' else 1, -1, 0, 0, 0)
+    x = (a * ux, a * uy, 0)
+    y = (-b * uy, b * ux, 0)
+    origin = (*map(Fraction, center), 1)
+
+    # Exact arithmetic avoids new cancellation when moving a far-away
+    # matrix. It cannot recover bits already rounded off in the XML.
+    coeffs = tuple(map(Fraction, saved))
+    uncertainty = tuple(Fraction(math.ulp(v)) / 2 for v in saved)
+
+    def entry(left, right):
+        x1, y1, w1 = left
+        x2, y2, w2 = right
+        weights = (x1*x2, y1*y2, w1*w2, x1*y2 + y1*x2, x1*w2 + w1*x2, y1*w2 + w1*y2)
+        return (sum(w * c for w, c in zip(weights, coeffs)),
+                sum(abs(w) * e for w, e in zip(weights, uncertainty)))
+
+    coeffs_local, errors = zip(*(entry(u, v) for u, v in
+                               ((x, x), (y, y), (origin, origin), (x, y), (x, origin), (y, origin))))
+    pivot = max((i for i, v in enumerate(model) if v), key=lambda i: abs(coeffs_local[i]) - errors[i])
+    factor = coeffs_local[pivot] * model[pivot]
+    lower, upper = abs(factor) - errors[pivot], abs(factor) + errors[pivot]
+    if lower <= 0:
+        return 'not_checked', None
+    tolerance = Fraction(tol)
+    residuals = [abs(c - v * factor) for c, v in zip(coeffs_local, model)]
+    bounds = [(r, e + abs(v) * errors[pivot]) for i, (r, e, v) in
+              enumerate(zip(residuals, errors, model)) if i != pivot]
+    # A pass must survive the entire rounding interval, not just its midpoint.
+    if any(r - e > tolerance * upper for r, e in bounds):
+        status = 'failed'
+    elif all(r + e <= tolerance * lower for r, e in bounds):
+        status = 'passed'
+    else:
+        return 'not_checked', None
+    try:
+        delta = float(max(residuals) * max(a, b) / abs(factor))
+    except OverflowError:
+        delta = None
+    return status, delta
+
+
 def _delta(expected: dict, actual: dict, scale: float):
     """The discrepancy in world units (``None`` — the kinds do not compare)."""
     ek, ak = expected.get('kind'), actual.get('kind')
@@ -159,15 +218,6 @@ def _delta(expected: dict, actual: dict, scale: float):
     if ek == 'circle' and ak == 'conic':
         circle = circle_from_matrix(av)
         return math.inf if circle is None else max(_dist(ev['center'], circle['center']), abs(ev['radius'] - circle['radius']))
-    if ek == 'conic' and ak == 'conic':
-        # Homogeneous matrices may differ by any nonzero scale, including sign.
-        # Compare in scene coordinates so translations do not dominate quadratics.
-        weights = (scale * scale, scale * scale, 1., scale * scale, scale, scale)
-        a, b = ([float(x) * w for x, w in zip(v, weights)] for v in (ev, av))
-        pivot = max(range(6), key=lambda i: abs(a[i]))
-        if not a[pivot] or not b[pivot]:
-            return math.inf
-        return max(abs(x / a[pivot] - y / b[pivot]) for x, y in zip(a, b)) * scale
     if ek in ('number',) and ak in ('number', 'angle'):
         return abs(_f(ev) - _f(av)) * scale / max(1.0, scale, abs(_f(ev)))
     if ek == 'angle' and ak in ('angle', 'number'):
@@ -213,14 +263,17 @@ def _delta(expected: dict, actual: dict, scale: float):
     return None
 
 
-def compare(expected, actual, scale: float, *, tol: float = TOL_IMPORT):
+def compare(expected, actual, scale: float, *, tol: float = TOL_IMPORT, conic=None):
     """``(status, delta)`` of ``actual`` (native, report form or ``None`` —
     undefined) against ``expected`` (report form; ``{"kind": k, "value":
-    None}`` — undefined in GeoGebra)."""
+    None}`` — undefined in GeoGebra). For saved conic matrices, ``conic``
+    provides the evaluated frame without a lossy world-matrix round-trip."""
     if expected is None:
         return 'not_checked', None
     if expected.get('value') is None:
-        return ('passed', 0.0) if actual is None else ('failed', None)
+        return ('passed', 0.0) if actual is None and conic is None else ('failed', None)
+    if conic is not None and expected.get('kind') == 'conic':
+        return _compare_conic(expected['value'], conic, tol)
     if actual is None:
         return 'failed', None
     delta = _delta(expected, actual, scale)

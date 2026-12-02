@@ -90,10 +90,7 @@ def read_transforms(infos, norm, ctx, classic_kind):
             ctx.forced.pop(n)
         ctx.source_commands.append(SimpleNamespace(name=command, inputs=list(dict.fromkeys(deps)),
                                                    outputs=[n], source_signature=plan.signature))
-        matrix = info.get('matrix')
-        if matrix is not None and None not in matrix:
-            ctx.expected[n] = {'kind': 'conic', 'value': matrix}
-        elif info.get('matrix_undefined'):
+        if info.get('matrix_undefined'):
             ctx.expected[n] = {'kind': 'conic', 'value': None}
 
 

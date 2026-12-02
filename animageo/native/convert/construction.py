@@ -1004,7 +1004,9 @@ def translate(constr, ctx: Context) -> Translation:
             continue
         eid = rec.native_ids[0]
         st = ev.elements.get(eid, {})
-        rec.native_value = native_report_value(rec.type, st.get('value')) if st.get('state') == 'defined' else None
+        value = st.get('value') if st.get('state') == 'defined' else None
+        rec.native_value = native_report_value(rec.type, value)
+        conic = value if rec.type in ('circle', 'conic') else None
         if rec.type == 'function':
             from .ggb_function import source_ref_names, source_ref_values, verify_function
             spec = ctx.functions.get(rec.name)
@@ -1018,11 +1020,11 @@ def translate(constr, ctx: Context) -> Translation:
             continue
         if rec.free:
             rec.expected = builder.ctx.expected.get(rec.name) or rec.native_value
-            status, delta = compare(rec.expected, rec.native_value, scale)
+            status, delta = compare(rec.expected, rec.native_value, scale, conic=conic)
             rec.value_check, rec.delta = ('passed', 0.0) if status == 'not_checked' else (status, delta)
             continue
         rec.expected = _expected(builder, rec)
-        rec.value_check, rec.delta = compare(rec.expected, rec.native_value, scale)
+        rec.value_check, rec.delta = compare(rec.expected, rec.native_value, scale, conic=conic)
         if rec.name in ambiguous:
             rec.reason = 'slot_ambiguous'
     # assign seq by source order

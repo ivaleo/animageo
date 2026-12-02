@@ -101,6 +101,7 @@ def _classic_parse(root, macro_root, scanned):
     bisection over the children, at most 8 times) and reported ``parse_error``."""
     from ...geo.construction import Construction
     from ...parsers import ggb_parser
+    from .ggb import command_arguments
     constr_xelem = root.find('construction')
     if macro_root is not None:
         try:
@@ -110,7 +111,10 @@ def _classic_parse(root, macro_root, scanned):
                 expand_macros_in_construction(constr_xelem, macros)
         except Exception:          # noqa: BLE001 — macros are reported, not fatal
             pass
-    children = list(constr_xelem)
+    # Do not let the classic parser compact malformed argument ordinals
+    # into another valid signature. The scanner still reports those outputs.
+    children = [node for node in constr_xelem
+                if node.tag != 'command' or command_arguments(node.find('input')) is not None]
     removed: list = []
 
     def attempt(nodes):
@@ -315,7 +319,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         ctx.order[n] = info['order']
         t = info['type']
         command = info.get('command')
-        if t not in ('conicpart', 'segment', 'ray'):
+        matrix = info.get('matrix')
+        if t == 'conic' and matrix is not None and None not in matrix:
+            ctx.expected[n] = {'kind': 'conic', 'value': matrix}
+        elif t not in ('conicpart', 'segment', 'ray'):
             v = ggb_value(info, point_of)
             if v is not None and t != 'text':
                 ctx.expected[n] = v
@@ -343,6 +350,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             reason = ('image', None)
         elif command and command.startswith('Random'):
             reason = ('random_point', None)
+        elif info.get('invalid_inputs'):
+            reason = ('unsupported_signature', 'непоследовательные позиции аргументов команды')
         elif n in diag_outputs and diag_outputs[n].get('reason') == 'expression_parse_error':
             # the classic kept the saved value: a free copy would be falsely editable
             reason = ('parse_error', diag_outputs[n].get('detail'))

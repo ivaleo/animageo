@@ -181,20 +181,30 @@ def parse_xml(data: bytes, *, depth: int = 64):
     return root
 
 
+def command_arguments(node):
+    """Return inputs in ordinal order, or ``None`` for a malformed index set."""
+    attrs = node.attrib if node is not None else {}
+    keys = [f'a{i}' for i in range(len(attrs))]
+    if not all(key in attrs for key in keys):
+        return None
+    return [attrs[key] for key in keys]
+
+
 def canonical_commands(root) -> None:
     """Rename in place every ``<command>`` of :data:`COMMAND_SYNONYMS` in the
     parsed XML (``geogebra.xml`` or ``geogebra_macro.xml``) — the import only;
     the classic ``loadGGB`` reads the file as it is. A bare ``pi`` (``π``)
-    argument becomes its number literal: the classic reads ``pi/2`` but not
-    the name alone (``Rotate(B, pi, O)``)."""
+    argument becomes its number literal. Reorder valid inputs for the
+    classic parser, which reads attributes in their insertion order."""
     for node in root.iter('command'):
         name = node.attrib.get('name')
         if name in COMMAND_SYNONYMS:
             node.attrib['name'] = COMMAND_SYNONYMS[name]
         inp = node.find('input')
-        for attr, value in (inp.attrib.items() if inp is not None else ()):
-            if value in ('pi', 'π'):
-                inp.attrib[attr] = repr(math.pi)
+        if inp is not None:
+            args = command_arguments(inp)
+            if args is not None:
+                inp.attrib = {f'a{i}': repr(math.pi) if arg in ('pi', 'π') else arg for i, arg in enumerate(args)}
 
 
 def _float(v):
@@ -241,11 +251,9 @@ def scan(root) -> dict:
             name = node.attrib.get('name', '')
             inp = node.find('input')
             out = node.find('output')
-            inputs = list(inp.attrib.values()) if inp is not None else []
-            positioned_text = (name == 'Text' and inp is not None and set(inp.attrib) == {'a0', 'a1'}
+            inputs = command_arguments(inp)
+            positioned_text = (name == 'Text' and inputs is not None and len(inputs) == 2
                                and out is not None and set(out.attrib) == {'a0'})
-            if positioned_text:
-                inputs = [inp.attrib['a0'], inp.attrib['a1']]
             for label in (out.attrib.values() if out is not None else ()):
                 if label:
                     # a label defined twice (a damaged file): the first definition stands, as in the translator
@@ -272,7 +280,9 @@ def scan(root) -> dict:
             prod = producer.get(label)
             if prod is not None:
                 info['command'] = prod[0]
-                info['inputs'] = prod[1]
+                info['inputs'] = prod[1] or []
+                if prod[1] is None:
+                    info['invalid_inputs'] = True
                 if prod[2]:
                     info['positioned_text'] = True
             show = node.find('show')

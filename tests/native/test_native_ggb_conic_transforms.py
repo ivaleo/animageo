@@ -5,7 +5,7 @@ import pytest
 
 from animageo import native
 from tests.native.conftest import number_input, point_input
-from tests.native.ggb_synth import command, element, point
+from tests.native.ggb_synth import command, element, expression, point
 from tests.native.test_native_ggb_conics import conic_body, matrix
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_rotate_angle import producer
@@ -102,3 +102,70 @@ def test_undefined_circle_does_not_enter_the_conic_transform_path():
     doc, items = imported(body)
     assert doc['elements'][eid(items, 'c')]['type'] == 'circle'
     assert items['d']['reason'] == 'no_registry_op' and items['d']['native_ids'] == []
+
+
+def distant_translation(kind, distance, size):
+    """Analytic world coefficients of a translated conic, independent of the kernel."""
+    if kind in ('circle', 'circular_ellipse'):
+        source = (command('Circle', ['O', '2'], ['q']) if kind == 'circle'
+                  else expression('q', 'x^2+y^2=4', 'conic'))
+        source = point('O', 0., 0.) + source + matrix('q', (1, 1, -4, 0, 0, 0))
+        result = (1, 1, distance**2 - (2*size)**2, 0, -distance, 0)
+    elif kind == 'parabola':
+        source = expression('q', 'x^2=4*y', 'conic') + matrix('q', (1, 0, 0, 0, 0, -2))
+        result = (1, 0, distance**2, 0, -distance, -2*size)
+    else:
+        yy = 9 if kind == 'ellipse' else -9
+        source = expression('q', f'4*x^2+({yy})*y^2=36', 'conic') + matrix('q', (4, yy, -36, 0, 0, 0))
+        result = (4, yy, 4*distance**2 - 36*size**2, 0, -4*distance, 0)
+    vector = (expression('V', '(dx, 0)', 'point') + point('V', distance, 0.)
+              + command('Vector', ['O', 'V'], ['v']) if kind == 'circle'
+              else expression('v', '(dx, 0)', 'vector'))
+    return (source + element('numeric', 'dx', extra=f'<value val="{distance}"/>') + vector
+            + element('vector', 'v', extra=f'<coords x="{distance}" y="0" z="0"/>')
+            + command('Translate', ['q', 'v'], ['T']) + matrix('T', [-7*r for r in result]))
+
+
+@pytest.mark.parametrize('kind', ['ellipse', 'hyperbola', 'parabola', 'circular_ellipse', 'circle'])
+def test_distant_translation_checks_local_size(kind):
+    for size, accepted in [(1, True), (2, False)]:
+        doc, items = imported(distant_translation(kind, 10_000, size))
+        row = items['T']
+        assert doc['elements'][eid(items, 'T')]['type'] == ('circle' if kind == 'circle' else 'conic')
+        assert (row['category'], row['value_check']) == (('editable', 'passed') if accepted else ('differs', 'failed'))
+
+
+@pytest.mark.parametrize('kind', ['ellipse', 'parabola', 'circle'])
+def test_distant_translation_does_not_pass_when_saved_precision_is_lost(kind):
+    _doc, items = imported(distant_translation(kind, 10**16, 1))
+    row = items['T']
+    assert (row['category'], row['value_check']) == ('differs', 'not_checked')
+
+
+@pytest.mark.parametrize('target', ['Translate', 'Vector'])
+def test_command_attribute_order_keeps_ids_geometry_and_dependencies(target):
+    body = translate_body()
+    original_doc, original = imported(body)
+    inputs = {'Translate': ('q', 'v'), 'Vector': ('A', 'B')}[target]
+    first, second = inputs
+    prefix = f'<command name="{target}"><input '
+    xml = body.replace(f'{prefix}a0="{first}" a1="{second}"', f'{prefix}a1="{second}" a0="{first}"')
+    assert xml != body
+    doc, rows = imported(xml)
+    assert rows == original
+    assert doc == original_doc
+    output = 'T' if target == 'Translate' else 'v'
+    assert rows[output]['depends_on'] == list(inputs)
+
+
+@pytest.mark.parametrize('target,output,first,second', [
+    ('Translate', 'T', 'q', 'v'), ('Vector', 'v', 'A', 'B'),
+])
+def test_command_input_ordinals_cannot_have_a_gap(target, output, first, second):
+    body = translate_body()
+    prefix = f'<command name="{target}"><input '
+    xml = body.replace(f'{prefix}a0="{first}" a1="{second}"', f'{prefix}a0="{first}" a2="{second}"')
+    assert xml != body
+    _doc, rows = imported(xml)
+    assert rows[output]['reason'] == 'unsupported_signature'
+    assert rows[output]['native_ids'] == []

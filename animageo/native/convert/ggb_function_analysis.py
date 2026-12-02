@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 import re
 from types import SimpleNamespace
 
+from .ggb import command_arguments
 from .ggb_expr import ExprError, parse_typed
 from .ggb_function import FunctionSpec, _parse_domain, parse_function, source_ref_names
 from .keys import element_id, operation_id
@@ -98,12 +99,10 @@ def _polynomial_shape(ast):
 
 def _arguments(node):
     """Argument attribute order is not significant; a missing input is invalid."""
-    if node is None:
-        return []
-    attrs = node.attrib
-    if set(attrs) != {f'a{i}' for i in range(len(attrs))}:
+    args = command_arguments(node)
+    if args is None:
         raise ExprError('unsupported_signature', 'non-contiguous command inputs')
-    return [attrs[f'a{i}'] for i in range(len(attrs))]
+    return args
 
 
 def _configure(plan, inputs, kinds, norm, ctx):

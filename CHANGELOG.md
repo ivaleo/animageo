@@ -43,6 +43,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the previous schema.
 - Keep decoded text and saved positions for static `Text` fallbacks when
   their live anchors cannot be imported.
+- Check saved GeoGebra conic matrices in local coordinates so a distant
+  translation cannot hide an incorrect size. Leave numerically ambiguous
+  comparisons unchecked.
+- Read GeoGebra command inputs by index regardless of XML attribute order
+  and reject non-contiguous indices.
 
 ## [1.23.0] - 2026-12-02
 
