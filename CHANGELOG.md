@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.1] - 2026-12-03
+
 ### Fixed
 
 - Native text-block rendering no longer fails when a busy machine delays
@@ -4335,7 +4337,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.32.0...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.32.1...HEAD
+[1.32.1]: https://github.com/ivaleo/animageo/compare/v1.32.0...v1.32.1
 [1.32.0]: https://github.com/ivaleo/animageo/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/ivaleo/animageo/compare/v1.30.0...v1.31.0
 [1.30.0]: https://github.com/ivaleo/animageo/compare/v1.29.0...v1.30.0
