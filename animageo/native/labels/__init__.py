@@ -6,6 +6,6 @@ Neither imports manim; ``layout`` loads the classic code inside its functions.
 """
 from __future__ import annotations
 
-from .layout import layout_labels
+from .layout import build_document_label_task, build_label_task, layout_labels, solve_label_task
 
-__all__ = ['layout_labels']
+__all__ = ['build_label_task', 'solve_label_task', 'build_document_label_task', 'layout_labels']

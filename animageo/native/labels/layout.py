@@ -32,12 +32,35 @@ from ..rendering import (
 )
 from . import tex
 
-__all__ = ['BACKENDS', 'FRAME_RATIO', 'frame_bounds', 'layout_labels', 'measure_metrics']
+__all__ = ['BACKENDS', 'FRAME_RATIO', 'frame_bounds', 'build_label_task', 'solve_label_task',
+           'build_document_label_task', 'layout_labels', 'measure_metrics']
 
 BACKENDS = ('metrics', 'tex')
 # The camera frame of the renderer keeps the aspect of the manim output
 # (``config.pixel_width / pixel_height``, 1920×1080 by default).
 FRAME_RATIO = 1920 / 1080
+
+
+def build_label_task(scene, cfg=None) -> dict:
+    """Collect a scene or LayoutInput as an ``animageo-label-task/v1`` task."""
+    from ...label_placement import build_label_task as build
+    return build(scene, cfg)
+
+
+def solve_label_task(task, *, checkpoints=False) -> dict:
+    """Solve a JSON-ready label task, optionally with per-pass snapshots."""
+    from ...label_placement import solve_label_task as solve
+    return solve(task, checkpoints=checkpoints)
+
+
+def _as_metrics_input(scene, *, bounds=None):
+    """Adapt a prepared classic scene to the metrics backend."""
+    from ...label_placement import LayoutInput
+
+    inp = LayoutInput.from_scene(scene, measure_label=measure_metrics)
+    if bounds is not None:
+        inp.bounds = bounds
+    return inp
 
 
 @functools.lru_cache(maxsize=8192)
@@ -278,82 +301,20 @@ def layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layout
 
 def _layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layout=None,
                    backend='metrics', place=None, decorate=None) -> dict:
-    if backend not in BACKENDS:
-        raise ValueError(f'backend {backend!r}: one of {", ".join(BACKENDS)}')
-    layout = _check_layout(export_layout)
-    doc = as_document(doc)
-    from ..kernel.evaluate import check_inputs, evaluate
-    check_inputs(doc, inputs)
-    if ev is None:
-        ev = evaluate(doc, inputs=inputs)
-    measure = measure_metrics if backend == 'metrics' else _tex_measurer()
-
-    from ...export_layout import (
-        _apply_decoration_scale, _source_canvas_bounds, normalize_content_options,
-        source_view_from_bounds_px, static_export_dict,
+    doc, names, final, placements, solver_cfg, place, _ = _prepare_layout(
+        doc, ev, inputs=inputs, style_config=style_config, export_layout=export_layout,
+        backend=backend, place=place, decorate=decorate,
     )
-    from ...label_placement import LayoutInput, apply_label_layout, compute_label_layout
-    from ..kernel.bridge import build_construction
-
-    cfg, rendering = _load_style(style_config)
-    solver_cfg = dict(cfg.overlay.label_placement or {})
-    if place is None:
-        place = bool(solver_cfg.get('enabled'))
-    solver_cfg['enabled'] = True
-    canonicalize = bool(solver_cfg.get('canonicalize_anchor', False))
-
-    view = source_view(doc)
-    view['ptUnit_ggb'] = view['ptUnit']     # offsets in world units, as loadDocument
-    construction, names = build_construction(doc, inputs=inputs)
-    construction.rebuild(full=True)
-    plan, _ = appearance_plan(doc, view['ptUnit'], inputs=inputs, evaluated=ev, roles=cfg.source.get('roles'))
-    apply_appearance(construction, names, plan)
-
-    def scene(export, camera=None):
-        return LayoutInput(geo=construction, style=SimpleNamespace(export=export, rendering=rendering),
-                           style_config=cfg,
-                           bounds=frame_bounds(camera or export), measure_label=measure,
-                           label_point_clearance=True)
-
-    def solve(inp):
-        placements = compute_label_layout(inp, cfg=solver_cfg, canonicalize=canonicalize)
-        apply_label_layout(inp, placements, rerender=False)
-        return placements
-
-    content = normalize_content_options(layout.get('content'))
-    kwargs = {'style_reference': getattr(cfg, 'reference', {}), 'reference': layout.get('reference'),
-              'content': layout.get('content'), 'export': layout.get('export')}
-    rendered = None
-    placements = None
-    if content['source'] == 'rendered_bounds':
-        policy = content.get('infinite_policy', 'ignore')
-        if content.get('bounds') is not None:
-            rendered = source_view_from_bounds_px(view, content['bounds'], infinite_policy=policy)
-        else:
-            from ...export_layout import rendered_view_from_bounds
-            reserve = content.get('label_bounds', 'reserve') != 'exclude'
-            measure_view = dict(view)
-            _apply_decoration_scale(measure_view, content, decoration=False)
-            measurement = scene(measure_view)
-            if content.get('world_per_style_px') is not None:
-                measurement.bounds = _source_canvas_bounds(view)
-                # The renderer places at the source view before measuring when
-                # the decoration density is already fixed in world units.
-                if place:
-                    placements = solve(measurement)
-            bounds = _drawing_bounds(measurement, policy, reserve, placements or {})
-            rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
-            if place and placements is None:
-                first = static_export_dict(view, **kwargs, rendered_view=rendered, decoration=False)
-                first_placements = solve(scene(first))
-                bounds = _drawing_bounds(scene(first, camera=view), policy, reserve, first_placements)
-                rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
-    export = static_export_dict(view, **kwargs, rendered_view=rendered)
-    final = scene(export)
-    if decorate is not None:
-        decorate(final)
     if placements is None:
-        placements = solve(final) if place else {}
+        placements = {}
+        if place:
+            from ...label_placement import apply_label_layout, compute_label_layout
+            placements = compute_label_layout(
+                final, cfg=solver_cfg, canonicalize=bool(solver_cfg.get('canonicalize_anchor', False)),
+            )
+            apply_label_layout(final, placements, rerender=False)
+    export = final.style.export
+    construction = final.geo
 
     from ...geo import construction as geo
     from ...label_placement import DOT_SIZE_PX, _drawn_point_size_px, _style_ptUnit
@@ -399,6 +360,117 @@ def _layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layou
     for label_id, point_id in label_point_overlaps(boxes, markers):
         entries[label_id]['pointOverlaps'].append(point_id)
     return entries
+
+
+def build_document_label_task(doc, ev=None, *, inputs=None, style_config=None,
+                              export_layout=None, backend='metrics') -> dict:
+    """Build the task of ``layout_labels(doc, place=True)`` with document IDs.
+
+    Options and measurement backends are those of :func:`layout_labels`.
+    A rendered-bounds crop may first need a layout to find its bounds. When
+    the crop keeps those preliminary placements, return their original task.
+    """
+    from ...label_placement import build_label_task
+
+    _, names, final, placements, config, _, early_task = _prepare_layout(
+        doc, ev, inputs=inputs, style_config=style_config, export_layout=export_layout,
+        backend=backend, place=True, capture_task=True,
+    )
+    task = early_task if placements is not None else build_label_task(final, config)
+    for label in task['labels']:
+        label['sortKey'] = label['id']
+        label['id'] = names.by_name[label['id']]
+    return task
+
+
+def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, place,
+                    decorate=None, capture_task=False):
+    if backend not in BACKENDS:
+        raise ValueError(f'backend {backend!r}: one of {", ".join(BACKENDS)}')
+    layout = _check_layout(export_layout)
+    doc = as_document(doc)
+    from ..kernel.evaluate import check_inputs, evaluate
+    check_inputs(doc, inputs)
+    if ev is None:
+        ev = evaluate(doc, inputs=inputs)
+    measure = measure_metrics if backend == 'metrics' else _tex_measurer()
+
+    from ...export_layout import (
+        _apply_decoration_scale, _source_canvas_bounds, normalize_content_options,
+        source_view_from_bounds_px, static_export_dict,
+    )
+    from ...label_placement import (
+        LayoutInput, _placement_from_record, apply_label_layout, build_label_task,
+        compute_label_layout, solve_label_task,
+    )
+    from ..kernel.bridge import build_construction
+
+    cfg, rendering = _load_style(style_config)
+    solver_cfg = dict(cfg.overlay.label_placement or {})
+    if place is None:
+        place = bool(solver_cfg.get('enabled'))
+    solver_cfg['enabled'] = True
+    canonicalize = bool(solver_cfg.get('canonicalize_anchor', False))
+
+    view = source_view(doc)
+    view['ptUnit_ggb'] = view['ptUnit']     # offsets in world units, as loadDocument
+    construction, names = build_construction(doc, inputs=inputs)
+    construction.rebuild(full=True)
+    plan, _ = appearance_plan(doc, view['ptUnit'], inputs=inputs, evaluated=ev, roles=cfg.source.get('roles'))
+    apply_appearance(construction, names, plan)
+
+    def scene(export, camera=None):
+        return LayoutInput(geo=construction, style=SimpleNamespace(export=export, rendering=rendering),
+                           style_config=cfg,
+                           bounds=frame_bounds(camera or export), measure_label=measure,
+                           label_point_clearance=True)
+
+    early_task = None
+
+    def solve(inp):
+        nonlocal early_task
+        if capture_task:
+            early_task = build_label_task(inp, solver_cfg)
+            placements = {name: _placement_from_record(row)
+                          for name, row in solve_label_task(early_task).items()}
+        else:
+            placements = compute_label_layout(inp, cfg=solver_cfg, canonicalize=canonicalize)
+        apply_label_layout(inp, placements, rerender=False)
+        return placements
+
+    content = normalize_content_options(layout.get('content'))
+    kwargs = {'style_reference': getattr(cfg, 'reference', {}), 'reference': layout.get('reference'),
+              'content': layout.get('content'), 'export': layout.get('export')}
+    rendered = None
+    placements = None
+    if content['source'] == 'rendered_bounds':
+        policy = content.get('infinite_policy', 'ignore')
+        if content.get('bounds') is not None:
+            rendered = source_view_from_bounds_px(view, content['bounds'], infinite_policy=policy)
+        else:
+            from ...export_layout import rendered_view_from_bounds
+            reserve = content.get('label_bounds', 'reserve') != 'exclude'
+            measure_view = dict(view)
+            _apply_decoration_scale(measure_view, content, decoration=False)
+            measurement = scene(measure_view)
+            if content.get('world_per_style_px') is not None:
+                measurement.bounds = _source_canvas_bounds(view)
+                # The renderer places at the source view before measuring when
+                # the decoration density is already fixed in world units.
+                if place:
+                    placements = solve(measurement)
+            bounds = _drawing_bounds(measurement, policy, reserve, placements or {})
+            rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
+            if place and placements is None:
+                first = static_export_dict(view, **kwargs, rendered_view=rendered, decoration=False)
+                first_placements = solve(scene(first))
+                bounds = _drawing_bounds(scene(first, camera=view), policy, reserve, first_placements)
+                rendered = rendered_view_from_bounds(view, bounds, infinite_policy=policy)
+    export = static_export_dict(view, **kwargs, rendered_view=rendered)
+    final = scene(export)
+    if decorate is not None:
+        decorate(final)
+    return doc, names, final, placements, solver_cfg, place, early_task
 
 
 def _label_text(scene, elem) -> str:

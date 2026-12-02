@@ -30,7 +30,7 @@ import logging
 import re
 import threading
 import numpy as np
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, replace
 from math import pi, cos, sin, atan2, sqrt
 from typing import Any, Callable, Optional
 
@@ -948,7 +948,23 @@ def angle_mark_geometry(scene, elem):
     return angle_marks((float(v[0]), float(v[1])), radii, start, span, flipped, decor, unit, extent.capped)
 
 
-def _figure_faces(scene, *, max_vertices=6, max_segments=150):
+def _figure_geometry(scene):
+    """Visible polygon vertices and segment endpoints, in construction order."""
+    from .geo import lib_elements as geo
+
+    polygons, segments = [], []
+    for elem in scene.geo.elements:
+        if not _resolve_style(scene, elem, 'visible', default=getattr(elem, 'visible', True)):
+            continue
+        d = elem.data
+        if isinstance(d, geo.Polygon):
+            polygons.append(d.vertices[:, :2].tolist())
+        elif isinstance(d, geo.Segment):
+            segments.append([d.endpoints[0][:2].tolist(), d.endpoints[1][:2].tolist()])
+    return {'polygons': polygons, 'segments': segments}
+
+
+def _figure_faces(geometry, *, max_vertices=6, max_segments=150):
     """Closed figures of the drawing, as ``(N, 2)`` vertex arrays in scene MU.
 
     A figure is a visible ``Polygon`` element or a cycle of up to
@@ -961,30 +977,20 @@ def _figure_faces(scene, *, max_vertices=6, max_segments=150):
     figure. Dense scenes (more than ``max_segments`` segments) skip the cycle
     search and report polygons only.
     """
-    from .geo import lib_elements as geo
-
-    faces = []
+    faces = [np.asarray(vertices, dtype=float) for vertices in geometry['polygons']]
     xy = {}
     adjacent = {}
     count = 0
-    for elem in scene.geo.elements:
-        if not _resolve_style(scene, elem, 'visible',
-                              default=getattr(elem, 'visible', True)):
+    for p, q in geometry['segments']:
+        a, b = np.asarray(p, dtype=float), np.asarray(q, dtype=float)
+        ka = (round(float(a[0]), 4), round(float(a[1]), 4))
+        kb = (round(float(b[0]), 4), round(float(b[1]), 4))
+        if ka == kb:
             continue
-        d = elem.data
-        if isinstance(d, geo.Polygon):
-            faces.append(np.asarray(d.vertices, dtype=float)[:, :2].copy())
-        elif isinstance(d, geo.Segment):
-            a = np.asarray(d.endpoints[0][:2], dtype=float)
-            b = np.asarray(d.endpoints[1][:2], dtype=float)
-            ka = (round(float(a[0]), 4), round(float(a[1]), 4))
-            kb = (round(float(b[0]), 4), round(float(b[1]), 4))
-            if ka == kb:
-                continue
-            xy[ka], xy[kb] = a, b
-            adjacent.setdefault(ka, set()).add(kb)
-            adjacent.setdefault(kb, set()).add(ka)
-            count += 1
+        xy[ka], xy[kb] = a, b
+        adjacent.setdefault(ka, set()).add(kb)
+        adjacent.setdefault(kb, set()).add(ka)
+        count += 1
     if count < 3 or count > max_segments:
         return faces
 
@@ -1472,28 +1478,19 @@ def compute_angle_label_offset_px(ang, angle_params: AngleParams,
     return (float(off[0] * ptUnit_ggb), float(off[1] * ptUnit_ggb))
 
 
-def _angle_manual_exterior(scene, elem, angle_range, render_r_px, ptUnit,
-                           ptUnit_ggb, respect_current, respect_min_offset_px) -> bool:
+def _angle_manual_exterior(ang, off, angle_range, render_r_px, ptUnit,
+                           ptUnit_ggb, respect_min_offset_px) -> bool:
     """Decide whether a manual angle label should stay OUTSIDE the wedge (FP-8).
 
-    Returns True only when ``respect_current`` is on, the angle carries a
-    substantive (non-auto-placed) ``label_offset_px``, and the resulting label
-    center sits on the far side of the vertex from the interior bisector — i.e.
-    the user deliberately placed the label outside a (typically narrow) angle.
-    Otherwise False, so default placement is unchanged.
+    The caller supplies an authored offset when manual positions are enabled.
+    A substantive offset qualifies when the resulting centre sits on the far
+    side of the vertex from the interior bisector.
     """
-    if not respect_current or elem.style.get('_auto_placed'):
-        return False
-    # Read through the resolver so GGB-imported offsets (which live in the
-    # style-config layer, not ``elem.style``) are seen; an element's own
-    # default offset is nobody's placement.
-    off = _authored_label_offset(scene, elem)
     if off is None:
         return False
     if (float(off[0]) ** 2 + float(off[1]) ** 2) ** 0.5 < respect_min_offset_px:
         return False
 
-    ang = elem.data
     v1n = ang.side1[:2] / (np.linalg.norm(ang.side1[:2]) + 1e-12)
     v2n = ang.side2[:2] / (np.linalg.norm(ang.side2[:2]) + 1e-12)
     bis = v1n + v2n
@@ -1641,6 +1638,14 @@ def compute_effective_arc_size_px(
         auto_radius = elem.style.get('auto_radius', True)
     if auto_radius is False:
         return base
+    angle_range = angle_range or elem.style.get('angle_range', 'minor') or 'minor'
+    return _scale_arc_radius(base, ang_data, angle_range, auto_radius, cfg,
+                             _style_ptUnit(getattr(scene_style, 'style', scene_style)))
+
+
+def _scale_arc_radius(base, ang_data, angle_range, auto_radius, cfg, ptUnit):
+    if not cfg.get('enabled', DEFAULT_ANGLE_RADIUS_CONFIG['enabled']) or auto_radius is False:
+        return base
 
     exp = float(cfg.get('exp', DEFAULT_ANGLE_RADIUS_CONFIG['exp']))
     pivot = float(cfg.get('pivot_rad', DEFAULT_ANGLE_RADIUS_CONFIG['pivot_rad']))
@@ -1651,12 +1656,9 @@ def compute_effective_arc_size_px(
     # Scale against the ANGLE-AS-DRAWN (supplementary when renderer flips).
     # Using raw ang.size would under-scale reflex cases where the visible
     # arc actually lives on the narrow supplementary side.
-    angle_range = angle_range or elem.style.get('angle_range', 'minor') or 'minor'
     angle = max(_effective_render_angle(ang_data.size, angle_range), 0.01)
     scaled = base * (pivot / angle) ** exp
 
-    style = getattr(scene_style, 'style', scene_style)
-    ptUnit = _style_ptUnit(style)
     arm_min = float(min(np.linalg.norm(ang_data.side1), np.linalg.norm(ang_data.side2)))
     max_px = max_frac * arm_min * ptUnit
 
@@ -1709,68 +1711,90 @@ def label_size(scene, elem) -> tuple:
     (``resolve_label_text``) at the renderer's size
     (``font_size_px · GGB_FONT_SCALE / ptUnit_style``), measured by
     ``scene.measure_label`` or with ``Tex``."""
+    return _measure_scene_label(scene, resolve_label_text(scene, elem),
+                                _resolve_style(scene, elem, 'font_size_px', default=14.0))
+
+
+def _measure_scene_label(scene, text, font_size_px):
     from .constants import GGB_FONT_SCALE
-    ptUnit = _style_ptUnit(scene.style)
     measure = getattr(scene, 'measure_label', None) or _measure_label_bbox
-    # Match the renderer: label size is the canonical pixel-unit
-    # ``font_size_px`` resolved through the style layers.
-    fs_px = _resolve_style(scene, elem, 'font_size_px', default=14.0)
-    font_px = fs_px * GGB_FONT_SCALE / ptUnit
-    return measure(resolve_label_text(scene, elem), font_px)
+    return measure(text, font_size_px * GGB_FONT_SCALE / _style_ptUnit(scene.style))
 
 
 def _angle_label_params(scene, elem, hw, hh, gap_arc_px=3, gap_sides_px=3) -> AngleParams:
     """``AngleParams`` of an angle label as drawn: the outer arc (or the
     right-angle square) it must clear and the renderer's base radius."""
-    ptUnit = _style_ptUnit(scene.style)
-    ang_rshift_px = scene.style_config.defaults.get('angle', 'arc_shift_px', 0.0)
-    angle_range = _resolve_style(scene, elem, 'angle_range', default='minor') or 'minor'
+    facts = _angle_label_facts(scene, elem)
+    return _task_angle_params(
+        facts, elem.data, hw, hh, gap_arc_px, gap_sides_px,
+        _style_ptUnit(scene.style),
+        scene.style_config.defaults.get('angle', 'arc_shift_px', 0.0),
+        _overlay_angle_radius_config(scene.style), initial=True,
+    )
+
+
+def _angle_label_facts(scene, elem):
+    # The fitted extent is drawn geometry independent of the label text or seat.
     fitted = _fitted_angle_marker(scene, elem)
-    if fitted is not None:          # rendering.angle_marker_fit: from the fitted extent
+    facts = {
+        'range': _resolve_style(scene, elem, 'angle_range', default='minor') or 'minor',
+        'radialOffsetPx': _resolve_style(scene, elem, 'label_radial_offset_px', default=0.0),
+    }
+    if fitted is not None:
         extent, fit = fitted
-        render_r_px = extent.label_px - fit.delta_px
-        label_radial_offset_px = _resolve_style(scene, elem, 'label_radial_offset_px', default=0.0)
-        return AngleParams(
-            arc_r_px=render_r_px * sqrt(2) if extent.right else render_r_px,     # past the decoration
-            half_w=hw, half_h=hh, gap_arc_px=gap_arc_px, gap_sides_px=gap_sides_px,
-            angle_range=angle_range,
-            render_r_px=float(render_r_px) + float(label_radial_offset_px or 0.0),
+        facts['fittedMarker'] = {'right': extent.right, 'labelRadiusPx': extent.label_px,
+                                 'inwardShiftPx': fit.delta_px}
+    else:
+        arc = _resolve_style(scene, elem, 'arc_size_px', default=30)
+        auto = _resolve_style(scene, elem, 'auto_radius', default=True)
+        ar_cfg = scene.style_config.overlay.angle_radius
+        missing = object()
+        right_size = _resolve_style(scene, elem, 'right_angle_size_px', default=missing)
+        facts.update(
+            arcSizePx=float(elem.style.get('arc_size_px', 30) if arc is None else arc),
+            autoRadius=elem.style.get('auto_radius', True) if auto is None else auto,
+            arcCount=int(_resolve_style(scene, elem, 'tick_count', default=1) or 1),
+            rightMarker=_resolve_style(scene, elem, 'right_angle_marker', default=None),
+            forcesArcs=_decoration_forces_arcs(scene, elem),
+            rightRadiusUsesArc=bool(ar_cfg.get('enabled', False) and ar_cfg.get('apply_to_right', False)),
         )
-    base_arc_px = _resolve_style(scene, elem, 'arc_size_px', default=30)
-    base_arc = compute_effective_arc_size_px(
-        elem, elem.data, scene.style, base_px=base_arc_px,
-        angle_range=angle_range,
-        auto_radius=_resolve_style(scene, elem, 'auto_radius', default=True),
-    )
-    lines = int(_resolve_style(scene, elem, 'tick_count', default=1) or 1)
-    outer_arc_px = _angle_effective_arc_r_px(base_arc, lines, ang_rshift_px)
-    render_r_px = _angle_render_label_radius_px(
-        scene, elem, base_arc, outer_arc_px, angle_range,
-    )
-    # The label target (arc_r_px) must hug the marker that's actually
-    # drawn. For a right angle that's the square marker, whose outer
-    # corner sits at ``right_angle_size_px`` (== render_r_px * sqrt(2)) —
-    # NOT the non-right arc radius. Using outer_arc_px here detaches the
-    # label and floats it out at the phantom arc distance whenever
-    # right_angle_size_px differs from arc_size_px (or auto-radius has
-    # enlarged the arc). Mirrors the right-mark test in _render_angle /
-    # _angle_render_label_radius_px.
-    effective_angle = _effective_render_angle(elem.data.size, angle_range)
-    right_mark = _resolve_style(scene, elem, 'right_angle_marker', default=None)
-    if right_mark is None:
-        right_mark = bool(np.isclose(effective_angle, pi / 2)) and not _decoration_forces_arcs(scene, elem)
-    target_arc_px = (render_r_px * sqrt(2)) if right_mark else outer_arc_px
-    label_radial_offset_px = _resolve_style(
-        scene, elem, 'label_radial_offset_px', default=0.0,
-    )
+        if right_size is not missing:
+            facts['rightSizePx'] = right_size
+    return facts
+
+
+def _task_angle_params(facts, ang, hw, hh, gap_arc_px, gap_sides_px, ptUnit,
+                       arc_shift_px, radius_config, *, initial=False, max_arm_fraction=None):
+    angle_range = facts['range']
+    fitted = facts.get('fittedMarker')
+    if fitted is not None:
+        render_r_px = fitted['labelRadiusPx'] - fitted['inwardShiftPx']
+        target_arc_px = render_r_px * sqrt(2) if fitted['right'] else render_r_px
+    else:
+        base = _scale_arc_radius(facts['arcSizePx'], ang, angle_range, facts['autoRadius'],
+                                 radius_config, ptUnit)
+        outer = _angle_effective_arc_r_px(base, facts['arcCount'], arc_shift_px)
+        right = facts['rightMarker']
+        if right is None:
+            effective = _effective_render_angle(ang.size, angle_range)
+            right = np.isclose(effective, pi / 2) and not facts['forcesArcs']
+        if right:
+            if facts['rightRadiusUsesArc']:
+                right_px = _scale_arc_radius(base, ang, angle_range, facts['autoRadius'],
+                                             radius_config, ptUnit)
+            else:
+                right_px = facts.get('rightSizePx', base)
+            render_r_px = float(right_px) / sqrt(2)
+        else:
+            render_r_px = outer
+        # The greedy pass uses the drawn square. Final offsets historically
+        # use the outer arc, even for an unfitted right-angle square.
+        target_arc_px = render_r_px * sqrt(2) if initial and right else outer
     return AngleParams(
-        arc_r_px=target_arc_px,
-        half_w=hw,
-        half_h=hh,
-        gap_arc_px=gap_arc_px,
-        gap_sides_px=gap_sides_px,
-        angle_range=angle_range,
-        render_r_px=float(render_r_px) + float(label_radial_offset_px or 0.0),
+        arc_r_px=target_arc_px, half_w=hw, half_h=hh,
+        gap_arc_px=gap_arc_px, gap_sides_px=gap_sides_px, angle_range=angle_range,
+        render_r_px=float(render_r_px) + float(facts['radialOffsetPx'] or 0.0),
+        max_arm_fraction=max_arm_fraction,
     )
 
 
@@ -1808,69 +1832,97 @@ def _label_hint(scene, elem):
 
 
 def _collect_labels(scene, font_size, gap_arc_px=3, gap_sides_px=3, point_gap_px=0.0):
-    """Collect LabelInfo for all visible elements with label_visible=True."""
+    """Collect internal label geometry, including the initial angle seats."""
+    config = dict(DEFAULT_CONFIG, angle_gap_arc_px=gap_arc_px,
+                  angle_gap_sides_px=gap_sides_px, point_gap_px=point_gap_px)
+    style = _label_task_style(scene)
+    return _task_labels(_scene_label_facts(scene, config), style, config)[0]
+
+
+def _scene_label_facts(scene, config):
     from .geo import lib_elements as geo
 
-    ptUnit = _style_ptUnit(scene.style)
-
+    respect = config['respect_current_position']
+    with_luminance = float(config['w_fill'] or 0.0) > 0
     labels = []
     for elem in scene.geo.elements:
         if (not _resolve_style(scene, elem, 'visible', default=getattr(elem, 'visible', True))
-                or _resolve_style(scene, elem, 'label_visible', default=False) != True):
+                or _resolve_style(scene, elem, 'label_visible', default=False) != True
+                or _resolve_style(scene, elem, 'label_placement_locked', default=False)):
             continue
-        if _resolve_style(scene, elem, 'label_placement_locked', default=False):
-            continue
-
+        d = elem.data
+        is_point = isinstance(d, geo.Point)
+        is_angle = isinstance(d, geo.Angle)
+        text = resolve_label_text(scene, elem)
+        font_size = _resolve_style(scene, elem, 'font_size_px', default=14.0)
+        size = _measure_scene_label(scene, text, font_size)
+        anchor = _get_anchor(elem, scene)
         hint = _label_hint(scene, elem)
-        tex_w, tex_h = label_size(scene, elem)
-        hw = tex_w / 2
-        hh = tex_h / 2
-        # The label font size in scene MU (the ``font_size_px`` that
-        # ``label_size`` measures with) — the unit of ``LABEL_FAR_EM``.
-        fs_px = _resolve_style(scene, elem, 'font_size_px', default=14.0)
-        font_em = float(fs_px) / ptUnit
-
-        # Compute margin and preferred direction per element type
-        margin = 0.0
-
-        point_clear_radius = 0.0
-        if isinstance(elem.data, geo.Point):
-            point_size = _drawn_point_size_px(scene, elem, _resolve_style(scene, elem, 'size_px', default=6.0))
-            # FP-1: clear the drawn marker (radius) plus a fixed visible gap, so
-            # the label never touches the dot — important for large points.
-            margin = (point_size / 2 + point_gap_px) / ptUnit
-            point_clear_radius = margin  # = marker radius + gap, in scene MU
-
-        elif isinstance(elem.data, geo.Angle):
-            # Angle labels: exact position along bisector, past the arc.
-            # Delegate to the extracted pure helper so the math stays in one
-            # place and can be reused per-frame during animation.
-            ap = _angle_label_params(scene, elem, hw, hh, gap_arc_px, gap_sides_px)
-            fc = compute_angle_label_center(elem.data, ap, ptUnit)
-
-            labels.append(LabelInfo(
-                name=elem.name,
-                anchor=_get_anchor(elem, scene),
-                half_w=hw,
-                half_h=hh,
-                fixed_center=fc,
-                fixed_anchor='MC',
-                hint=hint,
-                font_em=font_em,
-            ))
-            continue
-
-        labels.append(LabelInfo(
-            name=elem.name,
-            anchor=_get_anchor(elem, scene),
-            half_w=hw,
-            half_h=hh,
-            margin=margin,
-            clear_radius=point_clear_radius,
-            hint=hint,
-            font_em=font_em,
-        ))
+        label = {
+            'id': elem.name, 'kind': type(d).__name__, 'isPoint': is_point,
+            'anchor': anchor.tolist(), 'text': text, 'size': [float(v) for v in size],
+            'fontSizePx': float(font_size), 'hintPx': list(hint) if hint is not None else None,
+        }
+        if is_point:
+            label['pointSizePx'] = _drawn_point_size_px(
+                scene, elem, _resolve_style(scene, elem, 'size_px', default=6.0))
+        if is_angle:
+            label['angle'] = dict(_angle_label_facts(scene, elem),
+                                  side1=d.side1.tolist(), side2=d.side2.tolist(), size=float(d.size))
+        elif with_luminance:
+            label['luminance'] = _color_luminance(
+                _resolve_style(scene, elem, 'label_color', default=None), default=0.2)
+        if respect and hint is None:
+            auto = bool(elem.style.get('_auto_placed'))
+            raw = getattr(elem, 'ggb_raw', None) or {}
+            off = None if auto else _authored_label_offset(scene, elem)
+            if off is not None or (auto and not is_angle and raw.get('label_offset_px') is not None):
+                manual = {'autoPlaced': auto, 'offsetPx': None if off is None else list(off)}
+                if not is_angle:
+                    manual['anchor'] = _resolve_style(scene, elem, 'label_anchor', default=None)
+                    manual['ggbOffsetPx'] = raw.get('label_offset_px') if auto else None
+                    if is_point and raw:
+                        try:
+                            manual['ggbPointSize'] = float(raw.get('point_size', 5.0))
+                        except (TypeError, ValueError):
+                            manual['ggbPointSize'] = 5.0
+                label['manual'] = manual
+        labels.append(label)
     return labels
+
+
+@dataclass
+class _TaskAngle:
+    vertex: np.ndarray
+    side1: np.ndarray
+    side2: np.ndarray
+    size: float
+
+
+def _task_labels(records, style, config):
+    labels, angles = [], {}
+    unit = style['ptUnit']
+    point_gap = float(config['point_gap_px'] or 0.0)
+    for record in records:
+        name = record['id']
+        anchor = np.asarray(record['anchor'])
+        hw, hh = (v / 2 for v in record['size'])
+        lbl = LabelInfo(name=name, anchor=anchor, half_w=hw, half_h=hh,
+                        hint=record['hintPx'], font_em=record['fontSizePx'] / unit,
+                        label_luminance=record.get('luminance'))
+        if record['isPoint']:
+            lbl.margin = lbl.clear_radius = (record['pointSizePx'] / 2 + point_gap) / unit
+        if 'angle' in record:
+            facts = record['angle']
+            ang = _TaskAngle(anchor, np.asarray(facts['side1']), np.asarray(facts['side2']), facts['size'])
+            angles[name] = ang
+            ap = _task_angle_params(facts, ang, hw, hh, config['angle_gap_arc_px'],
+                                    config['angle_gap_sides_px'], unit, style['angleArcShiftPx'],
+                                    style['angleRadius'], initial=True)
+            lbl.fixed_center = compute_angle_label_center(ang, ap, unit)
+            lbl.fixed_anchor = 'MC'
+        labels.append(lbl)
+    return labels, angles
 
 
 # ── Candidate generation & scoring ───────────────────────────────────
@@ -2379,7 +2431,7 @@ def _solve_greedy(labels, segments, circles, arc_pts, distance, padding, weights
                   ptUnit=1, cost_model=None, *,
                   respect_current=False, keep_current_if_free=False,
                   geom_gap=0.0, directional=False, directional_cap=0.0,
-                  continuous_steps=0, dir_tol=None):
+                  continuous_steps=0, dir_tol=None, sort_keys=None):
     """Place labels greedily. Returns list of (name, center, dir_idx) triples.
 
     When ``cost_model`` is None the scoring is byte-for-byte identical to the
@@ -2412,8 +2464,9 @@ def _solve_greedy(labels, segments, circles, arc_pts, distance, padding, weights
     # Fixed-center labels (angles) get highest priority (placed first)
     difficulties = []
     for lbl in labels:
+        tie_key = sort_keys.get(lbl.name, lbl.name) if sort_keys is not None else lbl.name
         if lbl.fixed_center is not None:
-            difficulties.append((-1, lbl.name))
+            difficulties.append((-1, tie_key))
             continue
         cseg, cdash, ccirc, carc = culled[lbl.name]
         candidates = _generate_candidates(lbl.anchor, distance + lbl.margin)
@@ -2424,7 +2477,7 @@ def _solve_greedy(labels, segments, circles, arc_pts, distance, padding, weights
             else 1
             for c in candidates
         )
-        difficulties.append((8 - free, lbl.name))
+        difficulties.append((8 - free, tie_key))
 
     order = sorted(range(len(labels)), key=lambda i: difficulties[i])
 
@@ -2669,6 +2722,14 @@ def _consistency_pass(scene, labels, result, segments, circles, arc_pts,
     anchor/offset unless geometry forces otherwise. ``result`` is mutated in
     place. Movable (non-angle) labels only.
     """
+    kinds = {lbl.name: type(elem.data).__name__ for lbl in labels
+             if (elem := scene.geo.element(lbl.name)) is not None}
+    _align_label_types(kinds, labels, result, segments, circles, arc_pts,
+                       distance, padding, respect_current=respect_current)
+
+
+def _align_label_types(kinds, labels, result, segments, circles, arc_pts,
+                       distance, padding, *, respect_current=False):
     from collections import Counter
 
     by_name = {lbl.name: lbl for lbl in labels}
@@ -2681,10 +2742,8 @@ def _consistency_pass(scene, labels, result, segments, circles, arc_pts,
         # Don't override a respected manual/GGB position (P1-D).
         if respect_current and lbl.current_center is not None:
             continue
-        elem = scene.geo.element(name)
-        if elem is None:
-            continue
-        groups.setdefault(type(elem.data).__name__, []).append(k)
+        if name in kinds:
+            groups.setdefault(kinds[name], []).append(k)
 
     for idxs in groups.values():
         if len(idxs) < 2:
@@ -2708,7 +2767,7 @@ def _consistency_pass(scene, labels, result, segments, circles, arc_pts,
                 result[k] = (name, cand, modal)
 
 
-def _cluster_consistency_pass(scene, labels, result, segments, circles, arc_pts,
+def _cluster_consistency_pass(point_labels, labels, result, segments, circles, arc_pts,
                               distance, padding, *, align_tol=0.4, min_cluster=3):
     """Align label directions WITHIN an aligned cluster of free points — a row or
     column of similar points — so a grid doesn't get a scattered "разнобой" of
@@ -2723,7 +2782,6 @@ def _cluster_consistency_pass(scene, labels, result, segments, circles, arc_pts,
     the one overlap-free for the MOST members. Each member snaps to that octant at
     base distance only when overlap-free. ``result`` is mutated in place.
     """
-    from .geo import lib_elements as geo
     by_name = {lbl.name: lbl for lbl in labels}
 
     free = []  # (k, anchor) for free movable point labels
@@ -2731,8 +2789,7 @@ def _cluster_consistency_pass(scene, labels, result, segments, circles, arc_pts,
         lbl = by_name.get(result[k][0])
         if lbl is None or lbl.fixed_center is not None:
             continue
-        elem = scene.geo.element(result[k][0])
-        if elem is None or not isinstance(elem.data, geo.Point):
+        if lbl.name not in point_labels:
             continue
         if len(_incident_directions(lbl.anchor, segments)) >= 2:
             continue  # vertex — keep its external bisector
@@ -2940,7 +2997,19 @@ def _leader_layout_pass(scene, labels, result, segments, circles, arc_pts,
 
     Returns ``{name: LeaderSpec}`` and mutates ``result`` for moved labels.
     """
-    from .geo import lib_elements as _geo
+    from .geo import lib_elements as geo
+
+    points = None
+    if points_only and scene is not None:
+        points = {lbl.name for lbl in labels
+                  if (el := scene.geo.element(lbl.name)) is None or isinstance(el.data, geo.Point)}
+    return _layout_leaders(points, labels, result, segments, circles, arc_pts,
+                           distance, padding, ptUnit, max_push=max_push,
+                           coincident_px=coincident_px, clear_margin=clear_margin)
+
+
+def _layout_leaders(point_labels, labels, result, segments, circles, arc_pts,
+                    distance, padding, ptUnit, *, max_push, coincident_px, clear_margin):
     by_name = {lbl.name: lbl for lbl in labels}
     specs = {}
     for k in range(len(result)):
@@ -2951,10 +3020,8 @@ def _leader_layout_pass(scene, labels, result, segments, circles, arc_pts,
         # Leaders are for POINT labels (a fixed anchor where the line clarifies
         # association). Segment/line/measure labels can slide along their own
         # geometry, so a leader back to it is redundant clutter (scene6a l_2/n_2).
-        if points_only and scene is not None:
-            el = scene.geo.element(name)
-            if el is not None and not isinstance(el.data, _geo.Point):
-                continue
+        if point_labels is not None and name not in point_labels:
+            continue
         hw_p, hh_p = lbl.half_w + padding, lbl.half_h + padding
         placed = [
             (result[j][1], by_name[result[j][0]].half_w + padding,
@@ -3624,36 +3691,9 @@ def _angle_placement_params(scene, elem, lbl, *, gap_arc_px, gap_sides_px,
     per-element ``label_radial_offset_px``. ``exterior`` is left ``False`` — the
     caller decides it.
     """
-    angle_range = _resolve_style(scene, elem, 'angle_range', default='minor') or 'minor'
-    fitted = _fitted_angle_marker(scene, elem)
-    if fitted is not None:          # rendering.angle_marker_fit: from the fitted extent
-        extent, fit = fitted
-        render_r_px = extent.label_px - fit.delta_px
-        outer_arc_px = render_r_px * sqrt(2) if extent.right else render_r_px    # past the decoration
-    else:
-        base_arc_px = _resolve_style(scene, elem, 'arc_size_px', default=30)
-        base_arc = compute_effective_arc_size_px(
-            elem, elem.data, scene.style, base_px=base_arc_px,
-            angle_range=angle_range,
-            auto_radius=_resolve_style(scene, elem, 'auto_radius', default=True),
-        )
-        lines = int(_resolve_style(scene, elem, 'tick_count', default=1) or 1)
-        outer_arc_px = _angle_effective_arc_r_px(base_arc, lines, ang_rshift_px)
-        render_r_px = _angle_render_label_radius_px(
-            scene, elem, base_arc, outer_arc_px, angle_range,
-        )
-    label_radial_offset_px = _resolve_style(
-        scene, elem, 'label_radial_offset_px', default=0.0,
-    )
-    return AngleParams(
-        arc_r_px=outer_arc_px,
-        half_w=lbl.half_w,
-        half_h=lbl.half_h,
-        gap_arc_px=gap_arc_px,
-        gap_sides_px=gap_sides_px,
-        angle_range=angle_range,
-        render_r_px=float(render_r_px) + float(label_radial_offset_px or 0.0),
-        exterior=False,
+    return _task_angle_params(
+        _angle_label_facts(scene, elem), elem.data, lbl.half_w, lbl.half_h, gap_arc_px, gap_sides_px,
+        _style_ptUnit(scene.style), ang_rshift_px, _overlay_angle_radius_config(scene.style),
         max_arm_fraction=max_arm_fraction,
     )
 
@@ -3691,7 +3731,7 @@ def _pick_seat(seats, *, near, far, hint_inside):
     return _first(outside)
 
 
-def _apply_label_hints(scene, labels, segments, circles, arc_pts, *, distance,
+def _apply_label_hints(point_labels, figure_geometry, labels, segments, circles, arc_pts, *, distance,
                        padding, geom_gap, ptUnit, ptUnit_ggb, min_offset_px):
     """Turn every ``label_hint_px`` into the solver's "current position".
 
@@ -3735,14 +3775,9 @@ def _apply_label_hints(scene, labels, segments, circles, arc_pts, *, distance,
 
     Angle labels are handled by the caller (:func:`_angle_hint_placement`).
     """
-    from .geo import lib_elements as geo
-
     faces = None
     for lbl in labels:
         if lbl.hint is None or lbl.fixed_center is not None:
-            continue
-        elem = scene.geo.element(lbl.name)
-        if elem is None:
             continue
         hint = np.array(lbl.hint, dtype=float)
         mag = float(np.linalg.norm(hint))
@@ -3752,9 +3787,9 @@ def _apply_label_hints(scene, labels, segments, circles, arc_pts, *, distance,
         inc_dirs = _incident_directions(anchor, segments)
 
         is_interior = None
-        if isinstance(elem.data, geo.Point) and len(inc_dirs) >= 2:
+        if lbl.name in point_labels and len(inc_dirs) >= 2:
             if faces is None:
-                faces = _figure_faces(scene)
+                faces = _figure_faces(figure_geometry)
             if faces:
                 def is_interior(theta, _a=anchor, _r=base, _faces=faces):
                     probe = _a + _r * np.array([cos(theta), sin(theta)])
@@ -3833,102 +3868,222 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
         are always ``kind='dynamic_angle'`` regardless of ``canonicalize``
         (they use MC anchor natively).
     """
+    task = build_label_task(scene, cfg)
+    task['config']['canonicalize_anchor'] = canonicalize
+    return {name: _placement_from_record(record)
+            for name, record in solve_label_task(task).items()}
+
+
+LABEL_TASK_FORMAT = 'animageo-label-task/v1'
+
+
+def _json_value(value):
+    """Detach numeric arrays and scalars without rounding."""
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, (tuple, list)):
+        return [_json_value(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _json_value(v) for k, v in value.items()}
+    return value
+
+
+def _label_task_style(scene):
+    export = scene.style.export
+    unit = _style_ptUnit(scene.style)
+    return {
+        'ptUnit': unit,
+        'ptUnit_ggb': export.get('ptUnit_ggb', unit),
+        'outputPtUnit': export.get('ptUnit', unit),
+        'ggbFontSizePx': export.get('fontSize'),
+        'angleArcShiftPx': scene.style_config.defaults.get('angle', 'arc_shift_px', 0.0),
+        'angleRadius': {**DEFAULT_ANGLE_RADIUS_CONFIG, **_overlay_angle_radius_config(scene.style)},
+    }
+
+
+def build_label_task(scene, cfg=None) -> dict:
+    """Collect a JSON-ready solver task from a scene or :class:`LayoutInput`.
+
+    The task is detached from the construction and stores measured label boxes
+    and drawing geometry, not preferred directions, seats or angle centres.
+    An explicit ``cfg`` replaces the scene overlay before defaults are applied.
+    """
     if cfg is None:
         cfg = _overlay_label_placement_config(scene)
-    ptUnit = _style_ptUnit(scene.style)
-    ptUnit_ggb = scene.style.export.get('ptUnit_ggb', ptUnit)
-    font_size = 14.0
+    config = {**DEFAULT_CONFIG, 'canonicalize_anchor': False, **cfg}
+    style = _label_task_style(scene)
+    labels = _scene_label_facts(scene, config)
+    obstacles = {'segments': [], 'circles': [], 'arcPoints': [], 'fills': [],
+                 'pointMarkers': [], 'angleWedges': []}
+    geometry = {'polygons': [], 'segments': []}
+    if labels:
+        angle_markers = bool(config['angle_marker_obstacle'])
+        segs, circles, points, seg_dashed, circ_dashed = _collect_obstacles(
+            scene, angle_marker_obstacle=angle_markers)
+        obstacles['segments'] = [[a.tolist(), b.tolist(), dashed]
+                                 for (a, b), dashed in zip(segs, seg_dashed)]
+        obstacles['circles'] = [[p.tolist(), float(radius), dashed]
+                                for (p, radius), dashed in zip(circles, circ_dashed)]
+        obstacles['arcPoints'] = points.tolist()
+        if angle_markers:
+            obstacles['angleWedges'] = _collect_angle_marker_wedges(scene)
+        if config['viewport_clamp']:
+            obstacles['pointMarkers'] = _collect_point_markers(scene, style['ptUnit'])
+        if float(config['w_fill'] or 0.0) > 0:
+            obstacles['fills'] = _collect_fills(scene)
+        if any(lbl['hintPx'] is not None and lbl['isPoint'] for lbl in labels):
+            geometry = _figure_geometry(scene)
+    return _json_value({
+        'format': LABEL_TASK_FORMAT, 'config': config, 'style': style,
+        'bounds': _picture_bounds(scene), 'labels': labels,
+        'obstacles': obstacles, 'figureGeometry': geometry,
+    })
 
-    distance = cfg.get('distance_px', DEFAULT_CONFIG['distance_px']) / ptUnit
-    padding = cfg.get('padding_px', DEFAULT_CONFIG['padding_px']) / ptUnit
-    gap_arc_px = cfg.get('angle_gap_arc_px', DEFAULT_CONFIG['angle_gap_arc_px'])
-    gap_sides_px = cfg.get('angle_gap_sides_px', DEFAULT_CONFIG['angle_gap_sides_px'])
-    point_gap_px = float(cfg.get('point_gap_px', DEFAULT_CONFIG['point_gap_px']) or 0.0)
-    geom_gap = float(cfg.get('geom_gap_px', DEFAULT_CONFIG['geom_gap_px']) or 0.0) / ptUnit
+
+class _PlacementRecord(dict):
+    """JSON object that can also be compared directly to a classic placement."""
+
+    def __eq__(self, other):
+        if isinstance(other, LabelPlacement):
+            other = _placement_record(other)
+        return super().__eq__(other)
+
+    def __ne__(self, other):
+        equal = self.__eq__(other)
+        return NotImplemented if equal is NotImplemented else not equal
+
+
+def _angle_record(params):
+    return {f.name: _json_value(getattr(params, f.name)) for f in fields(params)}
+
+
+def _leader_record(leader):
+    return None if leader is None else {
+        'anchor': _json_value(leader.anchor), 'attach': _json_value(leader.attach),
+    }
+
+
+def _placement_record(placement):
+    return _PlacementRecord(
+        name=placement.name, offset_ggb=_json_value(placement.offset_ggb),
+        label_anchor=placement.label_anchor, kind=placement.kind,
+        angle_params=None if placement.angle_params is None else _angle_record(placement.angle_params),
+        leader=_leader_record(placement.leader),
+    )
+
+
+def _placement_from_record(record):
+    angle, leader = record['angle_params'], record['leader']
+    return LabelPlacement(
+        name=record['name'], offset_ggb=tuple(record['offset_ggb']),
+        label_anchor=record['label_anchor'], kind=record['kind'],
+        angle_params=None if angle is None else AngleParams(**angle),
+        leader=None if leader is None else LeaderSpec(tuple(leader['anchor']), tuple(leader['attach'])),
+    )
+
+
+def solve_label_task(task, *, checkpoints=False) -> dict:
+    """Solve an ``animageo-label-task/v1`` task without a scene or a measurer.
+
+    Returns JSON-ready placements by label ID. With ``checkpoints=True``,
+    returns ``{'placements': ..., 'checkpoints': [...]}`` with a snapshot at
+    each pass boundary (including disabled passes, marked ``applied=False``).
+    """
+    if task.get('format') != LABEL_TASK_FORMAT:
+        raise ValueError(f'expected label task format {LABEL_TASK_FORMAT!r}')
+    cfg, style = task['config'], task['style']
+    ptUnit, ptUnit_ggb = style['ptUnit'], style['ptUnit_ggb']
+    canonicalize = bool(cfg['canonicalize_anchor'])
+    records = {record['id']: record for record in task['labels']}
+    if not records and not checkpoints:
+        return {}
+
+    distance = cfg['distance_px'] / ptUnit
+    padding = cfg['padding_px'] / ptUnit
+    gap_arc_px = cfg['angle_gap_arc_px']
+    gap_sides_px = cfg['angle_gap_sides_px']
+    geom_gap = float(cfg['geom_gap_px'] or 0.0) / ptUnit
     weights = (
-        cfg.get('w_anchor', DEFAULT_CONFIG['w_anchor']),
-        cfg.get('w_label', DEFAULT_CONFIG['w_label']),
-        cfg.get('w_geom', DEFAULT_CONFIG['w_geom']),
+        cfg['w_anchor'],
+        cfg['w_label'],
+        cfg['w_geom'],
     )
 
     # Phase-1 (P0) options.
-    position_priority = cfg.get('position_priority', DEFAULT_CONFIG['position_priority'])
-    w_pref = float(cfg.get('w_pref', DEFAULT_CONFIG['w_pref']) or 0.0)
-    soft_falloff_px = float(cfg.get('soft_falloff_px', DEFAULT_CONFIG['soft_falloff_px']) or 0.0)
-    w_soft = float(cfg.get('w_soft', DEFAULT_CONFIG['w_soft']))
-    repair_iterations = int(cfg.get('repair_iterations', DEFAULT_CONFIG['repair_iterations']) or 0)
-    consistent_placement = bool(cfg.get('consistent_placement',
-                                        DEFAULT_CONFIG['consistent_placement']))
-    cluster_consistency = bool(cfg.get('cluster_consistency',
-                                       DEFAULT_CONFIG['cluster_consistency']))
-    label_overflow = cfg.get('label_overflow', DEFAULT_CONFIG['label_overflow'])
-    leader_max_push = float(cfg.get('leader_max_push_px',
-                                    DEFAULT_CONFIG['leader_max_push_px']) or 0.0)
-    leader_coincident = float(cfg.get('leader_coincident_px',
-                                      DEFAULT_CONFIG['leader_coincident_px']) or 0.0)
-    leader_min_clear = float(cfg.get('leader_min_clearance_px',
-                                     DEFAULT_CONFIG['leader_min_clearance_px']) or 0.0)
-    leader_points_only = bool(cfg.get('leader_points_only',
-                                      DEFAULT_CONFIG['leader_points_only']))
-    respect_current = bool(cfg.get('respect_current_position',
-                                   DEFAULT_CONFIG['respect_current_position']))
-    keep_current_if_free = bool(cfg.get('keep_current_if_free',
-                                        DEFAULT_CONFIG['keep_current_if_free']))
-    w_inertia = float(cfg.get('w_inertia', DEFAULT_CONFIG['w_inertia']) or 0.0)
-    respect_min_offset_px = float(cfg.get(
-        'respect_min_offset_px', DEFAULT_CONFIG['respect_min_offset_px']) or 0.0)
-    w_fill = float(cfg.get('w_fill', DEFAULT_CONFIG['w_fill']) or 0.0)
-    w_assoc = float(cfg.get('w_assoc', DEFAULT_CONFIG['w_assoc']) or 0.0)
-    dashed_factor = float(cfg.get('dashed_overlap_factor',
-                                  DEFAULT_CONFIG['dashed_overlap_factor']) or 1.0)
-    continuous = bool(cfg.get('continuous_placement',
-                              DEFAULT_CONFIG['continuous_placement']))
-    continuous_steps = (int(cfg.get('continuous_steps',
-                                    DEFAULT_CONFIG['continuous_steps']) or 0)
+    position_priority = cfg['position_priority']
+    w_pref = float(cfg['w_pref'] or 0.0)
+    soft_falloff_px = float(cfg['soft_falloff_px'] or 0.0)
+    w_soft = float(cfg['w_soft'])
+    repair_iterations = int(cfg['repair_iterations'] or 0)
+    consistent_placement = bool(cfg['consistent_placement'])
+    cluster_consistency = bool(cfg['cluster_consistency'])
+    label_overflow = cfg['label_overflow']
+    leader_max_push = float(cfg['leader_max_push_px'] or 0.0)
+    leader_coincident = float(cfg['leader_coincident_px'] or 0.0)
+    leader_min_clear = float(cfg['leader_min_clearance_px'] or 0.0)
+    leader_points_only = bool(cfg['leader_points_only'])
+    respect_current = bool(cfg['respect_current_position'])
+    keep_current_if_free = bool(cfg['keep_current_if_free'])
+    w_inertia = float(cfg['w_inertia'] or 0.0)
+    respect_min_offset_px = float(cfg['respect_min_offset_px'] or 0.0)
+    w_fill = float(cfg['w_fill'] or 0.0)
+    w_assoc = float(cfg['w_assoc'] or 0.0)
+    dashed_factor = float(cfg['dashed_overlap_factor'] or 1.0)
+    continuous = bool(cfg['continuous_placement'])
+    continuous_steps = (int(cfg['continuous_steps'] or 0)
                         if continuous else 0)
-    dir_tol_cfg = cfg.get('direction_tolerance', DEFAULT_CONFIG['direction_tolerance'])
+    dir_tol_cfg = cfg['direction_tolerance']
     dir_tol = float(dir_tol_cfg) if dir_tol_cfg is not None else None
-    angle_arm_cfg = cfg.get('angle_label_max_arm_fraction',
-                            DEFAULT_CONFIG['angle_label_max_arm_fraction'])
+    angle_arm_cfg = cfg['angle_label_max_arm_fraction']
     angle_arm_cap = float(angle_arm_cfg) if angle_arm_cfg is not None else None
-    point_bisector = bool(cfg.get('point_bisector', DEFAULT_CONFIG['point_bisector']))
-    directional = bool(cfg.get('directional_placement',
-                               DEFAULT_CONFIG['directional_placement']))
-    directional_cap = float(cfg.get('directional_cap_px',
-                                    DEFAULT_CONFIG['directional_cap_px']) or 0.0) / ptUnit
-    viewport_clamp = bool(cfg.get('viewport_clamp', DEFAULT_CONFIG['viewport_clamp']))
-    compact_labels = bool(cfg.get('compact_labels', DEFAULT_CONFIG['compact_labels']))
-    compact_gap = float(cfg.get('compact_gap_px', DEFAULT_CONFIG['compact_gap_px']) or 0.0) / ptUnit
-    compact_max_push = float(cfg.get('compact_max_push_px', DEFAULT_CONFIG['compact_max_push_px']) or 0.0)
-    overlap_tol_px = float(cfg.get('overlap_tol_px', DEFAULT_CONFIG['overlap_tol_px']) or 0.0)
-    declutter_labels = bool(cfg.get('declutter_labels',
-                                    DEFAULT_CONFIG['declutter_labels']))
-    label_gap_px = float(cfg.get('label_gap_px', DEFAULT_CONFIG['label_gap_px']) or 0.0)
-    angle_marker_obstacle = bool(cfg.get('angle_marker_obstacle',
-                                         DEFAULT_CONFIG['angle_marker_obstacle']))
+    point_bisector = bool(cfg['point_bisector'])
+    directional = bool(cfg['directional_placement'])
+    directional_cap = float(cfg['directional_cap_px'] or 0.0) / ptUnit
+    viewport_clamp = bool(cfg['viewport_clamp'])
+    compact_labels = bool(cfg['compact_labels'])
+    compact_gap = float(cfg['compact_gap_px'] or 0.0) / ptUnit
+    compact_max_push = float(cfg['compact_max_push_px'] or 0.0)
+    overlap_tol_px = float(cfg['overlap_tol_px'] or 0.0)
+    declutter_labels = bool(cfg['declutter_labels'])
+    label_gap_px = float(cfg['label_gap_px'] or 0.0)
+    angle_marker_obstacle = bool(cfg['angle_marker_obstacle'])
     pref_ranks = _resolve_position_priority(position_priority)
 
-    # FP-9: the exported picture (scene MU) for the optional edge clamp.
-    clamp_bounds = _picture_bounds(scene) if viewport_clamp else None
+    clamp_bounds = task['bounds'] if viewport_clamp else None
+    labels, angles = _task_labels(task['labels'], style, cfg)
+    point_labels = {name for name, record in records.items() if record['isPoint']}
+    obstacles = task['obstacles']
+    seg_dashed = [d for _, _, d in obstacles['segments']]
+    segments = [(np.asarray(a), np.asarray(b)) for a, b, _ in obstacles['segments']]
+    circles = [(np.asarray(p), radius) for p, radius, _ in obstacles['circles']]
+    circ_dashed = [d for _, _, d in obstacles['circles']]
+    arc_pts = np.asarray(obstacles['arcPoints']).reshape(-1, 2)
 
-    labels = _collect_labels(
-        scene, font_size,
-        gap_arc_px=gap_arc_px, gap_sides_px=gap_sides_px,
-        point_gap_px=point_gap_px,
-    )
-    if not labels:
-        return {}
+    def angle_params_for(lbl):
+        return _task_angle_params(
+            records[lbl.name]['angle'], angles[lbl.name], lbl.half_w, lbl.half_h,
+            gap_arc_px, gap_sides_px, ptUnit, style['angleArcShiftPx'], style['angleRadius'],
+            max_arm_fraction=angle_arm_cap,
+        )
 
-    ang_rshift_px = scene.style_config.defaults.get('angle', 'arc_shift_px', 0.0)
+    snapshots = []
 
-    segments, circles, arc_pts, seg_dashed, circ_dashed = _collect_obstacles(
-        scene, angle_marker_obstacle=angle_marker_obstacle)
+    def snapshot(pass_name, applied, result, leaders=None):
+        if checkpoints:
+            snapshots.append({'pass': pass_name, 'applied': applied,
+                              'order': [name for name, _, _ in result], 'labels': {
+                name: {'center': _json_value(center), 'directionIndex': int(idx),
+                       'leader': _leader_record((leaders or {}).get(name))}
+                for name, center, idx in result
+            }})
 
     # R2: per-label angle-marker wedges (matched by vertex ≈ anchor). The
     # direction resolvers exclude these so a vertex label is never steered into
     # the sector where the marker is drawn.
     if angle_marker_obstacle:
-        marker_wedges = _collect_angle_marker_wedges(scene)
+        marker_wedges = obstacles['angleWedges']
         for lbl in labels:
             lbl.blocked_wedges = tuple(
                 (s, e) for (v, s, e) in marker_wedges
@@ -3944,12 +4099,10 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
     # FP-3: for point-vertices, prefer the bisector of the widest free gap
     # between incident sides (symmetric, outward) over the density heuristic.
     if point_bisector:
-        from .geo import lib_elements as geo
         for lbl in labels:
             if lbl.fixed_center is not None:
                 continue
-            elem = scene.geo.element(lbl.name)
-            if elem is None or not isinstance(elem.data, geo.Point):
+            if lbl.name not in point_labels:
                 continue
             bis = _bisector_of_largest_gap(
                 _incident_directions(lbl.anchor, segments),
@@ -3967,7 +4120,7 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
     hinted = any(lbl.hint is not None for lbl in labels)
     respect_any = hinted
     if hinted:
-        _apply_label_hints(scene, labels, segments, circles, arc_pts,
+        _apply_label_hints(point_labels, task['figureGeometry'], labels, segments, circles, arc_pts,
                            distance=distance, padding=padding,
                            geom_gap=geom_gap, ptUnit=ptUnit,
                            ptUnit_ggb=ptUnit_ggb,
@@ -3978,42 +4131,20 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
     # that were produced by a previous auto-place pass (``_auto_placed``) — those
     # are not user intent and would lock the layout in over re-runs.
     if respect_current:
-        from .geo import lib_elements as geo
-        ggb_font_px = scene.style.export.get('fontSize')
+        ggb_font_px = style['ggbFontSizePx']
         for lbl in labels:
             if lbl.fixed_center is not None or lbl.hint is not None:
                 continue
-            elem = scene.geo.element(lbl.name)
-            if elem is None:
+            manual = records[lbl.name].get('manual')
+            if manual is None:
                 continue
-            ggb_raw = getattr(elem, 'ggb_raw', None) or {}
-            recovered = False
-            if elem.style.get('_auto_placed'):
-                # A previous placement pass overwrote the style offset and set
-                # our marker — but the user's ORIGINAL applet intent survives in
-                # ``ggb_raw``. Re-runs (the web loads a scene twice for its
-                # rendered-bounds auto-config; keyframe passes re-place too)
-                # must keep respecting it instead of re-solving from scratch —
-                # dropping it flipped В/Б to the opposite side on the second
-                # load.
-                raw = ggb_raw.get('label_offset_px')
-                if raw is None:
-                    continue
+            if manual['autoPlaced']:
+                # A preceding pass may have overwritten the style offset.
+                # Recover the applet's original convention (y down).
+                raw = manual['ggbOffsetPx']
                 off = [float(raw[0]), -float(raw[1])]
-                recovered = True
             else:
-                # Read through the resolver, not ``elem.style`` directly: GGB
-                # label offsets land in the style-config layer
-                # (per_name/defaults), not in ``elem.style`` — reading the
-                # latter silently ignored every imported manual position. The
-                # offset an element is born with (a point's ``[0.5, 0]``) is
-                # skipped: it is nobody's choice, and keeping its side held a
-                # label to the right of its point instead of outside the
-                # figure. Such a label is laid out fresh, as on a later pass
-                # (``_auto_placed`` without ``ggb_raw``).
-                off = _authored_label_offset(scene, elem)
-            if off is None:
-                continue
+                off = manual['offsetPx']
             mag = (float(off[0]) ** 2 + float(off[1]) ** 2) ** 0.5
             if mag < 1e-6:
                 continue  # a truly zero offset carries no direction information
@@ -4027,13 +4158,8 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
             # SUBSTANTIVE offsets below. A tiny nudge keeps the raw-offset
             # direction: it is an intent hint ("that way from the default"),
             # which the base would otherwise drown (FP-4 semantics unchanged).
-            ggb_base = None
-            if isinstance(elem.data, geo.Point) and ggb_raw:
-                try:
-                    ps_raw = float(ggb_raw.get('point_size', 5.0))
-                except (TypeError, ValueError):
-                    ps_raw = 5.0
-                ggb_base = (4.0, 2.0 * ps_raw)
+            point_size = manual.get('ggbPointSize')
+            ggb_base = None if point_size is None else (4.0, 2.0 * point_size)
             # Sector preservation (FP-5/FP-7): bias the search toward the
             # ORIGINAL direction even for small/default GGB offsets, so the label
             # keeps its side of the feature when collision-free instead of being
@@ -4061,7 +4187,7 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
                     desc_mu = 0.0
                 else:
                     off_vis = off
-                    cur_anchor = _resolve_style(scene, elem, 'label_anchor', default=None)
+                    cur_anchor = manual['anchor']
                     desc_mu = (0.25 * ggb_font_px / ptUnit) if ggb_font_px else 0.0
                 vis = _label_visual_center_offset(
                     off_vis, cur_anchor, lbl.half_w, lbl.half_h, ptUnit_ggb, desc_mu)
@@ -4088,7 +4214,7 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
                 # (scene4, rhombus) keeps the label AT base (no farther) since the
                 # base candidate == the pin (0 inertia), so no regression.
                 if mag >= respect_min_offset_px:
-                    anchor_pt = _get_anchor(elem, scene)
+                    anchor_pt = lbl.anchor
                     lbl.current_center = anchor_pt + gap_bis * (distance + lbl.margin)
             else:
                 # P5 (round-21): a point ON a circle reads best with its label
@@ -4107,7 +4233,7 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
                 # the compact center-distance auto would produce; a near-zero
                 # default offset only hints the direction and is laid out fresh.
                 if mag >= respect_min_offset_px:
-                    anchor_pt = _get_anchor(elem, scene)
+                    anchor_pt = lbl.anchor
                     mag_scene = mag / ptUnit_ggb
                     cap_scene = distance + lbl.margin + max(lbl.half_w, lbl.half_h)
                     pin_scene = min(mag_scene, cap_scene)
@@ -4118,36 +4244,33 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
     # other labels see the angle label where it will really be drawn.
     hinted_angles = {}
     if hinted:
-        from .geo import lib_elements as geo
         for lbl in labels:
-            if lbl.hint is None or lbl.fixed_center is None:
+            if lbl.hint is None or lbl.name not in angles:
                 continue
-            elem = scene.geo.element(lbl.name)
-            if elem is None or not isinstance(elem.data, geo.Angle):
-                continue
-            params = _angle_placement_params(
-                scene, elem, lbl, gap_arc_px=gap_arc_px, gap_sides_px=gap_sides_px,
-                ang_rshift_px=ang_rshift_px, max_arm_fraction=angle_arm_cap)
-            settled = _angle_hint_placement(elem.data, lbl.hint, params, ptUnit)
+            ang = angles[lbl.name]
+            params = angle_params_for(lbl)
+            settled = _angle_hint_placement(ang, lbl.hint, params, ptUnit)
             hinted_angles[lbl.name] = settled
             if settled != params:
-                lbl.fixed_center = compute_angle_label_center(
-                    elem.data, settled, ptUnit)
+                lbl.fixed_center = compute_angle_label_center(ang, settled, ptUnit)
 
-    # P1-C: per-label colour luminance + collected fills for the contrast term.
-    fills = ()
-    if w_fill > 0:
-        fills = _collect_fills(scene)
-        for lbl in labels:
-            if lbl.fixed_center is not None:
-                continue
-            elem = scene.geo.element(lbl.name)
-            lum = _color_luminance(
-                _resolve_style(scene, elem, 'label_color', default=None)
-                if elem is not None else None,
-                default=0.2)  # assume a dark label when colour is unknown
-            lbl.label_luminance = lum
+    if checkpoints:
+        snapshots.append({'pass': 'hints', 'applied': hinted,
+                          'order': [lbl.name for lbl in labels], 'labels': {
+            lbl.name: {
+                'currentCenter': _json_value(lbl.current_center),
+                'fixedCenter': _json_value(lbl.fixed_center),
+                'preferredDirectionIndex': int(lbl.preferred_dir),
+                'bisectorDirection': _json_value(lbl.bisector_dir),
+                'angleParams': _angle_record(hinted_angles[lbl.name]) if lbl.name in hinted_angles else None,
+            }
+            for lbl in labels
+        }})
 
+    fills = [
+        (kind, np.asarray(geom) if kind == 'poly' else (np.asarray(geom[0]), geom[1]), op, lum)
+        for kind, geom, op, lum in obstacles['fills']
+    ] if w_fill > 0 else ()
     # Build a cost model only when a P0/P1 feature is active; otherwise pass None
     # so the solver takes the byte-for-byte-identical legacy ``_score_candidate``
     # path. A repair-only model (no pref/soft) is legacy-equivalent in scoring,
@@ -4192,29 +4315,37 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
         directional_cap=directional_cap,
         continuous_steps=continuous_steps,
         dir_tol=dir_tol,
+        sort_keys={name: row['sortKey'] for name, row in records.items() if 'sortKey' in row},
     )
+
+    snapshot('greedy', True, result)
 
     if cost_model is not None and repair_iterations > 0:
         _repair_pass(labels, result, segments, circles, arc_pts,
                      distance, padding, cost_model, repair_iterations,
                      respect_current=respect_any,
                      continuous_steps=continuous_steps)
+    snapshot('repair', cost_model is not None and repair_iterations > 0, result)
 
     if consistent_placement:
-        _consistency_pass(scene, labels, result, segments, circles, arc_pts,
-                          distance, padding, respect_current=respect_any)
+        _align_label_types({name: row['kind'] for name, row in records.items()},
+                           labels, result, segments, circles, arc_pts,
+                           distance, padding, respect_current=respect_any)
+    snapshot('consistency', consistent_placement, result)
 
     # Round-12: region-aware consistency — align a row/column of free points so a
     # grid is systematic, without touching scattered points or vertices.
     if cluster_consistency:
-        _cluster_consistency_pass(scene, labels, result, segments, circles,
+        _cluster_consistency_pass(point_labels, labels, result, segments, circles,
                                   arc_pts, distance, padding)
+    snapshot('cluster_consistency', cluster_consistency, result)
 
     # FP-6: final declutter — separate label pairs left flush/overlapping by the
     # solver (near-coincident anchors), but only where free space allows.
     if declutter_labels:
         _declutter_pass(labels, result, segments, circles, arc_pts,
                         padding, label_gap_px / ptUnit)
+    snapshot('declutter', declutter_labels, result)
 
     # round-18: pull overshot labels in toward their points (uniform closeness).
     # Uses a SMALL clearance (``compact_gap``) — the full geom_gap is what pushed
@@ -4226,6 +4357,7 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
                         max_push_px=compact_max_push,
                         seg_dashed=seg_dashed, circ_dashed=circ_dashed,
                         overlap_tol=overlap_tol_px / ptUnit)
+    snapshot('recompact', compact_labels, result)
 
     # Respecting a manual position is a preference, while keeping labels clear
     # of geometry and one another is a constraint.  Preference-driven repair and
@@ -4236,17 +4368,18 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
     if respect_any:
         _clearance_guard_pass(labels, result, segments, circles, arc_pts,
                               distance, padding, ptUnit, geom_gap=geom_gap)
+    snapshot('clearance_guard', respect_any, result)
 
     # P2-A: displace genuinely-stuck labels and record leader connectors. Runs
     # last (sees final positions). Default 'overplot' → no-op (byte-identical).
     leader_specs = {}
     if label_overflow == 'leader':
-        leader_specs = _leader_layout_pass(
-            scene, labels, result, segments, circles, arc_pts,
+        leader_specs = _layout_leaders(
+            point_labels if leader_points_only else None, labels, result, segments, circles, arc_pts,
             distance, padding, ptUnit, max_push=leader_max_push / ptUnit,
             coincident_px=leader_coincident,
-            clear_margin=leader_min_clear / ptUnit,
-            points_only=leader_points_only)
+            clear_margin=leader_min_clear / ptUnit)
+    snapshot('leader', label_overflow == 'leader', result, leader_specs)
 
     # FP-9: the frame constrains the final places — a label whose drawn box
     # leaves it takes the best solver candidate inside (never its own point).
@@ -4254,51 +4387,30 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
         _viewport_clamp_pass(
             labels, result, clamp_bounds, segments, circles, arc_pts,
             distance, padding, weights, ptUnit,
-            markers=_collect_point_markers(scene, ptUnit), cost_model=cost_model,
+            markers=np.asarray(obstacles['pointMarkers']).reshape(-1, 3), cost_model=cost_model,
             respect_current=respect_any, continuous_steps=continuous_steps,
             dir_tol=dir_tol, label_gap=label_gap_px / ptUnit)
-
-    from .geo import lib_elements as geo
+    snapshot('viewport_clamp', clamp_bounds is not None, result, leader_specs)
 
     labels_by_name = {lbl.name: lbl for lbl in labels}
     placements: dict = {}
 
     for name, center, dir_idx in result:
-        elem = scene.geo.element(name)
-        if elem is None:
-            continue
         lbl = labels_by_name[name]
-        anchor_pt = _get_anchor(elem, scene)
-
-        is_angle = isinstance(elem.data, geo.Angle)
-        offset_scene = center - anchor_pt
-        if is_angle:
+        offset_scene = center - lbl.anchor
+        if name in angles:
             label_anchor = lbl.fixed_anchor or 'MC'
             kind = 'dynamic_angle'
-            angle_params = _angle_placement_params(
-                scene, elem, lbl, gap_arc_px=gap_arc_px, gap_sides_px=gap_sides_px,
-                ang_rshift_px=ang_rshift_px, max_arm_fraction=angle_arm_cap)
-            exterior = False
-            if name in hinted_angles:
-                # ``label_hint_px``: inside while it fits, decided before solving.
-                angle_params = hinted_angles[name]
-            else:
-                # FP-8: honour a manual label the user placed OUTSIDE a narrow
-                # angle. If we are respecting current positions and this angle
-                # carries a substantive (non-auto) offset whose resulting center
-                # sits on the far side of the vertex from the interior bisector,
-                # keep it outside the wedge instead of snapping it back inside
-                # onto the arms.
-                exterior = _angle_manual_exterior(
-                    scene, elem, angle_params.angle_range, angle_params.render_r_px,
-                    ptUnit, ptUnit_ggb, respect_current, respect_min_offset_px,
-                )
-            if exterior:
-                import dataclasses
-                angle_params = dataclasses.replace(angle_params, exterior=True)
-            offset_ggb = compute_angle_label_offset_px(
-                elem.data, angle_params, ptUnit, ptUnit_ggb,
-            )
+            angle_params = hinted_angles.get(name)
+            if angle_params is None:
+                angle_params = angle_params_for(lbl)
+                manual = records[name].get('manual')
+                if respect_current and manual is not None and _angle_manual_exterior(
+                    angles[name], manual['offsetPx'], angle_params.angle_range,
+                    angle_params.render_r_px, ptUnit, ptUnit_ggb, respect_min_offset_px,
+                ):
+                    angle_params = replace(angle_params, exterior=True)
+            offset_ggb = compute_angle_label_offset_px(angles[name], angle_params, ptUnit, ptUnit_ggb)
         else:
             label_anchor = _DIR_TO_ANCHOR[dir_idx]
             kind = 'static'
@@ -4321,18 +4433,19 @@ def compute_label_layout(scene, *, cfg=None, canonicalize: bool = False) -> dict
                 )
                 label_anchor = 'MC'
 
-        placements[name] = LabelPlacement(
+        placements[name] = _PlacementRecord(
             name=name,
-            offset_ggb=offset_ggb,
+            offset_ggb=_json_value(offset_ggb),
             label_anchor=label_anchor,
             kind=kind,
-            angle_params=angle_params,
-            leader=leader_specs.get(name),
+            angle_params=None if angle_params is None else _angle_record(angle_params),
+            leader=_leader_record(leader_specs.get(name)),
         )
 
     logger.debug("Computed layout for %d labels (canonicalize=%s)",
                  len(placements), canonicalize)
-    return placements
+    return {'placements': placements, 'checkpoints': snapshots} if checkpoints else placements
+
 
 
 def apply_label_layout(scene, layout: dict, *, rerender: bool = True) -> None:
