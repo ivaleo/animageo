@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Native `circle.three_points` returns a zero-radius circle for three
+  exactly coincident points. Native `polygon.regular` returns a zero-area
+  polygon and zero-length sides when its two inputs coincide exactly.
+- Native `line.common_tangents` accepts `external:with_multiplicity` and
+  `internal:with_multiplicity` to keep both branches defined at contact.
+  The existing kinds keep their distinct-line behavior.
+
 ### Fixed
 
 - Native GeoGebra import keeps nested point-based `Vector` expressions and
@@ -14,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   unbounded coordinate-dependent graph at its own variable follows the same inputs.
 - Classic GeoGebra import reads `label:=` on implicit equations and keeps their
   contours live across construction rebuilds when referenced points move.
+- GeoGebra import keeps all four common tangent branches live, preserves
+  an absent second indexed circular intersection at contact, and checks
+  regular polygon sides against saved endpoints rather than noisy carriers.
 
 ## [1.30.0] - 2026-12-02
 

@@ -146,7 +146,6 @@ NOTE_DETAILS = {
     'this kind of object or argument is not transformed by the op': 'такой объект или аргумент операция не принимает',
     'a point by coordinates or a fixed path parameter given by numbers':
         'точка задана числами (координаты или параметр на пути)',
-    'common tangents of two circles have no op': 'общие касательные двух окружностей пока не строятся',
 }
 
 
@@ -780,7 +779,11 @@ class _Builder:
             del self.doc['operations'][op_id]
             return
         if isinstance(out_spec, dict) and 'byValue' in out_spec:
-            self.by_value[op_id] = {'slots': list(out_spec['byValue']), 'outputs': bound}
+            match = {'slots': list(out_spec['byValue']), 'outputs': bound}
+            if self.ctx.prefix == 'ggb' and index == 1 and len(bound) == 1:
+                from .ggb_indexed_intersection import SUPPORTED
+                match['distinct_second'] = op_name in SUPPORTED
+            self.by_value[op_id] = match
         if row.get('input') == 'pathParameter':
             eid = op['outputs'][0]['elementId']
             self.doc['inputs'][eid] = {'kind': 'pathParameter', 'value': 0.0}
@@ -866,13 +869,30 @@ def _expected(builder: _Builder, rec: Record):
     return classic_report_value(rec.type, builder.data_of(rec.name))
 
 
+def _match_outputs(outputs, expected, values, scale):
+    """Match small branch groups injectively, preferring finite evidence."""
+    from itertools import permutations
+
+    def score(slots):
+        defined, undefined, original = 0, 0, 0
+        for exp, (_name, provisional), slot in zip(expected, outputs, slots):
+            if exp is not None and compare(exp, values[slot], scale)[0] == 'passed':
+                if exp.get('value') is None:
+                    undefined += 1
+                else:
+                    defined += 1
+            original += slot == provisional
+        return defined, undefined, original
+
+    return max(permutations(values, len(outputs)), key=score)
+
+
 def _resolve_by_value(builder: _Builder, doc, scale: float):
     """Bind each output of a ``byValue`` operation to the slot whose value matches it."""
     from ..kernel.evaluate import evaluate, _order
     from ..document import op_dependencies
     if not builder.by_value and not builder.on_path:
         return {}
-    from itertools import permutations
     paths = {builder.records[name].op_id: (name, eid) for name, eid in builder.on_path
              if eid in builder.doc['elements']}
     for op_id in _order(list(builder.doc['operations']), op_dependencies(doc), set()):
@@ -888,6 +908,10 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
         if info.get('tangency'):
             from .ggb_tangency import resolve_slots
             resolve_slots(builder, op_id, info, scale)
+            continue
+        if info.get('common_tangency'):
+            from .ggb_tangency import resolve_common_slots
+            resolve_common_slots(builder, info, scale)
             continue
         if info.get('function_analysis'):
             from .ggb_function_analysis import resolve_slots
@@ -917,25 +941,23 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
         outputs = info['outputs']
         expected = [_expected(builder, builder.records[name]) for name, _slot in outputs]
 
-        def score(slots):
-            defined, undefined, original = 0, 0, 0
-            for exp, (_name, provisional), slot in zip(expected, outputs, slots):
-                if exp is not None and compare(exp, values[slot], scale)[0] == 'passed':
-                    if exp.get('value') is None:
-                        undefined += 1
-                    else:
-                        defined += 1
-                original += slot == provisional
-            return defined, undefined, original
-
         # Solve the whole assignment. A missing/undefined output still reserves
         # one slot; a finite sibling must never take that same slot a second time.
-        choices = permutations(info['slots'], len(outputs))
-        selected = max(choices, key=score)
+        selected = _match_outputs(outputs, expected, {s: values[s] for s in info['slots']}, scale)
         by_id = {builder.element_of[name]: slot for (name, _old), slot in zip(outputs, selected)}
         for out in builder.doc['operations'][op_id]['outputs']:
             out['slot'] = by_id[out['elementId']]
             builder.doc['elements'][out['elementId']]['producer']['slot'] = out['slot']
+        if info.get('distinct_second'):
+            from .ggb_indexed_intersection import distinct_second_root
+            slot, = selected
+            state = ev.elements[probe_ids[slot]]
+            # Some files retain a finite second point at a double root.
+            # When the saved value verifies it, keep that branch contract.
+            saved_contact = (state.get('detail', {}).get('multiplicity') == 2 and values[slot] is not None
+                             and compare(expected[0], values[slot], scale)[0] == 'passed')
+            if not saved_contact:
+                distinct_second_root(builder, op_id, builder.records[outputs[0][0]])
     return {}
 
 

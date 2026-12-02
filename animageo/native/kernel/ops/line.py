@@ -253,7 +253,8 @@ TANGENT_SLOTS = ('tangent.1', 'tangent.2', 'touch.1', 'touch.2')
 def common_tangents(args, ctx):
     first, second = args['first'].value, args['second'].value
     kind, index = args['kind'], args['index']
-    if kind not in ('external', 'internal') or index not in (0, 1):
+    base_kind = kind.removesuffix(':with_multiplicity')
+    if base_kind not in ('external', 'internal') or index not in (0, 1):
         return {'line': Undefined('invalid_parameter')}
     x, y = first['c']
     wx, wy = second['c'][0] - x, second['c'][1] - y
@@ -265,10 +266,10 @@ def common_tangents(args, ctx):
         ctx.decide('coincident', r1 - r2, tol)
         return {'line': Undefined('coincident' if abs(r1 - r2) <= tol else 'branch_absent')}
     # A common unit normal n satisfies n·(c2-c1) = r1 - sign*r2.
-    delta = r1 - (r2 if kind == 'external' else -r2)
+    delta = r1 - (r2 if base_kind == 'external' else -r2)
     gap = distance - abs(delta)
     ctx.decide('tangent', gap, tol)
-    if gap < -tol or (abs(gap) <= tol and index == 1):
+    if gap < -tol or (abs(gap) <= tol and index == 1 and base_kind == kind):
         return {'line': Undefined('branch_absent')}
     touching = abs(gap) <= tol
     q = math.copysign(1.0, delta) if touching else max(-1.0, min(1.0, delta / distance))

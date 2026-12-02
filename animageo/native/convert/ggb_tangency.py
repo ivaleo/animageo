@@ -18,7 +18,9 @@ from .values import circle_from_matrix, compare, native_report_value
 
 _RECOVERABLE = {'parse_error', 'unsupported_signature', 'no_registry_op'}
 _REPEATED = {'line.tangents_from_point_conic', 'line.tangents_parallel_conic'}
-_OPERATIONS = _REPEATED | {'line.tangent_function_at', 'line.slope'}
+_COMMON = 'line.common_tangents'
+_COMMON_BRANCHES = (('external', 0), ('external', 1), ('internal', 0), ('internal', 1))
+_OPERATIONS = _REPEATED | {_COMMON, 'line.tangent_function_at', 'line.slope'}
 _AXES = ('xAxis', 'yAxis')
 
 
@@ -55,6 +57,15 @@ def read_tangency(nodes, infos, norm, ctx):
     """Configure source plans independently of classic dispatch and values."""
     kinds = dict.fromkeys(_AXES, 'line') | {i['label']: i['type'] for i in infos}
     by_label = {i['label']: i for i in infos}
+
+    def is_circle(label):
+        info = by_label.get(label, {})
+        if info.get('type') != 'conic':
+            return False
+        matrix = info.get('matrix')
+        return info.get('command') == 'Circle' or (
+            matrix is not None and None not in matrix and circle_from_matrix(matrix) is not None)
+
     for node in nodes:
         command = node.attrib['name']
         inp, out = node.find('input'), node.find('output')
@@ -63,10 +74,10 @@ def read_tangency(nodes, infos, norm, ctx):
         texts = [inp.attrib.get(f'a{i}', '').strip() for i in range(2)] if inp is not None else []
         if command == 'Tangent' and len(texts) == 2 and kinds.get(texts[0]) != 'line':
             curve = by_label.get(texts[1], {})
-            if curve.get('type') == 'conic' and curve.get('matrix') is not None and None not in curve['matrix'] \
-                    and circle_from_matrix(curve['matrix']):
-                # Keep all earlier circle signatures, including inline points,
-                # indexed outputs and Circle+Circle, on their existing path.
+            matrix = curve.get('matrix')
+            if (curve.get('type') == 'conic' and matrix is not None and None not in matrix
+                    and circle_from_matrix(matrix) is not None and not is_circle(texts[0])):
+                # Earlier point/circle signatures retain their classic lowering.
                 continue
         ordinals = {a: int(a[1:]) for a in out.attrib if a.startswith('a') and a[1:].isdigit()}
         outputs = {norm[label]: ordinals[a] for a, label in sorted(
@@ -90,7 +101,12 @@ def read_tangency(nodes, infos, norm, ctx):
                 plan.objects = {'line': norm.get(args[0], args[0])}
             elif command == 'Tangent' and len(args) == 2:
                 a, b = args
-                if kinds.get(b) == 'function' or b not in kinds:
+                if is_circle(a) and is_circle(b):
+                    plan.operation = _COMMON
+                    plan.objects = {'first': norm[a], 'second': norm[b]}
+                    if capacity > len(_COMMON_BRANCHES):
+                        raise ExprError('unsupported_signature', 'common tangents have four branches')
+                elif kinds.get(b) == 'function' or b not in kinds:
                     plan.operation = 'line.tangent_function_at'
                     plan.function = _function(b, kinds, norm, ctx)
                     text = f'x({a})' if kinds.get(a) == 'point' else a
@@ -111,7 +127,7 @@ def read_tangency(nodes, infos, norm, ctx):
                     plan.objects = {'base' if parallel else 'point': norm.get(a, a), 'conic': norm[b]}
             if not plan.operation:
                 raise ExprError('unsupported_signature', f'unsupported {command} signature')
-            repeated = plan.operation in _REPEATED
+            repeated = plan.operation in _REPEATED or plan.operation == _COMMON
             expected_type = 'numeric' if plan.operation == 'line.slope' else 'line'
             if any(kinds[ctx.display[n]] != expected_type for n in outputs):
                 raise ExprError('unsupported_signature', 'unexpected tangency output type')
@@ -206,6 +222,9 @@ def _scalar(builder, rec, owner, ast, refs):
 
 
 def _emit(builder, operation, args, outs, recs, ordinals, capacity):
+    if operation == _COMMON:
+        _emit_common(builder, args, outs, recs, ordinals)
+        return
     owner = operation_id(builder.ns, recs[0].key)
     repeated = operation in _REPEATED
     if repeated:
@@ -221,6 +240,63 @@ def _emit(builder, operation, args, outs, recs, ordinals, capacity):
         bound.append((name, slot))
     if repeated:
         builder.by_value[owner] = {'tangency': True, 'capacity': capacity, 'outputs': bound}
+
+
+def _common_args(args, branch, *, with_multiplicity):
+    kind, index = _COMMON_BRANCHES[branch]
+    return {**args, 'kind': {'kind': 'string', 'value': kind + (':with_multiplicity' if with_multiplicity else '')},
+            'index': {'kind': 'number', 'value': index}}
+
+
+def _emit_common(builder, args, outs, recs, ordinals):
+    from .construction import _Untranslated
+
+    if any(builder.doc['elements'][arg['elementId']]['type'] != 'circle' for arg in args.values()):
+        raise _Untranslated('unsupported_signature', 'common tangents require two native circles')
+    if len(set(ordinals.values())) != len(outs) or any(
+            not 0 <= i < len(_COMMON_BRANCHES) for i in ordinals.values()):
+        raise _Untranslated('unsupported_signature', 'invalid common tangent branch')
+    with_multiplicity = builder.ctx.prefix == 'ggb'
+    for name, rec in zip(outs, recs):
+        oid = operation_id(builder.ns, rec.key)
+        eid = builder.add_element(name, rec, oid, 'line', 'line')
+        builder.doc['operations'][oid] = {
+            'id': oid, 'op': _COMMON, 'args': _common_args(args, ordinals[name], with_multiplicity=with_multiplicity),
+            'outputs': [{'slot': 'line', 'elementId': eid}],
+        }
+        rec.op_id = oid
+    # All siblings have identical dependencies. The smallest id is visited
+    # first in the evaluator's topological order, before any consumer.
+    builder.by_value[min(rec.op_id for rec in recs)] = {
+        'common_tangency': True, 'args': args, 'outputs': [(name, ordinals[name]) for name in outs],
+        'with_multiplicity': with_multiplicity,
+    }
+
+
+def resolve_common_slots(builder, info, scale):
+    from .construction import _expected, _match_outputs
+    from ..kernel.evaluate import evaluate
+
+    probe = copy.deepcopy(builder.doc)
+    ids = {}
+    for i in range(len(_COMMON_BRANCHES)):
+        oid, eid = f'common-tangent-probe-op-{i}', f'common-tangent-probe-{i}'
+        probe['operations'][oid] = {
+            'id': oid, 'op': _COMMON,
+            'args': _common_args(info['args'], i, with_multiplicity=info['with_multiplicity']),
+            'outputs': [{'slot': 'line', 'elementId': eid}],
+        }
+        probe['elements'][eid] = {'id': eid, 'type': 'line', 'displayName': '',
+                                  'producer': {'operationId': oid, 'slot': 'line'}}
+        ids[i] = eid
+    ev = evaluate(probe)
+    values = {i: native_report_value('line', ev.elements[eid].get('value'))
+              if ev.elements[eid]['state'] == 'defined' else None for i, eid in ids.items()}
+    outputs = info['outputs']
+    expected = [_expected(builder, builder.records[name]) for name, _ in outputs]
+    for (name, _), i in zip(outputs, _match_outputs(outputs, expected, values, scale)):
+        builder.doc['operations'][builder.records[name].op_id]['args'] = _common_args(
+            info['args'], i, with_multiplicity=info['with_multiplicity'])
 
 
 def build_tangency(builder, plan, outs, recs):
@@ -263,7 +339,7 @@ def build_classic_tangency(builder, row, inputs, outs, recs):
     operation = row.get('op')
     if operation not in _OPERATIONS:
         return False
-    if operation not in _REPEATED and len(outs) != 1:
+    if operation not in _REPEATED and operation != _COMMON and len(outs) != 1:
         raise _Untranslated('unsupported_signature', 'the command has one output')
     if not 1 <= len(outs) <= 100:
         raise _Untranslated('unsupported_signature', 'invalid tangency output capacity')

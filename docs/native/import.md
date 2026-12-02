@@ -295,6 +295,31 @@ and saved GeoGebra 5.4.936.0 scenes. Their `ggb_function_*` fixtures in
 `parity/v1/ggb/` include import report expectations and changed inputs;
 analytical assertions check roots and extrema independently of generation.
 
+### Degenerate circular intersections and regular polygons
+
+For GeoGebra `Intersect(a, b, 2)` with a line, segment or ray and a circular
+path, or with two circles, the imported second point is undefined when the
+roots merge and is available again when they separate. Saved finite
+coordinates still select the native branch. If a file explicitly saves a
+finite second point and it verifies against the double root, the importer
+keeps that point at contact. This uses owned helpers and does not change
+the native intersection operations, index 1 or unindexed output pairs.
+Part filters still apply to the selected root, even if the other root is
+outside the segment or ray. Explicitly undefined saved values must still
+match an undefined evaluation.
+
+`Circle(A, B, C)` with three exactly coincident inputs is a zero-radius
+circle. Its center and a point on it are defined, while distinct collinear
+inputs remain undefined. This does not change locus sampling or projection.
+
+`Polygon(A, B, n)` with coincident inputs keeps its vertices and sides
+defined, with zero area and zero side lengths. When the XML has the relevant
+vertices, the comparison uses their ordered coordinates and the side
+lengths they define, since a near-zero line equation can describe a noisy
+carrier. For a plain segment with an all-zero carrier and identical saved
+endpoints, the segment check uses its length. The endpoint positions have
+their own saved-coordinate checks.
+
 ### Tangents, normals and slopes (registry 1.12, mapVersion 9)
 
 `has("tangency")` announces five operations: graph tangent at an abscissa,
@@ -307,6 +332,7 @@ conic tangents parallel to an oriented line, and scalar line slope.
 | `Tangent(A,f)` | the same op with an owned live x(A) helper; y(A) is ignored |
 | `Tangent(P,K)`, noncircular K | `line.tangents_from_point_conic` |
 | `Tangent(l,K)`, including a circle | `line.tangents_parallel_conic` with `conic_section` |
+| `Tangent(c,d)`, two circles | four `line.common_tangents` branches, with multiplicity at contact |
 | `Slope(l)` | `line.slope` |
 | `OrthogonalLine(Q,t)` | existing `line.perpendicular`; Q remains its dependency |
 
@@ -323,11 +349,14 @@ undefined saved outputs reserve distinct undefined slots, preferring their
 source ordinal. Without saved evidence, an unused ordinal is retained.
 Two named coincident saved lines refuse the entire new conic producer with
 `unsupported_signature` and a multiplicity explanation; dependents form the
-normal unsupported closure. Many-to-one aliases are not introduced. Labels,
+normal unsupported closure. Many-to-one aliases are not introduced. Common
+tangents of two circles also use grouped matching, but each named line has
+its own operation and branch. The two branches of a tangent family may
+coincide at contact and become distinct again when the circles move. Labels,
 IDs, visibility and original aN ordinals are retained. An empty `aN=""`
 creates no element and never shifts a later output.
 
-Slot bindings stay fixed after import. The native ordering follows the
+Slot bindings stay fixed after import. For the conic search operations, the ordering follows the
 canonical polar direction for tangents through a point and the oriented base
 normal for parallel tangents; see the operation pages. At a merged contact,
 native has one distinct tangent (`found=1`) and an absent second branch;

@@ -118,6 +118,7 @@ VARIANTS['S'].append('CircleSector(Point(-1, 0), Point(1.5, -1), Point(-2, 2))')
 VARIANTS['C'].append('CircleArc(Point(-1, 0), Point(1.5, -1), Point(-2, 2))')
 VARIANTS['F'] = ['Function("x^2")', 'Function("x^3+1")']
 OVERRIDE = {
+    'tangent_cc': 'X1, X2, X3, X4 = Tangent(Circle(Point(0, 0), 1), Circle(Point(4, 0), 1))',
     'tangent_pK': 'X1, X2 = Tangent(Point(8, 1), Ellipse(Point(-2, 0), Point(2, 0), Point(0, 3)))',
     'tangent_Kp': 'X1, X2 = Tangent(Ellipse(Point(-2, 0), Point(2, 0), Point(0, 3)), Point(8, 1))',
     'tangent_pc': 'X1, X2 = Tangent(Point(6, 1), Circle(Point(1, 1), 2.5))',
@@ -232,6 +233,7 @@ def test_by_value_slots_follow_the_classic_outputs(code):
 # a tangency, a zero factor or vector); a row without one names the reason.
 
 OTHER = {
+    'tangent_cc': 'X1, X2, X3, X4 = Tangent(Circle(Point(2, 2), 1), Circle(Point(-4, 0), 2))',
     'tangent_pK': 'X1, X2 = Tangent(Point(-8, 2), Ellipse(Point(-1, 1), Point(3, 1), Point(1, 4)))',
     'tangent_Kp': 'X1, X2 = Tangent(Ellipse(Point(-1, 1), Point(3, 1), Point(1, 4)), Point(-8, 2))',
     'tangent_pc': 'X1, X2 = Tangent(Point(-3, 4), Circle(Point(0, 0), 2))',
@@ -425,6 +427,7 @@ DEGENERATE = {
     'segment_pp': 'X = Segment(Point(1, 1), Point(1, 1))',
     'semicircle_pp': 'X = Semicircle(Point(1, 1), Point(1, 1))',
     'tangent_pc': f'X1, X2 = Tangent(Point(2, 0), {_K})',
+    'tangent_cc': 'X1, X2, X3, X4 = Tangent(Circle(Point(0, 0), 1), Circle(Point(2, 0), 1))',
     'tangent_pci': f'X = Tangent(Point(2, 0), {_K}, 2)',
     'translate_cv': f'X = Translate({_K}, {_ZV})',
     'translate_pv': f'X = Translate(Point(1, 1), {_ZV})',
@@ -514,7 +517,7 @@ for _order in ('KK', 'Kc', 'cK', 'KC', 'CK'):
 # reported as differs — never editable — so «zero falsely editable» holds:
 # at a tangency the classic gives one point (the second output is undefined),
 # the kernel a double point; a zero factor, a zero vector of a ray, coincident
-# points of a regular polygon or a semicircle — the classic builds a point-like
+# points of a semicircle — the classic builds a point-like
 # figure, the kernel is undefined; parallel lines — the classic leaves both
 # bisectors undefined, the kernel gives the midline; a flat polygon — the
 # classic averages the vertices, the kernel's centroid is undefined.
@@ -524,7 +527,7 @@ DEGENERATE_DIFFERS = {
     'intersect_cl', 'intersect_cli', 'intersect_cr', 'intersect_cri', 'intersect_cs', 'intersect_csi',
     'intersect_lc', 'intersect_lci', 'intersect_rc', 'intersect_rci', 'intersect_sc', 'intersect_sci',
     # The classic keeps a point on a stationary locus; native reports degenerate_locus.
-    'point_L', 'point_r', 'polygon_ppi', 'ray_pp', 'ray_pv', 'semicircle_pp', 'tangent_pc', 'tangent_pci',
+    'point_L', 'point_r', 'ray_pp', 'ray_pv', 'semicircle_pp', 'tangent_pc', 'tangent_pci',
     # the classic keeps the dimension of a measure: a sum of a length and an area, a length
     # plus a number, a cube of a length are undefined there; the kernel has no dimension
     'add_mi', 'add_mm', 'pow_mi', 'sub_mm',
@@ -571,8 +574,8 @@ def test_every_row_translates_another_configuration(key, row):
     doc, outs = _outputs(_row_scene(key, row, 1), key)
     expected = ('differs', 'value_unchecked') if key in UNCHECKED_ROWS else ('editable', None)
     assert all((e['category'], e.get('reason')) == expected for e in outs), outs
-    slots = [doc['elements'][e['native_ids'][0]]['producer']['slot'] for e in outs]
-    assert len(set(slots)) == len(slots)          # byValue: each classic output its own slot
+    producers = [doc['elements'][e['native_ids'][0]]['producer'] for e in outs]
+    assert len({(p['operationId'], p['slot']) for p in producers}) == len(outs)
     if isinstance(row.get('outputs'), dict) and 'byValue' in row['outputs']:
         ev = native.evaluate(native.load(doc))     # the slots were matched by a value, not by an undefined one
         assert all(ev.elements[e['native_ids'][0]]['state'] == 'defined' for e in outs)

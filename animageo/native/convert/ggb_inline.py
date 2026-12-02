@@ -226,13 +226,13 @@ def rotate_angle(builder, cmd, sig, inputs, outs):
     return AngleFormula(1, row, entry[0], list(entry[1]))
 
 
-def argument_helper(builder, rec, counter, op, args, slot, *, owned=True):
+def argument_helper(builder, rec, counter, op, args, slot, *, owned=True, type_=None):
     """Emit a hidden argument that is not a user input."""
     key = f'{rec.key}/inline/{counter}'
     oid, eid = operation_id(builder.ns, key), element_id(builder.ns, key)
     builder.doc['operations'][oid] = {'id': oid, 'op': op, 'args': args,
                                       'outputs': [{'slot': slot, 'elementId': eid}]}
-    el = {'id': eid, 'type': slot, 'displayName': '', 'producer': {'operationId': oid, 'slot': slot}}
+    el = {'id': eid, 'type': type_ or slot, 'displayName': '', 'producer': {'operationId': oid, 'slot': slot}}
     if owned:
         el['origin'] = {'kind': 'auto', 'source': operation_id(builder.ns, rec.key)}
         builder.doc['appearance'][eid] = copy.deepcopy(HELPER_APPEARANCE)

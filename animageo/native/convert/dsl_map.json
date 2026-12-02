@@ -5169,8 +5169,14 @@
    "ggb": [
     "Tangent"
    ],
-   "unmapped": "no_registry_op",
-   "note": "common tangents of two circles have no op"
+   "op": "line.common_tangents",
+   "args": [
+    "first",
+    "second"
+   ],
+   "outputs": [
+    "line"
+   ]
   },
   "tangent_iF": {
    "factory": "Tangent",
@@ -5690,7 +5696,6 @@
   "triangle.median": "no classic command builds it",
   "triangle.orthocenter": "no classic command builds it",
   "vector.expression": "GeoGebra source formulas are read directly; existing classic vector lowerings are preserved",
-  "line.common_tangents": "no classic command builds it",
   "sector.segment": "no classic command builds it",
   "triangle.cevian": "no classic command builds it",
   "circle.nine_point": "no classic command builds it",
