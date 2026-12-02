@@ -968,6 +968,30 @@ scene.reloadPolicy(ImportPolicy(size_px=5))
 
 Uses the cached `elem.ggb_raw`; the XML is not re-read.
 
+### Import layer and native transfer
+
+Classic `loadGGB` starts with the parser's paint, applies `import.colors`,
+`import.point_size` and `import.line_width`, then fills in missing GGB
+font sizes from the GUI font and applies policy overrides. Numeric tables
+try the raw GGB key before the style-pixel key. Color tables check a
+color-plus-alpha entry before a color-only entry. A target only replaces
+alpha if it includes one. Policy directives use the original raw value,
+not the result of a table, and their outputs are already in style units.
+
+The resolver reads explicit element style, then `overlay.per_name`,
+`overlay.per_type`, the import layer, and type defaults. With
+`import.enabled: false`, the import layer is ignored. The policy's
+`base: style_only` is not equivalent to disabling import. In classic
+`loadGGB`, only the policy's explicit overrides are added to the existing
+parser and table values.
+
+[Native paint transfer](native/import.md#transfer-paint-using-a-classic-style)
+uses the same import formula. It leaves style defaults, per-type rules
+and literal policy constants in the style. A winning policy reference to a
+preset stays a reference when the native style would give a different value.
+Pass the expanded JSON style snapshot. Python callbacks remain part of the
+classic API only.
+
 ---
 
 ## 10. Statics vs animation

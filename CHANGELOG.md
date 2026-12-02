@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a versioned GeoGebra style input and a native appearance resolver.
+  It shares classic import rules and keeps winning policy preset references
+  when the native style would give a different value. Literal policy
+  constants stay unpinned and mismatches are reported.
+
 ## [1.24.0] - 2026-12-02
 
 ### Added

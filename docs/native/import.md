@@ -673,6 +673,101 @@ with `names` (≤ 50). `warnings`: `{code, ggb_name?, detail?}`.
 `document_hash` is `native.content_hash` of the document.
 `report_problems(report, document)` checks the rules the schema cannot.
 
+### Transfer paint using a classic style
+
+For an object imported from GeoGebra, use
+`animageo.native.convert.resolve_ggb_appearance(record, style_config, *, native_type)`
+to calculate the paint overrides that belong to that import. Pass the same
+expanded JSON style snapshot as to the classic renderer. Compile it once
+with `compile_ggb_appearance_style(style_config)` when processing a batch,
+and pass the compiled value in place of the snapshot. An optional
+`source_background` argument to the compiler supplies the original applet
+color for classic reference resolution. It does not change the document's view.
+
+The result contains `overrides`, `sources`, `diagnostics`, and
+`library_version` (the value of `animageo.__version__`). Copy only
+`overrides` to `appearance[id].overrides` if you want to commit the patch.
+No document is changed by the function. The `sources` map records the
+winner for each applicable paint key, even when there is no override.
+
+| Source | Meaning | What the patch stores |
+|---|---|---|
+| `ggb` | Raw GeoGebra paint, including the GUI font fallback | The derived paint value, including explicit zero |
+| `table` | Color, point-size or line-width table | The mapped value |
+| `policy` | Raw-derived directive or preset target | The derived value or a preset reference |
+| `style` | Defaults, per-type rules or a literal policy constant | Nothing |
+| `per_name` | Rule for the original normalized name | The resolved value, since native elements use different names |
+
+When an import-policy constant wins for a GeoGebra object and targets a
+preset, the patch keeps the `presets.*` reference instead of freezing its
+value. For example, `font_size_px: "presets.font_size.main"` can preserve the
+imported text size when it differs from the native style's text default.
+This applies to any preset group, including custom color slots. If the
+native stack already yields the same value, no override is needed.
+`sources[key]` is `policy` in both cases.
+
+Color tables keep references to shared palette slots when needed and
+resolve snapshot-specific palette slots to colors. Opacity is resolved
+independently, so a color-only table target does not change alpha.
+
+Legacy imported dashes use a 0.65 ratio for positive GeoGebra line codes
+and the classic style period (default 10 style px). A zero code adds no
+dash ratio of its own. Explicit patterns or ratio settings from the style
+retain their usual precedence. This API does not change the direct
+GeoGebra appearance candidate or its exact dash lengths described below.
+
+Each diagnostic has `code`, `key`, `name`, and `reason`.
+`ggb_style_projection` means the classic style winner differs from the native
+stack without an override for that key. It is not pinned. When both stacks
+use `fill: "stroke"`, the comparison uses the projected stroke, if any.
+The fill continues to follow the outline and gets no override of its own.
+
+Native rendering does not run GeoGebra import policies on existing
+documents. A literal policy constant, such as a fixed numeric
+`font_size_px` or a hex `label_color`, is not added as an override.
+If it differs from the native default or overlay, the transfer reports
+`ggb_style_projection`. Use shared text defaults or a text type overlay
+when the style should set the same value in both renderers.
+
+`style_type_alias` identifies different or incompatible style types.
+`ggb_style_input_invalid`, `ggb_style_key_unsupported` and
+`ggb_style_value_invalid` cover individual inputs or paint values that
+cannot be transferred. A missing record or an unsupported version returns
+an empty patch with `ggb_style_input_missing` or `ggb_style_input_version`.
+Invalid style snapshots raise the normal style validation error. If the
+record or library version differs between analysis and commit, analyze the
+source again instead of reusing the old patch.
+
+#### Version 1 style input
+
+`build_ggb_style_input(info=None, *, raw=None, name=None, classic_style_type=None,
+font_size_px=None)` builds the record from scan metadata, classic
+`elem.ggb_raw`, or both. Classic raw wins where both specify a field. Supply
+the actual lower-case classic resolver type, such as `circle` or
+`circlesector`, not a guess from an XML type such as `conicpart`. The builder normalizes the scanner's label when `name` is omitted.
+
+| Fields | Meaning |
+|---|---|
+| `version: 1`, `name`, `elem_type`, `classic_style_type` | Format version, normalized classic name, XML type, classic resolver type |
+| `obj_color: {r, g, b, alpha}` | Raw 8-bit RGB and original alpha fraction |
+| `point_size`, `point_style` | GeoGebra size and marker code |
+| `line_thickness`, `line_type`, `line_opacity` | Raw thickness and dash code, opacity on the 0–255 scale (255 for an omitted opacity on a present line style) |
+| `arc_size`, `angle_style`, `decoration_lines`, `decoration_flipped` | Saved angle and decoration fields, when available |
+| `show_object`, `show_label`, `label_mode`, `label_caption`, `label_dynamic_caption`, `label_offset_px` | Saved visibility and label metadata; offset is `[dx, dyDown]` |
+| `font_size_px`, `text_font_size_px` | Source GUI font and optional separate GeoGebra text-object size |
+
+Only the identity and version fields are required for an object with known
+types. Omitted raw fields differ from zero, false or a solid line code.
+This record is not a field of the current import report. The API transfers
+paint, including label color and font size, but does not transfer label
+placement, text mode, visibility, decorations, or the view. It does not
+store raw records or recalculate overrides when the style changes.
+
+The synthetic contract matrix ships as
+`animageo/native/parity/v1/style_import/matrix.json`. It includes the source
+records, resolver winners, patches, and native paint at two export layouts.
+Check it with `python -m animageo.native.style_import_fixtures --check`.
+
 ### Imported appearance and sliders
 
 When an object has `<condition showObject="…">`, a supported condition
