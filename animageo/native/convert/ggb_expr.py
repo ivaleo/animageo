@@ -38,6 +38,8 @@ _NOT_SUP = '(?![' + _SUPERSCRIPT + '])'
 _NAME = re.compile('(?:' + _NOT_SUP + r"[^\W\d](?:" + _NOT_SUP + r"[\w'])*?_\{[^}]{0,200}\}"
                    + '|' + _NOT_SUP + r"[^\W\d](?:" + _NOT_SUP + r"[\w'])*)")
 _NUMBER = re.compile(r'(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?')
+REAL_LITERAL = r'[+−-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?'
+_VISIBILITY_OPS = {'¬': '!', '∧': '&&', '∨': '||', '=': '=', '≟': '=', '≠': '!=', '==': '=', '!=': '!='}
 _SUP = re.compile('[⁻⁺]?[' + _SUPERSCRIPT + ']+')
 _SPACE = re.compile(r'\s+')
 _OPERATORS = {'+': '+', '-': '-', '−': '-', '*': '*', '·': '*', '⋅': '*', '×': '*', '∙': '*', '/': '/', '÷': '/',
@@ -94,7 +96,7 @@ def names_in(texts, labels) -> list:
     return out
 
 
-def _tokens(text: str, *, conditions=False) -> list:
+def _tokens(text: str, *, conditions=False, visibility=False) -> list:
     """``[(kind, value)]``: ``num`` (float), ``name``, ``sup`` (int), ``deg``,
     ``op`` (one of :data:`_OPERATORS` values); ``ExprError`` on anything else."""
     out, i, n = [], 0, len(text)
@@ -104,14 +106,14 @@ def _tokens(text: str, *, conditions=False) -> list:
             i = m.end()
             continue
         c = text[i]
-        if conditions:
+        if conditions or visibility:
             pair = text[i:i + 2]
-            if pair in ('<=', '>=', '&&', '||'):
-                out.append(('op', pair))
+            if pair in ('<=', '>=', '&&', '||') or visibility and pair in _VISIBILITY_OPS:
+                out.append(('op', _VISIBILITY_OPS.get(pair, pair)))
                 i += 2
                 continue
-            if c in '<>≤≥!':
-                out.append(('op', {'≤': '<=', '≥': '>='}.get(c, c)))
+            if c in '<>≤≥!' or visibility and c in _VISIBILITY_OPS:
+                out.append(('op', {'≤': '<=', '≥': '>='}.get(c, _VISIBILITY_OPS.get(c, c))))
                 i += 1
                 continue
         m = _NUMBER.match(text, i)

@@ -7,6 +7,7 @@ import re
 import unicodedata
 
 from .construction import Record
+from .ggb_expr import MAX_CHARS, REAL_LITERAL
 from .keys import element_id, operation_id
 
 # Only ordinary TeX: definitions, file access and unknown user macros never
@@ -25,6 +26,8 @@ _COMMANDS = frozenset(('alpha beta gamma delta epsilon zeta eta theta iota kappa
     'leftrightarrow Rightarrow Leftarrow Leftrightarrow ldots cdots dots '
     'langle rangle lbrace rbrace vert Vert quad qquad enspace thinspace medspace thickspace').split())
 _ESCAPES = frozenset(' ,:;!%&#_{}$|')
+_LITERAL_TEXT = re.compile(r'"(?:\\"|\\(?!")|[^"\\])*"')
+_LITERAL_POINT = re.compile(rf'\(\s*({REAL_LITERAL})\s*,\s*({REAL_LITERAL})\s*\)')
 
 
 def inline_tex(text, latex):
@@ -91,6 +94,38 @@ def _literal_only(expr):
     return not rest.replace('+', '').strip()
 
 
+def _literal_anchor(position):
+    match = _LITERAL_POINT.fullmatch(position) if len(position) <= MAX_CHARS else None
+    if match is not None:
+        xy = [float(x.replace('−', '-')) for x in match.groups()]
+        if all(math.isfinite(x) for x in xy):
+            return xy
+
+
+def positioned_source(info, by_label, point_of):
+    """Accept only a literal string and a literal 2D point or a point reference."""
+    text, position = info['inputs']
+    position = position.strip()
+    if len(text) > 10000 or not _LITERAL_TEXT.fullmatch(text.strip()) or info.get('screen') is not None:
+        return None
+    if position in by_label:
+        if by_label[position]['type'] != 'point':
+            return None
+        anchor = point_of(position)
+        ref = position
+    else:
+        anchor, ref = _literal_anchor(position), None
+    if anchor is None or not all(math.isfinite(x) for x in anchor):
+        return None
+    if 'start' in info and info['start'] != anchor:
+        return None
+    if 'start_ref' in info:
+        saved = info['start_ref'].strip()
+        if saved != ref and (ref or _literal_anchor(saved) != anchor):
+            return None
+    return {'anchor': anchor, **({'anchor_ref': ref} if ref else {})}
+
+
 def snapshot_captions(infos, point_of, view, decimals, classic_of, split):
     """Freeze referenced GeoText values, including hidden/unplaced sources.
 
@@ -142,10 +177,12 @@ def promote_texts(doc, entries, namespace):
     built = []
     for entry in entries:
         info, value = entry['info'], entry['ggb_value']
-        if info['type'] != 'text' or info.get('script') or info.get('command') != 'Expression' or not value:
+        if info['type'] != 'text' or not value:
+            continue
+        if info.get('command') != 'Expression' and not info.get('positioned_text'):
             continue
         try:
-            if not _source_ok(info['inputs'][0], by_name) or 'template' not in value or 'shown' not in value:
+            if 'template' not in value or 'shown' not in value or not _source_ok(info['inputs'][0], by_name):
                 raise ValueError('выражение текста не входит в поддержанное объединение строк и объектов')
             template = inline_tex(value['template'], info.get('latex'))
             shown = inline_tex(value['shown'], info.get('latex'))

@@ -20,7 +20,7 @@ PURPOSE = {
     'value_mismatch': {'M': ('differs', 'value_mismatch')},
     'intersections': {'all': 'editable'},
     'breakpoints': {'all': 'editable', 'steps': 3},
-    'scripts_and_button': {'t1': ('picture', 'script'), 'b1': ('unsupported', 'script'), 'dropped': {'script'}},
+    'scripts_and_button': {'t1': ('editable', None), 'b1': ('unsupported', 'script'), 'dropped': {'script'}},
     'list': {'L': ('unsupported', 'list'), 'L2': ('unsupported', 'list')},
     'macro': {'D': ('editable', None), 'warnings': {'macros_expanded'}},
     'three_d': {'P': ('unsupported', '3d'), 'p': ('unsupported', '3d'), 'dropped': {'3d'}},

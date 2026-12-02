@@ -259,6 +259,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     tangency_commands = snapshot_commands(root)
     from .ggb_conic_elements import read_elements, snapshot_commands as snapshot_conic_elements
     conic_commands = snapshot_conic_elements(root)
+    from .ggb_source_commands import read_commands, snapshot_commands as snapshot_source_commands
+    source_commands = snapshot_source_commands(root)
     with _quiet():
         constr, parse_errors = _classic_parse(root, macro_root, sc)
     from ...geo.construction import normalize_name
@@ -280,6 +282,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         el = constr.element(norm[label]) if label in norm else None
         return getattr(el, 'data', None)
 
+    from .ggb_visibility import resolve_visibility
+    unresolved_visibility = resolve_visibility(infos, by_label, point_of)
     from .ggb_text import snapshot_captions
     snapshot_captions(infos, point_of, sc['view'], sc.get('decimals'), classic_of, split_text_parts)
     properties = [w for info in infos for w in property_warnings(info, sc['view'])]
@@ -326,7 +330,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 slider = {}
             ctx.free_numbers[n] = {'value': info['value'], 'angle': t == 'angle', **slider}
         reason = None
-        if info.get('script'):
+        if info.get('script') and t in TYPES_UI:
             reason = ('script', 'объект со скриптом GeoGebra (скрипт не переносится)')
         elif t.lower() in TYPES_3D or info.get('is3d') or command in COMMANDS_3D:
             reason = ('3d', None)
@@ -358,6 +362,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 app.setdefault('overrides', {})['label_value_precision'] = int(decimals)
         if app:
             ctx.appearance[n] = app
+    read_commands(source_commands, infos, norm, ctx, point_of)
     _read_formulas(infos, norm, ctx, built_by_command, parse_number, ExprError)
     from .ggb_conic import read_equations
     read_equations(infos, norm, ctx)
@@ -415,6 +420,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         if t == 'text' and value is not None:
             value.update(text_extras(info, by_label, point_of, sc['view'], sc.get('decimals'), classic_of,
                                      split_text_parts))
+            if info.get('positioned_text') and 'shown' in value:
+                value['text'] = value['shown']
         placeable = t in PLACEABLE and value is not None and (value.get('value') is not None or t == 'text') \
             and (t != 'segment' or value['kind'] == 'segment')
         e = {'name': label, 'info': info, 'depends_on': deps, 'free': False, 'value_check': 'not_checked',
@@ -609,7 +616,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     for kind in ('conditional_visibility', 'dynamic_color', 'animation', 'layers'):
         for label in dropped.get(kind, []):
             if label:
-                warnings.append({'code': f'{kind}_dropped', 'ggb_name': label})
+                diagnostic = {'code': f'{kind}_dropped', 'ggb_name': label}
+                if kind == 'conditional_visibility' and label in unresolved_visibility:
+                    diagnostic['detail'] = unresolved_visibility[label]
+                warnings.append(diagnostic)
     summary = {c: sum(1 for e in elements if e['category'] == c)
                for c in ('editable', 'picture', 'unsupported', 'closure', 'differs')}
     report = {

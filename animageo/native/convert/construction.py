@@ -110,6 +110,8 @@ class Context:
     function_analysis: dict = field(default_factory=dict)  # source output -> grouped analysis plan
     tangency: dict = field(default_factory=dict)      # source output -> grouped tangency plan
     conic_elements: dict = field(default_factory=dict)  # source output -> grouped conic element plan
+    xml_only: set = field(default_factory=set)         # source outputs checked only against saved XML
+    segment_angle_sectors: dict = field(default_factory=dict)  # source output -> saved vertex and headings
 
 
 @dataclass
@@ -577,7 +579,7 @@ class _Builder:
             if forced and len(forced) == len(outs):
                 raise _Untranslated(*self.ctx.forced[forced[0]])
             self.build(cmd, sig, inputs, outs, recs)
-            # a forced output (a script on one side of a polygon, …) drops alone:
+            # a forced output drops alone:
             # the operation keeps its other outputs, its dependents make the closure
             for o, rec in zip(outs, recs):
                 if o in self.ctx.forced:
@@ -623,7 +625,7 @@ class _Builder:
                               or outs[0] in self.ctx.function_points or outs[0] in self.ctx.locus_points):
             self.source_definition(outs[0])
             return
-        row = self.table.lookup(sig)
+        row = getattr(cmd, 'source_row', None) or self.table.lookup(sig)
         from .ggb_inline import angle_argument, rotate_angle
         # the angle of a GGB Rotate given by angle arithmetic the classic does not translate: read from its text
         angle = rotate_angle(self, cmd, sig, inputs, outs)
@@ -825,7 +827,9 @@ def _validate(builder: _Builder):
 
 def _expected(builder: _Builder, rec: Record):
     exp = builder.ctx.expected.get(rec.name)
-    if rec.name in builder.ctx.function_analysis or rec.name in builder.ctx.tangency or rec.name in builder.ctx.conic_elements:
+    ctx = builder.ctx
+    if rec.name in ctx.xml_only or rec.name in ctx.function_analysis or rec.name in ctx.tangency \
+            or rec.name in ctx.conic_elements:
         return exp  # Missing source coordinates are not classic value evidence.
     if exp is not None:
         return exp
@@ -969,6 +973,14 @@ def translate(constr, ctx: Context) -> Translation:
     ambiguous = _resolve_by_value(builder, doc, scale)
     doc = _validate(builder)
     ev = evaluate(doc)
+    if ctx.segment_angle_sectors:
+        from .ggb_source_commands import unmatched_segment_angles
+        incompatible = list(unmatched_segment_angles(ctx, builder.records, ev.elements, scale))
+        if incompatible:
+            for op_id in incompatible:
+                _drop_operation(builder, op_id, 'unsupported_signature',
+                                'сохранённое значение или сектор угла не воспроизводится')
+            _close(builder)
     for rec in builder.records.values():
         if rec.status != 'translated' or not rec.native_ids:
             continue

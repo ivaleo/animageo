@@ -1,0 +1,85 @@
+"""Linear GGB commands preserve saved branches and guarded angle sectors."""
+import math
+
+import pytest
+
+from animageo import native
+from tests.native.ggb_synth import command, element, point
+from tests.native.test_native_ggb_inline import eid, imported
+
+
+def linear(cmd, args, label, coeffs):
+    a, b, c = coeffs
+    return command(cmd, args, [label]) + element('line' if cmd == 'Line' else 'segment', label,
+                                              extra=f'<coords x="{a}" y="{b}" z="{c}"/>')
+
+
+def carriers():
+    return (point('A', 1., 2.) + point('B', 4., 2.) + point('C', 1., 6.) + point('D', 1., -1.)
+            + linear('Segment', ['A', 'B'], 's', (0, 3, -6))
+            + linear('Line', ['A', 'C'], 'g', (-4, 0, 4))
+            + linear('Segment', ['A', 'C'], 't', (-4, 0, 4))
+            + linear('Segment', ['A', 'D'], 'u', (3, 0, -3)))
+
+
+@pytest.mark.parametrize('args', [('s', 'g'), ('g', 's')])
+def test_mixed_bisectors_bind_by_saved_geometry(args):
+    body = (carriers() + command('AngularBisector', args, ['down', 'up'])
+            + element('line', 'down', extra='<coords x="1" y="1" z="-3"/>')
+            + element('line', 'up', extra='<coords x="-1" y="1" z="-1"/>'))
+    doc, items = imported(body)
+    assert all(items[n]['category'] == 'editable' and items[n]['value_check'] == 'passed' for n in ('up', 'down'))
+    slots = [doc['elements'][eid(items, n)]['producer'] for n in ('down', 'up')]
+    assert [p['slot'] for p in slots] == ['external', 'internal']
+    assert slots[0]['operationId'] == slots[1]['operationId']
+    op = doc['operations'][slots[0]['operationId']]
+    assert op['op'] == 'line.angle_bisectors_of_lines'
+    assert [op['args'][slot]['elementId'] for slot in ('first', 'second')] == [eid(items, n) for n in args]
+
+
+@pytest.mark.parametrize('second', ['g', 't'])
+def test_linear_angle_preserves_saved_value_and_sector(second):
+    doc, items = imported(carriers() + command('Angle', ['s', second], ['w'])
+                          + element('angle', 'w', extra=f'<value val="{math.pi/2}"/><angleStyle val="1"/>'))
+    assert items['w']['category'] == 'editable' and items['w']['value_check'] == 'passed'
+    w = eid(items, 'w')
+    op = doc['operations'][doc['elements'][w]['producer']['operationId']]
+    assert op['op'] == 'angle.between_lines'
+    value = native.evaluate(doc).elements[w]['value']
+    assert value['vertex'] == pytest.approx([1., 2.])
+    assert [value['a0'], value['a1'], value['size']] == pytest.approx([0., math.pi/2, math.pi/2])
+
+
+@pytest.mark.parametrize('second, size, style', [
+    ('u', 3*math.pi/2, 1), ('t', math.pi/2, 2), ('u', math.pi/2, 1),
+])
+def test_segment_angle_refuses_unmatched_raw_value_or_sector(second, size, style):
+    _, items = imported(carriers() + command('Angle', ['s', second], ['w'])
+                        + element('angle', 'w', extra=f'<value val="{size}"/><angleStyle val="{style}"/>'))
+    assert items['w']['category'] == 'unsupported' and items['w']['native_ids'] == []
+
+
+@pytest.mark.parametrize('collapsed', [False, True])
+def test_mixed_bisectors_keep_saved_parallel_or_undefined_slots(collapsed):
+    body = (point('A', 1., 2.) + point('B', 4., 2.) + point('C', 1., 4.) + point('D', 4., 4.)
+            + linear('Line', ['C', 'D'], 'g', (0, 3, -12))
+            + linear('Segment', ['A', 'A' if collapsed else 'B'], 's', (0, 0, 0) if collapsed else (0, 3, -6))
+            + command('AngularBisector', ['s', 'g'], ['absent', 'mid'])
+            + element('line', 'absent', extra='<coords x="NaN" y="NaN" z="NaN"/>')
+            + element('line', 'mid', extra='<coords x="NaN" y="NaN" z="NaN"/>' if collapsed
+                      else '<coords x="0" y="1" z="-3"/>'))
+    doc, items = imported(body)
+    assert all(items[n]['category'] == 'editable' and items[n]['value_check'] == 'passed'
+               for n in ('mid', 'absent'))
+    states = native.evaluate(doc).elements
+    assert states[eid(items, 'absent')]['state'] == 'undefined'
+    assert states[eid(items, 'mid')]['state'] == ('undefined' if collapsed else 'defined')
+
+
+def test_segment_angle_refuses_a_shifted_saved_sector_vertex():
+    body = carriers().replace('<coords x="-4" y="0" z="4"/></element>',
+                              '<coords x="-4" y="0" z="8"/></element>')
+    body += (command('Angle', ['s', 't'], ['w'])
+             + element('angle', 'w', extra=f'<value val="{math.pi/2}"/><angleStyle val="1"/>'))
+    _, items = imported(body)
+    assert items['w']['category'] == 'unsupported' and items['w']['native_ids'] == []

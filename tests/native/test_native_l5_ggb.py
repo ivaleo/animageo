@@ -173,12 +173,12 @@ def test_reasons(body, name, category, reason, kind):
         assert kind in {d['kind'] for d in rep['dropped']}
 
 
-def test_a_script_drops_only_its_object():
+def test_a_script_drops_only_the_handler():
     body = triangle().replace('<labelMode val="0"/></element>',
                               '<labelMode val="0"/><ggbscript val="SetValue[a,1]"/></element>', 1)
     doc, rep = _import(ggb_bytes(body + command('Midpoint', ['A', 'B'], ['M']) + point('M', 2.0, 0.0)))
     e = _by_name(rep)
-    assert e['t1']['reason'] == 'script' and e['t1']['category'] in ('picture', 'unsupported')
+    assert e['t1']['category'] == 'editable' and e['t1']['value_check'] == 'passed'
     assert all(e[n]['category'] == 'editable' for n in ('A', 'B', 'C', 'a', 'b', 'c', 'M'))
     assert {'kind': 'script', 'count': 1, 'names': ['t1']} in rep['dropped']
     # a global script beyond the default ggbOnInit
@@ -186,6 +186,25 @@ def test_a_script_drops_only_its_object():
     assert {'kind': 'script', 'count': 1} in rep['dropped']
     _, rep = _import(ggb_bytes(point('A', 0.0, 0.0)))
     assert rep['dropped'] == []
+
+
+@pytest.mark.parametrize('handler', [
+    '<ggbscript onUpdate="SetValue[n,9]"/>',
+    '<javascript onClick="ggbApplet.setValue(&quot;n&quot;, 9);"/>',
+])
+def test_scripted_geometry_preserves_dependents_and_style(handler):
+    body = (_numeric('n', 3.) + point('A', 0., 0.) + command('Circle', ['A', 'n'], ['c'])
+            + element('conic', 'c', color=(200, 30, 40), extra=CIRCLE_R3 + line_style() + handler)
+            + command('Point', ['c'], ['P']) + point('P', 3., 0.)
+            + command('Segment', ['A', 'P'], ['s'])
+            + element('segment', 's', extra='<coords x="0" y="3" z="0"/>'))
+    doc, report = _import(ggb_bytes(body))
+    items = _by_name(report)
+    assert all(items[n]['category'] == 'editable' for n in ('c', 'P', 's'))
+    assert items['c']['ggb_style']['stroke'] == '#c81e28'
+    assert doc['appearance'][items['c']['native_ids'][0]]['visible'] is True
+    assert doc['inputs'][items['n']['native_ids'][0]]['value'] == 3.
+    assert report['dropped'] == [{'kind': 'script', 'count': 1, 'names': ['c']}]
 
 
 def test_plain_texts_are_editable():

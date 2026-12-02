@@ -117,11 +117,10 @@ def read_expressions(infos, norm, ctx, constr):
 def commands_with_source(constr, ctx):
     """Insert recovered commands before the next classic command's helpers."""
     pending = sorted(ctx.source_commands, key=lambda c: ctx.order[c.outputs[0]])
+    recovered = {name for cmd in pending for name in cmd.outputs}
     result, chunk = [], []
     for cmd in constr.commands:
-        if any(str(getattr(o, 'name', o)) in ctx.function_analysis or str(getattr(o, 'name', o)) in ctx.tangency
-               or str(getattr(o, 'name', o)) in ctx.conic_elements
-               for o in cmd.outputs):
+        if any(str(getattr(o, 'name', o)) in recovered for o in cmd.outputs):
             continue
         chunk.append(cmd)
         names = [str(getattr(o, 'name', o)) for o in cmd.outputs]

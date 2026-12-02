@@ -219,7 +219,7 @@ def scan(root) -> dict:
     if constr is None:
         raise ImportRefused('import_not_ggb', 'нет <construction>')
     elements = []
-    producer: dict = {}         # label → (command name, input labels, kind)
+    producer: dict = {}         # label → (command name, inputs, positioned text)
     dropped: dict = {}
     seen_labels = set()
     duplicates: list = []
@@ -242,18 +242,22 @@ def scan(root) -> dict:
             inp = node.find('input')
             out = node.find('output')
             inputs = list(inp.attrib.values()) if inp is not None else []
+            positioned_text = (name == 'Text' and inp is not None and set(inp.attrib) == {'a0', 'a1'}
+                               and out is not None and set(out.attrib) == {'a0'})
+            if positioned_text:
+                inputs = [inp.attrib['a0'], inp.attrib['a1']]
             for label in (out.attrib.values() if out is not None else ()):
                 if label:
                     # a label defined twice (a damaged file): the first definition stands, as in the translator
                     if label in producer:
                         duplicate(label)
-                    producer.setdefault(label, (name, inputs, 'command'))
+                    producer.setdefault(label, (name, inputs, positioned_text))
         elif tag == 'expression':
             label = node.attrib.get('label')
             if label:
                 if label in producer:
                     duplicate(label)
-                producer.setdefault(label, ('Expression', [node.attrib.get('exp', '')], 'expression'))
+                producer.setdefault(label, ('Expression', [node.attrib.get('exp', '')], False))
         elif tag == 'cascell':
             drop('cas')
         elif tag == 'element':
@@ -269,6 +273,8 @@ def scan(root) -> dict:
             if prod is not None:
                 info['command'] = prod[0]
                 info['inputs'] = prod[1]
+                if prod[2]:
+                    info['positioned_text'] = True
             show = node.find('show')
             if show is not None:
                 info['show_object'] = _bool(show.attrib.get('object'))
@@ -320,7 +326,10 @@ def scan(root) -> dict:
                     info['is3d'] = True
             value = node.find('value')
             if value is not None:
-                info['value'] = _float(value.attrib.get('val'))
+                saved = value.attrib.get('val')
+                if type_ == 'boolean' and saved in ('true', 'false'):
+                    info['boolean_value'] = saved == 'true'
+                info['value'] = _float(saved)
             matrix = node.find('matrix')
             if matrix is not None:
                 info['matrix'] = [_float(matrix.attrib.get(f'A{i}')) for i in range(6)]
@@ -344,8 +353,9 @@ def scan(root) -> dict:
             if scripts:
                 info['script'] = True
                 drop('script', label)
-            if node.find('condition') is not None:
-                info['condition'] = True
+            condition = node.find('condition')
+            if condition is not None:
+                info['condition'] = condition.get('showObject', '')
                 drop('conditional_visibility', label)
             if node.find('dynamicColor') is not None:
                 drop('dynamic_color', label)
@@ -449,7 +459,15 @@ def text_extras(info: dict, by_label: dict, point_of, view, decimals, classic_of
             p = screen_to_world(view, *info['screen'])
             if p is not None:
                 out['anchor'], out['screen'] = p, True
-    if info.get('command') != 'Expression' or not info.get('inputs') or split is None:
+    if info.get('positioned_text'):
+        from .ggb_text import positioned_source
+        source = positioned_source(info, by_label, point_of)
+        if source is None:
+            return out
+        out.update(source)
+    elif info.get('command') != 'Expression' or not info.get('inputs'):
+        return out
+    if split is None:
         return out
     from ..expr.template import format_value, template_problems
     pieces, shown, refs, index = [], [], [], {}
