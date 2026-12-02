@@ -431,8 +431,13 @@ def test_markup_in_captions_and_texts(caption):
         app = doc['appearance'][q['native_ids'][0]]
         # Caption text stays data. Do not wrap existing math syntax in a
         # second TeX scope, and use the saved value for supported inserts.
-        original = caption if caption.startswith('$') else '$' + caption + '$'
-        assert app['label']['text'] == (expanded if expanded is not None else original)
+        if caption == '${7*7}':
+            assert app['label'] == {'mode': 'none'}
+            assert any(w['ggb_name'] == 'Q' and w['code'] == 'label_caption_unsupported'
+                       for w in rep['warnings'])
+        else:
+            original = caption if caption.startswith('$') else '$' + caption + '$'
+            assert app['label']['text'] == (expanded if expanded is not None else original)
 
 
 

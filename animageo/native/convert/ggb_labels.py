@@ -8,7 +8,8 @@ _VALUE_TYPES = frozenset({
     'segment', 'vector', 'polygon', 'region', 'angle', 'circle', 'arc', 'sector', 'circlesegment',
 })
 _MODES = {1: 'name_value', 2: 'value'}
-_CAPTION_TOKEN = re.compile(r'\\[\\%]|%[^\n]?')
+_CAPTION_TOKEN = re.compile(r'\\[\\%_&#${}^~ ,:;!]|%[^\n]?')
+_TEX_DELIMITERS = (('$$', '$$'), ('$', '$'), (r'\(', r'\)'), (r'\[', r'\]'))
 
 
 def value_precision(decimals):
@@ -23,10 +24,15 @@ def _saved_undefined(info):
 def _invalid_saved_scalar(info):
     # A missing tag allows a geometry fallback. A present but invalid
     # payload must not silently turn into the value of the rebuilt object.
+    coords = info.get('coords')
+    kind = info['type']
+    if coords is not None and kind in ('point', 'line', 'segment', 'vector'):
+        if any(coords.get(axis) is None for axis in 'xyz') or None in coords.values():
+            return True
+        if (kind == 'point' and coords['z'] == 0) or (kind == 'vector' and coords['z'] != 0):
+            return True
     return (('value' in info and info['value'] is None)
-            or ('matrix' in info and None in info['matrix'])
-            or (info['type'] in ('segment', 'vector')
-                and 'coords' in info and None in info['coords'].values()))
+            or ('matrix' in info and None in info['matrix']))
 
 
 def _scalar(entry, classic_of):
@@ -82,6 +88,10 @@ def _placeholder_value(key, entry, classic_of, places):
     kind, value = saved.get('kind'), saved.get('value')
     if key in 'cdf':
         raise ValueError(f'Подстановка %{key} не поддерживается.')
+    if key == 'v' and _saved_undefined(info):
+        return '?'
+    if _invalid_saved_scalar(info):
+        raise ValueError(f'Нет представимого сохранённого значения для %{key}.')
     if key in 'xyz':
         axis = 'xyz'.index(key)
         if kind in ('point', 'vector') and value is not None:
@@ -92,8 +102,6 @@ def _placeholder_value(key, entry, classic_of, places):
             if coord is not None:
                 return format_value(coord, places)
     elif key == 'v':
-        if _saved_undefined(info):
-            return '?'
         if kind in ('point', 'vector') and value is not None:
             xy = value if kind == 'point' else [b - a for a, b in zip(*value)]
             return '(' + ', '.join(format_value(x, places) for x in xy) + ')'
@@ -107,36 +115,68 @@ def _placeholder_value(key, entry, classic_of, places):
     raise ValueError(f'Нет представимого сохранённого значения для %{key}.')
 
 
+def _checked_tex_parts(raw):
+    from ...labels import _split_math
+
+    parts = _split_math(raw)
+    for is_math, chunk in parts:
+        if not is_math:
+            continue
+        for opening, closing in _TEX_DELIMITERS:
+            if not chunk.startswith(opening):
+                continue
+            # The classic splitter also returns unclosed scopes as math,
+            # since TeX reads those scopes to EOF. Refuse them at import.
+            end = len(chunk) - len(closing)
+            escape = end
+            while escape > len(opening) and chunk[escape - 1] == '\\':
+                escape -= 1
+            if end < len(opening) or not chunk.endswith(closing) or (end - escape) % 2:
+                raise ValueError('Несогласованные разделители TeX в подписи.')
+            break
+    return parts
+
+
 def _static_caption(raw, entry, classic_of, places):
     """Classic TeX for ordinary captions; GeoGebra semantics for placeholders."""
     from ...geo.lib_elements import latex_escape_text
-    from ...labels import _split_math, name_tex
+    from ...labels import name_tex
 
-    parts = _split_math(raw)
+    parts = _checked_tex_parts(raw)
     has_math = any(is_math for is_math, _ in parts)
-    if '%' not in raw:
+    if not any(token[0].startswith('%') for token in _CAPTION_TOKEN.finditer(raw)):
         return (raw if has_math else '$' + raw + '$'), False
     bare_math = not has_math and re.search(r'\\[A-Za-z]+', raw)
     frozen = False
 
     def expand(part, math_part):
-        def replace(match):
-            nonlocal frozen
+        nonlocal frozen
+        out, end = [], 0
+
+        def literal(text):
+            return text if math_part else latex_escape_text(text)
+
+        for match in _CAPTION_TOKEN.finditer(part):
+            out.append(literal(part[end:match.start()]))
+            end = match.end()
             token = match[0]
-            if token == r'\\':
-                return token
-            if token in (r'\%', '%%'):
-                return r'\%' if math_part else '%'
+            if token.startswith('\\'):
+                out.append(token)  # Keep TeX escapes even in mixed prose.
+                continue
+            if token == '%%':
+                out.append(r'\%\%')
+                continue
             key = token[1:]
             if key == 'n':
-                return name_tex(entry['name']) if math_part else entry['name']
-            if key and key in 'vxyzcdf':
+                name = entry['name']
+                out.append(name_tex(name) if math_part else latex_escape_text(name))
+            elif key and key in 'vxyzcdf':
                 frozen = True
-                return _placeholder_value(key, entry, classic_of, places)
-            return r'\%' + key if math_part else token
-
-        expanded = _CAPTION_TOKEN.sub(replace, part)
-        return expanded if math_part else latex_escape_text(expanded)
+                out.append(literal(_placeholder_value(key, entry, classic_of, places)))
+            else:
+                out.append(r'\%' + literal(key))
+        out.append(literal(part[end:]))
+        return ''.join(out)
 
     if bare_math:
         return '$' + expand(raw, True) + '$', frozen

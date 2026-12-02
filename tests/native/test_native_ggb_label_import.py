@@ -173,10 +173,11 @@ def test_absent_saved_scalar_can_use_classic_geometry(kind, expected):
 
 
 @pytest.mark.parametrize(('caption', 'expected', 'warns'), [
-    ('%%n', r'\%n', []),
-    ('%%v', r'\%v', []),
+    ('%%n', r'\%\%n', []),
+    ('%%v', r'\%\%v', []),
+    ('%%', r'\%\%', []),
     ('%q', r'\%q', []),
-    ('%%n/%q/%%%n/%v', r'\%n/\%q/\%A/(1, 2)', ['label_caption_simplified']),
+    ('%%n/%q/%%%n/%v', r'\%\%n/\%q/\%\%A/(1, 2)', ['label_caption_simplified']),
     (r'$\frac{1}{2} %q %n$', r'$\frac{1}{2} \%q A$', []),
 ])
 def test_caption_percent_pairs(caption, expected, warns):
@@ -232,6 +233,11 @@ _MIXED = r'Сумма $\frac{1}{2}$ и $b$'
 
 
 @pytest.mark.parametrize(('mode', 'dynamic', 'caption', 'expected'), [
+    (3, False, r'A\_1 50\%', r'$A\_1 50\%$'),
+    (3, False, r'50\% \& 20', r'$50\% \& 20$'),
+    (9, False, r'A\_1 50\%', r'$A\_1 50\% = 1.41$'),
+    (3, False, r'50\% \& 20 $\frac{1}{2}$ %n', r'50\% \& 20 $\frac{1}{2}$ s'),
+    (3, False, r'$%%n %v$', r'$\%\%n 1.41$'),
     (3, False, _MIXED, _MIXED),
     (9, False, _MIXED, _MIXED + ' $= 1.41$'),
     (9, True, _MIXED, _MIXED + ' $= 1.41$'),
@@ -282,3 +288,47 @@ def test_defined_equation_values_are_not_replaced_by_a_scalar():
     for name in ('obj', 'line'):
         assert _label(doc, rows, name)[0] == {'mode': 'none'}
         assert _codes(warnings, name) == ['label_caption_unsupported']
+
+
+@pytest.mark.parametrize('mode', [3, 9])
+@pytest.mark.parametrize('caption', [
+    r'%n $\frac{1}{2}', r'$x\$', r'$$x\$$',
+    r'%n \(x', r'\(x\\)', r'%n \[x', r'\[x\\]',
+])
+def test_unclosed_tex_scope_hides_caption(mode, caption):
+    from xml.sax.saxutils import quoteattr
+
+    doc, rows, warnings = _import(_segment(mode, f'<caption val={quoteattr(caption)}/>'))
+    label, paint = _label(doc, rows, 's')
+    assert label == {'mode': 'none'} and not paint['shown']
+    assert _codes(warnings, 's') == ['label_caption_unsupported']
+
+
+@pytest.mark.parametrize('mode', [3, 9])
+def test_escaped_dollar_does_not_open_a_math_scope(mode):
+    doc, rows, warnings = _import(_segment(mode, r'<caption val="Price \$5 %n"/>'))
+    assert _label(doc, rows, 's')[1]['text'] == (
+        r'Price \$5 s' if mode == 3 else r'Price \$5 s $= 1.41$')
+    assert _codes(warnings, 's') == ([] if mode == 3 else ['label_caption_simplified'])
+
+
+@pytest.mark.parametrize('kind', ['segment', 'vector'])
+@pytest.mark.parametrize('coords', ['<coords x="1" z="0"/>', '<coords/>', '<coords x="1" y="1"/>'])
+@pytest.mark.parametrize('mode', [3, 9])
+def test_incomplete_saved_coords_are_not_rebuilt_for_caption(kind, coords, mode):
+    caption = '%v' if mode == 3 else 'length'
+    body = (point('A', 0., 0.) + point('B', 1., 1.)
+            + command(kind.capitalize(), ['A', 'B'], ['obj'])
+            + _mode(element(kind, 'obj', extra=coords), mode, f'<caption val="{caption}"/>'))
+    doc, rows, warnings = _import(body)
+    label, paint = _label(doc, rows, 'obj')
+    assert label == {'mode': 'none'} and not paint['shown']
+    assert _codes(warnings, 'obj') == ['label_caption_unsupported']
+
+
+def test_missing_coords_tag_still_allows_snapshot_from_an_existing_vector():
+    body = (point('A', 0., 0.) + point('B', 1., 1.) + command('Vector', ['A', 'B'], ['v'])
+            + _mode(element('vector', 'v'), 9, '<caption val="length"/>'))
+    doc, rows, warnings = _import(body)
+    assert _label(doc, rows, 'v')[1]['text'] == '$length = 1.41$'
+    assert _codes(warnings, 'v') == ['label_caption_simplified']
