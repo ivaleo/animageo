@@ -112,6 +112,7 @@ class Context:
     conic_elements: dict = field(default_factory=dict)  # source output -> grouped conic element plan
     xml_only: set = field(default_factory=set)         # source outputs checked only against saved XML
     segment_angle_sectors: dict = field(default_factory=dict)  # source output -> saved vertex and headings
+    conic_transforms: dict = field(default_factory=dict)  # source output -> conic similarity arguments
 
 
 @dataclass
@@ -131,10 +132,12 @@ def _num(v):
     return {'kind': 'number', 'value': float(v)}
 
 
+_CURVE_REFUSAL_DETAIL = 'коники, функции и координаты пока не переносятся в редактируемый чертёж'
+
 # the notes of ``dsl_map.json`` (English, for the table) → ``detail`` of the report (for people, in Russian)
 NOTE_DETAILS = {
     'coordinates, conics and functions: the ops come with stage L4':
-        'коники, функции и координаты пока не переносятся в редактируемый чертёж',
+        _CURVE_REFUSAL_DETAIL,
     'arithmetic of points, vectors, angles or segments (number.expression takes numbers only)':
         'вычисление с точками, векторами, углами или отрезками пока не переносится',
     'a check or a boolean, not a construction': 'проверка или логическое значение, а не построение',
@@ -602,6 +605,10 @@ class _Builder:
                 self.source_definition(o)
 
     def build(self, cmd, sig, inputs, outs, recs):
+        if outs[0] in self.ctx.conic_transforms:
+            from .ggb_conic_transforms import build_transform
+            build_transform(self, self.ctx.conic_transforms[outs[0]], recs[0])
+            return
         if outs[0] in self.ctx.conic_elements:
             from .ggb_conic_elements import build_elements
             build_elements(self, self.ctx.conic_elements[outs[0]], outs, recs)
@@ -684,6 +691,12 @@ class _Builder:
             self.free_point(outs[0], recs[0], xy)
             return
         op_name = row['op']
+        if op_name.startswith('transform.') and sig.rpartition('_')[2].startswith('K'):
+            eid = self.element_of.get(inputs[0])
+            if eid is not None and self.doc['elements'][eid]['type'] != 'conic':
+                # The XML shorthand K also describes undefined classic circles.
+                # A new K overload must not change the result of that fallback.
+                raise _Untranslated('no_registry_op', _CURVE_REFUSAL_DETAIL)
         record = self.reg.ops[op_name]
         params = {p['slot'] for p in record.get('params', ())}
         args = {}
@@ -708,6 +721,9 @@ class _Builder:
                     args[slot] = self.arg_for(inputs[i], slot, params)
             if angle is not None:
                 args[spec[angle.index]] = angle_argument(self, angle, recs[0])
+        if row.get('originCenter'):
+            from .ggb_inline import origin_center
+            args['center'] = origin_center(self, recs[0])
         # outputs → slots
         out_spec = row['outputs']
         index = None
@@ -828,6 +844,8 @@ def _validate(builder: _Builder):
 def _expected(builder: _Builder, rec: Record):
     exp = builder.ctx.expected.get(rec.name)
     ctx = builder.ctx
+    if rec.name in ctx.conic_transforms:
+        return exp  # Only the XML matrix constitutes saved-value evidence.
     if rec.name in ctx.xml_only or rec.name in ctx.function_analysis or rec.name in ctx.tangency \
             or rec.name in ctx.conic_elements:
         return exp  # Missing source coordinates are not classic value evidence.

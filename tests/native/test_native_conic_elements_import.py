@@ -230,7 +230,7 @@ def test_dsl_circle_aliases_keep_existing_output_names_and_honest_values(source)
 
 def test_capability_map_and_source_only_reasons():
     from animageo.native.convert.mapping import dsl_map, map_problems
-    assert native.has('conic_elements') and dsl_map().version == 10 and map_problems() == []
+    assert native.has('conic_elements') and dsl_map().version == 11 and map_problems() == []
     assert not {'conic.directrices', 'line.polar_conic'}.intersection(dsl_map().ops_without_classic)
     assert all(dsl_map().ops_without_classic[name] for name in ('conic.from_circle', 'conic.asymptotes', 'line.conjugate_diameter'))
 

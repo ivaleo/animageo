@@ -332,7 +332,10 @@ def scan(root) -> dict:
                 info['value'] = _float(saved)
             matrix = node.find('matrix')
             if matrix is not None:
-                info['matrix'] = [_float(matrix.attrib.get(f'A{i}')) for i in range(6)]
+                entries = [matrix.attrib.get(f'A{i}') for i in range(6)]
+                info['matrix'] = [_float(v) for v in entries]
+                if all(v is not None and v.strip().lower() == 'nan' for v in entries):
+                    info['matrix_undefined'] = True
             slider = node.find('slider')
             if slider is not None:
                 info['slider'] = {k: _float(slider.attrib.get(k)) for k in ('min', 'max', 'step')

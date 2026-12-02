@@ -381,6 +381,15 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from ...geo.lib_commands import strFullCommand
     read_elements(conic_commands, infos, norm, ctx, constr, lambda cmd: strFullCommand(
         cmd.name, [constr.dataByStr(i) if isinstance(i, str) else i for i in cmd.inputs]))
+    from ...geo.lib_elements import Circle
+    from ...geo.lib_vars import Measure
+    from .ggb_conic_transforms import read_transforms
+
+    def classic_kind(name):
+        data = constr.dataByStr(name)
+        return 'circle' if isinstance(data, Circle) else 'measure' if isinstance(data, Measure) else None
+
+    read_transforms(infos, norm, ctx, classic_kind)
     with _quiet():
         tr = translate(constr, ctx)
     from .ggb_conic import check_line_orientations

@@ -1,7 +1,7 @@
 {
  "format": "animageo-dsl-map/v1",
- "mapVersion": 10,
- "registry": "1.14",
+ "mapVersion": 11,
+ "registry": "1.15",
  "commands": {
   "abs_i": {
    "factory": "Abs",
@@ -1080,32 +1080,60 @@
    "ggb": [
     "Dilate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.dilate",
+   "args": [
+    "obj",
+    "factor"
+   ],
+   "originCenter": true,
+   "outputs": [
+    "image"
+   ]
   },
   "dilate_Kip": {
    "factory": "Dilate",
    "ggb": [
     "Dilate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.dilate",
+   "args": [
+    "obj",
+    "factor",
+    "center"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "dilate_Km": {
    "factory": "Dilate",
    "ggb": [
     "Dilate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.dilate",
+   "args": [
+    "obj",
+    "factor"
+   ],
+   "originCenter": true,
+   "outputs": [
+    "image"
+   ]
   },
   "dilate_Kmp": {
    "factory": "Dilate",
    "ggb": [
     "Dilate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.dilate",
+   "args": [
+    "obj",
+    "factor",
+    "center"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "dilate_Pi": {
    "factory": "Dilate",
@@ -4566,26 +4594,47 @@
   "reflect_Kl": {
    "factory": "Reflect",
    "ggb": [
-    "Reflect"
+    "Reflect",
+    "Mirror"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.reflect_line",
+   "args": [
+    "obj",
+    "line"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "reflect_Kp": {
    "factory": "Reflect",
    "ggb": [
-    "Reflect"
+    "Reflect",
+    "Mirror"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.reflect_point",
+   "args": [
+    "obj",
+    "point"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "reflect_Ks": {
    "factory": "Reflect",
    "ggb": [
-    "Reflect"
+    "Reflect",
+    "Mirror"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.reflect_line",
+   "args": [
+    "obj",
+    "line"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "reflect_cc": {
    "factory": "Reflect",
@@ -4720,32 +4769,60 @@
    "ggb": [
     "Rotate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.rotate",
+   "args": [
+    "obj",
+    "angle"
+   ],
+   "originCenter": true,
+   "outputs": [
+    "image"
+   ]
   },
   "rotate_KAp": {
    "factory": "Rotate",
    "ggb": [
     "Rotate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.rotate",
+   "args": [
+    "obj",
+    "angle",
+    "center"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "rotate_Ki": {
    "factory": "Rotate",
    "ggb": [
     "Rotate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.rotate",
+   "args": [
+    "obj",
+    "angle"
+   ],
+   "originCenter": true,
+   "outputs": [
+    "image"
+   ]
   },
   "rotate_Kip": {
    "factory": "Rotate",
    "ggb": [
     "Rotate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.rotate",
+   "args": [
+    "obj",
+    "angle",
+    "center"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "rotate_lAp": {
    "factory": "Rotate",
@@ -5259,8 +5336,14 @@
    "ggb": [
     "Translate"
    ],
-   "unmapped": "no_registry_op",
-   "note": "coordinates, conics and functions: the ops come with stage L4"
+   "op": "transform.translate",
+   "args": [
+    "obj",
+    "vector"
+   ],
+   "outputs": [
+    "image"
+   ]
   },
   "translate_cv": {
    "factory": "Translate",
@@ -5557,7 +5640,7 @@
   "line.tangent_conic_at": "strict membership tangent at the input point; classic Tangent(Point,Conic) searches through the point instead",
   "angle.between_lines": "no classic Angle(line, line) dispatch key",
   "angle.between_vectors": "no classic Angle(vector, vector) dispatch key",
-  "angle.by_size": "classic Angle(A, B, \u03b1) is not a dispatch key",
+  "angle.by_size": "classic Angle(A, B, α) is not a dispatch key",
   "circle.diameter": "no classic command builds it",
   "circle.excircle": "no classic command builds it",
   "line.equation": "GGB line equations are read as formulas outside the classic command table",
@@ -5585,7 +5668,7 @@
   "point.at_distance": "no classic command builds it",
   "point.divide": "no classic command builds it",
   "point.expression": "GeoGebra source formulas are read directly; classic point arithmetic is not lowered",
-  "point.free": "free element: a point without a command (GGB <element type=\"point\">, DSL Point(x, y) \u2192 point_ii free row)",
+  "point.free": "free element: a point without a command (GGB <element type=\"point\">, DSL Point(x, y) → point_ii free row)",
   "point.on_function": "registry 1.6: classic functions are not translated yet",
   "point.projection": "no classic command builds it",
   "polygon.parallelogram": "no classic command builds it",

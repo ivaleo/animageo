@@ -56,6 +56,8 @@ asymptotes and conjugate diameters. Center routes by the actual native type;
 circle foci, vertices and axes use an owned ``conic.from_circle`` adapter.
 Fixed point slots preserve circle-focus multiplicity; repeated lines remain
 distinct. Public axis aliases share the same selected native slots.
+``mapVersion`` 11 (registry 1.15): the existing similarities accept conics.
+``originCenter: true`` supplies a fixed origin for the two-argument forms.
 """
 from __future__ import annotations
 
@@ -210,6 +212,10 @@ def map_problems(data: dict | None = None, *, classic_keys=None, seed: dict | No
                         out.append(f'{key}: argument slot {name} not an input of {row["op"]}')
         else:
             out.append(f'{key}: args must be a list or {{"variadic": slot}}')
+        if 'originCenter' in row and not (row['originCenter'] is True
+                and row['op'] in ('transform.rotate', 'transform.dilate')
+                and args == ['obj', 'angle' if row['op'] == 'transform.rotate' else 'factor']):
+            out.append(f'{key}: originCenter requires a two-argument rotation or dilation')
         outputs = row.get('outputs')
         if isinstance(outputs, list):
             slots = outputs

@@ -102,7 +102,9 @@ def inline_arguments(doc, entries, records, refs_of):
                 'line.tangent_function_at', 'line.tangents_from_point_conic',
                 'line.tangents_parallel_conic', 'line.slope')
             for eid in entry['native_ids'] if eid in doc['elements'])
-        supported = info.get('command') in allowed or tangency or conic_elements or info['type'] == 'text' or \
+        conic_transform = info.get('command') in ('Dilate', 'Mirror', 'Reflect') and any(
+            doc['elements'][eid]['type'] == 'conic' for eid in entry['native_ids'] if eid in doc['elements'])
+        supported = info.get('command') in allowed or tangency or conic_elements or conic_transform or info['type'] == 'text' or \
             info.get('command') == 'Expression' and (info['type'] in ('point', 'vector', 'conic') or any(
                 doc['operations'][doc['elements'][eid]['producer']['operationId']]['op'] == 'function.value'
                 for eid in entry['native_ids'] if eid in doc['elements']))
@@ -224,7 +226,28 @@ def rotate_angle(builder, cmd, sig, inputs, outs):
     return AngleFormula(1, row, entry[0], list(entry[1]))
 
 
-def angle_argument(builder, angle: AngleFormula, rec) -> dict:
+def argument_helper(builder, rec, counter, op, args, slot, *, owned=True):
+    """Emit a hidden argument that is not a user input."""
+    key = f'{rec.key}/inline/{counter}'
+    oid, eid = operation_id(builder.ns, key), element_id(builder.ns, key)
+    builder.doc['operations'][oid] = {'id': oid, 'op': op, 'args': args,
+                                      'outputs': [{'slot': slot, 'elementId': eid}]}
+    el = {'id': eid, 'type': slot, 'displayName': '', 'producer': {'operationId': oid, 'slot': slot}}
+    if owned:
+        el['origin'] = {'kind': 'auto', 'source': operation_id(builder.ns, rec.key)}
+        builder.doc['appearance'][eid] = copy.deepcopy(HELPER_APPEARANCE)
+    builder.doc['elements'][eid] = el
+    return {'kind': 'ref', 'elementId': eid}
+
+
+def origin_center(builder, rec):
+    return argument_helper(builder, rec, 'origin', 'point.expression', {
+        'expr': {'kind': 'expr', 'ast': {'pair': [{'num': 0.0}, {'num': 0.0}]}},
+        'refs': {'kind': 'list', 'items': []},
+    }, 'point')
+
+
+def angle_argument(builder, angle: AngleFormula, rec, *, owned=False) -> dict:
     """Emit the helpers of a resolved :class:`AngleFormula` — a hidden
     ``measure.angle`` per angle of a figure, then the hidden
     ``number.expression`` — keyed ``<rec.key>/inline/<k>``; the reference to
@@ -234,13 +257,7 @@ def angle_argument(builder, angle: AngleFormula, rec) -> dict:
     def emit(op, args):
         nonlocal counter
         counter += 1
-        key = f'{rec.key}/inline/{counter}'
-        oid, eid = operation_id(builder.ns, key), element_id(builder.ns, key)
-        builder.doc['operations'][oid] = {'id': oid, 'op': op, 'args': args,
-                                          'outputs': [{'slot': 'number', 'elementId': eid}]}
-        builder.doc['elements'][eid] = {'id': eid, 'type': 'number', 'displayName': '',
-                                       'producer': {'operationId': oid, 'slot': 'number'}}
-        return {'kind': 'ref', 'elementId': eid}
+        return argument_helper(builder, rec, counter, op, args, 'number', owned=owned)
 
     items = [emit('measure.angle', {'angle': {'kind': 'ref', 'elementId': eid}}) if type_ == 'angle'
              else {'kind': 'ref', 'elementId': eid} for type_, eid in angle.items]

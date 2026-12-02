@@ -1,0 +1,325 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_conic_transform_refusals",
+  "registry": "1.12",
+  "generatedBy": "animageo 1.23.0",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_conic_transform_refusals",
+    "operationRegistryVersion": "1.6",
+    "operations": {
+      "ec6aeb85-6d6f-563b-946c-334913eddbfd": {
+        "id": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+          }
+        ],
+        "seq": 1
+      },
+      "1bf118fb-cf56-5d80-99bb-649534b64008": {
+        "id": "1bf118fb-cf56-5d80-99bb-649534b64008",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "60c59c7e-b6ea-501f-960a-04e29c20500b"
+          }
+        ],
+        "seq": 2
+      },
+      "2353dfa9-daff-575e-9a94-620283604290": {
+        "id": "2353dfa9-daff-575e-9a94-620283604290",
+        "op": "vector.by_points",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "60c59c7e-b6ea-501f-960a-04e29c20500b"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "vector",
+            "elementId": "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca"
+          }
+        ],
+        "seq": 3
+      },
+      "127523fc-d655-585b-8b1a-d397fbc7352b": {
+        "id": "127523fc-d655-585b-8b1a-d397fbc7352b",
+        "op": "function.expr",
+        "args": {
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "op": "^",
+              "args": [
+                {
+                  "var": "x"
+                },
+                {
+                  "num": 2.0
+                }
+              ]
+            }
+          },
+          "refs": {
+            "kind": "list",
+            "items": []
+          }
+        },
+        "outputs": [
+          {
+            "slot": "function",
+            "elementId": "7381003a-c131-598f-a9bb-43c860a099c4"
+          }
+        ],
+        "seq": 4
+      }
+    },
+    "elements": {
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "id": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1",
+        "type": "point",
+        "producer": {
+          "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
+          "slot": "point"
+        },
+        "displayName": "O"
+      },
+      "60c59c7e-b6ea-501f-960a-04e29c20500b": {
+        "id": "60c59c7e-b6ea-501f-960a-04e29c20500b",
+        "type": "point",
+        "producer": {
+          "operationId": "1bf118fb-cf56-5d80-99bb-649534b64008",
+          "slot": "point"
+        },
+        "displayName": "V"
+      },
+      "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
+        "id": "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca",
+        "type": "vector",
+        "producer": {
+          "operationId": "2353dfa9-daff-575e-9a94-620283604290",
+          "slot": "vector"
+        },
+        "displayName": "v"
+      },
+      "7381003a-c131-598f-a9bb-43c860a099c4": {
+        "id": "7381003a-c131-598f-a9bb-43c860a099c4",
+        "type": "function",
+        "producer": {
+          "operationId": "127523fc-d655-585b-8b1a-d397fbc7352b",
+          "slot": "function"
+        },
+        "displayName": "f"
+      }
+    },
+    "inputs": {
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "60c59c7e-b6ea-501f-960a-04e29c20500b": {
+        "kind": "point",
+        "value": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "appearance": {
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "60c59c7e-b6ea-501f-960a-04e29c20500b": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "7381003a-c131-598f-a9bb-43c860a099c4": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -8.0,
+        -6.0,
+        8.0,
+        6.0
+      ]
+    },
+    "bindings": {
+      "legacyNames": {
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": "O",
+        "60c59c7e-b6ea-501f-960a-04e29c20500b": "V",
+        "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": "v",
+        "7381003a-c131-598f-a9bb-43c860a099c4": "f"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 16.0,
+      "expect": {
+        "60c59c7e-b6ea-501f-960a-04e29c20500b": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "7381003a-c131-598f-a9bb-43c860a099c4": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "op": "^",
+              "args": [
+                {
+                  "var": "x"
+                },
+                {
+                  "num": 2.0
+                }
+              ]
+            },
+            "refs": [],
+            "domain": [
+              null,
+              null
+            ]
+          }
+        },
+        "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
+          "state": "defined",
+          "type": "vector",
+          "value": {
+            "a": [
+              0.0,
+              0.0
+            ],
+            "b": [
+              1.0,
+              1.0
+            ],
+            "length": 1.4142135623730951
+          }
+        }
+      },
+      "checks": {
+        "2353dfa9-daff-575e-9a94-620283604290:ends": "passed"
+      }
+    }
+  ],
+  "import": {
+    "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><geogebra format=\"5.0\" version=\"5.4.927.1\" app=\"classic\" platform=\"w\"><euclidianView><size width=\"800\" height=\"600\"/><coordSystem xZero=\"400\" yZero=\"300\" scale=\"50\" yscale=\"50\"/></euclidianView><kernel><decimals val=\"2\"/></kernel><construction title=\"\" author=\"\" date=\"\"><element type=\"point\" label=\"O\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/><pointSize val=\"5\"/><pointStyle val=\"0\"/><coords x=\"0.0\" y=\"0.0\" z=\"1\"/></element><element type=\"point\" label=\"V\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/><pointSize val=\"5\"/><pointStyle val=\"0\"/><coords x=\"1.0\" y=\"1.0\" z=\"1\"/></element><command name=\"Vector\"><input a0=\"O\" a1=\"V\"/><output a0=\"v\"/></command><element type=\"vector\" label=\"v\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/><coords x=\"1\" y=\"1\" z=\"0\"/></element><expression label=\"f\" exp=\"x^2\" type=\"function\"/><element type=\"function\" label=\"f\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/></element><expression label=\"g\" exp=\"x^3+y^3=1\" type=\"implicitpoly\"/><element type=\"implicitpoly\" label=\"g\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/></element><command name=\"Rotate\"><input a0=\"f\" a1=\"1\" a2=\"O\"/><output a0=\"R\"/></command><element type=\"curveCartesian\" label=\"R\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/></element><command name=\"Mirror\"><input a0=\"f\" a1=\"xAxis\"/><output a0=\"M\"/></command><element type=\"curveCartesian\" label=\"M\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/></element><command name=\"Translate\"><input a0=\"g\" a1=\"v\"/><output a0=\"T\"/></command><element type=\"implicitpoly\" label=\"T\"><show object=\"true\" label=\"true\"/><objColor r=\"21\" g=\"101\" b=\"192\" alpha=\"0.0\"/><layer val=\"0\"/><labelMode val=\"0\"/></element></construction></geogebra>",
+    "elements": [
+      {
+        "ggb_name": "O",
+        "ggb_type": "point",
+        "category": "editable",
+        "value_check": "passed",
+        "native_ids": [
+          "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+        ]
+      },
+      {
+        "ggb_name": "V",
+        "ggb_type": "point",
+        "category": "editable",
+        "value_check": "passed",
+        "native_ids": [
+          "60c59c7e-b6ea-501f-960a-04e29c20500b"
+        ]
+      },
+      {
+        "ggb_name": "v",
+        "ggb_type": "vector",
+        "category": "editable",
+        "value_check": "passed",
+        "native_ids": [
+          "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca"
+        ]
+      },
+      {
+        "ggb_name": "f",
+        "ggb_type": "function",
+        "category": "editable",
+        "value_check": "passed",
+        "native_ids": [
+          "7381003a-c131-598f-a9bb-43c860a099c4"
+        ]
+      },
+      {
+        "ggb_name": "g",
+        "ggb_type": "implicitpoly",
+        "category": "unsupported",
+        "reason": "formula_unsupported",
+        "detail": "свободный объект ImplicitCurve",
+        "value_check": "not_checked",
+        "native_ids": []
+      },
+      {
+        "ggb_name": "R",
+        "ggb_type": "curveCartesian",
+        "category": "unsupported",
+        "reason": "unsupported_signature",
+        "detail": "Rotate: такие аргументы не переносятся (rotate_Fip)",
+        "value_check": "not_checked",
+        "native_ids": []
+      },
+      {
+        "ggb_name": "M",
+        "ggb_type": "curveCartesian",
+        "category": "unsupported",
+        "reason": "unsupported_signature",
+        "detail": "Mirror: такие аргументы не переносятся (mirror_Fl)",
+        "value_check": "not_checked",
+        "native_ids": []
+      },
+      {
+        "ggb_name": "T",
+        "ggb_type": "implicitpoly",
+        "category": "closure",
+        "reason": "depends_on_unsupported",
+        "value_check": "not_checked",
+        "native_ids": []
+      }
+    ]
+  }
+}
