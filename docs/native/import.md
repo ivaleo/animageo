@@ -756,12 +756,30 @@ the actual lower-case classic resolver type, such as `circle` or
 | `show_object`, `show_label`, `label_mode`, `label_caption`, `label_dynamic_caption`, `label_offset_px` | Saved visibility and label metadata; offset is `[dx, dyDown]` |
 | `font_size_px`, `text_font_size_px` | Source GUI font and optional separate GeoGebra text-object size |
 
-Only the identity and version fields are required for an object with known
-types. Omitted raw fields differ from zero, false or a solid line code.
-This record is not a field of the current import report. The API transfers
-paint, including label color and font size, but does not transfer label
-placement, text mode, visibility, decorations, or the view. It does not
-store raw records or recalculate overrides when the style changes.
+Only the identity and version fields are required. The classic resolver
+type is `null` if it could not be determined. Omitted raw fields differ
+from zero, false or a solid line code.
+
+Request the record with `native.from_ggb(..., style_input=True)` or the
+CLI flag `from-ggb --style-input`. It appears as the optional
+`elements[].ggb_style_input` field. The report remains
+`import_report.v1`, and its existing `library` field identifies the
+version that produced the record. The flag defaults to false. With it
+off, the report and the legacy `elements[].ggb_style` are unchanged.
+Clients validating against an older closed schema should leave the flag
+off until they update it.
+
+Records reuse the source scan and the parsed classic style. Raw visibility
+and caption fields are captured before evaluating conditions and dynamic
+captions. Invalid or non-finite raw fields are omitted, as are captions
+over 500 characters and dynamic caption references over 200 characters.
+The importer keeps its existing archive and object limits. No raw records
+are added to the construction document.
+
+The appearance resolver transfers paint, including label color and font
+size, but does not transfer label placement, text mode, visibility,
+decorations, or the view. It does not recalculate overrides when the style
+changes.
 
 The synthetic contract matrix ships as
 `animageo/native/parity/v1/style_import/matrix.json`. It includes the source
@@ -980,7 +998,7 @@ runs under a 20 s deadline). What the fuzzing changed:
 ## 7. Command line
 
 ```text
-python -m animageo.native from-ggb <file.ggb> [-o doc.json] [--report rep.json] [--namespace UUID] [--mode partial|strict]
+python -m animageo.native from-ggb <file.ggb> [-o doc.json] [--report rep.json] [--style-input] [--namespace UUID] [--mode partial|strict]
 python -m animageo.native convert map [--check] [--coverage <dir> [--json]]
 python -m animageo.native convert corpus record|verify <dir> [--expected <dir>]
 ```

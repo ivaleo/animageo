@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   It shares classic import rules and keeps winning policy preset references
   when the native style would give a different value. Literal policy
   constants stay unpinned and mismatches are reported.
+- Include raw style records in GeoGebra import reports on request with
+  `from_ggb(..., style_input=True)` or `from-ggb --style-input`.
+  Default reports and their existing style fields stay unchanged.
 
 ## [1.24.0] - 2026-12-02
 
