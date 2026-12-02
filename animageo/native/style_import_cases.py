@@ -139,6 +139,13 @@ def write_style_import_ggb(path, *, fills=False, marks=False):
     SubElement(angle, 'arcSize', val='15')
     SubElement(angle, 'angleStyle', val='0')
     if marks:
+        start = obj('point', 'R')
+        SubElement(start, 'coords', x='-8', y='0', z='1')
+        start.find('show').set('object', 'false')
+        command('Ray', ('R', 'B'), ['markedRay'])
+        obj('ray', 'markedRay', thickness=5, dash=10)
+        command('Vector', ('A', 'C'), ['markedVector'])
+        obj('vector', 'markedVector', thickness=5, dash=10)
         for code in range(1, 7):
             name = f'markedSegment{code}'
             command('Segment', ('A', 'C'), [name])

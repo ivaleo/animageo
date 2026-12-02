@@ -18,7 +18,7 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000029
+              "z": 4.000032
             }
           },
           "sources": {
@@ -55,17 +55,17 @@
               "color": "#204060",
               "dash": {
                 "drawn": {
-                  "offPx": 4.9,
+                  "offPx": 4.55,
                   "offsetPx": 0.0,
-                  "onPx": 9.1
+                  "onPx": 8.45
                 },
                 "fit": "none",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000014
+              "z": 4.000016
             }
           },
           "sources": {
@@ -102,17 +102,17 @@
               "color": "#204060",
               "dash": {
                 "drawn": {
-                  "offPx": 4.9,
+                  "offPx": 4.55,
                   "offsetPx": 0.0,
-                  "onPx": 9.1
+                  "onPx": 8.45
                 },
                 "fit": "none",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 4.000015
+              "z": 4.000017
             }
           },
           "sources": {
@@ -149,17 +149,17 @@
               "color": "#204060",
               "dash": {
                 "drawn": {
-                  "offPx": 4.9,
+                  "offPx": 4.55,
                   "offsetPx": 0.0,
-                  "onPx": 9.1
+                  "onPx": 8.45
                 },
                 "fit": "none",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.00002
+              "z": 4.000022
             }
           },
           "sources": {
@@ -196,13 +196,13 @@
               "color": "#5a381c",
               "dash": {
                 "drawn": {
-                  "offPx": 4.9,
+                  "offPx": 4.55,
                   "offsetPx": 0.0,
-                  "onPx": 9.1
+                  "onPx": 8.45
                 },
                 "fit": "none",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 3.5,
@@ -228,7 +228,14 @@
           }
         },
         "P0": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.0,
@@ -252,7 +259,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000025
+              "z": 5.000027
             }
           },
           "sources": {
@@ -267,6 +274,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -275,7 +283,14 @@
           }
         },
         "P1": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -299,7 +314,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000031
+              "z": 5.000034
             }
           },
           "sources": {
@@ -314,6 +329,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -322,7 +338,14 @@
           }
         },
         "S": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "#204060",
             "fill_opacity": 0.1,
@@ -346,7 +369,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000025
             }
           },
           "sources": {
@@ -361,6 +384,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "ggb",
+            "stroke_dash_ratio": "ggb",
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
@@ -432,7 +456,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100019
+              "z": 3.100021
             }
           },
           "sources": {
@@ -511,7 +535,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100018
+              "z": 3.10002
             }
           },
           "sources": {
@@ -591,7 +615,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100035
+              "z": 3.100038
             }
           },
           "sources": {
@@ -685,7 +709,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100022
+              "z": 3.100024
             }
           },
           "sources": {
@@ -785,7 +809,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.10003
+              "z": 3.100033
             }
           },
           "sources": {
@@ -891,7 +915,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100036
+              "z": 3.100039
             }
           },
           "sources": {
@@ -992,7 +1016,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100021
+              "z": 3.100023
             }
           },
           "sources": {
@@ -1030,6 +1054,60 @@
             "z_index_label": "style"
           }
         },
+        "markedRay": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": {
+                  "offPx": 4.55,
+                  "offsetPx": 0.955555556,
+                  "onPx": 8.45
+                },
+                "fit": "none",
+                "offPx": 4.55,
+                "onPx": 8.45
+              },
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 4.000031
+            }
+          },
+          "renderedDash": {
+            "offsetPx": 0.955555556,
+            "patternPx": [
+              8.45,
+              4.55
+            ]
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
         "markedSegment1": {
           "diagnostics": [],
           "overrides": {
@@ -1052,12 +1130,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000011
+              "z": 5.000012
             },
             "ticks": {
               "count": 1,
@@ -1125,12 +1203,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000012
+              "z": 5.000013
             },
             "ticks": {
               "count": 2,
@@ -1204,12 +1282,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000013
+              "z": 5.000015
             },
             "ticks": {
               "count": 3,
@@ -1307,12 +1385,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.00001
+              "z": 5.000011
             },
             "ticks": {
               "count": 0,
@@ -1398,12 +1476,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000008
+              "z": 5.000009
             },
             "ticks": {
               "count": 0,
@@ -1497,12 +1575,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000009
+              "z": 5.00001
             },
             "ticks": {
               "count": 0,
@@ -1531,6 +1609,69 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedVector": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "#204060",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "arrow": {
+              "lengthPx": 11.0,
+              "widthPx": 7.5
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#204060",
+              "dash": {
+                "drawn": null,
+                "fit": "ends",
+                "offPx": 4.55,
+                "onPx": 8.45
+              },
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 5.000014
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "ggb",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
             "tick_length_px": "style",
             "tick_radius_px": "style",
             "tick_shift_px": "style",
@@ -1592,7 +1733,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100037
+              "z": 3.10004
             }
           },
           "sources": {
@@ -1651,12 +1792,12 @@
                   "onPx": 8.191780822
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000026
+              "z": 5.000028
             },
             "ticks": {
               "count": 0,
@@ -1715,12 +1856,12 @@
                   "onPx": 8.191780822
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000027
+              "z": 5.000029
             },
             "ticks": {
               "count": 0,
@@ -1779,12 +1920,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000028
+              "z": 5.00003
             },
             "ticks": {
               "count": 0,
@@ -1843,12 +1984,12 @@
                   "onPx": 8.191780822
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000032
+              "z": 5.000035
             },
             "ticks": {
               "count": 0,
@@ -1907,12 +2048,12 @@
                   "onPx": 9.093545272
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000033
+              "z": 5.000036
             },
             "ticks": {
               "count": 0,
@@ -1971,12 +2112,12 @@
                   "onPx": 8.739664383
                 },
                 "fit": "ends",
-                "offPx": 4.9,
-                "onPx": 9.1
+                "offPx": 4.55,
+                "onPx": 8.45
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000034
+              "z": 5.000037
             },
             "ticks": {
               "count": 0,
@@ -2018,7 +2159,7 @@
       "id": "faithful",
       "style": {
         "rendering": {
-          "dash_period_px": 14
+          "dash_period_px": 13
         }
       }
     },
@@ -2040,7 +2181,7 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000029
+              "z": 4.000032
             }
           },
           "sources": {
@@ -2087,7 +2228,7 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000014
+              "z": 4.000016
             }
           },
           "sources": {
@@ -2126,7 +2267,7 @@
               "dash": null,
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 4.000015
+              "z": 4.000017
             }
           },
           "sources": {
@@ -2173,7 +2314,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.00002
+              "z": 4.000022
             }
           },
           "sources": {
@@ -2256,7 +2397,14 @@
           }
         },
         "P0": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P0",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "presets.color.mark_ink",
             "fill_opacity": 0.0,
@@ -2280,7 +2428,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000025
+              "z": 5.000027
             }
           },
           "sources": {
@@ -2295,6 +2443,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -2303,7 +2452,14 @@
           }
         },
         "P1": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "P1",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "presets.color.mark_ink",
             "fill_opacity": 0.1,
@@ -2327,7 +2483,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000031
+              "z": 5.000034
             }
           },
           "sources": {
@@ -2342,6 +2498,7 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
+            "stroke_dash_ratio": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -2350,13 +2507,21 @@
           }
         },
         "S": {
-          "diagnostics": [],
+          "diagnostics": [
+            {
+              "code": "ggb_style_key_unsupported",
+              "key": "stroke_dash_ratio",
+              "name": "S",
+              "reason": "native type does not read this paint key"
+            }
+          ],
           "overrides": {
             "fill": "presets.color.mark_ink",
             "fill_opacity": 0.1,
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke": "presets.color.mark_ink",
+            "stroke_linecap": "butt",
             "stroke_opacity": 1.0,
             "stroke_width_px": 3.5
           },
@@ -2374,7 +2539,7 @@
               "color": "#562d84",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000025
             }
           },
           "sources": {
@@ -2389,7 +2554,8 @@
             "hatch_width_px": "style",
             "label_color": "ggb",
             "stroke": "table",
-            "stroke_linecap": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
@@ -2469,7 +2635,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100019
+              "z": 3.100021
             }
           },
           "sources": {
@@ -2557,7 +2723,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100018
+              "z": 3.10002
             }
           },
           "sources": {
@@ -2646,7 +2812,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100035
+              "z": 3.100038
             }
           },
           "sources": {
@@ -2767,7 +2933,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100022
+              "z": 3.100024
             }
           },
           "sources": {
@@ -2876,7 +3042,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.10003
+              "z": 3.100033
             }
           },
           "sources": {
@@ -2991,7 +3157,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100036
+              "z": 3.100039
             }
           },
           "sources": {
@@ -3101,7 +3267,7 @@
               "color": "#562d84",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100021
+              "z": 3.100023
             }
           },
           "sources": {
@@ -3139,6 +3305,76 @@
             "z_index_label": "style"
           }
         },
+        "markedRay": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_pattern_px": [
+              3,
+              5,
+              1,
+              5
+            ],
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": {
+                  "offsetPx": 8.955555556,
+                  "patternPx": [
+                    3.0,
+                    5.0,
+                    1.0,
+                    5.0
+                  ]
+                },
+                "fit": "none",
+                "patternPx": [
+                  3.0,
+                  5.0,
+                  1.0,
+                  5.0
+                ]
+              },
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 4.000031
+            }
+          },
+          "renderedDash": {
+            "offsetPx": 8.955555556,
+            "patternPx": [
+              3.0,
+              5.0,
+              1.0,
+              5.0
+            ]
+          },
+          "sources": {
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "per_name",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
         "markedSegment1": {
           "diagnostics": [],
           "overrides": {
@@ -3166,7 +3402,7 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000011
+              "z": 5.000012
             },
             "ticks": {
               "count": 1,
@@ -3239,7 +3475,7 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000012
+              "z": 5.000013
             },
             "ticks": {
               "count": 2,
@@ -3348,7 +3584,7 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 5.000013
+              "z": 5.000015
             },
             "ticks": {
               "count": 3,
@@ -3451,7 +3687,7 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.00001
+              "z": 5.000011
             },
             "ticks": {
               "count": 0,
@@ -3542,7 +3778,7 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000008
+              "z": 5.000009
             },
             "ticks": {
               "count": 0,
@@ -3641,7 +3877,7 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000009
+              "z": 5.00001
             },
             "ticks": {
               "count": 0,
@@ -3670,6 +3906,69 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "tick_count": "ggb",
+            "tick_length_px": "style",
+            "tick_radius_px": "style",
+            "tick_shift_px": "style",
+            "tick_style": "style",
+            "tick_width_px": "style",
+            "z_index": "style",
+            "z_index_label": "style"
+          }
+        },
+        "markedVector": {
+          "diagnostics": [],
+          "overrides": {
+            "font_size_px": 16.0,
+            "label_color": "#204060",
+            "stroke": "presets.color.mark_ink",
+            "stroke_dash_ratio": 0.65,
+            "stroke_opacity": 1.0,
+            "stroke_width_px": 2.5
+          },
+          "paint": {
+            "arrow": {
+              "lengthPx": 11.0,
+              "widthPx": 7.5
+            },
+            "stroke": {
+              "cap": "butt",
+              "color": "#562d84",
+              "dash": {
+                "drawn": null,
+                "fit": "ends",
+                "offPx": 3.5,
+                "onPx": 6.5
+              },
+              "opacity": 1.0,
+              "widthPx": 2.5,
+              "z": 5.000014
+            },
+            "ticks": {
+              "count": 0,
+              "lengthPx": 9.0,
+              "radiusPx": null,
+              "shiftPx": 2.0,
+              "style": "line",
+              "widthPx": 1.5
+            }
+          },
+          "sources": {
+            "arrow_length_px": "style",
+            "arrow_width_px": "style",
+            "font_size_px": "ggb",
+            "label_color": "ggb",
+            "parallel_count": "style",
+            "parallel_direction": "style",
+            "parallel_shift_px": "style",
+            "parallel_size_px": "style",
+            "stroke": "table",
+            "stroke_dash_pattern_px": "style",
+            "stroke_dash_period_px": "style",
+            "stroke_dash_ratio": "ggb",
+            "stroke_linecap": "style",
+            "stroke_opacity": "ggb",
+            "stroke_width_px": "ggb",
+            "tick_count": "style",
             "tick_length_px": "style",
             "tick_radius_px": "style",
             "tick_shift_px": "style",
@@ -3741,7 +4040,7 @@
               "color": "#912878",
               "opacity": 0.45,
               "widthPx": 2.5,
-              "z": 3.100037
+              "z": 3.10004
             }
           },
           "sources": {
@@ -3805,7 +4104,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000026
+              "z": 5.000028
             },
             "ticks": {
               "count": 0,
@@ -3869,7 +4168,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000027
+              "z": 5.000029
             },
             "ticks": {
               "count": 0,
@@ -3933,7 +4232,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000028
+              "z": 5.00003
             },
             "ticks": {
               "count": 0,
@@ -3997,7 +4296,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000032
+              "z": 5.000035
             },
             "ticks": {
               "count": 0,
@@ -4061,7 +4360,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000033
+              "z": 5.000036
             },
             "ticks": {
               "count": 0,
@@ -4125,7 +4424,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000034
+              "z": 5.000037
             },
             "ticks": {
               "count": 0,
@@ -4195,6 +4494,14 @@
                 2
               ]
             },
+            "markedRay": {
+              "stroke_dash_pattern_px": [
+                3,
+                5,
+                1,
+                5
+              ]
+            },
             "markedSegment3": {
               "arrow_head": "both",
               "stroke_opacity": 0
@@ -4206,6 +4513,9 @@
             }
           },
           "per_type": {
+            "circlesector": {
+              "stroke_linecap": "round"
+            },
             "segment": {
               "tick_width_px": 1.25
             }
@@ -4335,6 +4645,12 @@
         },
         "visible": true
       },
+      "545bdd8f-e992-5f63-822a-577943784a7e": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": false
+      },
       "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
         "label": {
           "mode": "none"
@@ -4348,6 +4664,12 @@
         "visible": false
       },
       "80483752-c615-512e-8f14-bfa83ecfc866": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
+      },
+      "853ede0e-2c16-5edb-a91d-4825ffc1c763": {
         "label": {
           "mode": "none"
         },
@@ -4452,6 +4774,12 @@
           "mode": "none"
         },
         "visible": true
+      },
+      "fca2c8e1-f264-5128-ace7-d8e21c2da566": {
+        "label": {
+          "mode": "none"
+        },
+        "visible": true
       }
     },
     "bindings": {
@@ -4472,9 +4800,11 @@
         "45fdb305-bda6-5792-b6f4-2a50901df7ab": "markedAngle2",
         "469eb9eb-eace-52d2-825d-894f60a7f799": "markedAngle5",
         "52ffaef8-3c40-5852-8902-57f489da5969": "B",
+        "545bdd8f-e992-5f63-822a-577943784a7e": "R",
         "65b50b24-b739-5b1b-bcc0-24fc41059fa8": "P0",
         "697b1397-36b7-5fea-b1a9-565bff13a7b8": "Note",
         "80483752-c615-512e-8f14-bfa83ecfc866": "L3",
+        "853ede0e-2c16-5edb-a91d-4825ffc1c763": "markedVector",
         "9bb46409-c100-5873-96f0-47c5dd5b5f0d": "s12",
         "a005bf58-d176-511b-97b0-cd0b936457b8": "A",
         "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": "L2",
@@ -4490,7 +4820,8 @@
         "ed965ceb-8afe-5618-83fd-ddd1ec02a098": "L1",
         "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": "P1",
         "f825474f-5311-5151-9015-228d5182a3ec": "markedAngle3",
-        "f9d044c9-f840-51cd-9db8-6b084ee9407c": "s01"
+        "f9d044c9-f840-51cd-9db8-6b084ee9407c": "s01",
+        "fca2c8e1-f264-5128-ace7-d8e21c2da566": "markedRay"
       }
     },
     "documentId": "4853590a-f85e-57c9-87a7-fdc39e5ef638",
@@ -4652,6 +4983,15 @@
         },
         "type": "point"
       },
+      "545bdd8f-e992-5f63-822a-577943784a7e": {
+        "displayName": "R",
+        "id": "545bdd8f-e992-5f63-822a-577943784a7e",
+        "producer": {
+          "operationId": "e850054c-112c-5e30-9038-8a885b69dcc1",
+          "slot": "point"
+        },
+        "type": "point"
+      },
       "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
         "displayName": "P0",
         "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
@@ -4678,6 +5018,15 @@
           "slot": "line"
         },
         "type": "line"
+      },
+      "853ede0e-2c16-5edb-a91d-4825ffc1c763": {
+        "displayName": "markedVector",
+        "id": "853ede0e-2c16-5edb-a91d-4825ffc1c763",
+        "producer": {
+          "operationId": "cb96eadb-5f26-50d9-88fd-1be0170b7c7d",
+          "slot": "vector"
+        },
+        "type": "vector"
       },
       "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
         "displayName": "s12",
@@ -4822,6 +5171,15 @@
           "slot": "side.2"
         },
         "type": "segment"
+      },
+      "fca2c8e1-f264-5128-ace7-d8e21c2da566": {
+        "displayName": "markedRay",
+        "id": "fca2c8e1-f264-5128-ace7-d8e21c2da566",
+        "producer": {
+          "operationId": "9ce5970f-53a5-5084-9a3b-6c1a69f51c66",
+          "slot": "ray"
+        },
+        "type": "ray"
       }
     },
     "format": "animageo-construction/v1",
@@ -4854,6 +5212,13 @@
           0.0
         ]
       },
+      "545bdd8f-e992-5f63-822a-577943784a7e": {
+        "kind": "point",
+        "value": [
+          -8.0,
+          0.0
+        ]
+      },
       "a005bf58-d176-511b-97b0-cd0b936457b8": {
         "kind": "point",
         "value": [
@@ -4883,7 +5248,7 @@
             "slot": "segment"
           }
         ],
-        "seq": 21
+        "seq": 24
       },
       "06c1901b-de30-562b-bcb4-ba7dae82c7d5": {
         "args": {},
@@ -4915,7 +5280,7 @@
             "slot": "segment"
           }
         ],
-        "seq": 22
+        "seq": 25
       },
       "14bf1db7-a360-595b-816b-b98e20a7c88c": {
         "args": {},
@@ -4973,7 +5338,7 @@
             "slot": "angle"
           }
         ],
-        "seq": 23
+        "seq": 26
       },
       "386637d3-7125-5fc1-8549-50715c2d5b3d": {
         "args": {
@@ -4994,7 +5359,7 @@
             "slot": "segment"
           }
         ],
-        "seq": 20
+        "seq": 23
       },
       "41ed774a-b599-5835-bbc2-a9524bda036a": {
         "args": {
@@ -5065,7 +5430,7 @@
             "slot": "angle"
           }
         ],
-        "seq": 28
+        "seq": 31
       },
       "6748ff58-f357-5290-85eb-3bd8b1a159c2": {
         "args": {
@@ -5090,7 +5455,7 @@
             "slot": "angle"
           }
         ],
-        "seq": 25
+        "seq": 28
       },
       "69109468-1bdc-5e81-bf10-0627d27df321": {
         "args": {
@@ -5140,7 +5505,7 @@
             "slot": "text"
           }
         ],
-        "seq": 29
+        "seq": 32
       },
       "770d4cb4-1373-5d8e-9927-c36350a0cfe3": {
         "args": {
@@ -5265,7 +5630,28 @@
             "slot": "segment"
           }
         ],
-        "seq": 17
+        "seq": 20
+      },
+      "9ce5970f-53a5-5084-9a3b-6c1a69f51c66": {
+        "args": {
+          "origin": {
+            "elementId": "545bdd8f-e992-5f63-822a-577943784a7e",
+            "kind": "ref"
+          },
+          "through": {
+            "elementId": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "kind": "ref"
+          }
+        },
+        "id": "9ce5970f-53a5-5084-9a3b-6c1a69f51c66",
+        "op": "ray.by_points",
+        "outputs": [
+          {
+            "elementId": "fca2c8e1-f264-5128-ace7-d8e21c2da566",
+            "slot": "ray"
+          }
+        ],
+        "seq": 18
       },
       "ac9d1d60-43ec-56ac-94be-11702e581f12": {
         "args": {
@@ -5286,7 +5672,7 @@
             "slot": "segment"
           }
         ],
-        "seq": 18
+        "seq": 21
       },
       "bfdaa565-b2b6-57ae-9b54-335fa6cd75e0": {
         "args": {
@@ -5308,6 +5694,27 @@
           }
         ],
         "seq": 5
+      },
+      "cb96eadb-5f26-50d9-88fd-1be0170b7c7d": {
+        "args": {
+          "a": {
+            "elementId": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "kind": "ref"
+          },
+          "b": {
+            "elementId": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+            "kind": "ref"
+          }
+        },
+        "id": "cb96eadb-5f26-50d9-88fd-1be0170b7c7d",
+        "op": "vector.by_points",
+        "outputs": [
+          {
+            "elementId": "853ede0e-2c16-5edb-a91d-4825ffc1c763",
+            "slot": "vector"
+          }
+        ],
+        "seq": 19
       },
       "d6a617d6-38e0-5c1e-b099-e621ba4ce3b3": {
         "args": {
@@ -5332,7 +5739,7 @@
             "slot": "angle"
           }
         ],
-        "seq": 26
+        "seq": 29
       },
       "d7b75553-16c7-5342-984b-1baae578003f": {
         "args": {
@@ -5395,7 +5802,7 @@
             "slot": "segment"
           }
         ],
-        "seq": 19
+        "seq": 22
       },
       "d9f9e22a-0685-5d39-bac0-57290afe6d32": {
         "args": {
@@ -5420,7 +5827,7 @@
             "slot": "angle"
           }
         ],
-        "seq": 24
+        "seq": 27
       },
       "df6f9559-8743-5d18-a18c-464a18522a73": {
         "args": {
@@ -5466,7 +5873,19 @@
             "slot": "angle"
           }
         ],
-        "seq": 27
+        "seq": 30
+      },
+      "e850054c-112c-5e30-9038-8a885b69dcc1": {
+        "args": {},
+        "id": "e850054c-112c-5e30-9038-8a885b69dcc1",
+        "op": "point.free",
+        "outputs": [
+          {
+            "elementId": "545bdd8f-e992-5f63-822a-577943784a7e",
+            "slot": "point"
+          }
+        ],
+        "seq": 17
       },
       "ee623ae8-aee4-5308-992a-2124cd4afab7": {
         "args": {},
@@ -5548,7 +5967,7 @@
       ]
     }
   },
-  "format": "animageo-ggb-style-import-parity/v1",
+  "format": "animageo-ggb-mark-import-parity/v1",
   "layout": {
     "content": {
       "source": "ggb_view",
@@ -5560,6 +5979,157 @@
         320
       ]
     }
+  },
+  "manualMark": {
+    "documentPatch": {
+      "appearance": {
+        "manual_mark": {
+          "overrides": {
+            "stroke": "#9743a2"
+          }
+        }
+      },
+      "elements": {
+        "manual_mark": {
+          "displayName": "manual_mark",
+          "id": "manual_mark",
+          "producer": {
+            "operationId": "op_manual_mark",
+            "slot": "mark"
+          },
+          "type": "mark"
+        }
+      },
+      "operationRegistryVersion": "1.6",
+      "operations": {
+        "op_manual_mark": {
+          "args": {
+            "segments": {
+              "items": [
+                {
+                  "elementId": "d5d205b6-e2ef-542a-aa04-9b0f415d06f9",
+                  "kind": "ref"
+                },
+                {
+                  "elementId": "1c0f9c0f-b4eb-54d8-a093-4bd8f0cf48f2",
+                  "kind": "ref"
+                }
+              ],
+              "kind": "list"
+            }
+          },
+          "id": "op_manual_mark",
+          "op": "mark.equal_segments",
+          "outputs": [
+            {
+              "elementId": "manual_mark",
+              "slot": "mark"
+            }
+          ]
+        }
+      }
+    },
+    "expect": {
+      "markedSegment1": {
+        "decoration": {
+          "color": "#9743a2",
+          "count": 1,
+          "kind": "ticks",
+          "lengthPx": 9.0,
+          "owner": "manual_mark",
+          "radiusPx": null,
+          "shiftPx": 2.0,
+          "style": "line",
+          "widthPx": 1.5
+        },
+        "stroke": {
+          "cap": "butt",
+          "color": "#204060",
+          "dash": {
+            "drawn": {
+              "offPx": 4.896524377,
+              "offsetPx": 0.0,
+              "onPx": 9.093545272
+            },
+            "fit": "ends",
+            "offPx": 4.55,
+            "onPx": 8.45
+          },
+          "opacity": 0.6,
+          "widthPx": 2.5,
+          "z": 5.000012
+        },
+        "ticks": {
+          "count": 1,
+          "lengthPx": 9.0,
+          "lines": [
+            [
+              -0.569173489,
+              0.569173489,
+              -0.430826511,
+              0.430826511
+            ]
+          ],
+          "radiusPx": null,
+          "shiftPx": 2.0,
+          "style": "line",
+          "widthPx": 1.5
+        }
+      },
+      "markedSegment2": {
+        "decoration": {
+          "color": "#9743a2",
+          "count": 2,
+          "kind": "ticks",
+          "lengthPx": 9.0,
+          "owner": "manual_mark",
+          "radiusPx": null,
+          "shiftPx": 2.0,
+          "style": "line",
+          "widthPx": 1.5
+        },
+        "stroke": {
+          "cap": "butt",
+          "color": "#204060",
+          "dash": {
+            "drawn": {
+              "offPx": 4.896524377,
+              "offsetPx": 0.0,
+              "onPx": 9.093545272
+            },
+            "fit": "ends",
+            "offPx": 4.55,
+            "onPx": 8.45
+          },
+          "opacity": 0.6,
+          "widthPx": 2.5,
+          "z": 5.000013
+        },
+        "ticks": {
+          "count": 2,
+          "lengthPx": 9.0,
+          "lines": [
+            [
+              -0.584545376,
+              0.553801603,
+              -0.446198397,
+              0.415454624
+            ],
+            [
+              -0.553801603,
+              0.584545376,
+              -0.415454624,
+              0.446198397
+            ]
+          ],
+          "radiusPx": null,
+          "shiftPx": 2.0,
+          "style": "line",
+          "widthPx": 1.5
+        }
+      }
+    },
+    "styleCase": "faithful"
   },
   "objects": {
     "L0": {
@@ -6108,6 +6678,39 @@
       },
       "type": "angle"
     },
+    "markedRay": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_width_px": 2.5
+      },
+      "id": "fca2c8e1-f264-5128-ace7-d8e21c2da566",
+      "record": {
+        "classic_style_type": "ray",
+        "elem_type": "ray",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 5.0,
+        "line_type": 10,
+        "name": "markedRay",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "ray"
+    },
     "markedSegment1": {
       "directOverrides": {
         "label_color": "#204060",
@@ -6338,6 +6941,39 @@
         "version": 1
       },
       "type": "segment"
+    },
+    "markedVector": {
+      "directOverrides": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_width_px": 2.5
+      },
+      "id": "853ede0e-2c16-5edb-a91d-4825ffc1c763",
+      "record": {
+        "classic_style_type": "vector",
+        "elem_type": "vector",
+        "font_size_px": 16.0,
+        "line_opacity": 255,
+        "line_thickness": 5.0,
+        "line_type": 10,
+        "name": "markedVector",
+        "obj_color": {
+          "alpha": 0.0,
+          "b": 96,
+          "g": 64,
+          "r": 32
+        },
+        "show_label": false,
+        "show_object": true,
+        "version": 1
+      },
+      "type": "vector"
     },
     "right": {
       "directOverrides": {

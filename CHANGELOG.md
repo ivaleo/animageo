@@ -11,11 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Classic-backed native GeoGebra transfer preserves saved angle sizes,
   ranges, arcs, ticks, arrow direction and segment chevrons. Direct import
-  reports now include saved arc sizes and flipped arrow ends without changing
-  exact dash patterns. Solid polygon and sector outlines no longer produce
-  unsupported-dash diagnostics in the classic-backed transfer. Updated
-  `style_import/matrix.json` and `style_import/fills.json`, and added
-  `style_import/marks.json`. Classic exporters are unchanged.
+  reports include saved arc sizes and flipped arrow ends without changing
+  exact dash patterns. An explicit `decoration=0` emits `tick_count: 0`
+  for segments and `1` for angles. Unknown codes emit no count. Literal
+  `remap` targets for markers are diagnosed instead of pinned.
+- Report active classic export dashes that native polygon and sector
+  outlines cannot draw. Preserve the derived butt cap on an open sector
+  arc even though its native stroke stays solid. Updated
+  `style_import/matrix.json` and `style_import/fills.json`. Classic exporters
+  are unchanged.
+- Native paint reports the rendered dash phase of clipped rays for relative
+  and exact patterns. Added `style_import/marks.json` covering the clipped
+  ray phase, vector heads and separately colored manual marks.
 
 ## [1.29.0] - 2026-12-02
 

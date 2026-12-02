@@ -767,6 +767,12 @@ rules can still transfer, including an explicit zero. A color
 For a color-table target with opacity, use a preset color reference to
 transfer both channels.
 
+For the marker and decoration keys, a `remap` hit with a literal target
+reports `ggb_style_literal_remap_omitted` and does not pin the target.
+A matching preset reference can transfer, as can representable values
+computed from the source or returned unchanged on a miss. The existing
+numeric point-size and line-width tables are unchanged.
+
 A sheet-colored fill still paints ordinary shapes at nonzero alpha.
 Angle markers keep their classic exception, where a solid fill matching
 the sheet is invisible.
@@ -776,9 +782,13 @@ and the classic style period (default 10 style px). A zero code adds no
 dash ratio of its own. Explicit patterns or ratio settings from the style
 retain their usual precedence. This patch is an alternative to the direct
 GeoGebra overrides, not a second layer over their exact patterns.
-Polygon bodies and sectors remain solid. Polygon edges are separate
-segments and can have their own dash patterns. Angle markers only read an
-exact pattern when the style selects dashed arcs.
+Native polygon bodies and sectors have solid outlines. The facade reports
+`ggb_style_key_unsupported` when an active dash from the source would be
+used by a classic exporter, including TikZ polygon and sector outlines
+and JSXGraph sectors. Polygon edges are separate segments and can have
+their own dash patterns. An imported dash can still force a butt cap on
+the open arc of a sector. Angle markers in native paint only read an exact
+pattern when the style selects dashed arcs.
 
 The facade also projects saved arc sizes and angle ranges, arc counts,
 ticks, arrow ends and chevrons to the owning angle or segment. An angle's
@@ -792,7 +802,10 @@ view-wide right-angle dot is not imported by the classic renderer and is
 not synthesized here.
 
 The synthetic contract at `parity/v1/style_import/marks.json` includes the
-raw records, direct overrides, and classic-backed patches and paint. Run
+raw records, direct overrides, and classic-backed patches and paint. Its
+`animageo-ggb-mark-import-parity/v1` cases include a vector head and the
+rendered phase of a clipped ray. The `manualMark` case applies its document
+patch after the named style case to test a mark's independent color. Run
 `python -m animageo.native.style_import_fixtures --check` to validate it.
 
 Each diagnostic has `code`, `key`, `name`, and `reason`.
@@ -957,7 +970,9 @@ Direct appearance also carries an angle's saved `arcSize` as `arc_size_px`
 and maps `angleStyle=2` to `angle_range: "reflex"` (other saved codes use
 `"minor"`, as in classic). Segment decorations 1–3 are ticks and 4–6
 are chevrons. Angle decorations 0–2 are one to three arcs, 3–5 add one to
-three ticks across the arc, and 6–7 select an arrow at an arc end. If
+three ticks across the arc, and 6–7 select an arrow at an arc end.
+An explicit `decoration=0` emits `tick_count: 0` for a segment and
+`tick_count: 1` for an angle. A missing or unknown code emits no count. If
 classic draws the supplementary sweep, the saved arrow end is swapped to
 match it. A bare candidate document does not apply the report's appearance
 overrides. Apply the classic-backed or direct overrides to put the markers
