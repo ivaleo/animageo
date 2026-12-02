@@ -21,7 +21,7 @@ from .ggb import ImportRefused, LIMITS
 from .keys import namespace_of
 from .mapping import MAP_FORMAT, dsl_map, map_problems
 from .report import (CATEGORIES, REPORT_FORMAT, REPORT_VERSION, categorize, construction_report,
-                     report_problems, settle)
+                     report_problems, settle, _sanitize_report_element)
 from .style import GgbAppearancePatch, build_ggb_style_input, compile_ggb_appearance_style, resolve_ggb_appearance
 
 __all__ = ['ConvertError', 'ImportRefused', 'LIMITS', 'MAP_FORMAT', 'REPORT_FORMAT', 'dsl_map', 'from_construction',
@@ -614,6 +614,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     else:
         document = None
     elements = []
+    wire_warnings = []
     for e in entries:
         info, rec = e['info'], e.get('rec')
         item = {'ggb_name': e['name'], 'ggb_type': info['type'][:40] or 'unknown',
@@ -654,6 +655,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             item['hidden'] = True
         if info.get('layer'):
             item['layer'] = info['layer']
+        if style_input:
+            _sanitize_report_element(item, wire_warnings)
         elements.append(item)
     dropped = dict(sc['dropped'])
     if f.javascript and not DEFAULT_JS.match(f.javascript):
@@ -666,7 +669,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         if names:
             entry['names'] = names[:50]
         drop_list.append(entry)
-    warnings = list(properties)
+    warnings = [*properties, *wire_warnings]
     if protocol_steps_dropped:
         warnings.append({'code': 'protocol_steps_dropped',
                          'detail': 'Construction protocol groups contradict the dependency order.'})

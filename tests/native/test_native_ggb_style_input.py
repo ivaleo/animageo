@@ -43,6 +43,12 @@ def _report_bytes(report):
     return (json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + '\n').encode()
 
 
+def _assert_release_shape(report):
+    baseline = json.loads(_BASELINE.read_bytes())
+    del baseline['library']
+    assert _report_bytes({k: v for k, v in report.items() if k != 'library'}) == _report_bytes(baseline)
+
+
 def _import(data, **options):
     return native.from_ggb(data, name='matrix.ggb', id_namespace=_NAMESPACE, **options)
 
@@ -53,10 +59,15 @@ def _validate(report):
     jsonschema.Draft202012Validator(json.loads(schema.read_text(encoding='utf-8'))).validate(report)
 
 
-def test_default_report_matches_release_bytes(tmp_path):
+@pytest.mark.parametrize('library', [__version__, '1.25.0'])
+def test_default_report_matches_release_bytes(tmp_path, monkeypatch, library):
+    import animageo
+
+    monkeypatch.setattr(animageo, '__version__', library)
     data = _matrix_bytes(tmp_path)
     _, default = _import(data)
-    assert _report_bytes(default) == _BASELINE.read_bytes()
+    assert default['library'] == library
+    _assert_release_shape(default)
     _, disabled = _import(data, style_input=False)
     assert _report_bytes(disabled) == _report_bytes(default)
 
@@ -104,7 +115,7 @@ def test_opt_in_records_replay_the_import_matrix(tmp_path, monkeypatch):
             assert result['sources'] == case['expect'][name]['sources'], (case['id'], name)
     for item in report['elements']:
         item.pop('ggb_style_input')
-    assert _report_bytes(report) == _BASELINE.read_bytes()
+    _assert_release_shape(report)
 
 
 def test_wire_records_omit_nonfinite_and_oversized_raw_fields(tmp_path):
@@ -138,3 +149,51 @@ def test_from_ggb_cli_style_input(tmp_path):
     payload = json.loads(report.read_bytes())
     assert payload['library'] == __version__
     assert all('ggb_style_input' in e for e in payload['elements'])
+
+
+@pytest.mark.parametrize('section', [{'line_width': {'5': 8}}, {'policy': {'stroke_width_px': 'scale:0.5'}}])
+def test_scanner_does_not_invent_classic_raw_without_objcolor(tmp_path, section):
+    from animageo.native.convert import resolve_ggb_appearance
+
+    def edit(root):
+        line = root.find(".//element[@label='L0']")
+        line.remove(line.find('objColor'))
+
+    _, report = _import(_matrix_bytes(tmp_path, edit), style_input=True)
+    line = next(e for e in report['elements'] if e['ggb_name'] == 'L0')
+    assert line['ggb_style']['stroke_width_px'] == 2.5
+    record = line['ggb_style_input']
+    assert set(record).isdisjoint({'line_thickness', 'line_type', 'line_opacity'})
+    patch = resolve_ggb_appearance(record, {'import': section}, native_type='line')
+    assert 'stroke_width_px' not in patch['overrides']
+    if 'policy' in section:
+        assert ('ggb_style_value_invalid', 'stroke_width_px') in [(d['code'], d['key']) for d in patch['diagnostics']]
+    else:
+        assert patch['sources']['stroke_width_px'] == 'style'
+
+
+def test_opt_in_reports_drop_nonfinite_legacy_style_after_conversion(tmp_path):
+    def edit(root):
+        root.find(".//element[@label='A']/pointSize").set('val', '1e308')
+
+    data = _matrix_bytes(tmp_path, edit)
+    _, report = _import(data, style_input=True)
+    _report_bytes(report)
+    _validate(report)
+    a = next(e for e in report['elements'] if e['ggb_name'] == 'A')
+    assert 'size_px' not in a['ggb_style'] and a['ggb_style_input']['point_size'] == 1e308
+    assert {'code': 'nonfinite_report_value_dropped', 'ggb_name': 'A',
+            'detail': 'ggb_style.size_px'} in report['warnings']
+
+    source = tmp_path / 'huge.ggb'
+    source.write_bytes(data)
+    for extra in ([], ['--report', str(tmp_path / 'out.json')]):
+        result = subprocess.run(
+            [sys.executable, '-m', 'animageo.native', 'from-ggb', str(source), '--style-input', *extra],
+            capture_output=True, text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        text = (tmp_path / 'out.json').read_text() if extra else result.stdout
+        assert 'Infinity' not in text and 'NaN' not in text
+        payload = json.loads(text)
+        assert payload.get('report', payload)['warnings'] == report['warnings']

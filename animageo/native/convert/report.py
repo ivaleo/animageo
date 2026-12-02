@@ -17,6 +17,7 @@ kept as a picture of the saved stroke without a live producer.
 from __future__ import annotations
 
 from collections import Counter
+from math import isfinite
 
 __all__ = ['REPORT_FORMAT', 'REPORT_VERSION', 'CATEGORIES', 'REASONS', 'DROPPED_KINDS', 'categorize', 'settle',
            'report_problems', 'construction_report']
@@ -31,6 +32,34 @@ REASONS = ('no_registry_op', 'random_point', 'formula_unsupported', 'dynamic_top
            'parse_error', 'slot_ambiguous', 'value_unchecked', 'ink_budget_exceeded', 'ink_style_invalid')
 DROPPED_KINDS = ('script', 'animation', 'conditional_visibility', 'dynamic_color', 'layers', '3d', 'spreadsheet',
                  'cas', 'image', 'ink')
+
+
+def _nonfinite(value):
+    if isinstance(value, float):
+        return not isfinite(value)
+    if isinstance(value, dict):
+        return any(map(_nonfinite, value.values()))
+    if isinstance(value, (list, tuple)):
+        return any(map(_nonfinite, value))
+    return False
+
+
+def _sanitize_report_element(item, warnings):
+    """Omit non-finite optional values, keeping each legacy style field independent."""
+    def drop_at(data, key, path):
+        if _nonfinite(data[key]):
+            del data[key]
+            warnings.append({'code': 'nonfinite_report_value_dropped', 'ggb_name': item['ggb_name'], 'detail': path})
+
+    for key in list(item):
+        if key == 'ggb_style':
+            style = item[key]
+            for field in list(style):
+                drop_at(style, field, f'ggb_style.{field}')
+            if not style:
+                del item[key]
+        else:
+            drop_at(item, key, key)
 
 
 def categorize(entries: list) -> list:

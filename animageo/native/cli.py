@@ -475,10 +475,11 @@ def _cmd_from_ggb(args) -> int:
         return 1
     if args.out and doc is not None:
         Path(args.out).write_text(canonical_json(doc) + '\n', encoding='utf-8')
+    json_options = {'ensure_ascii': False, 'indent': 2, 'allow_nan': not args.style_input}
     if args.report:
-        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        Path(args.report).write_text(json.dumps(report, **json_options) + '\n', encoding='utf-8')
     if not args.out and not args.report:
-        _out(json.dumps({'document': doc, 'report': report}, ensure_ascii=False, indent=2))
+        _out(json.dumps({'document': doc, 'report': report}, **json_options))
     else:
         _out(' '.join(f'{k} {v}' for k, v in report['summary'].items()))
     return 0
