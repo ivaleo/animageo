@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-02
+
 ### Fixed
 
 - Classic-backed native GeoGebra transfer preserves saved angle sizes,
@@ -4297,7 +4299,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.29.0...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.30.0...HEAD
+[1.30.0]: https://github.com/ivaleo/animageo/compare/v1.29.0...v1.30.0
 [1.29.0]: https://github.com/ivaleo/animageo/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/ivaleo/animageo/compare/v1.27.0...v1.28.0
 [1.27.0]: https://github.com/ivaleo/animageo/compare/v1.26.0...v1.27.0
