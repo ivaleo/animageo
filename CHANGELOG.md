@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Opt-in native GeoGebra view import (`view_defaults=True` or
+  `--view-defaults`) carries the classic axes, major grid and source
+  background where representable. The report separates view approximations
+  from named omissions in the construction and its appearance.
+
+### Fixed
+
+- Native paint and exports use the same effective background for the
+  sheet, hollow points and background fill references. An explicit style
+  color takes precedence over the saved source color, then white.
+
 ## [1.28.0] - 2026-12-02
 
 ### Fixed

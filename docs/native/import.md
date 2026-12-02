@@ -22,6 +22,51 @@ its string) is given by the caller — the web passes the uuid of the import
 objects that are not editable) unless everything is editable;
 `mode="partial"` returns the document of what translates.
 
+### Carrying the graphics view
+
+Pass `view_defaults=True` to `from_ggb`, or use
+`python -m animageo.native from-ggb file.ggb --view-defaults -o doc.json --report report.json`.
+This opt-in retains the existing bounds and adds the representable
+`viewDefaults.axes` and `viewDefaults.grid` of the first 2D view. It follows
+the classic coordinate background, not the GeoGebra applet:
+
+- The axes cross at the origin and use a shared tick step. Classic uses 1
+  as the grid step when none is saved, and the grid steps as defaults for
+  axis ticks. An independent axis is not drawn as a pair. When steps differ,
+  the x step is used, and when per-axis number flags differ, both sets of
+  numbers are hidden. Source axis titles are not drawn by classic. Native
+  uses its own number formatting and clipping.
+- A visible grid imports as `major`, including when the applet requests
+  minor lines, a polar, isometric or dotted grid. Asymmetric grid spacing
+  uses the x step. Dense lines can be thinned by the native renderer.
+- Colors, widths, tick lengths and opacity of the grid and axes come from
+  the target style's `rendering` section. Source line styles and arrows,
+  secondary and 3D views, and unsupported axis settings are not carried.
+- A valid `bgColor` becomes `viewDefaults.sourceBackground`, a lowercase
+  `#rrggbb`. The explicit style background wins (`rendering.background`,
+  then `presets.color.background`), followed by the saved source color and
+  then white. The same color supplies paper, hollow-point interiors, and
+  style references to `presets.color.background`. Transparent exports
+  still omit the sheet.
+
+View approximations appear as `view_*` warnings without a `ggb_name`.
+They do not change the graph or its report categories. To diagnose a
+missing object, use its `elements[].ggb_name`, `category`, `reason` and
+`native_ids`. An `unsupported` or `closure` row has no native geometry,
+`picture` offers a static alternative, and `differs` has native geometry
+but is not confirmed equivalent. A retained hidden object is not a loss.
+Existing named warnings identify omissions such as unsupported labels.
+With this opt-in, named warnings also identify decorations and angle
+marker sizes not applied in the candidate or command outputs without a
+source element. A missing grid line or axis tick is not a missing element.
+Without the option, the document and report keep their legacy shape and
+content.
+
+The synthetic parity cases in `animageo/native/parity/v1/view_import/views.json`
+record the source XML, imported settings, line and tick coordinates, and
+effective background. Check them with
+`python -m animageo.native.view_import_fixtures --check`.
+
 ## 1. The table `convert/dsl_map.json`
 
 A row per classic dispatch key (`strFullCommand`: `midpoint_pp`,
