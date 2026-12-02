@@ -136,3 +136,34 @@ def test_nested_vector_follows_both_points_and_factor(formula):
               for factor in (0., -2.)]
     for inputs, value in edits:
         assert native.evaluate(doc, inputs=inputs).elements[uid]['value']['b'] == value
+
+
+@pytest.mark.parametrize('formula, saved, moved', [
+    ('Vector[P] - Vector[Q]', (-3., 2.), (-1., -1.)),
+    ('Vector[P,Q] + Vector[Q,P]', (0., 0.), (0., 0.)),
+    ('Vector(P,Q) + 2 * Vector(Q,P)', (-3., 2.), (-1., -1.)),
+])
+@pytest.mark.parametrize('grouped', [False, True])
+def test_vector_formula_starting_with_a_call_keeps_the_whole_expression(formula, saved, moved, grouped):
+    if grouped:
+        formula = '(' + formula + ')'
+    body = (point('P', 1., 2.) + point('Q', 4., 0.) + expression('u', formula, 'vector')
+            + element('vector', 'u', extra=f'<coords x="{saved[0]}" y="{saved[1]}" z="0"/>'))
+    doc, items = imported(body)
+    assert items['u']['category'] == 'editable', items['u']
+    uid = eid(items, 'u')
+    op = producer(doc, uid)
+    assert op['op'] == 'vector.expression'
+    assert {ref['elementId'] for ref in op['args']['refs']['items']} == {eid(items, 'P'), eid(items, 'Q')}
+    inputs = native.drag(doc, {}, eid(items, 'P'), (3., -1.))['inputs']
+    assert native.evaluate(doc, inputs=inputs).elements[uid]['value']['b'] == list(moved)
+
+
+@pytest.mark.parametrize('definition', [command('Vector', ['P', 'Q'], ['u']),
+                                        expression('u', 'Vector[P,Q]', 'vector')])
+def test_standalone_two_point_vector_keeps_the_existing_lowering(definition):
+    body = (point('P', 1., 2.) + point('Q', 4., 0.) + definition
+            + element('vector', 'u', extra='<coords x="3" y="-2" z="0"/>'))
+    doc, items = imported(body)
+    assert items['u']['category'] == 'editable', items['u']
+    assert producer(doc, eid(items, 'u'))['op'] == 'vector.by_points'

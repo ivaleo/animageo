@@ -8,27 +8,36 @@ from types import SimpleNamespace
 from .ggb_expr import MAX_CHARS, ExprError, _tokens, parse_number, parse_typed
 from .keys import KeyMaker, operation_id
 
-_VECTOR = re.compile(r'^\s*Vector\s*(?:\[(.*)\]|\((.*)\))\s*$', re.DOTALL)
+_VECTOR_START = re.compile(r'^\s*Vector\s*[\[(]')
 _RECOVERABLE = {'parse_error', 'unsupported_signature', 'no_registry_op'}
 
 
-def _two_arguments(source):
-    """Recognize the existing Vector(A, B) form with the native tokenizer."""
-    if len(source) > MAX_CHARS:
-        return False
-    tokens = _tokens(source)
+def _vector_wrapper(text):
+    """Return the body and whether it has two args, only for a complete Vector call."""
+    head = _VECTOR_START.match(text)
+    if head is None or len(text) > MAX_CHARS:
+        return None
+    try:
+        tokens = _tokens(text)
+    except ExprError:
+        return None
     closes, commas = [], []
     for i, (kind, value) in enumerate(tokens):
-        if kind != 'op':
+        if i == 0 or kind != 'op':
             continue
         if value in ('(', '['):
             closes.append(')' if value == '(' else ']')
         elif value in (')', ']'):
             if not closes or closes.pop() != value:
-                return False
-        elif value == ',' and not closes:
+                return None
+            if not closes:
+                if i != len(tokens) - 1:
+                    return None
+                two_args = len(commas) == 1 and 2 < commas[0] < i - 1
+                return text[head.end():len(text.rstrip()) - 1], two_args
+        elif value == ',' and len(closes) == 1:
             commas.append(i)
-    return not closes and len(commas) == 1 and 0 < commas[0] < len(tokens) - 1
+    return None
 
 
 def read_expressions(infos, norm, ctx, constr):
@@ -44,11 +53,11 @@ def read_expressions(infos, norm, ctx, constr):
         forced = ctx.forced.get(name)
         if forced and forced[0] not in _RECOVERABLE:
             return
-        wrapper = _VECTOR.fullmatch(text) if kind == 'vector' else None
-        source = (wrapper.group(1) if wrapper.group(1) is not None else wrapper.group(2)) if wrapper else text
+        wrapper = _vector_wrapper(text) if kind == 'vector' else None
+        source, two_args = wrapper if wrapper is not None else (text, False)
+        if two_args:
+            return  # The existing Vector(A, B) lowering owns this form.
         try:
-            if wrapper and _two_arguments(source):
-                return  # The existing Vector(A, B) lowering owns this form.
             ast, refs = parse_typed(source, kinds, result='vec', vector_calls=kind == 'vector')
         except ExprError as exc:
             ctx.typed_errors[name] = ('formula_unsupported', f'{text[:180]} ({exc.detail})')
@@ -67,12 +76,13 @@ def read_expressions(infos, norm, ctx, constr):
             continue
         if cmd is None:
             forced = ctx.forced.get(name)
-            if forced and forced[0] not in _RECOVERABLE or not any(_VECTOR.fullmatch(t) for t in inputs):
+            wrappers = [_vector_wrapper(text) for text in inputs]
+            if forced and forced[0] not in _RECOVERABLE or not any(wrappers):
                 continue
             recovered = []
             helpers = []
-            for i, text in enumerate(inputs):
-                if _VECTOR.fullmatch(text):
+            for i, (text, wrapper) in enumerate(zip(inputs, wrappers)):
+                if wrapper is not None:
                     counter = 900000 + len(ctx.source_commands) * 100 + i
                     while f'_{counter}' in commands or f'_{counter}' in ctx.keys or f'_{counter}' in ctx.display:
                         counter += 1
@@ -110,7 +120,7 @@ def read_expressions(infos, norm, ctx, constr):
                 ctx.source_commands.append(SimpleNamespace(name=info['command'], inputs=recovered, outputs=[name]))
             continue
         for text, inp in zip(inputs, cmd.inputs):
-            if _VECTOR.fullmatch(text) and isinstance(inp, str) and inp.startswith('_'):
+            if isinstance(inp, str) and inp.startswith('_') and _vector_wrapper(text) is not None:
                 read(inp, text, 'vector')
 
 

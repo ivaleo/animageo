@@ -84,10 +84,10 @@ def _operand(text, kind, kinds, norm):
         ast, refs = parse_number(f'({parts[0]})-({parts[1]})', kinds, variables=('x', 'y'))
         return Operand(kind='conic', ast=ast, refs=[norm[n] for n in refs])
     if kind == 'direction':
-        from .ggb_typed import _VECTOR
-        wrapper = _VECTOR.fullmatch(text)
-        if wrapper:
-            text = wrapper.group(1) if wrapper.group(1) is not None else wrapper.group(2)
+        from .ggb_typed import _vector_wrapper
+        wrapper = _vector_wrapper(text)
+        if wrapper is not None:
+            text = wrapper[0]
     try:
         ast, refs = parse_typed(text, kinds, result='vec')
     except ExprError as vector_error:
