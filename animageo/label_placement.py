@@ -31,7 +31,7 @@ import re
 import threading
 import numpy as np
 from dataclasses import dataclass, field, fields, replace
-from math import pi, cos, sin, atan2, sqrt
+from math import pi, cos, sin, atan2, sqrt, inf, isfinite
 from typing import Any, Callable, Optional
 
 from .style.resolver import resolve as _resolve_style
@@ -765,7 +765,7 @@ def _region_obstacles(scene, elem, dashed, segments, seg_dashed, circles, circ_d
                     seg_dashed.append(dashed)
 
 
-def _collect_obstacles(scene, *, angle_marker_obstacle=False):
+def _collect_obstacles(scene, *, angle_marker_obstacle=False, sources=None, names=None):
     """Collect obstacles: segments, circles (center+radius), and loose points.
 
     Returns ``(segments, circles, arc_pts, seg_dashed)`` where ``seg_dashed`` is a
@@ -790,6 +790,19 @@ def _collect_obstacles(scene, *, angle_marker_obstacle=False):
         if not _resolve_style(scene, elem, 'visible', default=getattr(elem, 'visible', True)):
             continue
         d = elem.data
+        if sources is not None:
+            # Raw geometry that could otherwise fail or disappear while clipping/sampling.
+            field = f"obstacles[{names.get(elem.name, elem.name)!r}]"
+            if isinstance(d, (geo.Arc, geo.CircleSector)):
+                _validate_task_values(_json_value(d.angles), field + '.angles')
+            elif isinstance(d, geo.Angle):
+                _finite_task_number(d.start_angle, field + '.start_angle')
+                _finite_task_number(d.size, field + '.size')
+            elif isinstance(d, (geo.Line, geo.Ray)) and not isinstance(d, geo.Segment):
+                _validate_task_values(_json_value(d.normal), field + '.normal')
+                _finite_task_number(d.offset, field + '.offset')
+                if isinstance(d, geo.Ray):
+                    _validate_task_values(_json_value(d.start), field + '.start')
         dashed = _is_dashed(scene, elem)
         if isinstance(d, geo.Point):
             arc_pts.append(d.coords[:2])
@@ -859,6 +872,9 @@ def _collect_obstacles(scene, *, angle_marker_obstacle=False):
         for (q1, q2) in _mark_obstacle_segments(scene, elem):
             segments.append((q1, q2))
             seg_dashed.append(False)
+        if sources is not None:
+            _record_obstacle_sources(sources, elem.name, segments=segments,
+                                     circles=circles, arcPoints=arc_pts)
 
     arc_pts_arr = np.array(arc_pts) if arc_pts else np.empty((0, 2))
     return segments, circles, arc_pts_arr, seg_dashed, circ_dashed
@@ -948,7 +964,7 @@ def angle_mark_geometry(scene, elem):
     return angle_marks((float(v[0]), float(v[1])), radii, start, span, flipped, decor, unit, extent.capped)
 
 
-def _figure_geometry(scene):
+def _figure_geometry(scene, *, sources=None):
     """Visible polygon vertices and segment endpoints, in construction order."""
     from .geo import lib_elements as geo
 
@@ -961,6 +977,8 @@ def _figure_geometry(scene):
             polygons.append(d.vertices[:, :2].tolist())
         elif isinstance(d, geo.Segment):
             segments.append([d.endpoints[0][:2].tolist(), d.endpoints[1][:2].tolist()])
+        if sources is not None:
+            _record_obstacle_sources(sources, elem.name, polygons=polygons, segments=segments)
     return {'polygons': polygons, 'segments': segments}
 
 
@@ -1145,7 +1163,7 @@ def _angle_marker_obstacle_segments(scene, elem):
     return [(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]
 
 
-def _collect_angle_marker_wedges(scene):
+def _collect_angle_marker_wedges(scene, *, sources=None):
     """Drawn-sector wedges of every visible angle marker, as ``(vertex_2d, start,
     end)`` rad (R2). A point label whose anchor matches a vertex treats that
     vertex's wedge(s) as blocked so it is not placed onto the marker."""
@@ -1163,6 +1181,8 @@ def _collect_angle_marker_wedges(scene):
             continue
         v, start, span, *_ = info
         out.append((v, start, (start + span) % (2 * pi)))
+        if sources is not None:
+            _record_obstacle_sources(sources, elem.name, angleWedges=out)
     return out
 
 
@@ -1197,7 +1217,7 @@ def _cull_obstacles(segments, seg_dashed, circles, arc_pts, anchor, reach):
 FILL_CONTRAST_OK = 0.45
 
 
-def _collect_fills(scene):
+def _collect_fills(scene, *, sources=None):
     """Collect filled regions for the contrast-aware penalty (P1-C).
 
     Returns a list of ``(kind, geom, opacity, luminance)`` where ``kind`` is
@@ -1237,6 +1257,8 @@ def _collect_fills(scene):
             fills.append(('poly', poly, op, lum))
         elif isinstance(d, geo.Circle):
             fills.append(('disk', (d.center[:2].copy(), float(d.radius)), op, lum))
+        if sources is not None:
+            _record_obstacle_sources(sources, elem.name, fills=fills)
     return fills
 
 
@@ -1650,8 +1672,7 @@ def _scale_arc_radius(base, ang_data, angle_range, auto_radius, cfg, ptUnit):
     exp = float(cfg.get('exp', DEFAULT_ANGLE_RADIUS_CONFIG['exp']))
     pivot = float(cfg.get('pivot_rad', DEFAULT_ANGLE_RADIUS_CONFIG['pivot_rad']))
     min_px = float(cfg.get('min_px', DEFAULT_ANGLE_RADIUS_CONFIG['min_px']))
-    max_frac = float(cfg.get('max_arm_fraction',
-                             DEFAULT_ANGLE_RADIUS_CONFIG['max_arm_fraction']))
+    max_frac = cfg.get('max_arm_fraction', DEFAULT_ANGLE_RADIUS_CONFIG['max_arm_fraction'])
 
     # Scale against the ANGLE-AS-DRAWN (supplementary when renderer flips).
     # Using raw ang.size would under-scale reflex cases where the visible
@@ -1659,12 +1680,12 @@ def _scale_arc_radius(base, ang_data, angle_range, auto_radius, cfg, ptUnit):
     angle = max(_effective_render_angle(ang_data.size, angle_range), 0.01)
     scaled = base * (pivot / angle) ** exp
 
+    if max_frac is None:
+        return float(np.clip(scaled, min_px, None))
     arm_min = float(min(np.linalg.norm(ang_data.side1), np.linalg.norm(ang_data.side2)))
-    max_px = max_frac * arm_min * ptUnit
-
-    lo = min_px
-    hi = max(max_px, lo)  # guard degenerate arm_min ≈ 0
-    return float(np.clip(scaled, lo, hi))
+    max_px = float(max_frac) * arm_min * ptUnit
+    hi = max(max_px, min_px)  # guard degenerate arm_min ≈ 0
+    return float(np.clip(scaled, min_px, hi))
 
 
 def _angle_effective_arc_r_px(base_arc_px: float, lines: int,
@@ -1839,7 +1860,7 @@ def _collect_labels(scene, font_size, gap_arc_px=3, gap_sides_px=3, point_gap_px
     return _task_labels(_scene_label_facts(scene, config), style, config)[0]
 
 
-def _scene_label_facts(scene, config):
+def _scene_label_facts(scene, config, *, names=None):
     from .geo import lib_elements as geo
 
     respect = config['respect_current_position']
@@ -1855,6 +1876,8 @@ def _scene_label_facts(scene, config):
         is_angle = isinstance(d, geo.Angle)
         text = resolve_label_text(scene, elem)
         font_size = _resolve_style(scene, elem, 'font_size_px', default=14.0)
+        if names is not None:
+            _finite_task_number(font_size, f"labels[{names.get(elem.name, elem.name)!r}].fontSizePx")
         size = _measure_scene_label(scene, text, font_size)
         anchor = _get_anchor(elem, scene)
         hint = _label_hint(scene, elem)
@@ -3343,7 +3366,7 @@ def _box_touches_disk(c, hw, hh, centre, radius):
     return dx * dx + dy * dy < radius * radius
 
 
-def _collect_point_markers(scene, ptUnit):
+def _collect_point_markers(scene, ptUnit, *, sources=None):
     """``(N, 3)`` array ``(x, y, r)`` of the drawn point markers (scene MU)."""
     from .geo import lib_elements as geo
     out = []
@@ -3355,6 +3378,8 @@ def _collect_point_markers(scene, ptUnit):
         size = _drawn_point_size_px(scene, elem, _resolve_style(scene, elem, 'size_px', default=DOT_SIZE_PX))
         out.append((float(elem.data.coords[0]), float(elem.data.coords[1]),
                     float(size or 0.0) / 2 / ptUnit))
+        if sources is not None:
+            _record_obstacle_sources(sources, elem.name, pointMarkers=out)
     return np.array(out, dtype=float) if out else np.empty((0, 3))
 
 
@@ -3396,7 +3421,12 @@ def _picture_bounds(scene):
     except Exception:
         logger.debug("viewport_clamp: camera frame unavailable", exc_info=True)
         frame = None
+    if frame is not None:
+        _validate_task_values(frame, 'bounds')
     export = getattr(getattr(scene, 'style', None), 'export', None) or {}
+    for key in ('ptXZero', 'ptYZero', 'ptWidth', 'ptHeight'):
+        if (value := export.get(key)) is not None:
+            _finite_task_number(value, f'style.export.{key}')
     try:
         unit = float(export['ptUnit'])
         ox, oy = float(export['ptXZero']), float(export['ptYZero'])
@@ -3890,6 +3920,96 @@ def _json_value(value):
     return value
 
 
+def _finite_task_number(value, field, *, positive=False):
+    """Check a numeric field before any arithmetic or conversion to an index."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        number = float('nan')
+    if not isfinite(number) or (positive and number <= 0):
+        qualifier = 'positive finite' if positive else 'finite'
+        raise ValueError(f'{field}: expected a {qualifier} number')
+
+
+def _validate_task_values(value, field):
+    """Validate JSON leaves, with the path to the failing value."""
+    if isinstance(value, float):
+        if not isfinite(value):
+            raise ValueError(f'{field}: expected a finite number')
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            if not isinstance(key, str):
+                raise ValueError(f'{field}: expected string keys')
+            _validate_task_values(child, f'{field}.{key}')
+    elif isinstance(value, (list, tuple)):
+        for i, child in enumerate(value):
+            _validate_task_values(child, f'{field}[{i}]')
+    elif value is not None and not isinstance(value, (str, int)):
+        raise ValueError(f'{field}: expected a JSON value')
+
+
+def _validate_numeric_config(config, defaults, field, *, numeric_optional=()):
+    for key, default in defaults.items():
+        value = config.get(key)
+        if value is not None and (key in numeric_optional or type(default) in (float, int)):
+            _finite_task_number(value, f'{field}.{key}')
+
+
+def _validate_task_settings(config, style):
+    _validate_numeric_config(config, DEFAULT_CONFIG, 'config',
+                             numeric_optional=('direction_tolerance', 'angle_label_max_arm_fraction'))
+    _validate_numeric_config(style['angleRadius'], DEFAULT_ANGLE_RADIUS_CONFIG, 'style.angleRadius')
+    for key in ('ptUnit', 'ptUnit_ggb', 'outputPtUnit'):
+        _finite_task_number(style.get(key), f'style.{key}', positive=True)
+    for key in ('ggbFontSizePx', 'angleArcShiftPx'):
+        if style.get(key) is not None:
+            _finite_task_number(style[key], f'style.{key}')
+
+
+def _record_obstacle_sources(sources, name, **groups):
+    for kind, group in groups.items():
+        ids = sources.setdefault(kind, [])
+        ids.extend([name] * (len(group) - len(ids)))
+
+
+def _validate_label_records(records, names):
+    for record in records:
+        name = record['id']
+        _validate_task_values(record, f"labels[{names.get(name, name)!r}]")
+
+
+def _validate_label_task(task, *, sources=None, names=None, labels_checked=False):
+    names = names or {}
+    sources = sources or {}
+    for key, value in task.items():
+        if key == 'labels':
+            if not labels_checked:
+                _validate_label_records(value, names)
+        elif key in ('obstacles', 'figureGeometry'):
+            for kind, records in value.items():
+                ids = sources.get(key, {}).get(kind)
+                for i, record in enumerate(records):
+                    field = f'{key}.{kind}[{i}]'
+                    if ids is not None:
+                        name = ids[i]
+                        field += f' (element {names.get(name, name)!r})'
+                    _validate_task_values(record, field)
+        else:
+            _validate_task_values(value, key)
+
+
+def _uncapped_config_value(config, key):
+    # Only the two arm caps have an unbounded spelling. Other infinities can
+    # change the search or produce non-finite arithmetic.
+    value = config.get(key)
+    if isinstance(value, (str, float, np.floating)):
+        try:
+            if float(value) == inf:
+                config[key] = None
+        except ValueError:
+            pass
+
+
 def _label_task_style(scene):
     export = scene.style.export
     unit = _style_ptUnit(scene.style)
@@ -3910,36 +4030,51 @@ def build_label_task(scene, cfg=None) -> dict:
     and drawing geometry, not preferred directions, seats or angle centres.
     An explicit ``cfg`` replaces the scene overlay before defaults are applied.
     """
+    return _build_label_task(scene, cfg)
+
+
+def _build_label_task(scene, cfg, *, names=None):
     if cfg is None:
         cfg = _overlay_label_placement_config(scene)
+    names = names or {}
     config = {**DEFAULT_CONFIG, 'canonicalize_anchor': False, **cfg}
     style = _label_task_style(scene)
-    labels = _scene_label_facts(scene, config)
+    _uncapped_config_value(config, 'angle_label_max_arm_fraction')
+    _uncapped_config_value(style['angleRadius'], 'max_arm_fraction')
+    _validate_task_settings(config, style)
+    bounds = _picture_bounds(scene)
+    labels = _json_value(_scene_label_facts(scene, config, names=names))
+    _validate_label_records(labels, names)
+
     obstacles = {'segments': [], 'circles': [], 'arcPoints': [], 'fills': [],
                  'pointMarkers': [], 'angleWedges': []}
     geometry = {'polygons': [], 'segments': []}
+    sources = {'obstacles': {}, 'figureGeometry': {}}
     if labels:
         angle_markers = bool(config['angle_marker_obstacle'])
+        obstacle_ids = sources['obstacles']
         segs, circles, points, seg_dashed, circ_dashed = _collect_obstacles(
-            scene, angle_marker_obstacle=angle_markers)
+            scene, angle_marker_obstacle=angle_markers, sources=obstacle_ids, names=names)
         obstacles['segments'] = [[a.tolist(), b.tolist(), dashed]
                                  for (a, b), dashed in zip(segs, seg_dashed)]
         obstacles['circles'] = [[p.tolist(), float(radius), dashed]
                                 for (p, radius), dashed in zip(circles, circ_dashed)]
         obstacles['arcPoints'] = points.tolist()
         if angle_markers:
-            obstacles['angleWedges'] = _collect_angle_marker_wedges(scene)
+            obstacles['angleWedges'] = _collect_angle_marker_wedges(scene, sources=obstacle_ids)
         if config['viewport_clamp']:
-            obstacles['pointMarkers'] = _collect_point_markers(scene, style['ptUnit'])
+            obstacles['pointMarkers'] = _collect_point_markers(scene, style['ptUnit'], sources=obstacle_ids)
         if float(config['w_fill'] or 0.0) > 0:
-            obstacles['fills'] = _collect_fills(scene)
+            obstacles['fills'] = _collect_fills(scene, sources=obstacle_ids)
         if any(lbl['hintPx'] is not None and lbl['isPoint'] for lbl in labels):
-            geometry = _figure_geometry(scene)
-    return _json_value({
+            geometry = _figure_geometry(scene, sources=sources['figureGeometry'])
+    task = _json_value({
         'format': LABEL_TASK_FORMAT, 'config': config, 'style': style,
-        'bounds': _picture_bounds(scene), 'labels': labels,
+        'bounds': bounds, 'labels': labels,
         'obstacles': obstacles, 'figureGeometry': geometry,
     })
+    _validate_label_task(task, sources=sources, names=names, labels_checked=True)
+    return task
 
 
 class _PlacementRecord(dict):
@@ -3991,9 +4126,11 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
     returns ``{'placements': ..., 'checkpoints': [...]}`` with a snapshot at
     each pass boundary (including disabled passes, marked ``applied=False``).
     """
-    if task.get('format') != LABEL_TASK_FORMAT:
+    if not isinstance(task, dict) or task.get('format') != LABEL_TASK_FORMAT:
         raise ValueError(f'expected label task format {LABEL_TASK_FORMAT!r}')
+    _validate_label_task(task)
     cfg, style = task['config'], task['style']
+    _validate_task_settings(cfg, style)
     ptUnit, ptUnit_ggb = style['ptUnit'], style['ptUnit_ggb']
     canonicalize = bool(cfg['canonicalize_anchor'])
     records = {record['id']: record for record in task['labels']}

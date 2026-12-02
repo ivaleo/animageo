@@ -48,6 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   comparisons unchecked.
 - Read GeoGebra command inputs by index regardless of XML attribute order
   and reject non-contiguous indices.
+- Label task builders and the solver reject non-finite data with field
+  diagnostics. Unbounded angle arm limits use JSON `null`.
 
 ## [1.23.0] - 2026-12-02
 

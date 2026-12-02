@@ -370,13 +370,13 @@ def build_document_label_task(doc, ev=None, *, inputs=None, style_config=None,
     A rendered-bounds crop may first need a layout to find its bounds. When
     the crop keeps those preliminary placements, return their original task.
     """
-    from ...label_placement import build_label_task
+    from ...label_placement import _build_label_task
 
     _, names, final, placements, config, _, early_task = _prepare_layout(
         doc, ev, inputs=inputs, style_config=style_config, export_layout=export_layout,
         backend=backend, place=True, capture_task=True,
     )
-    task = early_task if placements is not None else build_label_task(final, config)
+    task = early_task if placements is not None else _build_label_task(final, config, names=names.by_name)
     for label in task['labels']:
         label['sortKey'] = label['id']
         label['id'] = names.by_name[label['id']]
@@ -400,11 +400,13 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
         source_view_from_bounds_px, static_export_dict,
     )
     from ...label_placement import (
-        LayoutInput, _placement_from_record, apply_label_layout, build_label_task,
-        compute_label_layout, solve_label_task,
+        LayoutInput, _build_label_task, _json_value, _placement_from_record, _validate_task_values,
+        apply_label_layout, compute_label_layout, solve_label_task,
     )
     from ..kernel.bridge import build_construction
 
+    if capture_task:
+        _validate_task_values(_json_value(layout), 'export_layout')
     cfg, rendering = _load_style(style_config)
     solver_cfg = dict(cfg.overlay.label_placement or {})
     if place is None:
@@ -430,7 +432,7 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
     def solve(inp):
         nonlocal early_task
         if capture_task:
-            early_task = build_label_task(inp, solver_cfg)
+            early_task = _build_label_task(inp, solver_cfg, names=names.by_name)
             placements = {name: _placement_from_record(row)
                           for name, row in solve_label_task(early_task).items()}
         else:

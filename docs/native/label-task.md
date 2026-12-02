@@ -41,7 +41,17 @@ trace = solve_label_task(task, checkpoints=True)
 | `figureGeometry` | Visible `polygons` and original `segments` for point hints, in construction order. The solver discovers any additional closed faces. |
 
 Scene coordinates use an upward y-axis. Coordinate pairs are two-element
-arrays unless otherwise noted. Numbers are written without rounding.
+arrays unless otherwise noted. Numbers are written without rounding and
+must be finite. All three task entry points report invalid numeric data as
+`ValueError` with the field path. Diagnostics identify a label by ID and an
+obstacle by its array index, with the source element ID when building a task.
+
+The optional arm limits `config.angle_label_max_arm_fraction` and
+`style.angleRadius.max_arm_fraction` use `null` for no cap. When constructing
+a task, positive infinity in either of those settings is accepted as an
+alias for `null`. Do not send NaN or infinity in a task. A null
+`config.direction_tolerance` retains the classic default threshold, not an
+unbounded score threshold.
 
 ### Label records
 
