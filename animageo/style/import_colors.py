@@ -198,5 +198,3 @@ def _lookup_import_color(color_dict, col, eps=0.01, *, decode=json_rgba):
             if _import_color_matches(col, key, eps, decode):
                 return key, _normalize_import_color_target(color_dict[key], decode)
     return None, None
-
-
