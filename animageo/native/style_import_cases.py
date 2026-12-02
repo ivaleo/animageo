@@ -67,7 +67,7 @@ LAYOUTS = {
 }
 
 
-def write_style_import_ggb(path):
+def write_style_import_ggb(path, *, fills=False):
     """Assemble a small construction that exercises every import channel."""
     root = Element('geogebra', format='5.0')
     SubElement(SubElement(root, 'gui'), 'font', size='16')
@@ -142,5 +142,13 @@ def write_style_import_ggb(path):
     note = obj('text', 'Note', thickness=None)
     SubElement(note, 'startPoint', x='1', y='1', z='1')
     SubElement(note, 'font', sizeM='1.25', size='2')
+    if fills:
+        command('CircleArc', ('B', 'D', 'C'), ['arc'])
+        obj('conicpart', 'arc', alpha=0.1, thickness=3, opacity=153)
+        SubElement(c, 'expression', label='f', exp='f: y = x^2/2', type='function')
+        obj('function', 'f', alpha=0.7, thickness=3)
+        # This fixture compares geometry paint only. No font renderer is needed.
+        for element in c.findall('element'):
+            element.find('show').set('label', 'false')
     with ZipFile(path, 'w') as archive:
         archive.writestr('geogebra.xml', tostring(root, encoding='utf-8'))

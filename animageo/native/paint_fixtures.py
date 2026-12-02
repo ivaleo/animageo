@@ -749,6 +749,15 @@ def _fill_order_scenes():
         tag = str(z).replace('-', 'negative_').replace('.', '_')
         add('explicit_polygon_fill_layer_' + tag, nested().overrides('inner', z_index_fill=z))
     add('legacy_polygon_layer', nested().overrides('inner', z_index=7))
+    d = _Doc('polygon_boundary_top').free('A', 0, 0).free('B', 2, 0).free('C', 0, 2)
+    d.op('polygon.by_points', {'vertices': _refs('A', 'B', 'C')},
+         [('polygon', 'body', 'polygon')] + [(f'side.{i}', f's{i}', 'segment') for i in range(1, 4)])
+    d.segment('separate', 'A', 'C').overrides('s3', z_index=7)
+    add('polygon_boundary_top', d, {
+        'rendering': {'polygon_boundary_layer': 'top'},
+        'overlay': {'per_type': {'segment': {'z_index': 6}},
+                    'per_name': {'e_s1': {'z_index': 8}, 'e_separate': {'z_index': 9}}},
+    })
     add('null_fill_preserves_polygon_layer', nested().overrides('inner', z_index=7, z_index_fill=None),
         {'defaults': {'polygon': {'z_index_fill': -1}}})
     add('user_default_fill_layer', nested(), {'defaults': {'circle': {'z_index_fill': 7}}})

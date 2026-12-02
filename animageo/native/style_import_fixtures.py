@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import fromstring
 from zipfile import ZipFile
 
+from . import fill_import_fixtures
 from .style_import_cases import LAYOUTS, STYLES, write_style_import_ggb
 
 
@@ -214,25 +215,31 @@ def build_fixture():
 
 def check_fixtures(directory=DEFAULT_DIR):
     """Return mismatches without updating the shipped fixture."""
-    target = Path(directory) / FILENAME
-    if target.is_file():
-        expected = json.loads(target.read_text(encoding='utf-8'))
-        actual = build_fixture()
+    problems = []
+    for filename, actual in _fixtures():
+        target = Path(directory) / filename
+        expected = json.loads(target.read_text(encoding='utf-8')) if target.is_file() else {}
         # The producer version is informational, not a paint change.
         for fixture in (expected, actual):
             fixture.pop('library_version', None)
-        if expected == actual:
-            return []
-    return [f'{target}: out of date']
+        if expected != actual:
+            problems.append(f'{target}: out of date')
+    return problems
+
+
+def _fixtures():
+    yield FILENAME, build_fixture()
+    yield fill_import_fixtures.FILENAME, fill_import_fixtures.build_fixture(_ID_NAMESPACE)
 
 
 def write_fixtures(directory=DEFAULT_DIR):
     """Regenerate the shipped matrix."""
-    target = Path(directory) / FILENAME
-    payload = json.dumps(build_fixture(), ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n'
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(payload, encoding='utf-8')
-    return target
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    for filename, fixture in _fixtures():
+        payload = json.dumps(fixture, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n'
+        (directory / filename).write_text(payload, encoding='utf-8')
+    return directory / FILENAME
 
 
 def main(argv=None):
@@ -245,9 +252,9 @@ def main(argv=None):
         for problem in problems:
             print(problem)
         if not problems:
-            print(f'{args.out / FILENAME}: up to date')
+            print(f'{args.out}: style import fixtures up to date')
         return bool(problems)
-    print(write_fixtures(args.out))
+    print(write_fixtures(args.out).parent)
     return 0
 
 
