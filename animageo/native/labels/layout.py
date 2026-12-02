@@ -121,13 +121,18 @@ def _load_style(style_config, *, document=None):
     (``GeoStyle.rendering``, not merged with the built-in style: the
     renderer's default ``label_anchor`` comes from there).
 
-    For a native document, bind the effective paper color before expanding
-    references. With no document, keep the classic-style projection's
-    historical stack, which binds the palette after expanding references.
+    Only documents with a saved background bind references before
+    compilation. Older documents and the classic-style projection bind
+    just the palette after expanding references, as before.
     """
     from ...style import _is_concrete_color
-    from ...style.config import StyleConfig, _bind_background, resolve_style_input, style_path_for_geostyle
+    from ...style.config import (
+        StyleConfig, _style_for_source_background, resolve_style_input, style_path_for_geostyle,
+    )
 
+    if document is not None and document._source_background is not None:
+        cfg = _style_for_source_background(style_config, document._source_background)
+        return cfg, dict(cfg._style_input.get('rendering') or {})
     style = resolve_style_input(style_config)
     cfg = StyleConfig.load(style)
     raw = style_path_for_geostyle(style) or {}
@@ -143,11 +148,8 @@ def _load_style(style_config, *, document=None):
         if _is_concrete_color(rendering_bg):
             background = rendering_bg
     else:
-        background = (document._source_background if document is not None else None) or '#ffffff'
-    if document is not None:
-        cfg = _bind_background(cfg, background)
-    else:
-        cfg.presets.setdefault('color', {})['background'] = background
+        background = '#ffffff'
+    cfg.presets.setdefault('color', {})['background'] = background
     return cfg, dict(raw.get('rendering') or {})
 
 

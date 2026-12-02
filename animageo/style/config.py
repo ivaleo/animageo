@@ -179,9 +179,13 @@ class StyleConfig:
     overlay: StyleOverlay = field(default_factory=StyleOverlay)
     ggb: Any = None  # Optional[GGBImportPolicy], populated in Phase 5.
 
-    # Raw source dict kept for debugging / introspection; callers should
-    # not depend on it for correctness.
+    # Merged source before compilation. Treat the snapshot as read-only.
     source: Dict[str, Any] = field(default_factory=dict, repr=False)
+    _style_input: Dict[str, Any] = field(default_factory=dict, init=False, repr=False, compare=False)
+    _background_explicit: bool = field(default=False, init=False, repr=False, compare=False)
+    _compiled_background: str | None = field(default=None, init=False, repr=False, compare=False)
+    _background_variant: tuple[str, Dict[str, Any], StyleConfig] | None = field(
+        default=None, init=False, repr=False, compare=False)
 
     @classmethod
     def load(cls, user_path: Optional[Any] = None) -> 'StyleConfig':
@@ -195,20 +199,11 @@ class StyleConfig:
         """
         if isinstance(user_path, cls):
             return user_path
-        user_path = resolve_style_input(user_path)
-        builtin = _read_json(BUILTIN_STYLE_PATH)
-        if user_path is None:
-            merged = builtin
-        elif isinstance(user_path, dict):
-            validate_style_json(user_path)
-            merged = deep_merge(builtin, user_path)
-        elif user_path == '':
-            merged = builtin
-        else:
-            user = _read_json(user_path)
-            validate_style_json(user, file_hint=str(user_path))
-            merged = deep_merge(builtin, user)
-        return cls.from_dict(merged)
+        source, user = _style_sources(resolve_style_input(user_path))
+        config = cls.from_dict(source)
+        config._style_input = _deep_copy_dict(user)
+        config._background_explicit = _has_explicit_background(user)
+        return config
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> 'StyleConfig':
@@ -244,7 +239,7 @@ class StyleConfig:
             label_placement=cls._resolve_refs_static(dict(overlay_raw.get('label_placement', {})), presets),
         )
 
-        return cls(
+        config = cls(
             presets=presets,
             reference=reference,
             rendering=rendering,
@@ -253,6 +248,10 @@ class StyleConfig:
             ggb=None,
             source=d,
         )
+        config._style_input = d
+        config._background_explicit = _has_explicit_background(d)
+        config._compiled_background = _palette_background(presets)
+        return config
 
     def resolve_ref(self, value: Any) -> Any:
         """Resolve style-token references.
@@ -269,16 +268,77 @@ class StyleConfig:
 
 # ── Internals ────────────────────────────────────────────────────────────
 
-def _bind_background(config: StyleConfig, background: str) -> StyleConfig:
-    """Resolve defaults and overlays with the effective native paper color.
+def _style_sources(style):
+    """The merged snapshot and its authored layer, before reference expansion."""
+    builtin = _read_json(BUILTIN_STYLE_PATH)
+    if style is None or style == '':
+        return builtin, {}
+    if isinstance(style, dict):
+        user = style
+        validate_style_json(user)
+    else:
+        user = _read_json(style)
+        validate_style_json(user, file_hint=str(style))
+    return deep_merge(builtin, user), user
 
-    Setting the palette after reference expansion would leave their fills
-    on the old background. Keep the input config and its snapshot intact.
+
+def _palette_background(presets):
+    colors = presets.get('color') if isinstance(presets, dict) else None
+    return colors.get('background') if isinstance(colors, dict) else None
+
+
+def _has_explicit_background(raw) -> bool:
+    from . import _is_concrete_color
+
+    return (_is_concrete_color(_palette_background(raw.get('presets')))
+            or _is_concrete_color((raw.get('rendering') or {}).get('background')))
+
+
+def _style_for_source_background(style, source_background: str) -> StyleConfig:
+    """Compile the style for a document with a saved paper color.
+
+    Decide the color against the original snapshot, since classic can
+    change the live palette without recompiling its references. Reuse
+    one derived variant per preloaded config, keyed by snapshot and color.
     """
-    if config.presets.get('color', {}).get('background') == background:
-        return config
-    bound = deep_merge(config.source, {'presets': {'color': {'background': background}}})
-    return StyleConfig.from_dict(bound)
+    from . import _is_concrete_color
+
+    style = resolve_style_input(style)
+    config = style if isinstance(style, StyleConfig) else None
+    if config is not None:
+        source, user = config.source, config._style_input
+        explicit = config._background_explicit
+    else:
+        source, user = _style_sources(style)
+        explicit = _has_explicit_background(user)
+    presets = source.get('presets') or {}
+    background = source_background or '#ffffff'
+    if explicit:
+        rendering = (source.get('rendering') or {}).get('background')
+        for value in (_resolve_refs(rendering, presets), _palette_background(presets)):
+            if _is_concrete_color(value):
+                background = value
+                break
+
+    def compiled_with(candidate):
+        return (candidate._compiled_background == background
+                and _palette_background(candidate.presets) == background)
+
+    if config is not None:
+        if compiled_with(config):
+            return config
+        cached = config._background_variant
+        if cached is not None and cached[0] == background and cached[1] == source and compiled_with(cached[2]):
+            return cached[2]
+    bound = source if _palette_background(presets) == background else deep_merge(
+        source, {'presets': {'color': {'background': background}}})
+    result = StyleConfig.from_dict(bound)
+    result.source = source
+    result._style_input = _deep_copy_dict(user)
+    result._background_explicit = explicit
+    if config is not None:
+        config._background_variant = (background, _deep_copy_dict(source), result)
+    return result
 
 
 def style_path_for_geostyle(style):

@@ -37,7 +37,7 @@ from .style.ggb_import import (
     resolve_ggb_import_layer as _resolve_ggb_import_layer,
     select_import_policy as _select_import_policy,
 )
-from .style.config import StyleConfig, resolve_style_input
+from .style.config import StyleConfig, _style_for_source_background, resolve_style_input
 from .style.config import style_path_for_geostyle as _style_path_for_geostyle
 from .style.resolver import resolve as _resolve_style
 from .style.colorspace import COLOR_SPACES, same_color as _same_color
@@ -800,7 +800,13 @@ class AnimaGeoScene(MovingCameraScene):
         coordinates and style dictionaries are not mutated by layout.
         """
         style = resolve_style_input(style)
-        style_path = _style_path_for_geostyle(style)
+        source_bg = (getattr(self, '_native_source_background', None)
+                     if self._construction_source.get('kind') == 'native' else None)
+        if source_bg is not None:
+            self.style_config = _style_for_source_background(style, source_bg)
+            style_path = self.style_config._style_input
+        else:
+            style_path = _style_path_for_geostyle(style)
         if style_path == '':
             style_path = None
         style_obj = GeoStyle(style=style_path)
@@ -811,7 +817,8 @@ class AnimaGeoScene(MovingCameraScene):
         logger.info("Applying style: %s", style_label)
         # Reload unified StyleConfig — merges builtin.json with the optional
         # style input. Resolver and renderer read from this going forward.
-        self.style_config = StyleConfig.load(style)
+        if source_bg is None:
+            self.style_config = StyleConfig.load(style)
 
         # Keep scene-level GeoStyle fields in sync for renderer paths that
         # still use the scene container for defaults and export metadata.
@@ -829,22 +836,16 @@ class AnimaGeoScene(MovingCameraScene):
         # falls through to the GeoGebra <bgColor>, which ggb_parser.load wrote
         # into self.style.export (self.style is still the *previous* style here;
         # the new style_obj is installed later via setStyle()).
-        rendering_bg = self.style_config.rendering.get('background')
-        native_document = self._construction_source.get('kind') == 'native'
-        if style_obj.background_explicit:
-            if _is_concrete_color(rendering_bg):
-                style_obj.background = rendering_bg
-            # else: the explicit presets.color.background set just above stands.
-        else:
-            ggb_bg = self._native_source_background if native_document else self.style.export.get('background')
-            style_obj.background = ggb_bg if _is_concrete_color(ggb_bg) else '#ffffff'
-
-        # Mirror the effective background into presets so fill refs and the
-        # rendering.background self-ref resolve to it.
-        if native_document:
-            from .style.config import _bind_background
-            self.style_config = _bind_background(self.style_config, style_obj.background)
-        else:
+        if source_bg is None:
+            rendering_bg = self.style_config.rendering.get('background')
+            if style_obj.background_explicit:
+                if _is_concrete_color(rendering_bg):
+                    style_obj.background = rendering_bg
+                # else: the explicit presets.color.background set just above stands.
+            else:
+                ggb_bg = self.style.export.get('background')
+                style_obj.background = ggb_bg if _is_concrete_color(ggb_bg) else '#ffffff'
+            # Keep the legacy order: change the palette after expanding style references.
             self.style_config.presets.setdefault('color', {})['background'] = style_obj.background
 
         if 'polygon_boundary_layer' in style_obj.rendering:
@@ -1295,7 +1296,8 @@ class AnimaGeoScene(MovingCameraScene):
         self.export_frame_exact = True
         construction.log_unsupported = bool(debug)
         construction.rebuild(debug=debug, full=True)
-        from .style.config import StyleConfig
+        if self._native_source_background is not None:
+            style = _style_for_source_background(style, self._native_source_background)
         roles = StyleConfig.load(style).source.get('roles')     # appearance.<id>.role (1.9.0a1)
         plan, diagnostics, decorations = _appearance_plan(doc, view['ptUnit'], inputs=inputs, roles=roles)
         apply_appearance(construction, names, plan)
