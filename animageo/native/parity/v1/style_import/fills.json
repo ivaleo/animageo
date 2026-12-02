@@ -1556,7 +1556,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "B": {
@@ -1582,7 +1583,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "C": {
@@ -1608,7 +1610,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "D": {
@@ -1635,7 +1638,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "E": {
@@ -1648,8 +1652,7 @@
             "stroke": "#204060",
             "stroke_dash_ratio": 0.65,
             "stroke_opacity": 0.6,
-            "stroke_width_px": 3.5,
-            "z_index_fill": 4
+            "stroke_width_px": 3.5
           },
           "sources": {
             "fill": "ggb",
@@ -1663,7 +1666,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "classic_layer"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "L0": {
@@ -1685,7 +1689,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L1": {
@@ -1708,7 +1713,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L2": {
@@ -1731,7 +1737,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L3": {
@@ -1754,7 +1761,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L4": {
@@ -1777,7 +1785,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "Note": {
@@ -1822,7 +1831,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P0": {
@@ -1859,7 +1869,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P1": {
@@ -1896,7 +1907,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "S": {
@@ -1934,7 +1946,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "arc": {
@@ -1961,7 +1974,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "corner": {
@@ -1991,7 +2005,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "f": {
@@ -2053,7 +2068,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "s00": {
@@ -2076,7 +2092,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s01": {
@@ -2099,7 +2116,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s02": {
@@ -2122,7 +2140,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s10": {
@@ -2145,7 +2164,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s11": {
@@ -2168,7 +2188,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s12": {
@@ -2191,7 +2212,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         }
       },
@@ -3748,7 +3770,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "B": {
@@ -3774,7 +3797,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "C": {
@@ -3800,7 +3824,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "D": {
@@ -3827,7 +3852,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "E": {
@@ -3839,8 +3865,7 @@
             "stroke": "presets.color.outline",
             "stroke_dash_ratio": 0.65,
             "stroke_opacity": 0.3,
-            "stroke_width_px": 3.5,
-            "z_index_fill": 4
+            "stroke_width_px": 3.5
           },
           "sources": {
             "fill": "table",
@@ -3854,7 +3879,8 @@
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "classic_layer"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "L0": {
@@ -3876,7 +3902,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L1": {
@@ -3899,7 +3926,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L2": {
@@ -3922,7 +3950,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L3": {
@@ -3945,7 +3974,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L4": {
@@ -3968,7 +3998,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "Note": {
@@ -4012,7 +4043,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P0": {
@@ -4049,7 +4081,8 @@
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P1": {
@@ -4085,7 +4118,8 @@
             "stroke_opacity": "table",
             "stroke_width_px": "per_name",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "S": {
@@ -4122,7 +4156,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "arc": {
@@ -4148,7 +4183,8 @@
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "corner": {
@@ -4177,7 +4213,8 @@
             "stroke_opacity": "table",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "f": {
@@ -4239,7 +4276,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "s00": {
@@ -4262,7 +4300,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s01": {
@@ -4285,7 +4324,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s02": {
@@ -4308,7 +4348,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s10": {
@@ -4331,7 +4372,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "per_name",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s11": {
@@ -4354,7 +4396,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s12": {
@@ -4377,7 +4420,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         }
       },
@@ -4801,7 +4845,6 @@
         },
         "arc": {
           "fill.color": "ggb_style_literal_color_omitted",
-          "fill.isBackground": "ggb_style_literal_color_omitted",
           "fill.opacity": "ggb_style_literal_color_omitted",
           "fillPresent": "ggb_style_literal_color_omitted",
           "stroke.color": "ggb_style_literal_color_omitted"
@@ -5628,8 +5671,8 @@
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
             "fill": {
-              "color": "#ffffff",
-              "isBackground": true,
+              "color": "#111111",
+              "isBackground": false,
               "opacity": 1.0,
               "z": 0.010026
             },
@@ -6008,7 +6051,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "B": {
@@ -6034,7 +6078,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "C": {
@@ -6060,7 +6105,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "D": {
@@ -6087,7 +6133,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "E": {
@@ -6116,8 +6163,7 @@
             "label_color": "#204060",
             "stroke_dash_ratio": 0.65,
             "stroke_opacity": 0.6,
-            "stroke_width_px": 3.5,
-            "z_index_fill": 4
+            "stroke_width_px": 3.5
           },
           "sources": {
             "fill": "table",
@@ -6131,7 +6177,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "classic_layer"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "L0": {
@@ -6153,7 +6200,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L1": {
@@ -6176,7 +6224,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L2": {
@@ -6205,7 +6254,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L3": {
@@ -6228,7 +6278,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L4": {
@@ -6251,7 +6302,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "Note": {
@@ -6307,7 +6359,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P0": {
@@ -6349,7 +6402,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P1": {
@@ -6401,7 +6455,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "S": {
@@ -6449,7 +6504,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "arc": {
@@ -6457,12 +6513,6 @@
             {
               "code": "ggb_style_literal_color_omitted",
               "key": "stroke",
-              "name": "arc",
-              "reason": "literal color target is not pinned in native"
-            },
-            {
-              "code": "ggb_style_literal_color_omitted",
-              "key": "fill",
               "name": "arc",
               "reason": "literal color target is not pinned in native"
             },
@@ -6480,7 +6530,7 @@
             "stroke_width_px": 1.5
           },
           "sources": {
-            "fill": "table",
+            "fill": "style",
             "fill_opacity": "table",
             "font_size_px": "ggb",
             "label_color": "ggb",
@@ -6492,7 +6542,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "corner": {
@@ -6538,7 +6589,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "f": {
@@ -6611,7 +6663,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "s00": {
@@ -6634,7 +6687,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s01": {
@@ -6657,7 +6711,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s02": {
@@ -6680,7 +6735,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s10": {
@@ -6703,7 +6759,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s11": {
@@ -6726,7 +6783,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s12": {
@@ -6749,7 +6807,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         }
       },
@@ -6758,6 +6817,13 @@
           "colors": {
             "#204060 0.1": "#a7bcd1 0",
             "#204060 0.6": "#624812"
+          }
+        },
+        "overlay": {
+          "per_type": {
+            "arc": {
+              "fill": "#111111"
+            }
           }
         },
         "rendering": {
@@ -6918,7 +6984,7 @@
             "color": "#204060",
             "hatch": {
               "angleDeg": 45.0,
-              "color": "#29426f",
+              "color": "#aa33ff",
               "opacity": 1.0,
               "pattern": "dots",
               "spacingPx": 6.0,
@@ -7177,7 +7243,7 @@
               "color": "#204060",
               "hatch": {
                 "angleDeg": 45.0,
-                "color": "#29426f",
+                "color": "#aa33ff",
                 "opacity": 1.0,
                 "pattern": "dots",
                 "spacingPx": 6.0,
@@ -8306,7 +8372,8 @@
             "size_px": 10.0,
             "stroke": "#000000",
             "stroke_opacity": 1.0,
-            "stroke_width_px": 1.0
+            "stroke_width_px": 1.0,
+            "z_index_label": -30
           },
           "sources": {
             "fill": "ggb",
@@ -8319,7 +8386,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "per_name"
           }
         },
         "B": {
@@ -8332,7 +8400,8 @@
             "size_px": 10.0,
             "stroke": "#204060",
             "stroke_opacity": 1.0,
-            "stroke_width_px": 2.0
+            "stroke_width_px": 2.0,
+            "z_index_label": null
           },
           "sources": {
             "fill": "style",
@@ -8345,7 +8414,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "per_name"
           }
         },
         "C": {
@@ -8371,7 +8441,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "D": {
@@ -8398,7 +8469,8 @@
             "stroke": "ggb",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "E": {
@@ -8411,8 +8483,7 @@
             "stroke": "#204060",
             "stroke_dash_ratio": 0.65,
             "stroke_opacity": 0.6,
-            "stroke_width_px": 3.5,
-            "z_index_fill": 4
+            "stroke_width_px": 3.5
           },
           "sources": {
             "fill": "ggb",
@@ -8426,7 +8497,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "classic_layer"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "L0": {
@@ -8448,7 +8520,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L1": {
@@ -8471,7 +8544,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L2": {
@@ -8494,7 +8568,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L3": {
@@ -8517,7 +8592,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L4": {
@@ -8540,7 +8616,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "Note": {
@@ -8562,7 +8639,7 @@
             "fill_opacity": 0.1,
             "fill_pattern": "dots",
             "font_size_px": 16.0,
-            "hatch_color": "#29426f",
+            "hatch_color": "#aa33ff",
             "label_color": "#204060",
             "stroke": "#204060",
             "stroke_dash_ratio": 0.65,
@@ -8587,7 +8664,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P0": {
@@ -8632,7 +8710,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "per_name",
-            "z_index_fill": "per_name"
+            "z_index_fill": "per_name",
+            "z_index_label": "style"
           }
         },
         "P1": {
@@ -8669,7 +8748,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "S": {
@@ -8679,6 +8759,12 @@
               "key": "stroke_dash_ratio",
               "name": "S",
               "reason": "native type does not read this paint key"
+            },
+            {
+              "code": "ggb_style_value_invalid",
+              "key": "hatch_spacing_px",
+              "name": "S",
+              "reason": "hatch spacing must be positive"
             }
           ],
           "overrides": {
@@ -8700,7 +8786,7 @@
             "hatch_angle_deg": "style",
             "hatch_color": "style",
             "hatch_opacity": "style",
-            "hatch_spacing_px": "style",
+            "hatch_spacing_px": "per_name",
             "hatch_width_px": "per_name",
             "label_color": "ggb",
             "stroke": "ggb",
@@ -8709,7 +8795,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "arc": {
@@ -8736,7 +8823,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "corner": {
@@ -8766,7 +8854,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "f": {
@@ -8829,7 +8918,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "s00": {
@@ -8853,7 +8943,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "per_name"
+            "z_index": "per_name",
+            "z_index_label": "style"
           }
         },
         "s01": {
@@ -8876,7 +8967,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s02": {
@@ -8899,7 +8991,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s10": {
@@ -8923,7 +9016,8 @@
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
             "visible": "per_name",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           },
           "visible": false
         },
@@ -8947,7 +9041,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s12": {
@@ -8970,7 +9065,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "ggb",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         }
       },
@@ -8978,11 +9074,15 @@
         "overlay": {
           "per_name": {
             "A": {
-              "point_fill": "hollow"
+              "point_fill": "hollow",
+              "z_index_label": -30
+            },
+            "B": {
+              "z_index_label": null
             },
             "O": {
               "fill_pattern": "dots",
-              "hatch_color": "#29426f"
+              "hatch_color": "#a3f"
             },
             "P0": {
               "fill_pattern": "crosshatch",
@@ -8996,6 +9096,7 @@
             },
             "S": {
               "fill_pattern": "hatch",
+              "hatch_spacing_px": 0,
               "hatch_width_px": 1.5
             },
             "right": {
@@ -9009,6 +9110,9 @@
             }
           },
           "per_type": {
+            "point": {
+              "z_index_label": 42
+            },
             "segment": {
               "z_index": 6
             }
@@ -10723,7 +10827,8 @@
             "stroke": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "B": {
@@ -10771,7 +10876,8 @@
             "stroke": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "C": {
@@ -10819,7 +10925,8 @@
             "stroke": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "D": {
@@ -10867,7 +10974,8 @@
             "stroke": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "E": {
@@ -10901,8 +11009,7 @@
             "font_size_px": 16.0,
             "label_color": "#204060",
             "stroke_dash_ratio": 0.65,
-            "stroke_width_px": 3.5,
-            "z_index_fill": 4
+            "stroke_width_px": 3.5
           },
           "sources": {
             "fill": "style",
@@ -10916,7 +11023,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "classic_layer"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "L0": {
@@ -10949,7 +11057,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L1": {
@@ -10983,7 +11092,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L2": {
@@ -11017,7 +11127,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L3": {
@@ -11051,7 +11162,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "L4": {
@@ -11085,7 +11197,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "Note": {
@@ -11151,7 +11264,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P0": {
@@ -11208,7 +11322,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "P1": {
@@ -11265,7 +11380,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "S": {
@@ -11318,7 +11434,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "arc": {
@@ -11366,7 +11483,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "corner": {
@@ -11417,7 +11535,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "f": {
@@ -11510,7 +11629,8 @@
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
             "z_index": "style",
-            "z_index_fill": "style"
+            "z_index_fill": "style",
+            "z_index_label": "style"
           }
         },
         "s00": {
@@ -11544,7 +11664,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s01": {
@@ -11578,7 +11699,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s02": {
@@ -11612,7 +11734,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s10": {
@@ -11646,7 +11769,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s11": {
@@ -11680,7 +11804,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         },
         "s12": {
@@ -11714,7 +11839,8 @@
             "stroke_linecap": "style",
             "stroke_opacity": "style",
             "stroke_width_px": "ggb",
-            "z_index": "style"
+            "z_index": "style",
+            "z_index_label": "style"
           }
         }
       },
@@ -12698,6 +12824,86 @@
   },
   "format": "animageo-ggb-fill-import-parity/v1",
   "geogebraXml": "<geogebra format=\"5.0\"><gui><font size=\"16\" /></gui><euclidianView><size width=\"440\" height=\"320\" /><coordSystem xZero=\"220\" yZero=\"160\" scale=\"46\" yscale=\"46\" /><evSettings axes=\"false\" grid=\"false\" /></euclidianView><construction><element type=\"point\" label=\"A\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><labelMode val=\"0\" /><coords x=\"-1\" y=\"0\" z=\"1\" /><pointStyle val=\"0\" /><pointSize val=\"5\" /><labelOffset x=\"3\" y=\"-5\" /></element><element type=\"point\" label=\"B\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><labelMode val=\"2\" /><coords x=\"0\" y=\"0\" z=\"1\" /><pointStyle val=\"1\" /><pointSize val=\"5\" /></element><element type=\"point\" label=\"C\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><labelMode val=\"3\" /><caption val=\"K\" /><coords x=\"0\" y=\"1\" z=\"1\" /><pointStyle val=\"2\" /><pointSize val=\"5\" /><labelOffset x=\"3\" y=\"-5\" /></element><element type=\"point\" label=\"D\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><labelMode val=\"9\" /><caption val=\"K\" /><coords x=\"1\" y=\"-1\" z=\"1\" /><pointStyle val=\"99\" /><pointSize val=\"5\" /></element><command name=\"Line\"><input a0=\"A\" a1=\"B\" /><output a0=\"L0\" /></command><element type=\"line\" label=\"L0\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"5\" type=\"0\" /></element><command name=\"Line\"><input a0=\"A\" a1=\"C\" /><output a0=\"L1\" /></command><element type=\"line\" label=\"L1\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"5\" type=\"10\" opacity=\"0\" /></element><command name=\"Line\"><input a0=\"C\" a1=\"D\" /><output a0=\"L2\" /></command><element type=\"line\" label=\"L2\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"5\" type=\"15\" opacity=\"153\" /></element><command name=\"Line\"><input a0=\"B\" a1=\"D\" /><output a0=\"L3\" /></command><element type=\"line\" label=\"L3\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"20\" /></element><command name=\"Line\"><input a0=\"A\" a1=\"D\" /><output a0=\"L4\" /></command><element type=\"line\" label=\"L4\"><show object=\"true\" label=\"false\" /><objColor r=\"90\" g=\"56\" b=\"28\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" opacity=\"153\" /></element><command name=\"Polygon\"><input a0=\"A\" a1=\"B\" a2=\"C\" /><output a0=\"P0\" a1=\"s00\" a2=\"s01\" a3=\"s02\" /></command><element type=\"polygon\" label=\"P0\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.0\" /><lineStyle thickness=\"5\" type=\"10\" opacity=\"153\" /></element><element type=\"segment\" label=\"s00\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><element type=\"segment\" label=\"s01\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><element type=\"segment\" label=\"s02\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><command name=\"Polygon\"><input a0=\"A\" a1=\"B\" a2=\"D\" /><output a0=\"P1\" a1=\"s10\" a2=\"s11\" a3=\"s12\" /></command><element type=\"polygon\" label=\"P1\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"5\" type=\"10\" opacity=\"153\" /></element><element type=\"segment\" label=\"s10\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><element type=\"segment\" label=\"s11\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><element type=\"segment\" label=\"s12\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><lineStyle thickness=\"7\" type=\"30\" /></element><command name=\"Circle\"><input a0=\"B\" a1=\"C\" /><output a0=\"O\" /></command><element type=\"conic\" label=\"O\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"5\" type=\"10\" /></element><command name=\"Ellipse\"><input a0=\"A\" a1=\"B\" a2=\"C\" /><output a0=\"E\" /></command><element type=\"conic\" label=\"E\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"7\" type=\"15\" opacity=\"153\" /></element><command name=\"CircleSector\"><input a0=\"B\" a1=\"D\" a2=\"C\" /><output a0=\"S\" /></command><element type=\"conicpart\" label=\"S\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"7\" type=\"20\" /></element><command name=\"Angle\"><input a0=\"C\" a1=\"B\" a2=\"A\" /><output a0=\"corner\" /></command><element type=\"angle\" label=\"corner\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"5\" type=\"0\" opacity=\"153\" /><arcSize val=\"15\" /><angleStyle val=\"2\" /><decoration type=\"6\" /></element><command name=\"Angle\"><input a0=\"C\" a1=\"B\" a2=\"A\" /><output a0=\"right\" /></command><element type=\"angle\" label=\"right\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"5\" type=\"0\" /><arcSize val=\"15\" /><angleStyle val=\"0\" /></element><expression label=\"Note\" exp=\"&quot;Note&quot;\" /><element type=\"text\" label=\"Note\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0\" /><startPoint x=\"1\" y=\"1\" z=\"1\" /><font sizeM=\"1.25\" size=\"2\" /></element><command name=\"CircleArc\"><input a0=\"B\" a1=\"D\" a2=\"C\" /><output a0=\"arc\" /></command><element type=\"conicpart\" label=\"arc\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.1\" /><lineStyle thickness=\"3\" type=\"0\" opacity=\"153\" /></element><expression label=\"f\" exp=\"f: y = x^2/2\" type=\"function\" /><element type=\"function\" label=\"f\"><show object=\"true\" label=\"false\" /><objColor r=\"32\" g=\"64\" b=\"96\" alpha=\"0.7\" /><lineStyle thickness=\"3\" type=\"0\" /></element></construction></geogebra>",
+  "hatchClip": {
+    "angleDeg": 0,
+    "pattern": "hatch",
+    "phaseWorld": 0.5,
+    "region": {
+      "polygon": [
+        [
+          -2,
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    "segmentsWorld": [
+      [
+        -2,
+        -1.5,
+        2,
+        -1.5
+      ],
+      [
+        -2,
+        -0.5,
+        2,
+        -0.5
+      ],
+      [
+        -2,
+        0.5,
+        -1,
+        0.5
+      ],
+      [
+        1,
+        0.5,
+        2,
+        0.5
+      ],
+      [
+        -2,
+        1.5,
+        -1,
+        1.5
+      ],
+      [
+        1,
+        1.5,
+        2,
+        1.5
+      ]
+    ],
+    "spacingWorld": 1
+  },
   "layout": {
     "content": {
       "source": "ggb_view"

@@ -292,8 +292,10 @@ def style_keys() -> dict:
         cfg = _builtin()
         _CACHE['keys'] = {
             'format': STYLE_KEYS_FORMAT,
-            'rendering': {'keys': {'fill_order': {'unit': 'enum',
-                'values': ['area', 'construction'], 'default': 'area'}}},
+            'rendering': {'keys': {
+                'fill_order': {'unit': 'enum', 'values': ['area', 'construction'], 'default': 'area'},
+                'polygon_boundary_layer': {'unit': 'enum', 'values': ['top', None], 'default': None},
+            }},
             'types': {type_: _entry(cfg, type_) for type_ in sorted(_TYPES)},
             'view': {'section': 'rendering', 'keys': {
                 key: {'unit': unit, 'default': cfg.rendering.get(key, fallback)}

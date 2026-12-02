@@ -1,7 +1,9 @@
 """Synthetic classic-to-native fill and outline paint contract."""
 from __future__ import annotations
 
+import argparse
 from copy import deepcopy
+import json
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +12,8 @@ from zipfile import ZipFile
 from .style_import_cases import write_style_import_ggb
 
 FILENAME = 'fills.json'
+DEFAULT_DIR = Path(__file__).parent / 'parity' / 'v1' / 'style_import'
+_ID_NAMESPACE = 'f18e58a8-07a0-4b24-b68a-353f0311b347'
 _LAYOUT = {'content': {'source': 'ggb_view'}, 'export': {'size': [440, 320]}}
 _STYLES = {
     'faithful': {'rendering': {'fill_order': 'construction'}},
@@ -29,19 +33,21 @@ _STYLES = {
     'omitted_literal_map': {
         'rendering': {'fill_order': 'construction'},
         'import': {'colors': {'#204060 0.1': '#a7bcd1 0', '#204060 0.6': '#624812'}},
+        'overlay': {'per_type': {'arc': {'fill': '#111111'}}},
     },
     'patterns': {
         'rendering': {'fill_order': 'construction', 'polygon_boundary_layer': 'top'},
-        'overlay': {'per_type': {'segment': {'z_index': 6}}, 'per_name': {
+        'overlay': {'per_type': {'segment': {'z_index': 6}, 'point': {'z_index_label': 42}}, 'per_name': {
             'P0': {'fill_pattern': 'crosshatch', 'hatch_color': 'stroke', 'hatch_opacity': 0.6,
                    'hatch_angle_deg': 23, 'hatch_spacing_px': 3, 'hatch_width_px': 0.5,
                    'z_index_fill': -2, 'z_index': 1},
-            'O': {'fill_pattern': 'dots', 'hatch_color': '#29426f'},
-            'S': {'fill_pattern': 'hatch', 'hatch_width_px': 1.5},
+            'O': {'fill_pattern': 'dots', 'hatch_color': '#a3f'},
+            'S': {'fill_pattern': 'hatch', 'hatch_width_px': 1.5, 'hatch_spacing_px': 0},
             'right': {'fill_pattern': 'none'},
             's10': {'visible': False},
             's00': {'z_index': 8},
-            'A': {'point_fill': 'hollow'},
+            'A': {'point_fill': 'hollow', 'z_index_label': -30},
+            'B': {'z_index_label': None},
         }},
     },
     'policy': {
@@ -136,7 +142,20 @@ def _mapped_differences(patch, angle):
             for path in channels.get(d['key'], ())}
 
 
-def build_fixture(namespace):
+def _hatch_clip():
+    from ..hatch import pattern_segments
+
+    # Horizontal lines crossing a concave notch must split into two intervals.
+    region = {'polygon': [[-2, -2], [2, -2], [2, 2], [1, 2], [1, 0], [-1, 0], [-1, 2], [-2, 2]]}
+    segments = [(-2, -1.5, 2, -1.5), (-2, -0.5, 2, -0.5),
+                (-2, 0.5, -1, 0.5), (1, 0.5, 2, 0.5), (-2, 1.5, -1, 1.5), (1, 1.5, 2, 1.5)]
+    if pattern_segments(region, 'hatch', 0, 1, 0.5) != segments:
+        raise AssertionError('The concave clipping reference does not match the hatch algorithm')
+    return {'region': region, 'pattern': 'hatch', 'angleDeg': 0, 'spacingWorld': 1,
+            'phaseWorld': 0.5, 'segmentsWorld': [list(segment) for segment in segments]}
+
+
+def build_fixture(namespace=_ID_NAMESPACE):
     """Build and assert paint parity before writing the cross-language fixture."""
     from .. import AnimaGeoScene, __version__
     from . import from_ggb, resolve_paint
@@ -190,4 +209,30 @@ def build_fixture(namespace):
             cases.append({'id': case, 'style': style, 'patches': patches, 'classic': classic,
                           'paint': paint, 'differences': differences})
     return {'format': 'animageo-ggb-fill-import-parity/v1', 'library_version': __version__,
-            'geogebraXml': xml, 'document': doc, 'objects': records, 'layout': _LAYOUT, 'cases': cases}
+            'geogebraXml': xml, 'document': doc, 'objects': records, 'layout': _LAYOUT, 'cases': cases,
+            'hatchClip': _hatch_clip()}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-o', '--out', type=Path, default=DEFAULT_DIR)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args(argv)
+    target = args.out / FILENAME
+    fixture = build_fixture()
+    payload = json.dumps(fixture, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n'
+    if args.check:
+        expected = json.loads(target.read_text(encoding='utf-8')) if target.is_file() else {}
+        for value in (expected, fixture):
+            value.pop('library_version', None)
+        equal = fixture == expected
+        print(f'{target}: {"up to date" if equal else "out of date"}')
+        return int(not equal)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(payload, encoding='utf-8')
+    print(target)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

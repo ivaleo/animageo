@@ -9,6 +9,14 @@
      "construction"
     ],
     "default": "area"
+   },
+   "polygon_boundary_layer": {
+    "unit": "enum",
+    "values": [
+     "top",
+     null
+    ],
+    "default": null
    }
   }
  },

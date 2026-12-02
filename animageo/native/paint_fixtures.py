@@ -758,6 +758,17 @@ def _fill_order_scenes():
         'overlay': {'per_type': {'segment': {'z_index': 6}},
                     'per_name': {'e_s1': {'z_index': 8}, 'e_separate': {'z_index': 9}}},
     })
+    d = _Doc('regular_polygon_boundary_top').free('A', 0, 0).free('B', 2, 0)
+    d.op('polygon.regular', {'a': _ref('A'), 'b': _ref('B'), 'n': _num(4)},
+         [('polygon', 'body', 'polygon'), ('vertex.3', 'C', 'point')]
+         + [(f'side.{i}', f's{i}', 'segment') for i in range(1, 5)])
+    d.op('point.on_path', {'path': _ref('s1')}, [('point', 'M', 'point')])
+    d.doc['inputs']['M'] = {'kind': 'pathParameter', 'value': 0.5}
+    d.segment('separate', 'A', 'B')
+    add('regular_polygon_boundary_and_reused_side', d, {
+        'rendering': {'polygon_boundary_layer': 'top'},
+        'overlay': {'per_type': {'segment': {'z_index': 6}}},
+    })
     add('null_fill_preserves_polygon_layer', nested().overrides('inner', z_index=7, z_index_fill=None),
         {'defaults': {'polygon': {'z_index_fill': -1}}})
     add('user_default_fill_layer', nested(), {'defaults': {'circle': {'z_index_fill': 7}}})
@@ -821,6 +832,9 @@ def _fill_order_scenes():
         d.conic('ellipse', 'conic.ellipse_foci_point', f1='F1', f2='F2', through='P').circle('circle', 'O', 'R')
         d.overrides('ellipse', z_index=7)
         add(f'rotated_ellipse_{degrees}', d)
+        if degrees == 0:
+            explicit = copy.deepcopy(d).overrides('ellipse', z_index_fill=-2)
+            add('explicit_conic_fill_layer', explicit)
     for theta in (math.pi/2, math.pi, 3*math.pi/2):
         d = _Doc('sector_and_circle_segment').free('O', 0, 0).free('A', 2, 0)
         d.free('B', 2*math.cos(theta), 2*math.sin(theta)).arc('arc', 'O', 'A', 'B').sector('sector', 'O', 'A', 'B')
