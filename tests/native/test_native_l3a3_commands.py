@@ -22,6 +22,7 @@ from animageo.native.commands import (
 from animageo.native.commands.fixtures import CATALOG, build_fixtures, counter_ids, render_template
 from animageo.native.commands.fixtures_l3 import CATALOG_L3, R, build_case
 from animageo.native.registry import registry
+from tests.budgets import cpu_p95
 from tests.native.conftest import SCENES_DIR, read_json
 from tests.native.test_native_commands import describe as describe_ops
 
@@ -452,23 +453,17 @@ def _text_of_300():
 
 @pytest.mark.slow
 def test_parse_and_print_300_lines_within_budget():
-    """Plan L3 §6: ``parse_commands``/``print_commands`` on 300 lines 50 ms
-    (here with a group, step texts, a condition and a check; measured p95
-    ≈ 35 ms new, ≈ 15 ms print), a margin of 2 for a busy machine; edit mode
-    (print of the base inside) — 3. 1.9.0a5: edit mode loads and prints the
-    base once and caches line signatures — fastest run 57–58 → 40 ms with a
-    cold cache, 35 ms warm, on a machine at load 10 (1.9.0a3 idle median ≈ 60
-    ms; now ≈ 40–45 ms)."""
-    from tests.native.test_native_l3a2_budgets import _p95
+    """A 50 ms CPU target for 300 lines, with 2x margin for fresh parse and
+    print, and 3x for editing (which also prints the base document)."""
     text = _text_of_300()
     parsed = parse_commands(text, document_id='doc')
     assert not [i for i in parsed.issues if i.severity == 'error']
     doc = apply_condition_requests(parsed.document, parsed.conditionRequests).document
     printed = print_commands(doc).text
     assert parse_commands(printed, base=doc).effects['added']['operations'] == []
-    assert _p95(lambda: parse_commands(text, document_id='doc')) < 0.100
-    assert _p95(lambda: print_commands(doc)) < 0.100
-    assert _p95(lambda: parse_commands(printed, base=doc)) < 0.150
+    assert cpu_p95(lambda: parse_commands(text, document_id='doc')) < 0.100
+    assert cpu_p95(lambda: print_commands(doc)) < 0.100
+    assert cpu_p95(lambda: parse_commands(printed, base=doc)) < 0.150
 
 
 # ── 1.9.0a5: «Дано» with a title, determinism (plan L3 §7) ───────────────

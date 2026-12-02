@@ -9,7 +9,6 @@ medial triangle — 20 objects a group in the file (11 commands), 12
 operations a group in the scene; every object editable.
 """
 import math
-import time
 import uuid
 
 import pytest
@@ -17,6 +16,7 @@ import pytest
 from animageo import native
 from animageo.geo.construction import Construction
 from animageo.parsers.dsl import run
+from tests.budgets import cpu_time
 from tests.native.ggb_synth import command, element, ggb_bytes, line_style, point
 
 NS = uuid.UUID('5f0c2b1e-7d4a-4c39-8e61-2a9b3c4d5e6f')
@@ -113,9 +113,9 @@ def big_construction(operations=300):
 @pytest.mark.slow
 def test_from_ggb_of_3000_objects(capsys):
     data = big_ggb(3000)
-    start = time.perf_counter()
+    start = cpu_time()
     doc, rep = native.from_ggb(data, id_namespace=NS, name='speed.ggb')
-    elapsed = time.perf_counter() - start
+    elapsed = cpu_time() - start
     assert len(rep['elements']) == 3000
     assert rep['summary']['editable'] == 3000, rep['summary']
     with capsys.disabled():
@@ -128,9 +128,9 @@ def test_from_ggb_of_3000_objects(capsys):
 def test_from_construction_of_300_operations(capsys):
     constr = big_construction(300)
     native.from_construction(big_construction(12), id_namespace=NS)      # warm-up (imports, registry)
-    start = time.perf_counter()
+    start = cpu_time()
     doc, rep = native.from_construction(constr, id_namespace=NS)
-    elapsed = time.perf_counter() - start
+    elapsed = cpu_time() - start
     n_ops = sum(o['op'] not in ('point.free',) for o in doc['operations'].values())
     assert n_ops >= 300
     assert all(e['category'] == 'editable' for e in rep['elements'])

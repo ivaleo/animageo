@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import math
 import random
-import time
 
 import pytest
 
@@ -13,6 +12,7 @@ from animageo.native.convert.ggb_expr import MAX_CHARS, ExprError, names_in, par
 from animageo.native.expr.evaluate import ExprError as EvalError, evaluate
 from animageo.native.expr.printer import to_text
 from animageo.native.expr.validate import problems
+from tests.budgets import cpu_time
 
 KINDS = {'a': 'numeric', 'b': 'numeric', 'r': 'numeric', 'α': 'angle', "a'": 'numeric', 'a_1': 'numeric',
          't_{AB}': 'numeric', 'A': 'point', 's': 'segment', 'f': 'function', 'L': 'list', 'text1': 'text'}
@@ -191,7 +191,7 @@ def test_any_text_is_read_or_refused_series(seed):
 
 def _fuzz(seed, count):
     rng = random.Random(seed)
-    start = time.perf_counter()
+    start = cpu_time()
     for _ in range(count):
         text = ''.join(rng.choice(_ALPHABET) for _ in range(rng.randrange(0, 60)))
         try:
@@ -202,14 +202,14 @@ def _fuzz(seed, count):
         assert problems(ast, len(labels)) == [], text
         assert all(KINDS[n] in ('numeric', 'angle') for n in labels), text
         names_in([text], KINDS)
-    assert time.perf_counter() - start < count * 0.01
+    assert cpu_time() - start < count * 0.01
 
 
 def test_long_inputs_take_linear_time():
     for text in ('a' * 100_000, '(' * 100_000, '_{' * 50_000, 'a_{' + 'b' * 100_000, '2' * 100_000,
                  'a²' * 50_000):
-        start = time.perf_counter()
+        start = cpu_time()
         names_in([text], KINDS)
         with pytest.raises(ExprError):
             parse_number(text, KINDS)
-        assert time.perf_counter() - start < 1.0, text[:10]
+        assert cpu_time() - start < 1.0, text[:10]

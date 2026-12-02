@@ -1,7 +1,6 @@
 """Compatibility, finite domains and export coverage of fill ordering."""
 import json
 import math
-from time import perf_counter
 
 import pytest
 
@@ -9,6 +8,7 @@ from animageo import AnimaGeoScene
 from animageo.fill_order import polygon_area
 from animageo.geo.construction import Element
 from animageo.geo.lib_elements import Polygon
+from tests.budgets import cpu_time
 from tests.test_fill_order_writers import tikz_parts
 
 
@@ -50,22 +50,22 @@ def test_classic_render_context_never_measures_a_polygon(monkeypatch):
     def unexpected_area(*args, **kwargs):
         pytest.fail('legacy construction must not calculate fill area')
     monkeypatch.setattr(fills, 'fill_area', unexpected_area)
-    start = perf_counter()
+    start = cpu_time()
     scene._build_render_ctx(elem, True)
-    assert perf_counter() - start < .15
+    assert cpu_time() - start < .15
 
 
 def test_large_simple_polygon_uses_a_fast_exact_area():
     from animageo.fill_order import _polygon_area
     points = [(3*math.cos(math.tau*i/2000), 3*math.sin(math.tau*i/2000)) for i in range(2000)]
     _polygon_area.cache_clear()
-    start = perf_counter()
+    start = cpu_time()
     area = polygon_area(points)
-    assert perf_counter() - start < .15
+    assert cpu_time() - start < .15
     assert area == pytest.approx(2000*9*math.sin(math.tau/2000)/2)
-    start = perf_counter()
+    start = cpu_time()
     assert polygon_area(points) == area
-    assert perf_counter() - start < .02
+    assert cpu_time() - start < .02
     points[0] = (4, 0)
     assert polygon_area(points) > area
 

@@ -18,6 +18,7 @@ from animageo.native.canonical import canonical_json
 from animageo.native.cli import main as cli_main
 from animageo.native.timeline_fixtures import DEFAULT_DIR, check_fixtures, paths_document, triangle_document, \
     verify_fixtures
+from tests.budgets import cpu_p95
 from tests.native.conftest import REPO_ROOT, SCENES_DIR, DocBuilder, read_json
 
 SNAPSHOTS = REPO_ROOT / 'tests' / 'native' / 'snapshots'
@@ -417,22 +418,21 @@ def test_steps_timeline_acceptance_on_parity_scenes(path):
 
 @pytest.mark.slow
 def test_steps_timeline_within_budget():
-    """Plan L3 §6: ``steps_timeline`` on 300 operations ≤ 10 ms (p95,
-    measured ≈ 7 ms on a busy machine, ``steps`` itself ≈ 5 ms); a margin of 2."""
-    from tests.native.test_native_l3a2_budgets import _doc_of_300, _p95
+    """``steps_timeline`` on 300 operations has a 10 ms CPU p95 target, with 2x margin."""
+    from tests.native.test_native_l3a2_budgets import _doc_of_300
     doc = _doc_of_300()
     assert len(doc.operations) >= 300
-    assert _p95(lambda: native.steps_timeline(doc)) <= 0.020
+    assert cpu_p95(lambda: native.steps_timeline(doc)) <= 0.020
 
 
 @pytest.mark.slow
 def test_sample_timeline_within_budget():
     """``sample_timeline`` on 300 operations with a moving point: well under
-    the 10 ms of ``evaluate`` (no budget in the plan; guarded at 10 ms)."""
-    from tests.native.test_native_l3a2_budgets import _doc_of_300, _p95
+    the 10 ms CPU budget."""
+    from tests.native.test_native_l3a2_budgets import _doc_of_300
     doc = _doc_of_300()
     tm = timeline(kf(0, values={'Z': [0, 0]}), kf(3, values={'Z': [1, 1]}))
-    assert _p95(lambda: native.sample_timeline(doc, tm, 1.3)) <= 0.010
+    assert cpu_p95(lambda: native.sample_timeline(doc, tm, 1.3)) <= 0.010
 
 
 # ── fixtures and CLI ─────────────────────────────────────────────────────

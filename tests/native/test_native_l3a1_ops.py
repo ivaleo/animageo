@@ -2,7 +2,6 @@
 (plan L3 §2.1, §2.2; docs/native/ops/triangle.*.md, locus.of_point.md)."""
 import copy
 import math
-import time
 
 import pytest
 
@@ -10,7 +9,8 @@ from animageo import native
 from animageo.native.kernel import bridge
 from animageo.native.kernel.checks import CHECKS, run_checks
 from animageo.native.kernel.ops import locus as locus_ops
-from tests.native.conftest import DocBuilder, num, number_input, path_input, ref, time_slack
+from tests.budgets import cpu_p95, cpu_time
+from tests.native.conftest import DocBuilder, num, number_input, path_input, ref
 
 
 def doc_of(build):
@@ -361,9 +361,9 @@ def test_locus_runs_break_on_nulls_and_far_neighbours_and_close():
 def test_locus_is_deterministic_and_fast():
     doc = doc_of(segment_locus)
     first = native.canonical_json(native.evaluate(doc).elements)
-    start = time.perf_counter()
+    start = cpu_time()
     again = native.canonical_json(native.evaluate(doc).elements)
-    elapsed = time.perf_counter() - start
+    elapsed = cpu_time() - start
     assert first == again
     assert elapsed < 0.15
 
@@ -418,14 +418,8 @@ def test_locus_of_the_orthocenter_p95_within_150_ms():
         b.op('op_H', 'triangle.orthocenter', {'a': ref('A'), 'b': ref('B'), 'c': ref('C')}, [('point', 'H', 'point')])
         b.op('op_g', 'locus.of_point', {'trace': ref('H'), 'mover': ref('A')}, [('locus', 'g', 'locus')])
     doc = doc_of(build)
-    native.evaluate(doc)
-    times = []
-    for _ in range(20):
-        start = time.perf_counter()
-        native.evaluate(doc)
-        times.append(time.perf_counter() - start)
-    times.sort()
-    assert times[int(0.95 * len(times)) - 1] < 0.15 * time_slack()
+    assert cpu_p95(lambda: native.evaluate(doc)) < 0.15
+
 
 
 def _trajectory(doc, k):
@@ -474,21 +468,10 @@ def _chain_of_300():
     return doc
 
 
-def _p95(fn, runs=20):
-    fn()
-    times = []
-    for _ in range(runs):
-        start = time.perf_counter()
-        fn()
-        times.append(time.perf_counter() - start)
-    times.sort()
-    return times[int(0.95 * runs) - 1]
-
-
 @pytest.mark.slow
 def test_steps_and_describe_on_300_operations_within_budget():
-    """Budgets of plan L3 §6 on a loaded document (5 and 20 ms; measured
-    3.4 and 8.2 ms), with a margin of 2 for a busy machine."""
+    """CPU budgets on a loaded document (5 and 20 ms; measured
+    3.4 and 8.2 ms), with a margin of 2."""
     doc = native.load(_chain_of_300())
-    assert _p95(lambda: native.steps(doc)) < 0.005 * 2
-    assert _p95(lambda: native.describe(doc)) < 0.020 * 2
+    assert cpu_p95(lambda: native.steps(doc)) < 0.005 * 2
+    assert cpu_p95(lambda: native.describe(doc)) < 0.020 * 2

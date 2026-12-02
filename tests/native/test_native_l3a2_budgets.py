@@ -1,11 +1,8 @@
 """1.9.0a2: budgets of plan L3 §6 and determinism of §7 for conditions,
 the general case and automatic marks."""
 import copy
-import gc
 import json
-import math
 import random
-import time
 from pathlib import Path
 
 import pytest
@@ -14,7 +11,7 @@ from animageo import native
 from animageo.native.conditions.apply import apply_condition
 from animageo.native.conditions.marks import add_auto_marks
 from animageo.native.sampling import check_general
-from tests.native.conftest import time_slack
+from tests.budgets import cpu_p95
 from tests.native.test_native_l3a1_ops import _trajectory
 from tests.native.test_native_perf import chain_document
 
@@ -34,43 +31,24 @@ def _doc_of_300():
     return native.load(doc)
 
 
-def _p95(fn, runs=20):
-    """p95 of ``runs`` calls with the garbage collector off, as ``timeit``
-    does: a full collection costs as much as everything else in the process
-    (with manim loaded, ≈ 50 ms), not the code measured."""
-    fn()
-    times = []
-    gc.collect()
-    gc.disable()
-    try:
-        for _ in range(runs):
-            start = time.perf_counter()
-            fn()
-            times.append(time.perf_counter() - start)
-    finally:
-        gc.enable()
-    times.sort()
-    return times[max(0, math.ceil(0.95 * runs) - 1)]
-
-
 @pytest.mark.slow
 def test_apply_marks_and_general_case_on_300_operations_within_budget():
-    """Plan L3 §6 on 300 operations: ``apply_condition`` 30 ms (the web
+    """CPU budgets on 300 operations: ``apply_condition`` 30 ms (the web
     passes the evaluation it has; the result is evaluated inside; measured
     p95 ≈ 22 ms), ``auto_marks`` 5 ms per source (≈ 2.7 ms), the general
-    case of 50 trials 500 ms (≈ 350 ms); a margin of 2 for a busy machine."""
+    case of 50 trials 500 ms (≈ 350 ms); with a margin of 2."""
     doc = _doc_of_300()
     assert len(doc.operations) > 300
     ev = native.evaluate(doc)
     condition = {'statement': EQUAL, 'mode': 'construct'}
     result = apply_condition(doc, condition, ev=ev)
     assert result.refusal is None
-    assert _p95(lambda: apply_condition(doc, condition, ev=ev)) < 0.030 * 2 * time_slack()
+    assert cpu_p95(lambda: apply_condition(doc, condition, ev=ev)) < 0.030 * 2
     assert add_auto_marks(doc, ['op_M0'], ev=ev).operations
-    assert _p95(lambda: add_auto_marks(doc, ['op_M0'], ev=ev)) < 0.005 * 2 * time_slack()
+    assert cpu_p95(lambda: add_auto_marks(doc, ['op_M0'], ev=ev)) < 0.005 * 2
     cid = result.condition['id']
     assert check_general(result.document, [cid])[cid]['status'] == 'passed'
-    assert _p95(lambda: check_general(result.document, [cid]), runs=5) < 0.500 * 2 * time_slack()
+    assert cpu_p95(lambda: check_general(result.document, [cid]), runs=5) < 0.500 * 2
 
 
 def _shuffled(doc, seed):

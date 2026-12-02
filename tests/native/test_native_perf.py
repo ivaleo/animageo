@@ -1,17 +1,16 @@
 """Speed of the reference kernel: 300 operations, p95 of 20 runs.
 
-The contract (plan L0, task 10) is p95 <= 100 ms. The default run allows
-three times that, so a slow or loaded machine does not fail the suite;
-``ANIMAGEO_PERF_STRICT=1`` applies the contract threshold. Measured numbers
-are printed (``pytest -s``).
+The strict CPU-time budget is p95 <= 100 ms. Set
+``ANIMAGEO_PERF_STRICT=1`` to apply it. The default keeps the broader
+300 ms ceiling for slower CPUs. Measurements are printed with ``pytest -s``.
 """
 import math
 import os
-import time
 
 import pytest
 
 from animageo import native
+from tests.budgets import cpu_samples, percentile
 from tests.native.conftest import DocBuilder
 
 RUNS = 20
@@ -43,11 +42,6 @@ def chain_document(target_ops=300):
     return b.doc
 
 
-def percentile(samples, q):
-    ordered = sorted(samples)
-    return ordered[max(0, math.ceil(q * len(ordered)) - 1)]
-
-
 @pytest.mark.slow
 def test_300_ops_p95():
     doc = native.load(chain_document())
@@ -56,11 +50,7 @@ def test_300_ops_p95():
     ev = native.evaluate(doc)                       # warm-up (registry cache, imports)
     defined = sum(rec['state'] == 'defined' for rec in ev.elements.values())
     assert defined >= 0.9 * len(ev.elements)
-    timings = []
-    for _ in range(RUNS):
-        start = time.perf_counter()
-        native.evaluate(doc)
-        timings.append((time.perf_counter() - start) * 1000)
+    timings = [t * 1000 for t in cpu_samples(lambda: native.evaluate(doc), runs=RUNS, warmup=0)]
     p50 = percentile(timings, 0.50)
     p95 = percentile(timings, 0.95)
     print(f'\nnative.evaluate: {n_ops} ops, {defined}/{len(ev.elements)} defined, '
@@ -71,12 +61,8 @@ def test_300_ops_p95():
 @pytest.mark.slow
 def test_300_ops_with_checks_p95():
     doc = native.load(chain_document())
-    native.check(doc)
-    timings = []
-    for _ in range(RUNS):
-        start = time.perf_counter()
-        report = native.check(doc)
-        timings.append((time.perf_counter() - start) * 1000)
+    report = native.check(doc)
+    timings = [t * 1000 for t in cpu_samples(lambda: native.check(doc), runs=RUNS, warmup=0)]
     p95 = percentile(timings, 0.95)
     print(f'\nnative.check: p95 {p95:.1f} ms ({len(report.results)} checks)')
     assert report.ok
@@ -124,11 +110,7 @@ def test_l1_mix_p95():
     assert {'intersect.line_circle', 'intersect.circle_circle', 'intersect.other_than',
             'point.on_path', 'ray.by_points'} <= ops
     assert defined >= 0.75 * len(ev.elements)
-    timings = []
-    for _ in range(RUNS):
-        start = time.perf_counter()
-        native.evaluate(doc)
-        timings.append((time.perf_counter() - start) * 1000)
+    timings = [t * 1000 for t in cpu_samples(lambda: native.evaluate(doc), runs=RUNS, warmup=0)]
     p50 = percentile(timings, 0.50)
     p95 = percentile(timings, 0.95)
     print(f'\nnative.evaluate (L1 mix): {n_ops} ops, {defined}/{len(ev.elements)} defined, '
@@ -140,14 +122,11 @@ def test_l1_mix_p95():
 def test_l1_edits_p95():
     doc = native.load(l1_mix_document())
     first = sorted(e for e, el in doc.elements.items() if el['type'] == 'point')[:3]
-    timings = {'closure': [], 'delete': [], 'rename': []}
-    for _ in range(RUNS):
-        for name, call in (('closure', lambda: native.closure(doc, first)),
-                           ('delete', lambda: native.delete(doc, first[:1])),
-                           ('rename', lambda: native.rename(doc, 'M0', 'N_{1}'))):
-            start = time.perf_counter()
-            call()
-            timings[name].append((time.perf_counter() - start) * 1000)
+    timings = {}
+    for name, call in (('closure', lambda: native.closure(doc, first)),
+                       ('delete', lambda: native.delete(doc, first[:1])),
+                       ('rename', lambda: native.rename(doc, 'M0', 'N_{1}'))):
+        timings[name] = [t * 1000 for t in cpu_samples(call, runs=RUNS)]
     line = ', '.join(f'{name} p95 {percentile(t, 0.95):.1f} ms' for name, t in timings.items())
     print(f'\nnative edits (L1 mix, {len(doc.operations)} ops): {line}')
     for name, t in timings.items():
@@ -197,21 +176,13 @@ def test_l2a1_mix_p95():
             'line.angle_bisector', 'vector.by_points', 'circle.center_radius', 'circle.three_points',
             'number.free'} <= ops
     assert defined >= 0.75 * len(ev.elements)
-    timings = []
-    for _ in range(RUNS):
-        start = time.perf_counter()
-        native.evaluate(doc)
-        timings.append((time.perf_counter() - start) * 1000)
+    timings = [t * 1000 for t in cpu_samples(lambda: native.evaluate(doc), runs=RUNS, warmup=0)]
     p50 = percentile(timings, 0.50)
     p95 = percentile(timings, 0.95)
     print(f'\nnative.evaluate (L2 stage 1 mix): {n_ops} ops, {defined}/{len(ev.elements)} defined, '
           f'p50 {p50:.1f} ms, p95 {p95:.1f} ms, max {max(timings):.1f} ms ({RUNS} runs)')
     assert p95 <= THRESHOLD_MS, f'p95 {p95:.1f} ms > {THRESHOLD_MS:.0f} ms'
-    timings = []
-    for _ in range(RUNS):
-        start = time.perf_counter()
-        native.check(doc)
-        timings.append((time.perf_counter() - start) * 1000)
+    timings = [t * 1000 for t in cpu_samples(lambda: native.check(doc), runs=RUNS)]
     print(f'native.check (L2 stage 1 mix): p95 {percentile(timings, 0.95):.1f} ms')
     assert percentile(timings, 0.95) <= THRESHOLD_MS
 
@@ -252,11 +223,7 @@ def test_l2a2_mix_p95():
             'circle.incircle'} <= ops
     assert defined >= 0.75 * len(ev.elements)
     for name, fn in (('evaluate', native.evaluate), ('check', native.check)):
-        timings = []
-        for _ in range(RUNS):
-            start = time.perf_counter()
-            fn(doc)
-            timings.append((time.perf_counter() - start) * 1000)
+        timings = [t * 1000 for t in cpu_samples(lambda: fn(doc), runs=RUNS)]
         p95 = percentile(timings, 0.95)
         print(f'\nnative.{name} (L2 stage 2 mix): {n_ops} ops, {defined}/{len(ev.elements)} defined, '
               f'p50 {percentile(timings, 0.50):.1f} ms, p95 {p95:.1f} ms ({RUNS} runs)')

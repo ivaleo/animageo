@@ -21,12 +21,12 @@ import json
 import math
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import pytest
 
 from animageo.native.labels import r4
+from tests.budgets import cpu_p95
 
 FIXTURES = Path(__file__).parent / 'fixtures' / 'labels_r4'
 TOL = 0.01
@@ -334,19 +334,12 @@ def test_large_arc_hits_between_chord_ends():
 
 @pytest.mark.slow
 def test_fifty_labels_budget():
-    """50 labels, a full layout without memory: p95 ≤ 100 ms."""
+    """50 labels, a full layout without memory: CPU p95 ≤ 100 ms."""
     case = CLIENT['regression/bench-50']
     lst = r4.DisplayList.from_dict(_list(case, 0))
     view = case['steps'][0]['view']
     assert len(lst.labels) == 50
-    times = []
-    for run in range(60):
-        t0 = time.perf_counter()
-        r4.layout(lst, view)
-        if run >= 10:
-            times.append((time.perf_counter() - t0) * 1000)
-    times.sort()
-    p95 = times[math.ceil(len(times) * 0.95) - 1]
+    p95 = 1000 * cpu_p95(lambda: r4.layout(lst, view), runs=50, warmup=10)
     assert p95 <= 100, f'p95 {p95:.1f} ms'
 
 

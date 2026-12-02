@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 import math
-import time
 
 import pytest
 
 from animageo.native.space import overlap, solids
 from animageo.native.space.build import SpaceBuilder
 from animageo.native.space.scene import flat_scene
+from tests.budgets import cpu_time
 
 
 def _pyramid(k, *, cx=0.0, cy=0.0, h=2.0, z=0.0, phase=0.0, tag='p'):
@@ -26,9 +26,9 @@ def test_parallel_edges_share_one_direction():
 @pytest.mark.slow
 def test_a_pair_of_large_intersecting_pyramids_is_decided_quickly():
     a, b = _pyramid(400, tag='a'), _pyramid(400, cx=0.5, phase=0.3, tag='b')
-    start = time.perf_counter()
+    start = cpu_time()
     found = list(overlap.overlapping_solids([('B', b), ('A', a)]))
-    elapsed = time.perf_counter() - start
+    elapsed = cpu_time() - start
     assert found == [('A', 'B', True)]
     assert elapsed < 0.5
 
@@ -37,9 +37,9 @@ def test_a_pair_of_large_intersecting_pyramids_is_decided_quickly():
 def test_large_pyramids_with_overlapping_bounds_but_apart_are_decided_quickly():
     # The boxes overlap; a lateral face of A separates the bodies.
     a, b = _pyramid(400, tag='a'), _pyramid(400, cx=1.9, cy=0.4, z=1.0, tag='b')
-    start = time.perf_counter()
+    start = cpu_time()
     found = list(overlap.overlapping_solids([('A', a), ('B', b)]))
-    elapsed = time.perf_counter() - start
+    elapsed = cpu_time() - start
     assert found == []
     assert elapsed < 0.5
 

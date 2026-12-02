@@ -19,6 +19,7 @@ from animageo.geo.lib_function import (
     parse_function_expression,
 )
 from animageo.geo.lib_elements import Element
+from tests.budgets import cpu_time
 
 
 # ── Helpers ──────────────────────────────────────────────────────────
@@ -251,10 +252,9 @@ _CALLS = {
 def test_every_math_function_of_x_parses_fast(name):
     # tan, cot, sec, csc and their hyperbolic twins used to hang: sympy
     # gives their singularities as an infinite set, which was iterated.
-    import time
-    start = time.perf_counter()
+    start = cpu_time()
     f = Function.from_string('y = ' + _CALLS.get(name, f'{name}(x)'))
-    assert time.perf_counter() - start < 1
+    assert cpu_time() - start < 1
     assert all(np.isfinite(s) for s in f.natural_singularities)
 
 

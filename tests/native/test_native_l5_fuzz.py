@@ -5,7 +5,7 @@ zip bomb, a DTD, huge numbers, long labels, markup in captions, cycles in the
 construction — the import ends in a consistent report (the schema, the
 rules of :func:`report_problems`, a valid document) or in
 :class:`ImportRefused` with a known code: never another exception, never a
-hang (every case runs under a deadline).
+hang (every case runs under a CPU deadline).
 
 There is no hypothesis here: the random cases come from
 ``random.Random(seed)``, a failure names its seed and is reproduced by it.
@@ -15,13 +15,10 @@ The deliberate cases run with the quick suite; the random series are also
 """
 from __future__ import annotations
 
-import contextlib
 import io
 import math
 import os
 import random
-import signal
-import time
 import uuid
 import zipfile
 from xml.etree import ElementTree
@@ -30,6 +27,7 @@ import pytest
 
 from animageo import native
 from animageo.native.convert import LIMITS, ImportRefused, from_ggb
+from tests.budgets import CpuDeadlineExceeded, cpu_deadline, cpu_time
 from tests.native.conftest import REPO_ROOT
 from tests.native.ggb_synth import command, element, expression, ggb_bytes, ggb_xml, line_style, point, triangle
 from tests.native.test_native_l5_ggb import CIRCLE_R3, NS, _by_name, _check
@@ -37,37 +35,19 @@ from tests.native.test_native_l5_ggb import CIRCLE_R3, NS, _by_name, _check
 pytestmark = pytest.mark.fuzz
 
 REFUSALS = {'import_too_large', 'import_not_ggb', 'import_too_many_objects', 'ggb_invalid'}
-CASE_SECONDS = 20          # one import; longer is a hang
-
-
-class Hang(BaseException):
-    """Not an ``Exception``: the classic parser catches those and goes on."""
-
-
-@contextlib.contextmanager
-def deadline(seconds: float):
-    """:class:`Hang` when the block runs longer than ``seconds`` (SIGALRM)."""
-    def expired(signum, frame):
-        raise Hang(f'the import ran longer than {seconds} s')
-    old = signal.signal(signal.SIGALRM, expired)
-    signal.setitimer(signal.ITIMER_REAL, seconds)
-    try:
-        yield
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, old)
+CASE_CPU_SECONDS = 20          # CPU time for one import
 
 
 def outcome(data, what: str = '', **kw):
     """``('report', doc, rep)`` or ``('refused', code, detail)``; anything else fails."""
     try:
-        with deadline(CASE_SECONDS):
+        with cpu_deadline(CASE_CPU_SECONDS):
             doc, rep = from_ggb(data, id_namespace=NS, name='fuzz.ggb', **kw)
     except ImportRefused as exc:
         assert exc.code in REFUSALS, (what, exc.code)
         assert len(exc.detail) <= 500
         return 'refused', exc.code, exc.detail
-    except (Exception, Hang) as exc:  # noqa: BLE001 — the point of the test
+    except (Exception, CpuDeadlineExceeded) as exc:  # noqa: BLE001 — the point of the test
         raise AssertionError(f'{what}: {type(exc).__name__}: {exc}') from exc
     try:
         _check(doc, rep)
@@ -202,21 +182,21 @@ def test_nested_archives_are_not_opened():
     # a bomb inside an inner archive is never inflated: its outer entry is small
     bomb = _zip({'geogebra.xml': b'\0' * (LIMITS['unpacked_bytes'] * 2)})
     assert len(bomb) < 200_000
-    start = time.perf_counter()
+    start = cpu_time()
     imported(ggb_bytes(triangle(), extra={'bomb.zip': _zip({'b.zip': bomb})}), 'nested bomb')
-    assert time.perf_counter() - start < 5
+    assert cpu_time() - start < 5
 
 
 # ── zip bombs ───────────────────────────────────────────────────────────
 
 def test_a_bomb_with_true_sizes_is_refused_before_inflating():
-    start = time.perf_counter()
+    start = cpu_time()
     bomb = _zip({'geogebra.xml': ggb_xml(triangle()), 'a.bin': b'\0' * (LIMITS['unpacked_bytes'] + 1)})
     refused(bomb, 'import_too_large', 'true sizes')
     # an XML larger than its limit (it compresses to almost nothing)
     padded = ggb_xml(triangle()).replace(b'<construction', b' ' * (LIMITS['xml_bytes'] + 1) + b'<construction')
     refused(_zip({'geogebra.xml': padded}), 'import_too_large', 'xml size')
-    assert time.perf_counter() - start < 10
+    assert cpu_time() - start < 10
 
 
 def test_a_bomb_with_lying_sizes_stops_at_the_limit():
@@ -228,10 +208,10 @@ def test_a_bomb_with_lying_sizes_stops_at_the_limit():
         data[pos + 24:pos + 28] = (1000).to_bytes(4, 'little')
     for pos in _headers(bytes(data), b'PK\x03\x04'):
         data[pos + 22:pos + 26] = (1000).to_bytes(4, 'little')
-    start = time.perf_counter()
+    start = cpu_time()
     result = refused(bytes(data), what='lying sizes')
     assert result[1] in ('import_too_large', 'import_not_ggb')
-    assert time.perf_counter() - start < 10
+    assert cpu_time() - start < 10
 
 
 def test_overlapping_entries_count_their_declared_sizes():
@@ -386,10 +366,10 @@ def test_a_label_longer_than_the_limit_refuses_the_file(label):
 
 def test_many_long_labels():
     body = ''.join(point(f'P{i}_' + 'x' * 190, float(i % 50), float(i // 50)) for i in range(1500))
-    start = time.perf_counter()
+    start = cpu_time()
     doc, rep = imported(ggb_bytes(body), 'many long labels')
     assert rep['summary']['editable'] == 1500
-    assert time.perf_counter() - start < 60
+    assert cpu_time() - start < 60
 
 
 def test_long_attributes_of_the_file():
@@ -693,13 +673,20 @@ def test_a_quick_sample_of_every_series():
 
 
 def test_the_deadline_catches_a_hang():
-    with pytest.raises(Hang):
-        with deadline(0.2):
+    with pytest.raises(CpuDeadlineExceeded, match='CPU time'):
+        with cpu_deadline(0.2):
             while True:
                 try:
                     pass
                 except Exception:      # noqa: BLE001 — as the classic parser does
                     pass
+
+
+def test_cpu_deadline_does_not_count_waiting():
+    from time import sleep
+
+    with cpu_deadline(0.2):
+        sleep(0.3)
 
 
 @pytest.mark.parametrize('n', ['1e9', '9' * 400, '1e308', 'inf', '10001', '101'])
@@ -712,9 +699,9 @@ def test_a_regular_polygon_of_too_many_vertices(n):
                 + command('Polygon', ['A', 'B', count], ['poly1', 'f', 'g', 'h', 'i', 'C', 'D'])
                 + element('polygon', 'poly1') + ''.join(element('segment', s) for s in 'fghi')
                 + point('C', 1.0, 1.0) + point('D', 0.0, 1.0))
-    start = time.perf_counter()
+    start = cpu_time()
     doc, rep = imported(ggb_bytes(body(n)), n)
-    assert time.perf_counter() - start < 5
+    assert cpu_time() - start < 5
     assert _by_name(rep)['poly1']['category'] not in ('editable', 'differs')
     doc, rep = imported(ggb_bytes(body('4')), '4')
     assert _by_name(rep)['poly1']['category'] in ('editable', 'differs')

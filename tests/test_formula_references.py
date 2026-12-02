@@ -20,6 +20,7 @@ from animageo.geo.lib_function import Function, parse_function_expression
 from animageo.geo.lib_implicit import ImplicitCurve
 from animageo.keyframes import apply_parsed_value
 from animageo.parsers import dsl, ggb_parser
+from tests.budgets import cpu_time
 
 
 ST = ('<show object="true" label="false"/><objColor r="0" g="0" b="0" alpha="0"/>'
@@ -250,14 +251,13 @@ class TestGGBImport:
     def test_nested_calls_are_bounded(self):
         # Each level doubles the inlined expression: past the limit the
         # function is refused with a diagnostic instead of hanging the load.
-        import time
         body = fn('h', 'h(x) = x^(2)') + ''.join(
             fn(f'h{k}', f'h{k}(x) = {f"h{k - 1}" if k > 1 else "h"}(sin(x)) '
                         f'+ {f"h{k - 1}" if k > 1 else "h"}(cos(x))')
             for k in range(1, 31))
-        start = time.perf_counter()
+        start = cpu_time()
         c = load(body)
-        assert time.perf_counter() - start < 5
+        assert cpu_time() - start < 5
         assert c.element('h1').data(0.0) == pytest.approx(1.0)
         assert c.element('h30') is None
         assert any(d['outputs'] == ['h30'] for d in c.command_diagnostics)
@@ -523,13 +523,12 @@ class TestCalledFunctionDomain:
 
 class TestConicDegreeBound:
     def test_huge_power_is_refused_before_expanding(self):
-        import time
-        start = time.perf_counter()
+        start = cpu_time()
         with pytest.raises(ValueError, match='degree'):
             Conic.from_string('(x + y)^(10000) = 1')
         with pytest.raises(ValueError, match='degree'):
             Conic.from_string('(x + y)^(10^400) = 1')
-        assert time.perf_counter() - start < 1
+        assert cpu_time() - start < 1
 
     def test_cancelling_terms_still_make_a_conic(self):
         conic = Conic.from_string('(x + 1)^(3) - x^(3) = y')
@@ -568,20 +567,18 @@ class TestEvaluationBounds:
         'y = x + ' + '1 + ' * 1200 + '1',
     ])
     def test_refused_fast(self, text):
-        import time
-        start = time.perf_counter()
+        start = cpu_time()
         with pytest.raises(ValueError):
             Function.from_string(text)
-        assert time.perf_counter() - start < 1
+        assert cpu_time() - start < 1
 
     def test_conic_power_refused_fast(self):
-        import time
-        start = time.perf_counter()
+        start = cpu_time()
         with pytest.raises(ValueError):
             Conic.from_string('x^2 + y^2 = 7^(9^9)')
         with pytest.raises(ValueError):
             Conic.from_string('x^2 + y^2 = (1 + sqrt(2))^(900) (1 + sqrt(2))^(900)')
-        assert time.perf_counter() - start < 1
+        assert cpu_time() - start < 1
 
     @pytest.mark.parametrize('text, x, expected', [
         ('y = 2^10 x', 1.0, 1024.0),
@@ -697,13 +694,12 @@ class TestTypographicCharacters:
     def test_length_is_checked_after_normalisation(self):
         # π → ` pi ` and ℯ → ` exp(1) ` grow the text; the limit has to see
         # the grown text, or 4000 π's cost seconds in the regex passes.
-        import time
         for parse in (Function.from_string, ImplicitCurve.from_string, Conic.from_string):
             for ch in 'πℯ':
-                start = time.perf_counter()
+                start = cpu_time()
                 with pytest.raises(ValueError, match='longer than'):
                     parse('y = ' + ch * 1500)
-                assert time.perf_counter() - start < 1.0
+                assert cpu_time() - start < 1.0
 
     def test_ggb_line_and_conic_follow_their_number(self):
         pi = np.pi

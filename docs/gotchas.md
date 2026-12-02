@@ -419,6 +419,16 @@ service that parses uploaded files should keep a time limit on loading.
 
 ## Python
 
+### Time budgets in tests
+
+Measure in-process CPU-bound work with `tests.budgets`. Its process CPU clock
+counts work in the test process, including native threads, but not time spent
+waiting to be scheduled. Use warmed CPU samples for repeated benchmarks and
+keep cache-miss and cache-hit checks separate. For CPU-bound fuzz cases, the
+CPU deadline interrupts a runaway computation without counting scheduling
+delays. Subprocess smoke tests use wall-clock timeouts only as hang guards,
+not as performance budgets.
+
 ### Circular import between lib_elements and lib_vars
 
 `lib_elements.py` imports from `lib_vars.py` (`from .lib_vars import *`), and

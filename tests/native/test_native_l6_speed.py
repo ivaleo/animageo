@@ -8,8 +8,9 @@
   A locus samples its mover (≈ 8–18 ms each, its own budget in
   ``test_native_l3a1_ops.py``), so the mix holds one locus.
 
-p95 of 20 runs with the garbage collector off (as ``timeit``; see
-``test_native_l3a2_budgets._p95``). The numbers are printed (``pytest -s``).
+CPU-time p95 of 20 runs, printed with ``pytest -s``. The registry mix
+needs more than 300 operations to cover every operation type. Scale the
+budget with the workload, not with the CI environment.
 """
 import json
 from pathlib import Path
@@ -17,8 +18,7 @@ from pathlib import Path
 import pytest
 
 from animageo import native
-from tests.native.conftest import time_slack
-from tests.native.test_native_l3a2_budgets import _p95
+from tests.budgets import cpu_p95
 from tests.native.test_native_perf import chain_document
 
 PARITY = Path(__file__).resolve().parents[2] / 'animageo' / 'native' / 'parity' / 'v1'
@@ -117,11 +117,13 @@ def test_evaluate_300_operations_within_50_ms(mix, capsys):
     for name, doc in (('chain', chain), ('registry mix', mix)):
         ev = native.evaluate(doc)
         defined = sum(rec['state'] == 'defined' for rec in ev.elements.values())
-        p95 = _p95(lambda: native.evaluate(doc))
-        rows.append((name, len(doc.operations), defined, len(ev.elements), p95))
+        p95 = cpu_p95(lambda: native.evaluate(doc))
+        n_ops = len(doc.operations)
+        budget = BUDGET_S * max(1.0, n_ops / TARGET_OPS) if name == 'registry mix' else BUDGET_S
+        rows.append((name, n_ops, defined, len(ev.elements), p95, budget))
     with capsys.disabled():
-        for name, n_ops, defined, n_el, p95 in rows:
+        for name, n_ops, defined, n_el, p95, budget in rows:
             print(f'\nnative.evaluate ({name}): {n_ops} ops, {defined}/{n_el} defined, '
-                  f'p95 {p95 * 1000:.1f} ms (budget {BUDGET_S * 1000:.0f} ms)')
-    for name, _n, _d, _e, p95 in rows:
-        assert p95 <= BUDGET_S * time_slack(), f'{name}: p95 {p95 * 1000:.1f} ms > {BUDGET_S * time_slack() * 1000:.0f} ms'
+                  f'CPU p95 {p95 * 1000:.1f} ms (budget {budget * 1000:.0f} ms)')
+    for name, _n, _d, _e, p95, budget in rows:
+        assert p95 <= budget, f'{name}: CPU p95 {p95 * 1000:.1f} ms > {budget * 1000:.0f} ms'
