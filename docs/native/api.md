@@ -152,6 +152,8 @@ Rendering needs manim; label layout does not (kernel.md §9).
 - `resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None, export_layout=None)` — The paint `native.render` draws each element with, in style pixels, without manim. `has("fill_order")` adds bottom-to-top `fillOrder` and logical `partOrder`; native defaults to area ordering, classic to construction (kernel.md §9.8).
   For planar documents, both use the explicit style background, then
   `viewDefaults.sourceBackground` (a lowercase `#rrggbb`), then white.
+  Only documents with `sourceBackground` apply the effective color to
+  style background references before expanding them.
 - `style_keys()` — The keys of `appearance.overrides` each element type reads: unit, default under the built-in style, and the keys an equality mark passes to its targets. Its separate `rendering.keys.fill_order` describes the native default `area`; classic defaults to `construction` (kernel.md §9).
 
 ## Import

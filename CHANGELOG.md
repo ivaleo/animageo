@@ -16,9 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Native paint and exports use the same effective background for the
-  sheet, hollow points and background fill references. An explicit style
-  color takes precedence over the saved source color, then white.
+- Native documents with a saved source background use the same effective
+  color for the sheet, hollow points and background fill references. An
+  explicit style color takes precedence over the saved color. Documents
+  without a saved color retain their previous paint and export behavior.
 
 ## [1.28.0] - 2026-12-02
 

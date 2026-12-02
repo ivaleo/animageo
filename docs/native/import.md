@@ -34,20 +34,27 @@ the classic coordinate background, not the GeoGebra applet:
   as the grid step when none is saved, and the grid steps as defaults for
   axis ticks. An independent axis is not drawn as a pair. When steps differ,
   the x step is used, and when per-axis number flags differ, both sets of
-  numbers are hidden. Source axis titles are not drawn by classic. Native
-  uses its own number formatting and clipping.
+  numbers are hidden. The import samples classic number visibility in the
+  source frame. Classic hides numbers above 40 tick divisions or when the
+  corresponding grid step is below 24 style pixels. Native has one number
+  flag, so the import warns about thresholds that may change with scale or
+  crop or that differ between axes. Source axis titles are not drawn by
+  classic. Native uses its own number formatting and clipping.
 - A visible grid imports as `major`, including when the applet requests
   minor lines, a polar, isometric or dotted grid. Asymmetric grid spacing
-  uses the x step. Dense lines can be thinned by the native renderer.
+  uses the x step. Both grid lines and axis ticks can be thinned. The
+  [native layout](view.md#layout-view_layout) limits each direction to
+  400 lines, compared with 1000 in classic.
 - Colors, widths, tick lengths and opacity of the grid and axes come from
   the target style's `rendering` section. Source line styles and arrows,
   secondary and 3D views, and unsupported axis settings are not carried.
 - A valid `bgColor` becomes `viewDefaults.sourceBackground`, a lowercase
   `#rrggbb`. The explicit style background wins (`rendering.background`,
   then `presets.color.background`), followed by the saved source color and
-  then white. The same color supplies paper, hollow-point interiors, and
-  style references to `presets.color.background`. Transparent exports
-  still omit the sheet.
+  then white. With `sourceBackground` present, the same color supplies
+  paper, hollow-point interiors, and style references to
+  `presets.color.background`. Older documents retain their previous
+  style reference resolution. Transparent exports still omit the sheet.
 
 View approximations appear as `view_*` warnings without a `ggb_name`.
 They do not change the graph or its report categories. To diagnose a
@@ -63,8 +70,9 @@ Without the option, the document and report keep their legacy shape and
 content.
 
 The synthetic parity cases in `animageo/native/parity/v1/view_import/views.json`
-record the source XML, imported settings, line and tick coordinates, and
-effective background. Check them with
+record the source XML, imported settings, per-case frame, line positions,
+tick endpoints and effective background. Native ticks default to 4 style
+pixels, with 8 used for endpoint parity with classic. Check the cases with
 `python -m animageo.native.view_import_fixtures --check`.
 
 ## 1. The table `convert/dsl_map.json`
