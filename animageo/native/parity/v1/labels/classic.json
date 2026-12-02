@@ -1,7 +1,7 @@
 {
  "format": "animageo-label-parity/v1",
  "id": "classic",
- "generatedBy": "animageo 1.25.0",
+ "generatedBy": "animageo 1.26.0",
  "cases": [
   {
    "name": "sample_triangle",
