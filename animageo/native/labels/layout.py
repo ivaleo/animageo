@@ -114,14 +114,19 @@ def frame_bounds(export: dict, ratio: float = FRAME_RATIO) -> tuple:
     return (cx - frame_w / 2, top - frame_h, cx + frame_w / 2, top)
 
 
-def _load_style(style_config):
+def _load_style(style_config, *, document=None):
     """``(StyleConfig, rendering)`` of ``applyStyle``: the style over the
     built-in one with the effective background mirrored into
     ``presets.color``, and the ``rendering`` section of the style itself
     (``GeoStyle.rendering``, not merged with the built-in style: the
-    renderer's default ``label_anchor`` comes from there)."""
+    renderer's default ``label_anchor`` comes from there).
+
+    For a native document, bind the effective paper color before expanding
+    references. With no document, keep the classic-style projection's
+    historical stack, which binds the palette after expanding references.
+    """
     from ...style import _is_concrete_color
-    from ...style.config import StyleConfig, resolve_style_input, style_path_for_geostyle
+    from ...style.config import StyleConfig, _bind_background, resolve_style_input, style_path_for_geostyle
 
     style = resolve_style_input(style_config)
     cfg = StyleConfig.load(style)
@@ -138,8 +143,11 @@ def _load_style(style_config):
         if _is_concrete_color(rendering_bg):
             background = rendering_bg
     else:
-        background = '#ffffff'          # a document has no applet background
-    cfg.presets.setdefault('color', {})['background'] = background
+        background = (document._source_background if document is not None else None) or '#ffffff'
+    if document is not None:
+        cfg = _bind_background(cfg, background)
+    else:
+        cfg.presets.setdefault('color', {})['background'] = background
     return cfg, dict(raw.get('rendering') or {})
 
 
@@ -436,7 +444,7 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
 
     if capture_task:
         _validate_task_values(_json_value(layout), 'export_layout')
-    cfg, rendering = _load_style(style_config)
+    cfg, rendering = _load_style(style_config, document=doc)
     solver_cfg = dict(cfg.overlay.label_placement or {})
     if place is None:
         place = bool(solver_cfg.get('enabled'))

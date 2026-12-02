@@ -596,7 +596,9 @@ def render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
     ``style_config``: a style dict (already through the web's
     ``migrate_style_config`` and ``style_config_for_animageo``), a style
     file path, a packaged preset name or ``None`` (built-in);
-    ``styleBinding`` of the document is not read. ``export_layout``: the
+    ``styleBinding`` of the document is not read. Without an explicit style
+    background, planar renders use ``viewDefaults.sourceBackground`` or white.
+    ``export_layout``: the
     placement keyword arguments of ``loadGGB`` — ``{reference?, content?,
     export?}``. Plane renders accept ``content.world_per_style_px`` (world
     units per style pixel, in the inclusive range [1e-9, 1e9]) in place of

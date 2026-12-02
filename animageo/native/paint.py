@@ -871,7 +871,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     check_inputs(doc, inputs)
     ev = evaluate(doc, inputs=inputs)
 
-    cfg, rendering = _load_style(style_config)
+    cfg, rendering = _load_style(style_config, document=doc)
     view = source_view(doc)
     view['ptUnit_ggb'] = view['ptUnit']
     construction, names = build_construction(doc, inputs=inputs)

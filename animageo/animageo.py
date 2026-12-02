@@ -830,17 +830,22 @@ class AnimaGeoScene(MovingCameraScene):
         # into self.style.export (self.style is still the *previous* style here;
         # the new style_obj is installed later via setStyle()).
         rendering_bg = self.style_config.rendering.get('background')
+        native_document = self._construction_source.get('kind') == 'native'
         if style_obj.background_explicit:
             if _is_concrete_color(rendering_bg):
                 style_obj.background = rendering_bg
             # else: the explicit presets.color.background set just above stands.
         else:
-            ggb_bg = self.style.export.get('background')
+            ggb_bg = self._native_source_background if native_document else self.style.export.get('background')
             style_obj.background = ggb_bg if _is_concrete_color(ggb_bg) else '#ffffff'
 
         # Mirror the effective background into presets so fill refs and the
         # rendering.background self-ref resolve to it.
-        self.style_config.presets.setdefault('color', {})['background'] = style_obj.background
+        if native_document:
+            from .style.config import _bind_background
+            self.style_config = _bind_background(self.style_config, style_obj.background)
+        else:
+            self.style_config.presets.setdefault('color', {})['background'] = style_obj.background
 
         if 'polygon_boundary_layer' in style_obj.rendering:
             if style_obj.rendering['polygon_boundary_layer'] == 'top':
@@ -1173,6 +1178,7 @@ class AnimaGeoScene(MovingCameraScene):
         self._world_per_style_px = None
         self._place_labels_before_crop = False
         self.native_view = None
+        self._native_source_background = None
         self.label_point_clearance = False
         self.export_frame_exact = False
         self._native_block_layouts.clear()
@@ -1282,6 +1288,7 @@ class AnimaGeoScene(MovingCameraScene):
         self.geo = construction
         self.native_names = names
         self._construction_source = {'kind': 'native', 'documentId': doc.document_id}
+        self._native_source_background = doc._source_background
         from .native.view import view_settings
         self.native_view = view_settings(doc)
         self.label_point_clearance = True

@@ -269,6 +269,18 @@ class StyleConfig:
 
 # ── Internals ────────────────────────────────────────────────────────────
 
+def _bind_background(config: StyleConfig, background: str) -> StyleConfig:
+    """Resolve defaults and overlays with the effective native paper color.
+
+    Setting the palette after reference expansion would leave their fills
+    on the old background. Keep the input config and its snapshot intact.
+    """
+    if config.presets.get('color', {}).get('background') == background:
+        return config
+    bound = deep_merge(config.source, {'presets': {'color': {'background': background}}})
+    return StyleConfig.from_dict(bound)
+
+
 def style_path_for_geostyle(style):
     """The style input as ``GeoStyle`` takes it: a dict, a path string or ``None``."""
     if isinstance(style, StyleConfig):
