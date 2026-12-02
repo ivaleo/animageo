@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-02
+
 ### Added
 
 - Plane exports accept `content.world_per_style_px` in the inclusive range
@@ -4145,7 +4147,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.22.1...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/ivaleo/animageo/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/ivaleo/animageo/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/ivaleo/animageo/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/ivaleo/animageo/compare/v1.20.0...v1.21.0
