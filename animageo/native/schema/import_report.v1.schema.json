@@ -154,6 +154,45 @@
         }
       }
     },
+    "ggb_style_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "name", "elem_type", "classic_style_type"],
+      "properties": {
+        "version": {"const": 1},
+        "name": {"type": "string", "minLength": 1, "maxLength": 1204},
+        "elem_type": {"type": "string", "minLength": 1, "maxLength": 40},
+        "classic_style_type": {"type": ["string", "null"], "minLength": 1, "maxLength": 40},
+        "obj_color": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r", "g", "b", "alpha"],
+          "properties": {
+            "r": {"type": "integer", "minimum": 0, "maximum": 255},
+            "g": {"type": "integer", "minimum": 0, "maximum": 255},
+            "b": {"type": "integer", "minimum": 0, "maximum": 255},
+            "alpha": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "point_size": {"type": "number", "minimum": 0},
+        "point_style": {"type": "integer"},
+        "line_thickness": {"type": "number", "minimum": 0},
+        "line_type": {"type": "integer"},
+        "line_opacity": {"type": "number", "minimum": 0, "maximum": 255},
+        "arc_size": {"type": "number", "minimum": 0},
+        "angle_style": {"type": "integer"},
+        "decoration_lines": {"type": "integer"},
+        "decoration_flipped": {"type": "boolean"},
+        "show_object": {"type": "boolean"},
+        "show_label": {"type": "boolean"},
+        "label_mode": {"type": "integer"},
+        "label_caption": {"type": "string", "maxLength": 500},
+        "label_dynamic_caption": {"type": "string", "maxLength": 200},
+        "label_offset_px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+        "font_size_px": {"type": "number", "minimum": 0},
+        "text_font_size_px": {"type": "number", "minimum": 0}
+      }
+    },
     "element": {
       "type": "object",
       "additionalProperties": false,
@@ -193,6 +232,7 @@
           }
         },
         "ggb_style": {"type": "object", "description": "keys of appearance.overrides converted from the GGB style (colours 6-digit hex); the document does not carry them"},
+        "ggb_style_input": {"$ref": "#/$defs/ggb_style_input", "description": "Raw style record, present only on request"},
         "hidden": {"const": true, "description": "the object is hidden in GGB (the document carries appearance.visible = false)"},
         "layer": {"type": "integer", "description": "GGB layer other than 0; editable drawn objects carry its fill, stroke and label order in appearance overrides. Untranslated objects retain dropped: layers."}
       },

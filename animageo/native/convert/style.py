@@ -438,7 +438,7 @@ def _representable(value, definition, key):
     return False
 
 
-def _validated_raw(record, diagnostic):
+def _validated_raw(record, diagnostic=None):
     clean = {'elem_type': record['elem_type']}
     for key, check in _RAW_FIELDS.items():
         if key not in record:
@@ -446,9 +446,30 @@ def _validated_raw(record, diagnostic):
         value = record[key]
         if check(value):
             clean[key] = _copy_raw_field(key, value)
-        else:
+        elif diagnostic is not None:
             diagnostic('ggb_style_input_invalid', key, 'invalid raw value')
     return clean
+
+
+def _wire_ggb_style_input(info, *, name, elem, font_size_px):
+    """Bound and validate the raw style before putting it on the report wire."""
+    from ...style.resolver import etype_of
+
+    record = build_ggb_style_input(
+        info, raw=getattr(elem, 'ggb_raw', None), name=name, font_size_px=font_size_px,
+        classic_style_type=etype_of(elem) if getattr(elem, 'data', None) is not None else None,
+    )
+    kind = record['elem_type']
+    # Normalizing the default 200-character GGB name can expand apostrophes
+    # to six characters or add the four-character var_ prefix.
+    if not (0 < len(name) <= 1204 and isinstance(kind, str) and 0 < len(kind) <= 40):
+        return None
+    clean = _validated_raw(record)
+    # Omit overlong raw strings instead of publishing altered captions.
+    for key, limit in (('label_caption', 500), ('label_dynamic_caption', 200)):
+        if len(clean.get(key, '')) > limit:
+            del clean[key]
+    return {k: record[k] for k in ('version', 'name', 'classic_style_type')} | clean
 
 
 def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _CompiledAppearanceStyle | None, *,

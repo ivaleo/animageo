@@ -1,0 +1,1043 @@
+{
+  "format": "animageo.import_report",
+  "version": 1,
+  "library": "1.24.0",
+  "registry": "1.15",
+  "mapVersion": 11,
+  "source": {
+    "name": "matrix.ggb",
+    "size": 5646,
+    "sha256": "f48543b3e9aa8205ff15625d9d4d70b733c1627f8a5f2ce8439c2b5e270e42e7",
+    "ggb_version": null,
+    "app": null,
+    "objects": 23
+  },
+  "summary": {
+    "editable": 23,
+    "picture": 0,
+    "unsupported": 0,
+    "closure": 0,
+    "differs": 0
+  },
+  "elements": [
+    {
+      "ggb_name": "A",
+      "ggb_type": "point",
+      "category": "editable",
+      "native_ids": [
+        "a005bf58-d176-511b-97b0-cd0b936457b8"
+      ],
+      "depends_on": [],
+      "value_check": "passed",
+      "ggb_value": {
+        "kind": "point",
+        "value": [
+          -1.0,
+          0.0
+        ]
+      },
+      "native_value": {
+        "kind": "point",
+        "value": [
+          -1.0,
+          0.0
+        ]
+      },
+      "label": {
+        "visible": true,
+        "mode": "name"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 1.0,
+        "label_color": "#204060",
+        "point_shape": "circle",
+        "size_px": 10.0,
+        "stroke": "#000000",
+        "stroke_opacity": 1.0,
+        "stroke_width_px": 1.0
+      }
+    },
+    {
+      "ggb_name": "B",
+      "ggb_type": "point",
+      "category": "editable",
+      "native_ids": [
+        "52ffaef8-3c40-5852-8902-57f489da5969"
+      ],
+      "depends_on": [],
+      "value_check": "passed",
+      "ggb_value": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "native_value": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill_opacity": 0.0,
+        "label_color": "#204060",
+        "point_shape": "cross",
+        "size_px": 10.0,
+        "stroke": "#204060",
+        "stroke_opacity": 1.0,
+        "stroke_width_px": 2.0
+      }
+    },
+    {
+      "ggb_name": "C",
+      "ggb_type": "point",
+      "category": "editable",
+      "native_ids": [
+        "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8"
+      ],
+      "depends_on": [],
+      "value_check": "passed",
+      "ggb_value": {
+        "kind": "point",
+        "value": [
+          0.0,
+          1.0
+        ]
+      },
+      "native_value": {
+        "kind": "point",
+        "value": [
+          0.0,
+          1.0
+        ]
+      },
+      "label": {
+        "visible": true,
+        "mode": "caption",
+        "caption": "K"
+      },
+      "ggb_style": {
+        "fill_opacity": 0.0,
+        "label_color": "#204060",
+        "point_shape": "circle",
+        "size_px": 10.0,
+        "stroke": "#204060",
+        "stroke_opacity": 1.0,
+        "stroke_width_px": 2.0
+      }
+    },
+    {
+      "ggb_name": "D",
+      "ggb_type": "point",
+      "category": "editable",
+      "native_ids": [
+        "2815d87e-0f24-5ae9-99c5-83c1f2e89f79"
+      ],
+      "depends_on": [],
+      "value_check": "passed",
+      "ggb_value": {
+        "kind": "point",
+        "value": [
+          1.0,
+          -1.0
+        ]
+      },
+      "native_value": {
+        "kind": "point",
+        "value": [
+          1.0,
+          -1.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none",
+        "caption": "K"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 1.0,
+        "label_color": "#204060",
+        "point_shape": "circle",
+        "size_px": 10.0,
+        "stroke": "#000000",
+        "stroke_opacity": 1.0,
+        "stroke_width_px": 1.0
+      }
+    },
+    {
+      "ggb_name": "L0",
+      "ggb_type": "line",
+      "category": "editable",
+      "native_ids": [
+        "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1"
+      ],
+      "depends_on": [
+        "A",
+        "B"
+      ],
+      "value_check": "passed",
+      "command": "Line",
+      "signature": "line_pp",
+      "native_value": {
+        "kind": "line",
+        "value": [
+          -0.0,
+          1.0,
+          -0.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "L1",
+      "ggb_type": "line",
+      "category": "editable",
+      "native_ids": [
+        "ed965ceb-8afe-5618-83fd-ddd1ec02a098"
+      ],
+      "depends_on": [
+        "A",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Line",
+      "signature": "line_pp",
+      "native_value": {
+        "kind": "line",
+        "value": [
+          0.7071067811865476,
+          -0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.0,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "L2",
+      "ggb_type": "line",
+      "category": "editable",
+      "native_ids": [
+        "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac"
+      ],
+      "depends_on": [
+        "C",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Line",
+      "signature": "line_pp",
+      "native_value": {
+        "kind": "line",
+        "value": [
+          0.8944271909999159,
+          0.4472135954999579,
+          -0.4472135954999579
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          10.5,
+          8.0
+        ],
+        "stroke_dash_period_px": 18.5,
+        "stroke_dash_ratio": 0.5675675675675675,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "L3",
+      "ggb_type": "line",
+      "category": "editable",
+      "native_ids": [
+        "80483752-c615-512e-8f14-bfa83ecfc866"
+      ],
+      "depends_on": [
+        "B",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Line",
+      "signature": "line_pp",
+      "native_value": {
+        "kind": "line",
+        "value": [
+          0.7071067811865476,
+          0.7071067811865476,
+          -0.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          3.5,
+          3.0
+        ],
+        "stroke_dash_period_px": 6.5,
+        "stroke_dash_ratio": 0.5384615384615384,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "L4",
+      "ggb_type": "line",
+      "category": "editable",
+      "native_ids": [
+        "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed"
+      ],
+      "depends_on": [
+        "A",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Line",
+      "signature": "line_pp",
+      "native_value": {
+        "kind": "line",
+        "value": [
+          0.4472135954999579,
+          0.8944271909999159,
+          0.4472135954999579
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#5a381c",
+        "stroke": "#5a381c",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "P0",
+      "ggb_type": "polygon",
+      "category": "editable",
+      "native_ids": [
+        "65b50b24-b739-5b1b-bcc0-24fc41059fa8"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "ggb_value": {
+        "kind": "polygon",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "native_value": {
+        "kind": "polygon",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 0.0,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "s00",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "d1d3f611-0a16-5809-80aa-51f13552e65b"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "s01",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "f9d044c9-f840-51cd-9db8-6b084ee9407c"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "s02",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            -1.0,
+            0.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "P1",
+      "ggb_type": "polygon",
+      "category": "editable",
+      "native_ids": [
+        "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "ggb_value": {
+        "kind": "polygon",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -1.0
+          ]
+        ]
+      },
+      "native_value": {
+        "kind": "polygon",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -1.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "s10",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "0631d9da-2cc2-52d4-8887-83411eea13b1"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "s11",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "3a603240-f05a-5a44-a710-b419bb856d82"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -1.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "s12",
+      "ggb_type": "segment",
+      "category": "editable",
+      "native_ids": [
+        "9bb46409-c100-5873-96f0-47c5dd5b5f0d"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "D"
+      ],
+      "value_check": "passed",
+      "command": "Polygon",
+      "signature": "polygon",
+      "native_value": {
+        "kind": "segment",
+        "value": [
+          [
+            1.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            0.0
+          ]
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          4.0,
+          3.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 15.5,
+        "stroke_dash_ratio": 0.7419354838709677,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "O",
+      "ggb_type": "conic",
+      "category": "editable",
+      "native_ids": [
+        "045cecd6-585f-5d1c-a708-5349f9c74a9e"
+      ],
+      "depends_on": [
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Circle",
+      "signature": "circle_pp",
+      "native_value": {
+        "kind": "circle",
+        "value": {
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          6.5,
+          4.0
+        ],
+        "stroke_dash_period_px": 10.5,
+        "stroke_dash_ratio": 0.6190476190476191,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "E",
+      "ggb_type": "conic",
+      "category": "editable",
+      "native_ids": [
+        "4233b3d2-4255-5780-b9fc-935e3aaf3dcf"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "Ellipse",
+      "signature": "ellipse_ppp",
+      "native_value": {
+        "kind": "conic",
+        "value": [
+          0.6862915010152396,
+          0.82842712474619,
+          -0.8284271247461901,
+          0.0,
+          0.3431457505076198,
+          -0.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          11.5,
+          8.0
+        ],
+        "stroke_dash_period_px": 19.5,
+        "stroke_dash_ratio": 0.5897435897435898,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "S",
+      "ggb_type": "conicpart",
+      "category": "editable",
+      "native_ids": [
+        "dfc78f30-3e77-556a-be8a-1f0267709eb2"
+      ],
+      "depends_on": [
+        "B",
+        "D",
+        "C"
+      ],
+      "value_check": "passed",
+      "command": "CircleSector",
+      "signature": "circle_sector_ppp",
+      "native_value": {
+        "kind": "arc",
+        "value": {
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 1.4142135623730951,
+          "a0": 5.497787143782138,
+          "a1": 7.853981633974483
+        }
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [
+          3.5,
+          3.0
+        ],
+        "stroke_dash_period_px": 6.5,
+        "stroke_dash_ratio": 0.5384615384615384,
+        "stroke_width_px": 3.5
+      }
+    },
+    {
+      "ggb_name": "corner",
+      "ggb_type": "angle",
+      "category": "editable",
+      "native_ids": [
+        "cb886f09-dd1d-5249-8b80-26996ab810c8"
+      ],
+      "depends_on": [
+        "C",
+        "B",
+        "A"
+      ],
+      "value_check": "passed",
+      "command": "Angle",
+      "signature": "angle_ppp",
+      "native_value": {
+        "kind": "angle",
+        "value": 1.5707963267948966
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "angle_range": "reflex",
+        "arrow_head": "end",
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_opacity": 0.6,
+        "stroke_width_px": 2.5,
+        "tick_count": 1
+      }
+    },
+    {
+      "ggb_name": "right",
+      "ggb_type": "angle",
+      "category": "editable",
+      "native_ids": [
+        "4074cbe7-4519-5483-b63a-49abc2622d0b"
+      ],
+      "depends_on": [
+        "C",
+        "B",
+        "A"
+      ],
+      "value_check": "passed",
+      "command": "Angle",
+      "signature": "angle_ppp",
+      "native_value": {
+        "kind": "angle",
+        "value": 1.5707963267948966
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "angle_range": "minor",
+        "fill": "#204060",
+        "fill_opacity": 0.1,
+        "label_color": "#204060",
+        "stroke": "#204060",
+        "stroke_dash_pattern_px": [],
+        "stroke_dash_ratio": 0.0,
+        "stroke_width_px": 2.5
+      }
+    },
+    {
+      "ggb_name": "Note",
+      "ggb_type": "text",
+      "category": "editable",
+      "native_ids": [
+        "697b1397-36b7-5fea-b1a9-565bff13a7b8"
+      ],
+      "depends_on": [],
+      "value_check": "passed",
+      "ggb_value": {
+        "kind": "text",
+        "text": "Note",
+        "anchor": [
+          1.0,
+          1.0
+        ],
+        "template": "Note",
+        "refs": [],
+        "decimals": 2,
+        "shown": "Note"
+      },
+      "native_value": {
+        "kind": "text",
+        "text": "Note",
+        "anchor": [
+          1.0,
+          1.0
+        ]
+      },
+      "label": {
+        "visible": false,
+        "mode": "none"
+      },
+      "ggb_style": {
+        "label_color": "#204060"
+      }
+    }
+  ],
+  "dropped": [],
+  "warnings": [
+    {
+      "code": "label_mode_unsupported",
+      "ggb_name": "B",
+      "detail": "Режим подписи GeoGebra 2 для point не переносится; подпись скрыта."
+    },
+    {
+      "code": "label_mode_unsupported",
+      "ggb_name": "D",
+      "detail": "Режим подписи GeoGebra 9 для point не переносится; подпись скрыта."
+    },
+    {
+      "code": "line_style_unsupported",
+      "ggb_name": "P0",
+      "detail": "Пунктир для polygon не поддерживается рендерером; используется сплошная линия."
+    },
+    {
+      "code": "line_style_unsupported",
+      "ggb_name": "P1",
+      "detail": "Пунктир для polygon не поддерживается рендерером; используется сплошная линия."
+    }
+  ],
+  "document_hash": "sha256:85165c6ca29989ee991d97a135f487df980dc40dc04eca6dda1a77b4dc2f26f8"
+}

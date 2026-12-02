@@ -20,7 +20,7 @@
     python -m animageo.native describe <doc.json> [--values] [--precision N]
     python -m animageo.native timeline <doc.json> [--lag L --duration D --pause P --start S]
     python -m animageo.native timeline <doc.json> --timeline <keyframes.json> --t T [--bridge]
-    python -m animageo.native from-ggb <file.ggb> [-o doc.json] [--report rep.json] [--namespace UUID] [--mode partial|strict]
+    python -m animageo.native from-ggb <file.ggb> [-o doc.json] [--report rep.json] [--style-input] [--namespace UUID] [--mode partial|strict]
     python -m animageo.native convert map [--check] [--coverage <dir> [--json]]
     python -m animageo.native convert corpus record|verify <dir> [--expected <dir>]
     python -m animageo.native import-audit <paths…> [--weights FILE] [--json OUT] [--web-registry X]
@@ -464,7 +464,8 @@ def _cmd_from_ggb(args) -> int:
         _err(f'--namespace: not a UUID: {args.namespace}')
         return 2
     try:
-        doc, report = from_ggb(data, id_namespace=ns, mode=args.mode, name=Path(args.file).name)
+        doc, report = from_ggb(data, id_namespace=ns, mode=args.mode, name=Path(args.file).name,
+                               style_input=args.style_input)
     except ImportRefused as exc:
         _err(f'{exc.code}: {exc.detail}')
         return 2
@@ -691,6 +692,7 @@ def build_parser() -> argparse.ArgumentParser:
     fg.add_argument('file', help='a .ggb file')
     fg.add_argument('-o', '--out', help='write the document (canonical JSON) here')
     fg.add_argument('--report', help='write the import report here')
+    fg.add_argument('--style-input', action='store_true', help='include versioned raw GeoGebra style in the report')
     fg.add_argument('--namespace', help='UUID namespace of the IDs (default: from the sha256 of the file)')
     fg.add_argument('--mode', choices=('partial', 'strict'), default='partial',
                     help='strict: exit 1 unless every object is editable')

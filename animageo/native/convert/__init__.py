@@ -222,7 +222,7 @@ def _text_of(expr: str) -> str:
 
 
 def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None, name: str | None = None,
-             empty_document: bool = False):
+             empty_document: bool = False, style_input: bool = False):
     """A ``.ggb`` (path or bytes) as ``(document | None, import_report.v1)``.
 
     Limits refuse the file before parsing (:class:`ImportRefused`); each
@@ -230,7 +230,11 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     raises :class:`ConvertError` unless every object is editable. The
     document is ``None`` when nothing translates, unless ``empty_document``
     (1.10.0a2, ``has("from_ggb.empty_document")``): then it is a valid
-    document without operations, for the pictures of the report."""
+    document without operations, for the pictures of the report.
+
+    ``style_input=True`` includes versioned raw style records in report
+    elements where source metadata is available. The document is unchanged.
+    """
     from .. import content_hash
     from ... import __version__
     from ..registry import REGISTRY_VERSION
@@ -279,6 +283,23 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         norm[label] = constr.name_mapping.get(label) or normalize_name(label)
     display = {n: lab for lab, n in norm.items()}
     by_label = {i['label']: i for i in infos}
+    style_records = None
+    if style_input:
+        from .style import _wire_ggb_style_input
+
+        # Use the first classic element of each name, as Construction.element
+        # does, without a construction scan for every report entry.
+        classic_elements = {}
+        for elem in constr.elements:
+            classic_elements.setdefault(elem.name, elem)
+        # Visibility and captions below can replace fields in the scan with
+        # evaluated values. Capture the XML style before those replacements.
+        style_records = {
+            label: _wire_ggb_style_input(info, name=norm[label],
+                                         elem=classic_elements.get(norm[label]),
+                                         font_size_px=sc['font_size_px'])
+            for label, info in by_label.items()
+        }
 
     def point_of(label):
         i = by_label.get(label)
@@ -627,6 +648,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         st = ggb_style(info)
         if st:
             item['ggb_style'] = st
+        if style_records is not None and (raw_style := style_records.get(e['name'])) is not None:
+            item['ggb_style_input'] = raw_style
         if info.get('show_object') is False:
             item['hidden'] = True
         if info.get('layer'):
