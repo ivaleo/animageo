@@ -713,13 +713,12 @@ source lowering can rebuild and verify it.
 
 Each entry also carries `command`, `signature`, `detail` (Russian), `ggb_value`,
 `native_value`, `delta`, `label {visible, mode, caption?}`, `ggb_style` (keys
-of `appearance.overrides` the classic `loadGGB` would give: colours 6-digit
-hex, thickness / 2 px, point size × 2 px, exact dash sequences, the point shape,
-`angle_range`, the decoration: `tick_count`, and since 1.13.0 a segment's arrows
-4–6 as `parallel_count` 1–3, an angle's ticks 3–5 as `arc_tick_count` 1–3 and
-its arrows 6/7 as `arrow_head` `end`/`start`), `hidden`, `layer`. The document carries `appearance.visible`
-and `appearance.label`; layer order and value-label precision also use
-`appearance.overrides`. The colours are the web's decision (decision 8).
+of `appearance.overrides` for direct GeoGebra appearance, including exact
+dash sequences, the point shape, and angle and segment decorations),
+`hidden`, `layer`. The document carries `appearance.visible` and
+`appearance.label`; layer order and value-label precision also use
+`appearance.overrides`. The caller chooses whether and how to apply the
+imported paint.
 `dropped`: `script` (a non-default global `ggbOnInit` too), `animation`,
 `conditional_visibility`, `dynamic_color`, `layers`, `3d`, `cas`, `image`
 with `names` (≤ 50). `warnings`: `{code, ggb_name?, detail?}`.
@@ -775,8 +774,26 @@ the sheet is invisible.
 Legacy imported dashes use a 0.65 ratio for positive GeoGebra line codes
 and the classic style period (default 10 style px). A zero code adds no
 dash ratio of its own. Explicit patterns or ratio settings from the style
-retain their usual precedence. This API does not change the direct
-GeoGebra appearance candidate or its exact dash lengths described below.
+retain their usual precedence. This patch is an alternative to the direct
+GeoGebra overrides, not a second layer over their exact patterns.
+Polygon bodies and sectors remain solid. Polygon edges are separate
+segments and can have their own dash patterns. Angle markers only read an
+exact pattern when the style selects dashed arcs.
+
+The facade also projects saved arc sizes and angle ranges, arc counts,
+ticks, arrow ends and chevrons to the owning angle or segment. An angle's
+`arc_size_px` is the starting size, before the style's automatic radius,
+right-angle sizing and fit rules. Decoration strokes follow the owner,
+except for the independent color of an explicitly authored native mark.
+Segment ticks use their own `tick_width_px`; angle arcs, squares and
+chevrons use the owner's stroke width. A right-angle square remains part
+of its angle and does not create an additional mark operation. GeoGebra's
+view-wide right-angle dot is not imported by the classic renderer and is
+not synthesized here.
+
+The synthetic contract at `parity/v1/style_import/marks.json` includes the
+raw records, direct overrides, and classic-backed patches and paint. Run
+`python -m animageo.native.style_import_fixtures --check` to validate it.
 
 Each diagnostic has `code`, `key`, `name`, and `reason`.
 `ggb_style_projection` means the classic style winner differs from the native
@@ -834,8 +851,8 @@ CLI flag `from-ggb --style-input`. It appears as the optional
 `elements[].ggb_style_input` field. The report remains
 `import_report.v1`, and its existing `library` field identifies the
 version that produced the record. The flag defaults to false. With it
-off, the report and the legacy `elements[].ggb_style` are unchanged apart
-from the usual library version stamp across releases.
+off, the raw records are omitted; the same direct `elements[].ggb_style`
+values are available in either mode.
 Clients validating against an older closed schema should leave the flag
 off until they update it.
 
@@ -935,6 +952,16 @@ preset, including preset 6 for dash-dot. Ratio and period remain in the
 report for older consumers; they approximate dash-dot. Unknown line styles,
 and dashed polygon/angle/sector outlines unsupported by the renderer, have
 `line_style_unsupported` warnings.
+
+Direct appearance also carries an angle's saved `arcSize` as `arc_size_px`
+and maps `angleStyle=2` to `angle_range: "reflex"` (other saved codes use
+`"minor"`, as in classic). Segment decorations 1–3 are ticks and 4–6
+are chevrons. Angle decorations 0–2 are one to three arcs, 3–5 add one to
+three ticks across the arc, and 6–7 select an arrow at an arc end. If
+classic draws the supplementary sweep, the saved arrow end is swapped to
+match it. A bare candidate document does not apply the report's appearance
+overrides. Apply the classic-backed or direct overrides to put the markers
+and their labels at the selected size.
 
 If any object has a nonzero layer, imported drawn elements receive separate
 `z_index`, `z_index_fill` and `z_index_label` values, with 100 native z units
