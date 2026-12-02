@@ -84,8 +84,7 @@ import reads itself is an argument of a command by its element (its XML type
 `unsupported_signature`, as `Point(<circle>, t)`: the registry has no
 operation for a dependent path parameter (GeoGebra `PathParameter`).
 General intersections with functions (`Intersect(f, …)`) and `Intersect(a, b,
-<Point>)` and conic transformations still require registry support and keep
-their fallback reasons. A bare `pi`
+<Point>)` keep their fallback reasons. A bare `pi`
 (`π`) argument, as in `Rotate(B, pi, O)`, is read as its number.
 
 Since 1.14.0 the angle of `Rotate(obj, <expression>, center)` that the classic
@@ -106,6 +105,21 @@ keeps its translation; `Rotate(P, α, O)` with a bare angle of a figure stays
 `tests/native/import/scenes/`) holds both kinds of rotation and a function
 saved with its label in front, with their helpers, for the other
 implementations of the kernel.
+
+Since registry 1.15 (`mapVersion` 11), GeoGebra `Translate(K, v)`,
+`Rotate(K, angle[, P])`, `Mirror(K, P|line|segment)` (also `Reflect`),
+and `Dilate(K, factor[, P])` on a conic `K` lower to the existing
+`transform.*` operations. A segment mirror uses its carrier line. The
+two-argument rotation and dilation have a hidden, fixed origin as their
+center. Number references and supported expressions stay live. Rotations
+accept angle sliders and geometric angles in radians. Native circle
+overloads and the fallback for functions and implicit curves are unchanged.
+
+The conic image is compared with the matrix saved in the XML, up to scale
+and sign. Missing or unreadable coefficients do not count as a successful
+comparison. A point on the image is initialized by projecting its own
+saved coordinates onto the image, not by borrowing a parameter from the
+original path.
 
 Since registry 1.10 (`mapVersion` 7; 1.14.0 already used version 6), the
 import reads `<expression type="point|vector">` from the XML into typed

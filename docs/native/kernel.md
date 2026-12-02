@@ -340,7 +340,7 @@ a new registry version. `beta` may become `stable` at any time.
   | `measurable` (1.4, a5) | `segment`, `vector`, `polyline`, `arc` |
   | `bounded` (1.4, a5) | `polygon`, `circle`, `sector` |
   | `figure` (1.4, a5) | `point` and the `path` types |
-  | `transformable` (1.4, a5) | `point`, `segment`, `ray`, `line`, `vector`, `circle`, `arc`, `sector`, `polygon` |
+  | `transformable` (1.4, a5) | `point`, `segment`, `ray`, `line`, `vector`, `circle`, `arc`, `sector`, `circlesegment`, `polygon`, `conic` (1.15) |
   | `insertable` (1.4, a5) | `number`, `point` |
   | `straight` (1.8) | `line`, `segment`, `ray`, `vector` |
   | `operand` (1.10) | `number`, `point`, `vector`, `function` |
@@ -2022,8 +2022,8 @@ or a graph in a `path` slot declares 1.9 (`needs_newer_registry` otherwise,
   own axis and wraps over `2π`; a hyperbola takes `t ∈ ℝ` and the `branch`
   `±1` of the input (default `+1`, the branch on `+u`), which the point
   keeps; a parabola takes `t ∈ ℝ`, `P = V + (p t²/2)·u + p t·n` (the frame
-  of GeoGebra). `byKind` gives the range of each kind. The axis of a conic
-  value is canonical (`u_y > 0`, kernel `conic.py`): a turning ellipse
+  of GeoGebra). `byKind` gives the range of each kind. A matrix-classified conic
+  has a canonical axis (`u_y > 0`, kernel `conic.py`): a turning ellipse
   flips `u` where it crosses the x direction, and its points move by `π`
   there; a near-circle ellipse whose major axis switches turns `u` by `π/2`.
 - `pathKind` (`"ellipse" | "hyperbola" | "parabola"`) of the input is the
@@ -2484,3 +2484,31 @@ anchor, width in em, alignment and a size multiplier. It is supported when
 serialization and deterministic font-metric layout without manim. Every native
 export and video frame draws the resulting positioned lines; no TeX reflow.
 Existing `text.free` and label semantics are unchanged.
+
+## Conic similarities (registry 1.15)
+
+The existing `transform.translate`, `transform.rotate`,
+`transform.reflect_point`, `transform.reflect_line`, and `transform.dilate`
+accept conics through `familySince.transformable.conic = "1.15"`. No
+operation record, signature hash, slot, or older type changes. Only using a
+conic in a transform raises that use's minimum registry to 1.15. The single
+output is `image: conic`, even when the conic is a circular ellipse. Native
+circles keep their own type and behavior.
+
+For the point map `F` with linear part `sQ`, where `s > 0` and `Q`
+is orthogonal, the image center or parabola vertex is `F(c)` or `F(V)`.
+Multiply the semi-axes `a, b` or focus–directrix distance `p` by `s`.
+Normalize `Q·axis` without reselecting its sign. A circular ellipse keeps
+`axis = [1, 0]`. A line reflection reverses the transverse coordinate of
+corresponding points because the second axis is always a 90° counterclockwise
+turn of the first. A negative dilation includes a half-turn. The world matrix
+of the image is projectively equivalent to `H⁻ᵀ M H⁻¹`, but evaluation
+uses the local geometric frame without reconstructing or reclassifying the
+matrix. The `image` check independently checks the origin, directed frame,
+dimensions, and residuals of characteristic points in local coordinates.
+
+An undefined argument gives `upstream`. A collapsed mirror carrier gives
+`zero_length` if its input is defined. A dilation with
+`abs(factor) <= decide.scalar` (1e-10) gives `invalid_parameter`. A
+non-finite result or a positive size that underflows to zero gives
+`non_finite`. When the inputs recover, the same output slot and ID recover.

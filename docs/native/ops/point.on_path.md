@@ -71,10 +71,11 @@ of an ellipse (a circle conic: `a = b`, `u = (1, 0)`, so `t` is the angle
 from +x as on a circle), the transverse axis of a hyperbola (branch `+1` on
 the side of `+u`), the axis of a parabola from the vertex towards the focus.
 So `t` of an ellipse is the eccentric anomaly measured from its own axis.
-The axis of a conic value is canonical (`u_y > 0`; on the x direction
+The axis of a matrix-classified conic is canonical (`u_y > 0`; on the x direction
 `u_x > 0`): where a turning ellipse crosses that direction the point moves
 by `π`, and a hyperbola point changes side — a product that wants a
-continuous motion follows the conic with `native.project`. `cosh`/`sinh`
+continuous motion follows the conic with `native.project`. Conic similarities
+transport a directed axis instead. `cosh`/`sinh`
 past the float range give `undefined/non_finite`. A degenerate conic is not
 a value: the point is `upstream`.
 

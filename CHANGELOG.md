@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   results and a reverse index for visibility targets.
 - GGB pen strokes are carried as styled world-coordinate paths in import
   reports without adding operations to the construction.
+- Native registry 1.15 extends the existing similarity operations to conics
+  without changing their signatures. GeoGebra conic translations, rotations,
+  reflections, and dilations import as editable constructions with saved-matrix
+  value checks.
 
 ### Changed
 
