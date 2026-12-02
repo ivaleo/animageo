@@ -2,7 +2,7 @@
  "format": "animageo-parity/v1",
  "id": "conic_similarity_kinds",
  "registry": "1.15",
- "generatedBy": "animageo 1.26.0",
+ "generatedBy": "animageo 1.27.0",
  "document": {
   "format": "animageo-construction/v1",
   "documentId": "conic_similarity_kinds",
