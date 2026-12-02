@@ -341,7 +341,7 @@ def test_style_and_labels():
     app = doc['appearance']
     assert app[e['B']['native_ids'][0]]['visible'] is False
     assert app[e['C']['native_ids'][0]]['label'] == {'mode': 'none'}
-    assert app[e['s']['native_ids'][0]]['label'] == {'mode': 'caption', 'text': 'основание'}
+    assert app[e['s']['native_ids'][0]]['label'] == {'mode': 'caption', 'text': '$основание$'}
     # the GGB colours are not written into the document (decision 8)
     assert all('overrides' not in a for a in app.values())
 

@@ -1,0 +1,138 @@
+"""Saved GeoGebra labels, not the native document author's defaults."""
+import pytest
+
+from animageo import native
+from tests.native.ggb_synth import command, element, ggb_bytes, ggb_xml, point
+from tests.native.test_native_ggb_texts import text
+
+_NS = '42622d6c-73ae-46c8-a0d4-8e05043358fb'
+
+
+def _mode(xml, mode, extra=''):
+    return xml.replace('<labelMode val="0"/>', f'<labelMode val="{mode}"/>{extra}')
+
+
+def _import(body, decimals=2):
+    xml = ggb_xml(body).replace(b'<decimals val="2"/>', f'<decimals val="{decimals}"/>'.encode())
+    doc, report = native.from_ggb(ggb_bytes(xml=xml), id_namespace=_NS)
+    return doc, {row['ggb_name']: row for row in report['elements']}, report['warnings']
+
+
+def _label(doc, rows, name, inputs=None):
+    eid, = rows[name]['native_ids']
+    return doc['appearance'][eid]['label'], native.resolve_paint(doc, inputs=inputs)['elements'][eid].get('label', {})
+
+
+def _codes(warnings, name):
+    return [w['code'] for w in warnings if w.get('ggb_name') == name]
+
+
+def _segment(mode, extra=''):
+    return (point('A', 0., 0.) + point('B', 1., 1.)
+            + command('Segment', ['A', 'B'], ['s']) + _mode(element('segment', 's'), mode, extra))
+
+
+@pytest.mark.parametrize('mode', [1, 2, 5, 6, 7, 8])
+def test_point_value_and_other_modes_fall_back_to_name_without_warning(mode):
+    doc, rows, warnings = _import(_mode(point('A', 1., 2.), mode))
+    label, paint = _label(doc, rows, 'A')
+    assert label == {'mode': 'name'}
+    assert paint['shown'] and paint['text'] == '$A$'
+    assert _codes(warnings, 'A') == []
+
+
+@pytest.mark.parametrize('mode', [1, 2])
+def test_circle_value_uses_the_native_output_type_and_stays_live(mode):
+    body = (point('A', 0., 0.) + point('B', 1., 1.)
+            + command('Circle', ['A', 'B'], ['c'])
+            + _mode(element('conic', 'c', extra='<matrix A0="1" A1="1" A2="-2" A3="0" A4="0" A5="0"/>'), mode))
+    doc, rows, warnings = _import(body, decimals=3)
+    label, paint = _label(doc, rows, 'c')
+    joining = mode == 1
+    assert label == {'mode': 'name_value' if joining else 'value'}
+    assert paint['text'] == ('$c = 1.414$' if joining else '$1.414$')
+    inputs = {rows['B']['native_ids'][0]: {'kind': 'point', 'value': [0., 3.]}}
+    assert _label(doc, rows, 'c', inputs)[1]['text'] == ('$c = 3$' if joining else '$3$')
+    assert not _codes(warnings, 'c')
+
+
+def test_missing_show_disables_imported_point_label_but_not_its_geometry():
+    doc, rows, warnings = _import(point('A', 1., 2.).replace('<show object="true" label="true"/>', ''))
+    label, paint = _label(doc, rows, 'A')
+    assert label == {'mode': 'none'} and not paint['shown']
+    assert native.resolve_paint(doc)['elements'][rows['A']['native_ids'][0]]['drawn']
+    assert not _codes(warnings, 'A')
+
+
+@pytest.mark.parametrize(('body', 'name', 'mode', 'expected', 'warns'), [
+    (_segment(9, '<caption val="side"/>'), 's', 'caption', '$side = 1.414$', ['label_caption_simplified']),
+    (_segment(9), 's', 'name_value', '$s = 1.414$', []),
+    (_mode(point('A', 1., 2.), 9, '<caption val="vertex"/>'), 'A', 'caption', '$vertex$', []),
+    (_mode(point('A', 1., 2.), 9), 'A', 'name', '$A$', []),
+    (_segment(9, '<dynamicCaption val="t"/>') + text('t', '"side"', latex=False, show=False),
+     's', 'caption', '$side = 1.414$', ['label_caption_simplified']),
+    (_segment(0, '<dynamicCaption val="t"/>') + text('t', '"side"', latex=False, show=False),
+     's', 'name', '$s$', []),
+    (_segment(3, '<dynamicCaption val="missing"/><caption val="fallback"/>'),
+     's', 'caption', '$fallback$', []),
+    (_segment(9, '<dynamicCaption val="A"/>'), 's', 'name_value', '$s = 1.414$', []),
+    (_segment(3, r'<caption val="\frac{a}{b}"/>'), 's', 'caption', r'$\frac{a}{b}$', []),
+    (_segment(3, '<dynamicCaption val="t"/>') + text('t', '"A & B # 50%"', latex=False, show=False),
+     's', 'caption', r'A \& B \# 50\%', []),
+])
+def test_caption_and_value_fallbacks(body, name, mode, expected, warns):
+    doc, rows, warnings = _import(body, decimals=3)
+    label, paint = _label(doc, rows, name)
+    assert label['mode'] == mode
+    assert paint['shown'] and paint['text'] == expected
+    assert _codes(warnings, name) == warns
+    assert rows[name]['category'] == ('differs' if warns else 'editable')
+
+
+@pytest.mark.parametrize(('caption', 'expected', 'warns'), [
+    ('Point %n', 'Point A', []),
+    ('%n: %v / %x / %y / %z', 'A: (1.234, -2) / 1.234 / -2 / 0', ['label_caption_simplified']),
+    (r'$%n_{1}=%x$', r'$A_{1}=1.234$', ['label_caption_simplified']),
+])
+def test_static_caption_placeholders_use_saved_values(caption, expected, warns):
+    body = _mode(point('A', 1.2345, -2.), 3, f'<caption val="{caption}"/>')
+    doc, rows, warnings = _import(body, decimals=3)
+    label, paint = _label(doc, rows, 'A')
+    assert label == {'mode': 'caption', 'text': expected}
+    assert paint['text'] == expected
+    assert _codes(warnings, 'A') == warns
+    inputs = {rows['A']['native_ids'][0]: {'kind': 'point', 'value': [6., 1.]}}
+    assert _label(doc, rows, 'A', inputs)[1]['text'] == expected
+
+
+def test_unavailable_placeholder_is_diagnosed_with_the_name_and_reason():
+    doc, rows, warnings = _import(_segment(3, '<caption val="x = %x"/>'))
+    assert _label(doc, rows, 's')[0] == {'mode': 'none'}
+    warning, = [w for w in warnings if w.get('ggb_name') == 's']
+    assert warning['code'] == 'label_caption_unsupported' and '%x' in warning['detail']
+
+
+def test_hidden_labels_and_geotext_value_flags_do_not_warn():
+    p = _mode(point('A', 1., 2., label_shown=False), 3, '<caption val="%v"/>')
+    t = _mode(text('t', '"message"', latex=False), 2)
+    doc, rows, warnings = _import(p + t)
+    assert not _label(doc, rows, 'A')[1]['shown']
+    assert not _label(doc, rows, 't')[1].get('shown')
+    assert not warnings
+
+
+def test_mode_nine_snapshots_the_saved_circle_not_its_rebuilt_radius():
+    body = (point('A', 0., 0.) + point('B', 1., 1.)
+            + command('Circle', ['A', 'B'], ['c'])
+            + _mode(element('conic', 'c', extra='<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>'),
+                    9, '<caption val="radius"/>'))
+    doc, rows, warnings = _import(body, decimals=3)
+    assert _label(doc, rows, 'c')[0] == {'mode': 'caption', 'text': '$radius = 2$'}
+    assert _codes(warnings, 'c') == ['label_caption_simplified']
+
+
+@pytest.mark.parametrize(('decimals', 'expected'), [(0, '$1$'), (3, '$1.414$'), (16, '$1.4$')])
+def test_file_precision_for_live_values_is_unchanged(decimals, expected):
+    doc, rows, warnings = _import(_segment(2), decimals=decimals)
+    assert _label(doc, rows, 's')[1]['text'] == expected
+    assert _codes(warnings, 's') == []

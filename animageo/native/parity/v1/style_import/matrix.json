@@ -22637,7 +22637,7 @@
             0.06521739130434782,
             0.10869565217391304
           ],
-          "text": "K"
+          "text": "$K$"
         },
         "visible": true
       },
@@ -22669,7 +22669,8 @@
       },
       "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
         "label": {
-          "mode": "none"
+          "mode": "caption",
+          "text": "$K$"
         },
         "visible": true
       },
@@ -22699,7 +22700,7 @@
       },
       "52ffaef8-3c40-5852-8902-57f489da5969": {
         "label": {
-          "mode": "none"
+          "mode": "name"
         },
         "visible": true
       },

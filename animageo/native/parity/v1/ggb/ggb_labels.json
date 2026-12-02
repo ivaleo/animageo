@@ -276,7 +276,7 @@
         "visible": true,
         "label": {
           "mode": "caption",
-          "text": "base",
+          "text": "$base$",
           "offsetWorld": [
             0.3,
             0.2

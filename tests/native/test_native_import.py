@@ -160,6 +160,12 @@ LAZY_ALLOWED = {
                                          'animageo.export_layout', 'animageo.ui', 'numpy'),
     # 1.10.0a1 (L5): the translator reads the classic graph and runs the classic .ggb parser inside its functions
     'animageo/native/convert/__init__.py': (GEO, 'animageo.parsers'),
+    # Caption conversion shares the classic TeX and scalar formatting rules.
+    'animageo/native/convert/ggb_labels.py': ('animageo.labels', 'animageo.geo.lib_elements'),
+    # The independent fixture reference is the classic GGB parser and label resolver.
+    'animageo/native/labels/import_fixture.py': ('animageo.geo.construction', 'animageo.labels',
+                                                 'animageo.parsers.ggb_parser',
+                                                 'animageo.style.config', 'animageo.style.resolver'),
     'animageo/native/convert/construction.py': (GEO,),
     'animageo/native/convert/mapping.py': (GEO,),
     # Appearance transfer calls the shared style and dash rules lazily.

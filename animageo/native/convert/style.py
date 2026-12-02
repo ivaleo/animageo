@@ -20,19 +20,12 @@ import math
 from typing import NotRequired, TypedDict
 import re
 
-__all__ = ['ggb_style', 'appearance', 'label_of', 'layer_overrides', 'property_warnings', 'LABEL_MODES',
+__all__ = ['ggb_style', 'appearance', 'layer_overrides', 'property_warnings',
            'GgbAppearancePatch', 'build_ggb_style_input', 'compile_ggb_appearance_style', 'resolve_ggb_appearance']
 
-# GGB <labelMode val> → native label mode (rendering.LABEL_MODES)
-LABEL_MODES = {0: 'name', 1: 'name_value', 2: 'value', 3: 'caption'}
 _FILLED = ('angle', 'polygon', 'arc', 'conic', 'conicpart', 'sector')
-_VALUE_LABELS = ('segment', 'vector', 'polygon', 'angle', 'numeric')
 _GGB_PLACEMENT_TYPES = ('point', 'segment', 'line', 'ray', 'vector', 'polygon',
                         'circle', 'conic', 'conicpart', 'arc', 'sector', 'angle')
-
-
-def _dynamic_caption(info):
-    return 'dynamic_caption' in info or re.search(r'%[nvxyz]', info.get('caption', ''))
 
 
 def _label_offset(info, view):
@@ -151,37 +144,10 @@ def appearance(info: dict, native_type: str | None, *, view=None,
     entry: dict = {}
     if info.get('show_object') is not None:
         entry['visible'] = bool(info['show_object'])
-    label = label_of(info, native_type)
-    if label_placement == 'ggb' and native_type == 'function' and label is not None:
-        label = {'mode': 'none'}
     key, offset = _appearance_offset(info, native_type, view, label_placement, font_size_px)
     if offset is not None:
-        label = label or {'mode': 'name' if native_type == 'point' else 'none'}
-        label[key] = offset
-    if label is not None:
-        entry['label'] = label
+        entry['label'] = {key: offset}
     return entry
-
-
-def label_of(info: dict, native_type: str | None):
-    """``{mode, text?}`` of the GGB label, ``None`` when it is the default."""
-    shown = info.get('show_label')
-    if shown is None:
-        return None
-    source_mode = info.get('label_mode', 0)
-    mode = LABEL_MODES.get(source_mode, 'none') if shown else 'none'
-    if shown and 'caption_snapshot' in info:
-        return {'mode': 'caption', 'text': info['caption_snapshot']}
-    if 'dynamic_caption' in info or (mode == 'caption' and _dynamic_caption(info)):
-        mode = 'none'
-    if mode in ('value', 'name_value') and info.get('type') not in _VALUE_LABELS:
-        mode = 'none'
-    out = {'mode': mode}
-    if mode == 'caption' and info.get('caption') is not None:
-        out['text'] = info['caption']
-    if mode == 'caption' and 'text' not in out:
-        out['mode'] = 'name'
-    return out
 
 
 def layer_overrides(info, native_type):
@@ -206,16 +172,6 @@ def property_warnings(info, view, *, label_placement='world'):
         out.append({'code': code, 'ggb_name': info['label'], 'detail': detail[:500]})
     if 'layer_invalid' in info:
         warn('layer_unsupported', f'Слой GeoGebra {info["layer_invalid"]} не является целым числом от 0 до 9; не перенесён.')
-    if info.get('show_label'):
-        mode = info.get('label_mode', 0)
-        if 'caption_snapshot' in info:
-            if not info.get('caption_static'):
-                warn('label_caption_simplified', 'Сохранён текущий текст динамической подписи; подпись не пересчитывается.')
-        elif mode not in LABEL_MODES or (mode in (1, 2) and info['type'] not in _VALUE_LABELS):
-            warn('label_mode_unsupported', f'Режим подписи GeoGebra {mode} для {info["type"]} не переносится; подпись скрыта.')
-        if 'caption_snapshot' not in info and _dynamic_caption(info) and ('dynamic_caption' in info or mode == 3):
-            warn('label_caption_unsupported', 'Подпись скрыта: ' + info.get(
-                'caption_error', 'подстановки GeoGebra в caption не поддерживаются.'))
     if info['type'] == 'numeric' and (info.get('show_label') or info.get('slider') is not None):
         warn('slider_display_dropped', 'Сохранено число; полоса ползунка и её подпись на холсте не переносятся.')
     if label_placement == 'ggb' and info['type'] == 'function':

@@ -889,24 +889,43 @@ between consecutive GeoGebra layers. This places every fill, outline and
 label above the previous layer. Invalid layers and layers of untranslated
 objects remain `dropped: layers`; translated layers do not.
 
-Label modes 0–3 map to `name`, `name_value`, `value` and `caption`.
-Scalar values of segments, vectors, polygons and angles remain live and
-use the file's decimal precision. Dynamic captions referencing GeoText keep
-that text's current displayed value as a static `caption`, including hidden
-text sources and texts without a native anchor. The same saved-value text
-evaluation and conservative TeX checks as editable text import apply.
-A caption in label mode 3 whose text refers to no object (string literals
-only, no `%n`/`%v`/`%x`/`%y`/`%z`) is constant: its snapshot is exact, the
-element stays `editable` and there is no warning. Visible frozen captions of
-other texts have `label_caption_simplified` warnings and keep their live geometry, while their report entries are `differs` with reason
-`value_unchecked`, `value_check: not_checked` and the explicit detail
-that the caption does not recompute. They count as `simplified` in audits.
-Missing/unknown text expressions, unsupported TeX commands (including file
-access) and control characters hide the caption with a specific
-`label_caption_unsupported` reason. Hidden captions remain hidden without
-simplifying their geometry. Coordinate/equation labels, caption+value
-(mode 9) without a resolved dynamic caption, and `%n`/`%v`/coordinate
-caption substitutions also have explicit warnings and a hidden label.
+Geometry labels are imported independently of color and other style choices.
+Missing `<show>` or `label="false"` leaves the imported label off. This does
+not change the name-label default for points authored directly in native.
+
+Modes 0, 1, 2 and 3 request the name, name and value, value, and caption.
+Modes without a separate interpretation fall back to the name. A value
+request on an object without a scalar label value, such as a point, also
+falls back to the name, as in classic AnimaGeo. Segments, angles, polygons,
+and circles use their live scalar values. An integer kernel `<decimals>`
+from 0 through 15 sets their imported precision. Classic AnimaGeo instead
+uses the style's `label_value_precision` for these labels, so a consumer that
+reproduces a classic rendering can remove the imported
+`overrides.label_value_precision` and let the style decide. Free text is drawn
+as its own content, not as a label on that content.
+
+Mode 9 requests caption and value. It uses a live name-and-value label
+when no caption is supplied, or only the caption when there is no scalar.
+When both are needed, the importer saves the combined caption and value
+as text. This saves the initial text without changing the document format.
+
+In a GeoGebra caption, `%n` inserts the original object name. The importer
+snapshots supported `%v`, `%x`, `%y` and `%z` inserts from saved values.
+For example, point coordinates are rounded using the file's decimals,
+with trailing zeros dropped. An unavailable value or unsupported caption
+insert has a named `label_caption_unsupported` warning.
+
+A `dynamicCaption` source applies only in modes 3 and 9. Missing or
+non-text sources fall back to the ordinary caption or name. A supported
+GeoText source can supply a snapshot even when hidden or unplaced.
+Constant text needs no warning, and its own text is literal, not a second
+caption template. Unsupported source expressions and TeX get
+`label_caption_unsupported`. Frozen text that would have updated
+(GeoText dependencies, value inserts, or a joined caption and value) gets
+`label_caption_simplified`. If the geometry would otherwise be editable,
+its report entry is `differs` with `value_unchecked`, but it stays live.
+Hidden labels are not evaluated.
+
 Visibility is retained. By default, `labelOffset` becomes `label.offsetWorld`, divided
 by the source view's x/y scales with its screen Y inverted. A missing or
 invalid scale has `label_offset_dropped`; the displacement is relative to

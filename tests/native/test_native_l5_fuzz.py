@@ -415,8 +415,9 @@ def test_markup_in_captions_and_texts(caption):
             + element('text', 'T', extra=f'<startPoint x="0" y="0"/><isLaTeX val="true"/>{cap}'))
     doc, rep = imported(ggb_bytes(body), caption[:20])
     q = _by_name(rep)['Q']
-    assert q['category'] == 'editable'
-    assert q['label']['caption'] == caption[:500]
+    expanded = {'%v': '(1, 1)', '%n %x %y': 'Q 1 1'}.get(caption)
+    assert q['category'] == ('differs' if expanded is not None else 'editable')
+    assert q['label']['caption'] == (expanded if expanded is not None else caption[:500])
     t = _by_name(rep)['T']
     assert t['category'] in ('picture', 'unsupported', 'editable')
     if t['category'] == 'editable':
@@ -428,12 +429,10 @@ def test_markup_in_captions_and_texts(caption):
         assert t['native_ids'] == []
     if doc is not None:
         app = doc['appearance'][q['native_ids'][0]]
-        if any(w['code'] == 'label_caption_unsupported' and w.get('ggb_name') == 'Q'
-               for w in rep['warnings']):
-            # GeoGebra substitutions stay in the report; native cannot render them faithfully.
-            assert app['label']['mode'] == 'none'
-        else:
-            assert app['label']['text'] == caption  # data: escaping is the renderer's business
+        # Caption text stays data. Ordinary captions have classic math
+        # delimiters, and supported inserts use the saved point value.
+        assert app['label']['text'] == (expanded if expanded is not None else '$' + caption + '$')
+
 
 
 def _quote(text: str) -> str:

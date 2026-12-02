@@ -61,7 +61,7 @@ def test_label_modes_visibility_offsets_and_live_values():
     doc, items = imported(labels_body())
     for mode, name in enumerate(('name', 'name_value', 'value', 'caption')):
         assert doc['appearance'][eid(items, f's{mode}')]['label'] == {
-            'mode': name, 'offsetWorld': [.3, .2], **({'text': 'base'} if mode == 3 else {})}
+            'mode': name, 'offsetWorld': [.3, .2], **({'text': '$base$'} if mode == 3 else {})}
     hidden = doc['appearance'][eid(items, 'H')]
     assert hidden['visible'] is False and hidden['label']['mode'] == 'none'
     plan, diagnostics = appearance_plan(doc, 50.)
@@ -72,16 +72,13 @@ def test_label_modes_visibility_offsets_and_live_values():
     assert before != after['elements'][eid(items, 's2')]['label']['text']
 
 
-@pytest.mark.parametrize('extra, code', [
-    ('<labelMode val="9"/><caption val="base"/>', 'label_mode_unsupported'),
-    ('<labelMode val="3"/><caption val="%n = %v"/>', 'label_caption_unsupported'),
-    ('<dynamicCaption val="t"/>', 'label_caption_unsupported'),
-    ('<labelMode val="2"/>', 'label_mode_unsupported'),
-])
-def test_unrepresentable_labels_are_hidden_with_reason(extra, code):
-    body = point('A', 1., 2.).replace('<labelMode val="0"/>', extra)
+@pytest.mark.parametrize('placeholder', ['%c', '%d', '%f'])
+def test_unrepresentable_labels_are_hidden_with_reason(placeholder):
+    body = point('A', 1., 2.).replace('<labelMode val="0"/>',
+                                     f'<labelMode val="3"/><caption val="{placeholder}"/>')
     doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
-    assert any(w['code'] == code and w['ggb_name'] == 'A' for w in report['warnings'])
+    warning, = [w for w in report['warnings'] if w.get('ggb_name') == 'A']
+    assert warning['code'] == 'label_caption_unsupported' and placeholder in warning['detail']
     assert doc['appearance'][report['elements'][0]['native_ids'][0]]['label']['mode'] == 'none'
     assert report['elements'][0]['category'] == 'editable'
 
@@ -93,8 +90,6 @@ def caption_owner(*, shown=True):
 
 @pytest.mark.parametrize('latex, source, expected', [
     (False, '"value = " + n', 'value = 3'),
-    (False, '"%n is literal text"', '%n is literal text'),
-    (False, '"%v"', '%v'),
     (False, '"a\\"" + n + "b"', 'a"3b'),
     (True, r'"\frac{1}{2} = " + n', r'$\frac{1}{2} = 3$'),
 ])
@@ -122,7 +117,10 @@ def test_dynamic_caption_freezes_hidden_text_and_reports_simplification(latex, s
 
 
 @pytest.mark.parametrize('latex, source, expected', [
-    (True, r'"\[\varphi\]"', r'$\displaystyle \varphi$'),
+    (True, r'"\[\varphi\]"', r'$\varphi$'),
+    (False, '"%n is literal text"', r'\%n is literal text'),
+    (False, '"%v"', r'\%v'),
+    (False, r'"\input{file}"', r'\textbackslash{}input\{file\}'),
     (False, '""', ''),
     (False, '"a" + "b"', 'ab'),
 ])
@@ -138,14 +136,15 @@ def test_constant_dynamic_caption_stays_editable(latex, source, expected):
     assert not any(w['code'] == 'label_caption_simplified' for w in report['warnings'])
 
 
-@pytest.mark.parametrize('mode', [0, 9])
-def test_literal_caption_in_other_label_modes_still_differs(mode):
+@pytest.mark.parametrize(('mode', 'expected'), [(0, {'mode': 'name'}), (9, {'mode': 'caption', 'text': 'abc'})])
+def test_constant_caption_is_ignored_outside_caption_modes_or_kept_without_a_value(mode, expected):
     body = caption_owner().replace('<labelMode val="3"/>', f'<labelMode val="{mode}"/>') + text(
         't', '"abc"', latex=False, show=False)
     doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
     owner = report['elements'][0]
-    assert owner['category'] == 'differs'
-    assert any(w['code'] == 'label_caption_simplified' for w in report['warnings'])
+    assert owner['category'] == 'editable'
+    assert doc['appearance'][owner['native_ids'][0]]['label'] == expected
+    assert not any(w['code'] == 'label_caption_simplified' for w in report['warnings'])
 
 
 def test_caption_snapshot_does_not_require_a_placeable_or_live_source_text():
@@ -165,9 +164,8 @@ def test_hidden_dynamic_caption_stays_hidden_without_simplifying_geometry():
 @pytest.mark.parametrize('source, latex, detail', [
     (r'"\myMacro{x}"', True, 'неподдержанная команда TeX'),
     (r'"\input{file}"', True, 'неподдержанная команда TeX'),
-    (r'"\input{file}"', False, 'неподдержанная команда TeX'),
     ('"right\u202eleft"', False, 'управляющий символ'),
-    ('"value" + Unknown[n]', False, 'выражение текста подписи'),
+    ('"value" + Unknown[n]', False, 'Выражение текста подписи'),
 ])
 def test_unsafe_or_unknown_caption_text_is_hidden_with_specific_reason(source, latex, detail):
     doc, report = native.from_ggb(ggb_bytes(caption_owner() + text('t', source, latex=latex)), id_namespace=NS)

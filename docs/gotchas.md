@@ -17,6 +17,11 @@ overlay rules, an import-policy label override and `import.enabled=false`
 still take precedence. Selective animation refreshes also redraw caption
 owners, since these text references are outside the geometry dependency graph.
 
+Classic output does not expand GeoGebra caption placeholders such as
+`%n` and `%v`. They may appear literally or trigger the plain-text
+fallback. Native import expands the name and snapshots supported value
+and coordinate inserts.
+
 GeoGebra's `isLaTeX=true` implies formula mode; Manim's `Tex` starts in text
 mode. Imported `Text` therefore sets `latex_math_mode=True`, and
 `text_to_display_latex` wraps bare formulas such as `\varphi` in `$...$`.

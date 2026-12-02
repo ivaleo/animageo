@@ -30,11 +30,14 @@ _LITERAL_TEXT = re.compile(r'"(?:\\"|\\(?!")|[^"\\])*"')
 _LITERAL_POINT = re.compile(rf'\(\s*({REAL_LITERAL})\s*,\s*({REAL_LITERAL})\s*\)')
 
 
-def inline_tex(text, latex):
-    """Return native inline math only when the source has the same meaning."""
+def _text_control_check(text):
     if any(unicodedata.category(ch)[0] == 'C' and ch not in '\n\t' for ch in text):
         # direction overrides, zero-width and private characters: not a text the renderers agree on
         raise ValueError('управляющий символ в тексте')
+
+def inline_tex(text, latex):
+    """Return native inline math only when the source has the same meaning."""
+    _text_control_check(text)
     if not latex:
         if '$' in text:
             raise ValueError('обычный текст с долларом требует буквального отображения')
@@ -134,44 +137,6 @@ def positioned_anchor(info, by_label, point_of):
         if saved != ref and (ref or literal_anchor(saved) != anchor):
             return None
     return {'anchor': anchor, **({'anchor_ref': ref} if ref else {})}
-
-
-def snapshot_captions(infos, point_of, view, decimals, classic_of, split):
-    """Freeze referenced GeoText values, including hidden/unplaced sources.
-
-    Reuse the saved-value text evaluation, without requiring a live native
-    text or introducing a dependency from the caption owner to its source.
-    """
-    from .ggb import text_extras
-    by_name = {info['label']: info for info in infos}
-    snapshots = {}
-    for info in infos:
-        if 'dynamic_caption' not in info:
-            continue
-        ref = info['dynamic_caption']
-        if ref not in snapshots:
-            try:
-                source = by_name.get(ref)
-                if not source or source['type'] != 'text':
-                    raise ValueError('источник динамической подписи не является GeoText')
-                if source.get('command') != 'Expression' or not source.get('inputs') or not _source_ok(
-                        source['inputs'][0], by_name):
-                    raise ValueError('выражение текста подписи не поддерживается')
-                value = text_extras(source, by_name, point_of, view, decimals, classic_of, split)
-                if 'shown' not in value:
-                    raise ValueError('текущее значение текста подписи не получено')
-                shown = inline_tex(value['shown'], source.get('latex'))
-                if not source.get('latex') and '\\' in shown:
-                    inline_tex(shown, True)  # labels also accept bare TeX commands
-                # GeoGebra substitutes %n/%v/%x/%y/%z in a caption: such a text is not constant
-                snapshots[ref] = ('caption_snapshot', shown, _literal_only(source['inputs'][0])
-                                  and not re.search(r'%[nvxyz]', shown))
-            except ValueError as exc:
-                snapshots[ref] = ('caption_error', str(exc), False)
-        key, value, static = snapshots[ref]
-        info[key] = value
-        if static and info.get('label_mode', 0) == 3:  # other modes show the name/value
-            info['caption_static'] = True  # a constant text: the snapshot never goes stale
 
 
 def promote_texts(doc, entries, namespace, *, label_placement='world', view=None):

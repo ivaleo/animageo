@@ -187,6 +187,11 @@
         "label": {
           "mode": "name"
         }
+      },
+      "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
+        "label": {
+          "mode": "none"
+        }
       }
     },
     "viewDefaults": {

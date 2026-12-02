@@ -247,7 +247,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .ggb_expr import ExprError, names_in, parse_number
     from ..document import iter_refs
     from .keys import make_id
-    from .style import appearance, ggb_style, label_of, layer_overrides, property_warnings
+    from .style import appearance, ggb_style, layer_overrides, property_warnings
     if mode not in ('strict', 'partial'):
         raise ValueError('mode must be strict or partial')
     if label_placement not in ('world', 'ggb'):
@@ -298,8 +298,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         classic_elements = {}
         for elem in constr.elements:
             classic_elements.setdefault(elem.name, elem)
-        # Visibility and captions below can replace fields in the scan with
-        # evaluated values. Capture the XML style before those replacements.
+        # Capture the XML style before resolving conditional visibility.
         style_records = {
             label: _wire_ggb_style_input(info, name=norm[label],
                                          elem=classic_elements.get(norm[label]),
@@ -318,8 +317,6 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
 
     from .ggb_visibility import condition_report, resolve_visibility
     unresolved_visibility = resolve_visibility(infos, by_label, point_of)
-    from .ggb_text import snapshot_captions
-    snapshot_captions(infos, point_of, sc['view'], sc.get('decimals'), classic_of, split_text_parts)
     properties = [w for info in infos for w in property_warnings(info, sc['view'], label_placement=label_placement)]
     invalid_sliders = {w['ggb_name'] for w in properties if w['code'] == 'slider_range_dropped'}
 
@@ -396,10 +393,6 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             ctx.forced[n] = reason
         app = appearance(info, t, view=sc['view'], label_placement=label_placement,
                          font_size_px=sc['font_size_px'])
-        if (app.get('label') or {}).get('mode') in ('value', 'name_value') and t != 'numeric':
-            decimals = sc.get('decimals')
-            if decimals is not None and 0 <= decimals <= 15 and decimals == int(decimals):
-                app.setdefault('overrides', {})['label_value_precision'] = int(decimals)
         if app:
             ctx.appearance[n] = app
     read_commands(source_commands, infos, norm, ctx, point_of)
@@ -559,12 +552,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     categorize(entries)
     settle(entries, refs_of)
     classify_controls(entries)
-    for e in entries:
-        if e['category'] == 'editable' and e['info'].get('show_label') and 'caption_snapshot' in e['info'] \
-                and not e['info'].get('caption_static'):
-            # Geometry stays live; a frozen caption is not a fully editable import.
-            e.update(category='differs', reason='value_unchecked', value_check='not_checked',
-                     detail='Сохранён текущий текст динамической подписи; подпись не пересчитывается.')
+    from .ggb_labels import apply_labels
+    properties.extend(apply_labels(doc, entries, classic_of, sc.get('decimals'), label_placement=label_placement))
     keep = {nid for e in entries if e['category'] in ('editable', 'differs') for nid in e['native_ids']}
     # an editable/differs element produced together with a dropped one keeps only its own element
     _prune(doc, keep | {helper for nid in keep for helper in helpers.get(nid, ())})
@@ -648,11 +637,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 item['native_value'] = rec.native_value
             if rec.delta is not None and e['category'] == 'differs':
                 item['delta'] = rec.delta
-        lab = label_of(info, None)
-        if lab is not None:
-            caption = lab.get('text', info.get('caption'))
-            item['label'] = {'visible': lab['mode'] != 'none', 'mode': lab['mode'],
-                             **({'caption': caption[:500]} if caption is not None else {})}
+        if 'label' in e:
+            item['label'] = e['label']
         st = ggb_style(info)
         if st:
             item['ggb_style'] = st
