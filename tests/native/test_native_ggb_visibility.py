@@ -26,7 +26,7 @@ def test_visibility_uses_saved_values(condition, raw, expected):
             + point('V', 4., 7., show=raw, extra=f'<condition showObject={quoteattr(condition)}/>'))
     doc, report = _import(ggb_bytes(body))
     items = {e['ggb_name']: e for e in report['elements']}
-    assert items['gate']['reason'] == 'ui_object'
+    assert items['gate']['category'] == 'interactive'
     assert items['n']['ggb_value']['value'] == 5 and items['n']['native_value']['value'] == 3
     assert items['V']['category'] == 'editable' and items['V']['depends_on'] == []
     assert doc['appearance'][items['V']['native_ids'][0]]['visible'] is expected
@@ -44,3 +44,33 @@ def test_unresolved_visibility_keeps_raw_flag_with_diagnostic(condition):
     assert doc['appearance'][v['native_ids'][0]]['visible'] is True
     assert any(w['ggb_name'] == 'V' and w.get('code') == 'conditional_visibility_dropped'
                and repr(condition) in w.get('detail', '') for w in report['warnings'])
+
+
+def test_report_records_typed_visibility_references_and_reverse_boolean_ids():
+    body = (element('boolean', 'gate', extra='<value val="true"/>')
+            + element('boolean', 'extra', extra='<value val="false"/>')
+            + element('numeric', 'n', extra='<value val="4"/>')
+            + element('numeric', 'x', extra='<value val="99"/>')
+            + point('P', 2., 3.)
+            + point('V', 4., 7., extra='<condition showObject="gate &amp;&amp; x(P) &lt; n || extra"/>')
+            + point('W', 1., 7., extra='<condition showObject="gate ∧ ¬gate"/>')
+            + point('Z', 2., 7., extra='<condition showObject="extra ? unknown"/>'))
+    _, report = _import(ggb_bytes(body))
+    items = {e['ggb_name']: e for e in report['elements']}
+    assert items['V']['visibility_condition'] == {
+        'expression': 'gate && x(P) < n || extra',
+        'refs': [{'ggb_name': 'gate', 'ggb_type': 'boolean'},
+                 {'ggb_name': 'P', 'ggb_type': 'point'},
+                 {'ggb_name': 'n', 'ggb_type': 'numeric'},
+                 {'ggb_name': 'extra', 'ggb_type': 'boolean'}],
+        'value': True,
+    }
+    assert items['W']['visibility_condition']['value'] is False
+    assert items['Z']['visibility_condition'] == {
+        'expression': 'extra ? unknown', 'refs': [{'ggb_name': 'extra', 'ggb_type': 'boolean'}], 'value': None,
+    }
+    assert report['boolean_dependents'] == {
+        'gate': [{'ggb_name': n, 'native_ids': items[n]['native_ids']} for n in ('V', 'W')],
+        'extra': [{'ggb_name': n, 'native_ids': items[n]['native_ids']} for n in ('V', 'Z')],
+    }
+    assert all(items[n]['depends_on'] == [] for n in ('V', 'W', 'Z'))

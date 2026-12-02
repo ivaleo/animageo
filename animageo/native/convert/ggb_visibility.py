@@ -3,12 +3,15 @@ from __future__ import annotations
 
 import math
 import operator
+import re
 
 from .ggb import ggb_value
-from .ggb_expr import MAX_CHARS, _Reader, _tokens
+from .ggb_expr import MAX_CHARS, _NAME, _NUMBER, _Reader, _tokens, strip_strings
 
 _COMPARISONS = {'<': operator.lt, '<=': operator.le, '>': operator.gt, '>=': operator.ge,
                 '=': operator.eq, '!=': operator.ne}
+_REFERENCE_TOKEN = re.compile(rf'(?:{_NUMBER.pattern})|({_NAME.pattern})')
+_COORDINATE_CALL = re.compile(r'\s*\(')
 
 
 class _Condition(_Reader):
@@ -135,3 +138,19 @@ def resolve_visibility(infos, by_label, point_of):
         except (ValueError, OverflowError):
             unresolved[info['label']] = f'Условие показа не вычислено: {source[:460]!r}'[:500]
     return unresolved
+
+
+def condition_report(info, by_label, unresolved):
+    """Describe known source references even if the condition could not run."""
+    source = info['condition']
+    text = strip_strings(source)
+    names = {}
+    for match in _REFERENCE_TOKEN.finditer(text):
+        name = match[1]
+        if name not in by_label or name in ('true', 'false'):
+            continue
+        if name in ('x', 'y') and _COORDINATE_CALL.match(text, match.end()):
+            continue
+        names.setdefault(name, {'ggb_name': name, 'ggb_type': by_label[name]['type'][:40] or 'unknown'})
+    return {'expression': source, 'refs': list(names.values()),
+            'value': None if unresolved else info['show_object']}
