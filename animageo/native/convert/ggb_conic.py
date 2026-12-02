@@ -21,8 +21,13 @@ def read_equations(infos, norm, ctx):
         try:
             ast, refs = parse_number(f'({parts[0]}) - ({parts[1]})', kinds, variables=('x', 'y'))
         except ExprError as exc:
+            detail = exc.detail
+            coords = info.get('coords') or {}
+            if (info['type'] == 'line' and coords.get('x') == coords.get('y') == 0
+                    and coords.get('z') not in (0, None)):
+                detail = 'сохранённое уравнение имеет нулевую нормаль и не задаёт прямую'
             ctx.forced[name] = ('formula_unsupported' if info['type'] == 'line' else exc.reason,
-                                f"{info['inputs'][0]}: {exc.detail}")
+                                f"{info['inputs'][0]}: {detail}")
             continue
         ctx.forced.pop(name, None)
         ctx.formulas[name] = ast, [norm[r] for r in refs]

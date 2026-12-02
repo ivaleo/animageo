@@ -6,8 +6,9 @@ from .ggb_inline import argument_helper
 
 def supports(builder, op_name, args):
     slots = {'intersect.line_circle': ('circle',), 'intersect.circle_circle': ('first', 'second')}.get(op_name)
+    kinds = ('circle', 'arc') if op_name == 'intersect.line_circle' else ('circle',)
     return slots is not None and all(
-        builder.doc['elements'].get(args[slot].get('elementId'), {}).get('type') == 'circle' for slot in slots)
+        builder.doc['elements'].get(args[slot].get('elementId'), {}).get('type') in kinds for slot in slots)
 
 
 def _expr(ast, *refs):

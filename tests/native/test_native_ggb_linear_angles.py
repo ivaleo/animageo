@@ -6,6 +6,7 @@ import pytest
 from animageo import native
 from tests.native.ggb_synth import command, element, point
 from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_ggb_texts import text
 
 
 def linear(cmd, args, label, coeffs):
@@ -51,7 +52,7 @@ def test_linear_angle_preserves_saved_value_and_sector(second):
 
 
 @pytest.mark.parametrize('second, size, style', [
-    ('u', 3*math.pi/2, 1), ('t', math.pi/2, 2), ('u', math.pi/2, 1),
+    ('u', 3*math.pi/2, 0), ('t', math.pi/2, 2), ('u', math.pi/2, 1),
 ])
 def test_segment_angle_refuses_unmatched_raw_value_or_sector(second, size, style):
     _, items = imported(carriers() + command('Angle', ['s', second], ['w'])
@@ -83,3 +84,23 @@ def test_segment_angle_refuses_a_shifted_saved_sector_vertex():
              + element('angle', 'w', extra=f'<value val="{math.pi/2}"/><angleStyle val="1"/>'))
     _, items = imported(body)
     assert items['w']['category'] == 'unsupported' and items['w']['native_ids'] == []
+
+
+def test_minor_segment_angle_keeps_raw_source_and_live_numeric_value():
+    body = (carriers() + point('K', 2., 2.)
+            + command('Angle', ['s', 'u'], ['w'])
+            + element('angle', 'w', extra=f'<value val="{3 * math.pi/2}"/><angleStyle val="1"/>')
+            + command('Rotate', ['K', 'w', 'A'], ['Q']) + point('Q', 1., 3.)
+            + text('size', '"Angle = " + w', latex=False))
+    doc, items = imported(body)
+    assert all(items[n]['category'] == 'editable' for n in ('w', 'Q', 'size'))
+    assert items['w']['ggb_value']['value'] == pytest.approx(3 * math.pi/2)
+    assert items['w']['native_value']['value'] == pytest.approx(math.pi/2)
+    w, q = eid(items, 'w'), eid(items, 'Q')
+    for target, sides in [((4., -1.), (7 * math.pi/4, 2 * math.pi)), ((4., 5.), (0., math.pi/4))]:
+        inputs = native.drag(doc, {}, eid(items, 'D'), target)['inputs']
+        states = native.evaluate(doc, inputs=inputs).elements
+        a = states[w]['value']
+        assert [a['a0'], a['a1'], a['size']] == pytest.approx([*sides, math.pi/4])
+        assert states[q]['value'] == pytest.approx(dict(x=1 + math.sqrt(.5), y=2 + math.sqrt(.5)))
+        assert states[eid(items, 'size')]['value']['text'] == 'Angle = 45°'

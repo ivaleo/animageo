@@ -12,13 +12,13 @@ import re
 from decimal import Decimal, InvalidOperation
 from types import SimpleNamespace
 
-from .ggb_expr import ExprError, REAL_LITERAL
+from .ggb_expr import ExprError, MAX_CHARS, REAL_LITERAL, _tokens, parse_number
 from .ggb_function_analysis import _arguments
 from .mapping import dsl_map
 from .values import TOL_IMPORT
 
 _CENTERS = {1: 'incenter', 2: 'centroid', 3: 'circumcenter', 4: 'orthocenter'}
-_COMMANDS = frozenset(('TriangleCenter', 'Trilinear', 'AngularBisector', 'Angle'))
+_COMMANDS = frozenset(('TriangleCenter', 'Trilinear', 'AngularBisector', 'Angle', 'Point', 'Segment'))
 _RECOVERABLE = frozenset(('no_registry_op', 'unsupported_signature', 'parse_error'))
 _LINEAR = {'line': 'l', 'segment': 's'}
 
@@ -79,6 +79,56 @@ def _segment_sector(refs, by_label, point_of):
             return vertex, (math.atan2(-a, b), math.atan2(-d, e))
 
 
+def _constant_parameter(text, kinds):
+    from ..expr import ExprError as EvaluationError, evaluate
+
+    try:
+        ast, refs = parse_number(text, kinds)
+        if not refs:
+            return min(1., max(0., evaluate(ast)))
+    except (ExprError, EvaluationError):
+        pass
+
+
+def _scaled_point(text, kinds):
+    """Read only Point * Polygon[Point, Point, Point], not arbitrary commands."""
+    if len(text) > MAX_CHARS:
+        return None
+    try:
+        tokens = _tokens(text)
+    except ExprError:
+        return None
+    if tokens[:1] == [('op', '(')] and tokens[-1:] == [('op', ')')]:
+        tokens = tokens[1:-1]
+    if len(tokens) != 10 or tokens[1:3] != [('op', '*'), ('name', 'Polygon')] or 'Polygon' in kinds:
+        return None
+    brackets = tokens[3], tokens[9]
+    if brackets not in ((('op', '['), ('op', ']')), (('op', '('), ('op', ')'))) or \
+            tokens[5] != ('op', ',') or tokens[7] != ('op', ','):
+        return None
+    refs = [tokens[i][1] for i in (0, 4, 6, 8)
+            if tokens[i][0] == 'name' and kinds.get(tokens[i][1]) == 'point']
+    return refs if len(refs) == 4 else None
+
+
+def _saved_segment(info, start):
+    """Recover the ordered endpoints from GeoGebra's unnormalized carrier."""
+    if start is None or not all(map(math.isfinite, start)):
+        return None
+    a, b, c = ((info.get('coords') or {}).get(k) for k in ('x', 'y', 'z'))
+    if None in (a, b, c):
+        return None
+    length = math.hypot(a, b)
+    if length == 0:
+        return {'kind': 'segment', 'value': [start, start]} if c == 0 else None
+    nx, ny = a / length, b / length
+    offset = nx * start[0] + ny * start[1] + c / length
+    x, y = start[0] - offset * nx, start[1] - offset * ny
+    end = [x + b, y - a]
+    if all(map(math.isfinite, (length, x, y, *end))):
+        return {'kind': 'segment', 'value': [[x, y], end]}
+
+
 def read_commands(nodes, infos, norm, ctx, point_of):
     """Schedule source lowerings alongside classic producers."""
     by_label = {i['label']: i for i in infos}
@@ -92,13 +142,32 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             args = [s.strip() for s in _arguments(node.find('input'))]
         except ExprError:
             continue
-        sector = None
+        sector = adapter = saved_segment = None
         if name in ('TriangleCenter', 'Trilinear'):
             row = _center_row(name, args, kinds)
             if row is None:
                 continue
             refs, types, attrs = args[:3], 'ppp' + 'i' * (len(args) - 3), ('a0',)
             prefix, output_kind = ('triangle_center' if name == 'TriangleCenter' else 'trilinear'), 'point'
+        elif name == 'Point':
+            if len(args) != 2 or kinds.get(args[0]) != 'segment':
+                continue
+            t = _constant_parameter(args[1], kinds)
+            if t is None:
+                continue
+            refs, types, attrs = args[:1], 'si', ('a0',)
+            prefix, output_kind = 'point', 'point'
+            row, adapter = None, ('point_on_segment', t)
+        elif name == 'Segment':
+            if len(args) != 2 or kinds.get(args[0]) != 'point':
+                continue
+            scale = _scaled_point(args[1], kinds)
+            saved_segment = _saved_segment(by_label.get(out.get('a0'), {}), point_of(args[0]))
+            if scale is None or saved_segment is None:
+                continue
+            refs, types, attrs = [args[0], *scale], 'p?', ('a0',)
+            prefix, output_kind = 'segment', 'segment'
+            row, adapter = None, ('scaled_endpoint', None)
         else:
             if len(args) != 2 or any(kinds.get(n) not in _LINEAR for n in args):
                 continue
@@ -133,27 +202,76 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             ctx.xml_only.add(n)
             ctx.forced.pop(n, None)
             by_label[label]['inputs'] = args
+            if saved_segment is not None:
+                ctx.expected[n] = by_label[label]['saved_segment'] = saved_segment
             if name == 'Angle':
                 # The generic angle check also accepts its shown (folded)
                 # value. Here numeric agreement must be with the raw XML.
                 if n in ctx.expected:
                     ctx.expected[n].pop('range', None)
                 if sector is not None:
-                    ctx.segment_angle_sectors[n] = sector
+                    vertex, headings = sector
+                    saved = ctx.expected.get(n, {}).get('value')
+                    minor = by_label[label].get('angle_style') == 1
+                    ctx.segment_angle_sectors[n] = vertex, headings, saved, minor
+                    if minor and saved is not None and 0 <= saved <= math.tau:
+                        numeric = min(saved, math.tau - saved)
+                        ctx.expected[n]['value'] = by_label[label]['shown_angle'] = numeric
         ctx.source_commands.append(SimpleNamespace(name=name, inputs=[norm[n] for n in refs],
                                                    outputs=outputs, source_signature=f'{prefix}_{types}',
-                                                   source_row=row))
+                                                   source_row=row, source_adapter=adapter))
+
+
+def build_small_geometry(builder, cmd, inputs, rec):
+    from .construction import _num
+    from .ggb_inline import argument_helper
+    from .keys import operation_id
+
+    def emit(suffix, op, args, slot, type_=None):
+        return argument_helper(builder, rec, suffix, op, args, slot, type_=type_)
+
+    def binary(op, a, b):
+        return {'op': op, 'args': [a, b]}
+
+    def expression(ast, *refs):
+        return {'expr': {'kind': 'expr', 'ast': ast}, 'refs': {'kind': 'list', 'items': list(refs)}}
+
+    adapter, t = cmd.source_adapter
+    refs = [builder.arg_for(n, '', ()) for n in inputs]
+    first, second = {'ref': 0}, {'ref': 1}
+    if adapter == 'point_on_segment':
+        ends = [emit(f'end-{i}', 'polygon.vertex', {'of': refs[0], 'k': _num(i)}, 'vertex', 'point')
+                for i in (1, 2)]
+        ast = binary('+', binary('*', {'num': 1 - t}, first), binary('*', {'num': t}, second))
+        op, args, slot = 'point.expression', expression(ast, *ends), 'point'
+    else:
+        start, factor_point, *vertices = refs
+        poly = emit('triangle', 'polygon.by_points', {'vertices': {'kind': 'list', 'items': vertices}},
+                    'polygon')
+        area = emit('area', 'measure.area', {'of': poly}, 'number')
+        end = emit('end', 'point.expression', expression(binary('*', first, second), factor_point, area), 'point')
+        op, args, slot = 'segment.by_points', {'a': start, 'b': end}, 'segment'
+    oid = operation_id(builder.ns, rec.key)
+    eid = builder.add_element(rec.name, rec, oid, slot, slot)
+    builder.doc['operations'][oid] = {'id': oid, 'op': op, 'args': args,
+                                     'outputs': [{'slot': slot, 'elementId': eid}]}
+    rec.op_id = oid
 
 
 def unmatched_segment_angles(ctx, records, states, scale):
     """Yield segment angles whose raw value or directed sector cannot be kept."""
-    for name, (vertex, headings) in ctx.segment_angle_sectors.items():
+    for name, (vertex, headings, raw, minor) in ctx.segment_angle_sectors.items():
         rec = records.get(name)
         if rec is None or rec.status != 'translated' or not rec.native_ids:
             continue
         value = states[rec.native_ids[0]].get('value')
-        raw = (ctx.expected.get(name) or {}).get('value')
-        if not value or raw is None or abs(raw - value['size']) > TOL_IMPORT or \
+        sweep = (headings[1] - headings[0]) % math.tau
+        size = raw
+        if minor and sweep > math.pi:
+            headings = headings[::-1]
+            size = None if raw is None else math.tau - raw
+        if not value or raw is None or abs(math.remainder(raw - sweep, math.tau)) > TOL_IMPORT or \
+                abs(size - value['size']) > TOL_IMPORT or \
                 math.dist(vertex, value['vertex']) > TOL_IMPORT * scale or any(
                     abs(math.remainder(value[key] - h, math.tau)) > TOL_IMPORT
                     for key, h in zip(('a0', 'a1'), headings)):

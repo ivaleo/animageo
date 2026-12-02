@@ -566,7 +566,7 @@ def _shown_value(info, as_, point_of, places, format_value, classic_of=None):
         if as_ == 'number' and value is not None:
             return format_value(value, places)
         if as_ == 'angle' and value is not None:
-            return format_value(value * 180.0 / math.pi, places) + '°'
+            return format_value(info.get('shown_angle', value) * 180.0 / math.pi, places) + '°'
         if as_ == 'length' and v['kind'] == 'segment':
             (x1, y1), (x2, y2) = value
             return format_value(math.hypot(x2 - x1, y2 - y1), places)
@@ -595,6 +595,8 @@ def ggb_value(info: dict, point_of=None):
             return {'kind': 'point', 'value': None}
         return {'kind': 'point', 'value': [x / z, y / z]}
     if type_ == 'segment' and point_of is not None and len(info.get('inputs') or ()) == 2:
+        if 'saved_segment' in info:
+            return info['saved_segment']
         ends = [point_of(label) for label in info['inputs']]
         if all(p is not None for p in ends):
             return {'kind': 'segment', 'value': ends}

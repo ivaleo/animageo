@@ -655,6 +655,10 @@ class _Builder:
             rec = self.records.get(name)
             if rec is not None and rec.status in ('untranslated', 'closure'):
                 raise _Untranslated('depends_on_unsupported', deps=[name])
+        if getattr(cmd, 'source_adapter', None) is not None:
+            from .ggb_source_commands import build_small_geometry
+            build_small_geometry(self, cmd, inputs, recs[0])
+            return
         if angle is not None:
             angle.resolve(self)
         from .ggb_inline import vector_expression
@@ -734,6 +738,11 @@ class _Builder:
         if row.get('originCenter'):
             from .ggb_inline import origin_center
             args['center'] = origin_center(self, recs[0])
+        if (op_name == 'transform.rotate' and angle is None and isinstance(inputs[1], str)
+                and inputs[1] in self.ctx.segment_angle_sectors):
+            from .ggb_inline import argument_helper
+            args['angle'] = argument_helper(self, recs[0], 'segment-angle', 'measure.angle',
+                                            {'angle': args['angle']}, 'number')
         # outputs → slots
         out_spec = row['outputs']
         index = None
