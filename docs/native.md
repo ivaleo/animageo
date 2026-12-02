@@ -59,6 +59,7 @@ python -m animageo.native describe doc.json
 - [API reference](native/api.md) — every public name with its signature.
 - [Kernel contract](native/kernel.md) — the document, the registry, evaluation,
   edits, rendering.
+- [Label placement tasks](native/label-task.md) — the solver input format and parity fixtures.
 - [Checks](native/checks.md), [conditions](native/conditions.md),
   [steps](native/steps.md), [time](native/timeline.md).
 - [«Команды»](native/commands.md) — the text form of a document;

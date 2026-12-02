@@ -55,6 +55,7 @@ nav:
       - Native overview: native.md
       - Native API: native/api.md
       - Kernel contract: native/kernel.md
+      - Label placement tasks: native/label-task.md
       - Checks: native/checks.md
       - Conditions: native/conditions.md
       - Steps: native/steps.md

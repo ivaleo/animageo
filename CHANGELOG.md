@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   without changing their signatures. GeoGebra conic translations, rotations,
   reflections, and dilations import as editable constructions with saved-matrix
   value checks.
+- `animageo.native.labels` separates label task collection from solving with
+  `build_label_task`, `build_document_label_task` and `solve_label_task`.
+  The `animageo-label-task/v1` JSON format and per-pass parity fixtures
+  in `animageo/native/parity/v1/labels/` support browser and JS consumers.
 
 ### Changed
 

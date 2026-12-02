@@ -1,0 +1,137 @@
+# Label placement tasks
+
+`animageo-label-task/v1` is the input to the classic automatic label solver,
+separated from document evaluation, style resolution and text measurement.
+It can be passed as JSON to another process or to a browser implementation.
+It contains no candidate positions, preferred directions or solved centres.
+
+```python
+import json
+
+from animageo.native.labels import build_document_label_task, solve_label_task
+
+task = build_document_label_task(document, export_layout=layout, backend="metrics")
+placements = solve_label_task(json.loads(json.dumps(task)))
+trace = solve_label_task(task, checkpoints=True)
+```
+
+- `build_label_task(scene, cfg=None)` accepts an `AnimaGeoScene` or
+  `animageo.label_placement.LayoutInput`. An explicit `cfg` replaces the
+  scene's placement overlay before defaults are applied.
+- `build_document_label_task(doc, ev=None, *, inputs=None, style_config=None,
+  export_layout=None, backend='metrics')` has the same inputs as
+  `native.layout_labels(..., place=True)`. The default measurement backend
+  uses the packaged TeX metrics without Manim or LaTeX. The `tex` backend uses
+  the renderer's measurement. A rendered-bounds export may solve an earlier
+  task to measure the drawing. If it retains those placements, this function
+  returns that earlier task.
+- `solve_label_task(task, *, checkpoints=False)` needs neither a construction
+  nor a text measurer. It does not modify the task.
+
+## Task fields
+
+| Field | Contents |
+| --- | --- |
+| `format` | `animageo-label-task/v1` |
+| `config` | All keys of `label_placement.DEFAULT_CONFIG`, overlaid with the resolved placement settings. `canonicalize_anchor` defaults to false. |
+| `style` | `ptUnit` is style pixels per scene unit. `ptUnit_ggb` is the scale of stored label offsets. `outputPtUnit` is output pixels per scene unit. `ggbFontSizePx` is the optional applet font size. `angleArcShiftPx` and `angleRadius` are the resolved marker settings. |
+| `bounds` | The picture rectangle `[left, bottom, right, top]` in scene units, or null if no frame is known. When available, this is the export canvas intersected with the camera frame. |
+| `labels` | Ordered array of visible, unlocked label records. The scene order is significant. |
+| `obstacles` | The flat geometry seen by the configured solver, described below. |
+| `figureGeometry` | Visible `polygons` and original `segments` for point hints, in construction order. The solver discovers any additional closed faces. |
+
+Scene coordinates use an upward y-axis. Coordinate pairs are two-element
+arrays unless otherwise noted. Numbers are written without rounding.
+
+### Label records
+
+Each record contains an `id` (scene name or native document element ID),
+`kind` (the concrete classic geometry type), `isPoint`, resolved `text`,
+`anchor` and measured `size: [width, height]` in scene units, `fontSizePx`,
+and `hintPx` (a desired offset from the anchor, or null). Native records
+also give a `sortKey` for the classic solver's name-based tie break. When
+omitted, the tie-break key is the ID.
+
+A point adds `pointSizePx`, the drawn marker diameter. An angle adds
+`angle`, with raw `side1` and `side2` vectors and `size` in radians. Its
+anchor is the vertex. The angle also records the resolved `range`,
+`radialOffsetPx` and either a `fittedMarker` (right-square flag `right`,
+rendered label radius `labelRadiusPx` before the inward shift, and
+`inwardShiftPx`) or the marker inputs `arcSizePx`, `arcCount`, `autoRadius`,
+`rightMarker`, `forcesArcs`, `rightRadiusUsesArc`, and, if set, `rightSizePx`.
+The solver computes the actual angle-label seat and renderer-relative offset.
+
+For a relevant existing manual position, `manual` contains `offsetPx` and
+the `autoPlaced` flag. For movable labels it also includes the existing
+`anchor` and, when available, applet `ggbPointSize` and a recoverable
+`ggbOffsetPx`. The latter preserves the applet's downward y-axis. Non-angle
+labels include `luminance` when fill contrast is enabled.
+
+### Obstacles
+
+- `segments`: `[start, end, dashed]` records. Clipped lines and rays,
+  sampled arcs, polygon sides and drawn decorations use this representation.
+- `circles`: `[center, radius, dashed]` records.
+- `arcPoints`: loose obstacle points, including the centres of visible points.
+- `fills`: `[kind, geometry, opacity, luminance]` records. Geometry is a
+  vertex array for `poly` and `[center, radius]` for `disk`.
+- `pointMarkers`: `[x, y, radius]` records for viewport clamping.
+- `angleWedges`: `[vertex, startRadians, endRadians]` records for angle-marker
+  avoidance.
+
+Fills, frame markers, angle wedges and figure geometry can be empty when
+their associated passes do not use them. Build a new task when changing the
+scene, measurements or settings that affect collection.
+
+## Output and checkpoints
+
+Without tracing, the output maps label IDs to records with `name`,
+`offset_ggb` (y up), `label_anchor` (a nine-point anchor code), `kind`
+(`static` or `dynamic_angle`), `angle_params` and `leader`. The last two
+are null when inapplicable. A leader stores `anchor` and `attach` in
+scene units. The classic `compute_label_layout` adapter still returns
+`LabelPlacement` objects and takes its separate `canonicalize` argument.
+
+With `checkpoints=True` the solver returns `{placements, checkpoints}`.
+Checkpoints are ordered in execution order:
+
+1. `hints` (initial state after point hints, respected manual positions and angle hints)
+2. `greedy`
+3. `repair`
+4. `consistency`
+5. `cluster_consistency`
+6. `declutter`
+7. `recompact`
+8. `clearance_guard`
+9. `leader`
+10. `viewport_clamp`
+
+Each checkpoint has `pass`, `applied`, `order` (an array of IDs), and
+`labels` (the states by ID). Disabled stages leave the preceding placements
+unchanged and have `applied: false`. At `hints`, states contain
+`currentCenter`, `fixedCenter`, `preferredDirectionIndex`,
+`bisectorDirection`, and hinted `angleParams`. The remaining states contain
+`center`, `directionIndex` (0–7 counterclockwise from east), and `leader`.
+These centres are solver seats, not necessarily drawn box centres: the latter
+also depend on the chosen anchor and, for angles, the final renderer offset.
+
+## Parity fixtures
+
+The package ships `animageo/native/parity/v1/labels/`. Every case has a
+`task` and an `expect` with placements and checkpoints. The `document_*`
+files also contain the source document, style configs and view variants.
+Apply the variant's `view.bounds` to `document.viewDefaults.bounds`, then
+pass `view.inputs`, the style selected by `view.style`, and
+`view.exportLayout` to the document builder. These variants use a reference
+canvas with decoration prominence `(4/3) × markScale` in output pixels.
+The other files cover classic GeoGebra constructions and synthetic ties.
+
+From the source checkout, regenerate and verify the checked-in fixtures:
+
+```sh
+python -m animageo.native fixtures labels
+python -m animageo.native fixtures labels --check
+```
+
+To regenerate from an installed package, supply the checkout with
+`--classic-root` and a writable output directory with `-o`.
