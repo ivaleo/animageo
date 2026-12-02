@@ -155,15 +155,14 @@ def _compare_conic(saved, value, tol):
     """Compare the saved polynomial in the dimensionless frame of the native curve."""
     if not all(map(math.isfinite, saved)):
         return 'not_checked', None
-    axis = value.get('axis', (1, 0))
-    ux, uy = map(Fraction, axis)
+    ux, uy = map(Fraction, value['axis'])
     if value.get('kind') == 'parabola':
         a = b = Fraction(value['p'])
         center = value['vertex']
         model = (0, 1, 0, 0, -1, 0)  # y² - 2x
     else:
-        a = Fraction(value['r'] if 'r' in value else value['a'])
-        b = Fraction(value['r'] if 'r' in value else value['b'])
+        a = Fraction(value['a'])
+        b = Fraction(value['b'])
         center = value['c']
         model = (1, -1 if value.get('kind') == 'hyperbola' else 1, -1, 0, 0, 0)
     x = (a * ux, a * uy, 0)

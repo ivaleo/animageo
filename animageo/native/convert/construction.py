@@ -85,6 +85,7 @@ class Context:
     keys: dict = field(default_factory=dict)          # classic name → key given by the caller (key_of)
     order: dict = field(default_factory=dict)         # classic name → position in the source
     expected: dict = field(default_factory=dict)      # classic name → report value (GGB XML)
+    saved_conic_matrices: dict = field(default_factory=dict)  # raw XML evidence for native conics
     free_points: dict = field(default_factory=dict)   # classic name → [x, y] of a free point
     free_numbers: dict = field(default_factory=dict)  # classic name → {value, min?, max?, step?, angle?}
     xml_types: dict = field(default_factory=dict)     # classic name → GGB element type
@@ -842,8 +843,10 @@ def _validate(builder: _Builder):
 
 
 def _expected(builder: _Builder, rec: Record):
-    exp = builder.ctx.expected.get(rec.name)
     ctx = builder.ctx
+    exp = ctx.expected.get(rec.name)
+    if rec.type == 'conic' and rec.name in ctx.saved_conic_matrices:
+        return {'kind': 'conic', 'value': ctx.saved_conic_matrices[rec.name]}
     if rec.name in ctx.conic_transforms:
         return exp  # Only the XML matrix constitutes saved-value evidence.
     if rec.name in ctx.xml_only or rec.name in ctx.function_analysis or rec.name in ctx.tangency \
@@ -1006,7 +1009,7 @@ def translate(constr, ctx: Context) -> Translation:
         st = ev.elements.get(eid, {})
         value = st.get('value') if st.get('state') == 'defined' else None
         rec.native_value = native_report_value(rec.type, value)
-        conic = value if rec.type in ('circle', 'conic') else None
+        conic = value if rec.type == 'conic' else None
         if rec.type == 'function':
             from .ggb_function import source_ref_names, source_ref_values, verify_function
             spec = ctx.functions.get(rec.name)

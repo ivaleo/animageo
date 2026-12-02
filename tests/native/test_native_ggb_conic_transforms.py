@@ -135,11 +135,24 @@ def test_distant_translation_checks_local_size(kind):
         assert (row['category'], row['value_check']) == (('editable', 'passed') if accepted else ('differs', 'failed'))
 
 
-@pytest.mark.parametrize('kind', ['ellipse', 'parabola', 'circle'])
-def test_distant_translation_does_not_pass_when_saved_precision_is_lost(kind):
+@pytest.mark.parametrize('kind,status', [
+    ('ellipse', 'not_checked'), ('parabola', 'not_checked'), ('circle', 'failed'),
+])
+def test_distant_translation_does_not_pass_when_saved_precision_is_lost(kind, status):
     _doc, items = imported(distant_translation(kind, 10**16, 1))
     row = items['T']
-    assert (row['category'], row['value_check']) == ('differs', 'not_checked')
+    assert (row['category'], row['value_check']) == ('differs', status)
+
+
+@pytest.mark.parametrize('translated', [False, True])
+def test_native_circle_size_error_is_the_radius_difference(translated):
+    body = (distant_translation('circle', 10_000, 2) if translated else
+            point('O', 0., 0.) + command('Circle', ['O', '2'], ['q']) + matrix('q', (1, 1, -16, 0, 0, 0)))
+    doc, items = imported(body)
+    row = items['T' if translated else 'q']
+    assert doc['elements'][row['native_ids'][0]]['type'] == 'circle'
+    assert row['value_check'] == 'failed'
+    assert row['delta'] == pytest.approx(2)
 
 
 @pytest.mark.parametrize('target', ['Translate', 'Vector'])

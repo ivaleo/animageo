@@ -321,8 +321,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         command = info.get('command')
         matrix = info.get('matrix')
         if t == 'conic' and matrix is not None and None not in matrix:
-            ctx.expected[n] = {'kind': 'conic', 'value': matrix}
-        elif t not in ('conicpart', 'segment', 'ray'):
+            ctx.saved_conic_matrices[n] = matrix
+        if t not in ('conicpart', 'segment', 'ray'):
             v = ggb_value(info, point_of)
             if v is not None and t != 'text':
                 ctx.expected[n] = v

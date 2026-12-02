@@ -119,6 +119,7 @@ The conic image is compared with the matrix saved in the XML, up to scale
 and sign. The comparison uses the image's center or vertex, axes, and
 local lengths rather than the scene scale. If missing coefficients or
 rounding prevent a reliable comparison, the value is marked unchecked.
+Native circles still compare their center and radius in world units.
 A point on the image is initialized by projecting its own saved
 coordinates onto the image, not by borrowing a parameter from the
 original path. Command inputs and their dependencies follow their XML
