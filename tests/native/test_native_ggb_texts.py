@@ -59,7 +59,8 @@ def test_dynamic_segment_length_uses_live_measure():
     assert any(op['op'] == 'measure.length' for op in doc['operations'].values())
 
 
-@pytest.mark.parametrize('source', [r'\myMacro{x}', r'\def\x{1}\x', r'\input{file}', r'\frac{1}{2', '$$x$$', '$x',
+@pytest.mark.parametrize('source', [r'\myMacro{x}', r'\def\x{1}\x', r'\input{file}', r'\input{file}\sqrt{3',
+                                    r'\frac{1}{2', '$$x$$', '$x',
                                     'a & b', r'x % y', '#1', r'\frac{1}{2} \\ x', '\u202e', 'a\u200bb'])
 def test_unknown_or_malformed_tex_has_reason_and_no_editable_copy(source):
     doc, items = imported(text('t', '"' + source + '"'))
@@ -153,3 +154,24 @@ def test_text_command_without_known_content_or_anchor_has_no_picture():
     doc, items = imported(command('Text', ['unknown', '(1+1,-4)'], ['label'])
                           + element('text', 'label'))
     assert doc is None and items['label']['category'] == 'unsupported'
+
+
+def test_latex_literal_on_derived_point_accepts_roundoff_in_saved_anchor():
+    body = (point('A', 0.1, 1.) + point('B', 0.2, 3.)
+            + command('Midpoint', ['A', 'B'], ['M']) + point('M', 0.15, 2.)
+            + text('t', '"R"', anchor='<startPoint exp="M"/>'))
+    doc, items = imported(body)
+    assert items['t']['category'] == 'editable' and items['t']['depends_on'] == ['M']
+    moved = native.drag(doc, {}, eid(items, 'B'), (0.9, 5.))
+    value = native.evaluate(doc, inputs=moved['inputs']).elements[eid(items, 't')]['value']
+    assert value['text'] == '$R$' and value['anchor'] == [0.5, 3.]
+
+
+def test_literal_terminal_numeric_radical_is_completed_without_expanding_tex():
+    body = point('A', 1., 2.) + text('t', r'"d=\sqrt{13"', anchor='<startPoint exp="A"/>')
+    doc, items = imported(body)
+    assert items['t']['category'] == 'editable'
+    assert items['t']['ggb_value']['shown'] == r'd=\sqrt{13'
+    moved = native.drag(doc, {}, eid(items, 'A'), (3., 7.))
+    value = native.evaluate(doc, inputs=moved['inputs']).elements[eid(items, 't')]['value']
+    assert value['text'] == r'$d=\sqrt{13}$' and value['anchor'] == [3., 7.]

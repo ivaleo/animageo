@@ -9,6 +9,7 @@ import unicodedata
 from .construction import Record
 from .ggb_expr import MAX_CHARS, REAL_LITERAL
 from .keys import element_id, operation_id
+from .values import TOL_IMPORT
 
 # Only ordinary TeX: definitions, file access and unknown user macros never
 # become an editable native text. This is a conversion subset, not a TeX sandbox.
@@ -140,7 +141,7 @@ def positioned_anchor(info, by_label, point_of):
 
 
 def promote_texts(doc, entries, namespace, *, label_placement='world', view=None):
-    """Promote only texts whose shown value and anchor evaluate exactly.
+    """Promote only texts whose shown value and saved world anchor agree.
 
     Private anchors/measures use UUID5 keys outside the public source IDs.
     Unknown expressions keep their explicit fallback reason and no native IDs.
@@ -159,8 +160,16 @@ def promote_texts(doc, entries, namespace, *, label_placement='world', view=None
         try:
             if 'template' not in value or 'shown' not in value or not _source_ok(info['inputs'][0], by_name):
                 raise ValueError('выражение текста не входит в поддержанное объединение строк и объектов')
-            template = inline_tex(value['template'], info.get('latex'))
-            shown = inline_tex(value['shown'], info.get('latex'))
+            latex = info.get('latex')
+            raw_template, raw_shown = value['template'], value['shown']
+            if latex and not value['refs'] and '$' not in raw_shown and \
+                    re.search(r'\\sqrt\{[0-9]+\s*\Z', raw_shown):
+                # ReTeX flushes the open group at EOF. Repair only this
+                # static numeric argument, then apply the usual TeX checks.
+                raw_template += '}}'
+                raw_shown += '}'
+            template = inline_tex(raw_template, latex)
+            shown = inline_tex(raw_shown, latex)
             from ..expr.template import template_problems
             if template_problems(template, len(value['refs'])):
                 raise ValueError('неподдержанный шаблон текста')
@@ -232,7 +241,9 @@ def promote_texts(doc, entries, namespace, *, label_placement='world', view=None
         ev = evaluate(candidate)
         state = ev.elements[text]
         actual = state.get('value') or {}
-        if state['state'] != 'defined' or actual.get('text') != shown or actual.get('anchor') != entry['ggb_value']['anchor']:
+        saved_anchor = entry['ggb_value']['anchor']
+        if (state['state'] != 'defined' or actual.get('text') != shown or saved_anchor is None or
+                not math.dist(actual['anchor'], saved_anchor) <= TOL_IMPORT * ev.tolerances.scale):
             entry['detail'] = 'значение текста или якорь не совпадает с сохранённым GeoGebra'
             continue
         for section in ('operations', 'elements', 'inputs', 'appearance'):
