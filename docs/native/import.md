@@ -479,11 +479,13 @@ Some GGB signatures lower directly from XML without adding registry operations:
   the saved lines by geometry, as for two lines or two segments.
 - `Angle(segment, line)` uses `angle.between_lines` and checks the raw
   saved value. `Angle(segment, segment)` uses the same operation only
-  when the saved directions and sector verify. With `angleStyle=1`,
+  with explicit `angleStyle=1` and when the directions and sector verify.
   GeoGebra saves the raw counterclockwise sweep but uses the minor angle
-  for display and calculations. The report retains the raw source sweep,
-  while the native angle, text inserts and rotations use the live minor
-  angle. Parallel carriers and unsupported ranges are not inferred.
+  for display and calculations. The report's `ggb_value` and
+  `native_value` can therefore differ, for example 270° versus 90°.
+  The native angle, text inserts and rotations use the live minor
+  angle. A missing style or styles 0, 2 and 3 are not imported for two
+  segments. Parallel carriers retain the native undefined state.
 - `Point(segment, t)` accepts finite constant expressions and clamps
   the parameter to `[0, 1]`. It interpolates the live ordered endpoints
   without adding a draggable path parameter. Named numeric inputs are
@@ -493,10 +495,16 @@ Some GGB signatures lower directly from XML without adding registry operations:
   unsigned area. The saved start and unnormalized carrier coefficients
   check both ordered endpoints. The triangle and calculations stay hidden.
 
-An indexed `Intersect(arc, ray, n)` (either argument order) uses
-`intersect.line_circle`. The saved point identifies the native branch,
-which then follows the ray and arc filters. The second indexed point
-uses the same tangency rule as an indexed line–circle intersection.
+No index is currently imported live for `Intersect(arc, ray, n)` in
+either argument order. Named or computed indices and an enabled
+`outlyingIntersections` flag on either path are explicitly refused.
+Even for literal indices 1 and 2 with both part filters enabled, the
+saved coordinates do not establish which branch will follow a drag.
+GeoGebra first numbers only admissible roots. After it sees two distinct
+admissible roots, it uses their previous positions or an initialized
+permutation. Native slots keep their carrier order through filtering and
+cannot reproduce those rules from a snapshot. Finite saved coordinates
+remain a `picture`. This does not change indexed circle intersections.
 
 A line formula with a saved zero normal and nonzero constant does not
 define a drawable line. An unsupported formula of this kind is not
@@ -723,7 +731,7 @@ dependents.
 | vector | `<coords x y z=0>` → displacement `[x, y]` | distance from the native displacement `b − a` |
 | number, angle | `<value val>` (radians) | difference (an angle — on the circle; with `<angleStyle val="1|2">` the size shown within 0–180° / 180–360° is accepted too, `range` in `ggb_value`) |
 | line, ray | normalised `<coords>` coefficients | coefficients |
-| segment | the coefficients (the check); the two points in `ggb_value` when it is between two points | coefficients |
+| segment | carrier coefficients or saved endpoints. For an area-scaled endpoint, the saved start and unnormalized carrier give both ordered endpoints | coefficients for ordinary carriers; both endpoints and length for area-scaled and verified zero-carrier segments |
 | circle, arc, sector | `<matrix>` → centre and radius | centre and radius |
 | polygon | the vertices by label | vertices |
 | locus | no saved samples | source definition and verified inputs (see below) |

@@ -14,8 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   glider between its projected chord and the corresponding arc can pass
   without changing its parameter, drag or the sampled geometry.
 - Native GeoGebra import keeps constant-parameter points on segments,
-  segments with area-scaled endpoints, minor angles between segments, and
-  indexed arc–ray intersections live.
+  segments with area-scaled endpoints, and explicit minor angles between
+  segments live. Indexed arc–ray intersections remain saved pictures when
+  coordinates are available.
 - Native GeoGebra text import tolerates roundoff in live anchors and
   completes a literal trailing numeric radical without expanding macros.
 
