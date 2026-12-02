@@ -159,7 +159,7 @@ def _label_geometry(scene, elem, placement):
     """
     from ...label_placement import (
         ANCHOR_EDGES, _document_ggb_label, _document_ggb_seat, _ggb_anchor_descender,
-        _style_ptUnit, label_size, label_spot, point_label_clearance,
+        _offset_from_render_spot, _style_ptUnit, label_size, label_spot, point_label_clearance,
     )
     from ...style.resolver import resolve
 
@@ -194,8 +194,10 @@ def _label_geometry(scene, elem, placement):
     scale = float(export.get('ptUnit_ggb') or export.get('ptUnit_style') or export['ptUnit'])
     if ggb is not None:
         source = ggb[0]
-        offset = source['offsetPx']
+        offset = ggb[3]
         scale = source['sourceUnitPxPerWorld']
+    if placement is not None or elem.style.get('_auto_placed'):
+        offset = _offset_from_render_spot(elem, spot, offset, scale)
     off = (0.0, 0.0) if offset is None else (float(offset[0]) / scale, float(offset[1]) / scale)
     if ggb is not None and (font := source.get('sourceFontSizePx')):
         off = (off[0], off[1] + _ggb_anchor_descender(font, _style_ptUnit(scene.style)))

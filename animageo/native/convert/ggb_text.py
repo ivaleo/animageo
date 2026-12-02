@@ -174,7 +174,7 @@ def snapshot_captions(infos, point_of, view, decimals, classic_of, split):
             info['caption_static'] = True  # a constant text: the snapshot never goes stale
 
 
-def promote_texts(doc, entries, namespace):
+def promote_texts(doc, entries, namespace, *, label_placement='world', view=None):
     """Promote only texts whose shown value and anchor evaluate exactly.
 
     Private anchors/measures use UUID5 keys outside the public source IDs.
@@ -248,7 +248,10 @@ def promote_texts(doc, entries, namespace):
         text = emit('', 'text.free', {'text': {'kind': 'template', 'value': template}, 'anchor': anchor_ref,
                     'refs': {'kind': 'list', 'items': refs},
                     'decimals': {'kind': 'number', 'value': value['decimals']}}, 'text', 'text')['elementId']
-        trial['appearance'][text] = appearance(info, None) or {}
+        trial['appearance'][text] = (
+            appearance(info, 'text', view=view, label_placement=label_placement)
+            if label_placement == 'ggb' else appearance(info, None)
+        ) or {}
         built.append((entry, text, shown, deps, added_ops, added_elements))
     if not built:
         return

@@ -967,18 +967,18 @@
       300.0
      ],
      "offsetPx": [
-      10.204,
-      14.384
+      15.265,
+      -14.54
      ],
      "offsetWorld": [
-      0.306116418,
-      -0.431507527
+      0.457941001,
+      0.436194535
      ],
      "box": [
-      406.639,
-      309.996,
-      413.768,
-      318.771
+      411.7,
+      281.072,
+      418.829,
+      289.848
      ],
      "leader": null,
      "overlaps": [],
@@ -994,18 +994,18 @@
       300.0
      ],
      "offsetPx": [
-      16.492,
-      -15.189
+      2.639,
+      14.723
      ],
      "offsetWorld": [
-      0.49476432,
-      0.455655855
+      0.079170209,
+      -0.441683117
      ],
      "box": [
-      412.24,
-      280.424,
-      420.744,
-      289.199
+      398.387,
+      310.335,
+      406.891,
+      319.11
      ],
      "leader": null,
      "overlaps": [],
@@ -1116,10 +1116,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        -2.6406641760062093,
-        0.9280531340809822
-       ]
+       "ggbPointSize": 9
       },
       "sortKey": "e_A"
      },
@@ -1148,10 +1145,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        3.2874719800751695,
-        0.558464092985071
-       ]
+       "ggbPointSize": 3
       },
       "sortKey": "e_B"
      },
@@ -1196,11 +1190,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        2.090115769567972,
-        -0.15806558738030482
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_s"
      },
@@ -1227,11 +1217,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        0.39210368525454586,
-        0.16432544624352396
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_v"
      }
@@ -1339,8 +1325,8 @@
      "s": {
       "name": "s",
       "offset_ggb": [
-       10.203880583960766,
-       -14.383584230298728
+       15.264700032541805,
+       14.539817827424752
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -1350,8 +1336,8 @@
      "v": {
       "name": "v",
       "offset_ggb": [
-       16.49214401361169,
-       15.18852850212173
+       2.639006969175539,
+       -14.722770556710945
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -1404,13 +1390,13 @@
        "s": {
         "currentCenter": [
          0.24722532600049954,
-         -0.13145203758004942
+         0.13145203758004942
         ],
         "fixedCenter": null,
-        "preferredDirectionIndex": 7,
+        "preferredDirectionIndex": 1,
         "bisectorDirection": [
          0.882947592858927,
-         -0.4694715627858908
+         0.4694715627858908
         ],
         "angleParams": null
        },
@@ -1467,17 +1453,17 @@
        "s": {
         "center": [
          0.5650864594297133,
-         -0.30046180018297014
+         0.30046180018297014
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.6004043631440704,
-         0.31924066269440576
+         0.10944644586421406,
+         -0.30070163865149063
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1520,17 +1506,17 @@
        "s": {
         "center": [
          0.24722532600049954,
-         -0.13145203758004942
+         0.13145203758004942
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.24722532600049954,
-         0.13145203758004942
+         0.10944644586421406,
+         -0.30070163865149063
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1573,17 +1559,17 @@
        "s": {
         "center": [
          0.24722532600049954,
-         -0.13145203758004942
+         0.13145203758004942
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.24722532600049954,
-         0.13145203758004942
+         0.10944644586421406,
+         -0.30070163865149063
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1626,17 +1612,17 @@
        "s": {
         "center": [
          0.24722532600049954,
-         -0.13145203758004942
+         0.13145203758004942
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.24722532600049954,
-         0.13145203758004942
+         0.10944644586421406,
+         -0.30070163865149063
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1663,7 +1649,7 @@
        "M": {
         "center": [
          3.184081677783118e-17,
-         0.7411438911537584
+         0.6847308008552269
         ],
         "directionIndex": 2,
         "leader": null
@@ -1679,17 +1665,17 @@
        "s": {
         "center": [
          0.24722532600049954,
-         -0.37220332789347843
+         0.09464118135326499
         ],
-        "directionIndex": 7,
+        "directionIndex": 0,
         "leader": null
        },
        "v": {
         "center": [
-         0.24722532600049954,
-         0.15105943673971986
+         0.10944644586421406,
+         -0.4286215832799333
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1731,18 +1717,18 @@
        },
        "s": {
         "center": [
-         0.19918408044926775,
-         -0.2998761445923626
+         0.4340069843769147,
+         0.1661437134353955
         ],
-        "directionIndex": 7,
+        "directionIndex": 0,
         "leader": null
        },
        "v": {
         "center": [
-         0.41788866681320247,
-         0.25533802563814706
+         0.0692739329408579,
+         -0.27129526758663797
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1784,18 +1770,18 @@
        },
        "s": {
         "center": [
-         0.19918408044926775,
-         -0.2998761445923626
+         0.35100866390669894,
+         0.30456315250614335
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.36720101613244105,
-         0.3240244727470527
+         0.07917020907526617,
+         -0.3100517343847291
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1837,18 +1823,18 @@
        },
        "s": {
         "center": [
-         0.19918408044926775,
-         -0.2998761445923626
+         0.35100866390669894,
+         0.30456315250614335
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.36720101613244105,
-         0.3240244727470527
+         0.07917020907526617,
+         -0.3100517343847291
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -1890,18 +1876,18 @@
        },
        "s": {
         "center": [
-         0.19918408044926775,
-         -0.2998761445923626
+         0.35100866390669894,
+         0.30456315250614335
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.36720101613244105,
-         0.3240244727470527
+         0.07917020907526617,
+         -0.3100517343847291
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -2189,18 +2175,18 @@
       300.0
      ],
      "offsetPx": [
-      10.204,
-      14.384
+      15.804,
+      -15.189
      ],
      "offsetWorld": [
-      0.153058209,
-      -0.215753763
+      0.237066677,
+      0.227827928
      ],
      "box": [
-      406.639,
-      309.996,
-      413.768,
-      318.771
+      412.24,
+      280.424,
+      419.369,
+      289.199
      ],
      "leader": null,
      "overlaps": [],
@@ -2216,18 +2202,18 @@
       300.0
      ],
      "offsetPx": [
-      16.492,
-      -15.189
+      8.521,
+      14.163
      ],
      "offsetWorld": [
-      0.24738216,
-      0.227827928
+      0.127819466,
+      -0.212441604
      ],
      "box": [
-      412.24,
-      280.424,
-      420.744,
-      289.199
+      404.269,
+      309.775,
+      412.773,
+      318.55
      ],
      "leader": null,
      "overlaps": [],
@@ -2338,10 +2324,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        -2.820332088003105,
-        0.4640265670404911
-       ]
+       "ggbPointSize": 9
       },
       "sortKey": "e_A"
      },
@@ -2370,10 +2353,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        3.1437359900375847,
-        0.2792320464925355
-       ]
+       "ggbPointSize": 3
       },
       "sortKey": "e_B"
      },
@@ -2418,11 +2398,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        2.0901157695679715,
-        -0.07903279369015241
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_s"
      },
@@ -2449,11 +2425,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        0.39210368525454575,
-        0.08216272312176198
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_v"
      }
@@ -2561,8 +2533,8 @@
      "s": {
       "name": "s",
       "offset_ggb": [
-       10.203880583960766,
-       -14.383584230298728
+       15.804445106733208,
+       15.18852850212173
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -2572,8 +2544,8 @@
      "v": {
       "name": "v",
       "offset_ggb": [
-       16.49214401361169,
-       15.18852850212173
+       8.521297717902101,
+       -14.162773624723597
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -2626,19 +2598,6 @@
        "s": {
         "currentCenter": [
          0.12361266300024977,
-         -0.06572601879002471
-        ],
-        "fixedCenter": null,
-        "preferredDirectionIndex": 7,
-        "bisectorDirection": [
-         0.882947592858927,
-         -0.4694715627858908
-        ],
-        "angleParams": null
-       },
-       "v": {
-        "currentCenter": [
-         0.12361266300024977,
          0.06572601879002471
         ],
         "fixedCenter": null,
@@ -2646,6 +2605,19 @@
         "bisectorDirection": [
          0.882947592858927,
          0.4694715627858908
+        ],
+        "angleParams": null
+       },
+       "v": {
+        "currentCenter": [
+         0.12361266300024977,
+         -0.06572601879002471
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 7,
+        "bisectorDirection": [
+         0.882947592858927,
+         -0.4694715627858908
         ],
         "angleParams": null
        }
@@ -2689,17 +2661,17 @@
        "s": {
         "center": [
          0.2825432297148566,
-         -0.15023090009148507
+         0.15023090009148507
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3002021815720352,
-         0.15962033134720288
+         0.2825432297148566,
+         -0.15023090009148507
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -2742,17 +2714,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.12361266300024977,
-         0.06572601879002471
+         -0.06572601879002471
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -2795,17 +2767,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.12361266300024977,
-         0.06572601879002471
+         -0.06572601879002471
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -2848,17 +2820,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.12361266300024977,
-         0.06572601879002471
+         -0.06572601879002471
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -2901,17 +2873,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.18610166394673922
+         0.07552971836985993
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.12361266300024977,
-         0.07552971836985993
+         -0.18610166394673922
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -2953,18 +2925,18 @@
        },
        "s": {
         "center": [
-         0.09959204022463387,
-         -0.1499380722961813
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.20894433340660123,
          0.12766901281907353
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.08852625797745234,
+         -0.1332782864854945
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -3006,18 +2978,18 @@
        },
        "s": {
         "center": [
-         0.09959204022463387,
-         -0.1499380722961813
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.18360050806622052,
          0.16201223637352635
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.06403781363057673,
+         -0.14662591321255433
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -3059,18 +3031,18 @@
        },
        "s": {
         "center": [
-         0.09959204022463387,
-         -0.1499380722961813
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.18360050806622052,
          0.16201223637352635
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.06403781363057673,
+         -0.14662591321255433
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -3112,18 +3084,18 @@
        },
        "s": {
         "center": [
-         0.09959204022463387,
-         -0.1499380722961813
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.18360050806622052,
          0.16201223637352635
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.06403781363057673,
+         -0.14662591321255433
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -3407,18 +3379,18 @@
       300.0
      ],
      "offsetPx": [
-      10.204,
-      14.384
+      15.804,
+      -15.189
      ],
      "offsetWorld": [
-      0.076529104,
-      -0.107876882
+      0.118533338,
+      0.113913964
      ],
      "box": [
-      406.639,
-      309.996,
-      413.768,
-      318.771
+      412.24,
+      280.424,
+      419.369,
+      289.199
      ],
      "leader": null,
      "overlaps": [],
@@ -3434,18 +3406,18 @@
       300.0
      ],
      "offsetPx": [
-      16.492,
-      -15.189
+      8.521,
+      14.163
      ],
      "offsetWorld": [
-      0.12369108,
-      0.113913964
+      0.063909733,
+      -0.106220802
      ],
      "box": [
-      412.24,
-      280.424,
-      420.744,
-      289.199
+      404.269,
+      309.775,
+      412.773,
+      318.55
      ],
      "leader": null,
      "overlaps": [],
@@ -3556,10 +3528,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        -2.9101660440015524,
-        0.23201328352024556
-       ]
+       "ggbPointSize": 9
       },
       "sortKey": "e_A"
      },
@@ -3588,10 +3557,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        3.0718679950187924,
-        0.13961602324626776
-       ]
+       "ggbPointSize": 3
       },
       "sortKey": "e_B"
      },
@@ -3636,11 +3602,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        2.0901157695679715,
-        -0.039516396845076206
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_s"
      },
@@ -3667,11 +3629,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        0.3921036852545457,
-        0.04108136156088099
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_v"
      }
@@ -3779,8 +3737,8 @@
      "s": {
       "name": "s",
       "offset_ggb": [
-       10.203880583960766,
-       -14.383584230298728
+       15.804445106733208,
+       15.18852850212173
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -3790,8 +3748,8 @@
      "v": {
       "name": "v",
       "offset_ggb": [
-       16.49214401361169,
-       15.18852850212173
+       8.521297717902101,
+       -14.162773624723597
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -3844,19 +3802,6 @@
        "s": {
         "currentCenter": [
          0.061806331500124885,
-         -0.032863009395012355
-        ],
-        "fixedCenter": null,
-        "preferredDirectionIndex": 7,
-        "bisectorDirection": [
-         0.882947592858927,
-         -0.4694715627858908
-        ],
-        "angleParams": null
-       },
-       "v": {
-        "currentCenter": [
-         0.061806331500124885,
          0.032863009395012355
         ],
         "fixedCenter": null,
@@ -3864,6 +3809,19 @@
         "bisectorDirection": [
          0.882947592858927,
          0.4694715627858908
+        ],
+        "angleParams": null
+       },
+       "v": {
+        "currentCenter": [
+         0.061806331500124885,
+         -0.032863009395012355
+        ],
+        "fixedCenter": null,
+        "preferredDirectionIndex": 7,
+        "bisectorDirection": [
+         0.882947592858927,
+         -0.4694715627858908
         ],
         "angleParams": null
        }
@@ -3907,17 +3865,17 @@
        "s": {
         "center": [
          0.1412716148574283,
-         -0.07511545004574254
+         0.07511545004574254
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.1501010907860176,
-         0.07981016567360144
+         0.1412716148574283,
+         -0.07511545004574254
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -3960,17 +3918,17 @@
        "s": {
         "center": [
          0.061806331500124885,
-         -0.032863009395012355
+         0.032863009395012355
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.061806331500124885,
-         0.032863009395012355
+         -0.032863009395012355
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4013,17 +3971,17 @@
        "s": {
         "center": [
          0.061806331500124885,
-         -0.032863009395012355
+         0.032863009395012355
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.061806331500124885,
-         0.032863009395012355
+         -0.032863009395012355
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4066,17 +4024,17 @@
        "s": {
         "center": [
          0.061806331500124885,
-         -0.032863009395012355
+         0.032863009395012355
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.061806331500124885,
-         0.032863009395012355
+         -0.032863009395012355
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4119,17 +4077,17 @@
        "s": {
         "center": [
          0.061806331500124885,
-         -0.09305083197336961
+         0.037764859184929965
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
          0.061806331500124885,
-         0.037764859184929965
+         -0.09305083197336961
         ],
-        "directionIndex": 1,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4171,18 +4129,18 @@
        },
        "s": {
         "center": [
-         0.04979602011231694,
-         -0.07496903614809065
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.10447216670330062,
          0.06383450640953676
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.04426312898872617,
+         -0.06663914324274725
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4224,18 +4182,18 @@
        },
        "s": {
         "center": [
-         0.04979602011231694,
-         -0.07496903614809065
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.09180025403311026,
          0.08100611818676318
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.032018906815288364,
+         -0.07331295660627717
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4277,18 +4235,18 @@
        },
        "s": {
         "center": [
-         0.04979602011231694,
-         -0.07496903614809065
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.09180025403311026,
          0.08100611818676318
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.032018906815288364,
+         -0.07331295660627717
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4330,18 +4288,18 @@
        },
        "s": {
         "center": [
-         0.04979602011231694,
-         -0.07496903614809065
-        ],
-        "directionIndex": 7,
-        "leader": null
-       },
-       "v": {
-        "center": [
          0.09180025403311026,
          0.08100611818676318
         ],
         "directionIndex": 1,
+        "leader": null
+       },
+       "v": {
+        "center": [
+         0.032018906815288364,
+         -0.07331295660627717
+        ],
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -4606,18 +4564,18 @@
       290.0
      ],
      "offsetPx": [
-      0.884,
-      -34.602
+      -20.305,
+      -20.33
      ],
      "offsetWorld": [
-      0.013255781,
-      0.519022809
+      -0.30457478,
+      0.304951192
      ],
      "box": [
-      414.512,
-      248.783,
-      433.922,
-      262.014
+      393.323,
+      263.054,
+      412.734,
+      276.285
      ],
      "leader": null,
      "overlaps": [],
@@ -4633,18 +4591,18 @@
       290.0
      ],
      "offsetPx": [
-      16.531,
-      15.541
+      16.266,
+      -14.707
      ],
      "offsetWorld": [
-      0.247963767,
-      -0.233108942
+      0.24399571,
+      0.220606651
      ],
      "box": [
-      436.3,
-      301.153,
-      443.429,
-      309.928
+      436.035,
+      270.905,
+      443.164,
+      279.681
      ],
      "leader": null,
      "overlaps": [],
@@ -4660,18 +4618,18 @@
       290.0
      ],
      "offsetPx": [
-      2.521,
-      -14.752
+      9.717,
+      15.071
      ],
      "offsetWorld": [
-      0.037808964,
-      0.22128428
+      0.145750225,
+      -0.226069094
      ],
      "box": [
-      421.602,
-      270.86,
-      430.106,
-      279.635
+      428.798,
+      300.684,
+      437.302,
+      309.459
      ],
      "leader": null,
      "overlaps": [],
@@ -4782,10 +4740,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        -2.1203320880031047,
-        0.7640265670404911
-       ]
+       "ggbPointSize": 9
       },
       "sortKey": "e_A"
      },
@@ -4814,10 +4769,7 @@
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        3.1437359900375847,
-        0.2792320464925355
-       ]
+       "ggbPointSize": 3
       },
       "sortKey": "e_B"
      },
@@ -4862,11 +4814,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        2.4197886067416077,
-        0.04818119530734944
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_s"
      },
@@ -4893,11 +4841,7 @@
        ],
        "sourceUnitPxPerWorld": 45.0,
        "anchor": null,
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        0.7519165618194218,
-        0.2296313067268267
-       ]
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_v"
      }
@@ -4994,8 +4938,8 @@
      "M": {
       "name": "M",
       "offset_ggb": [
-       0.8837187536629617,
-       34.60152059804642
+       -20.304985351334103,
+       20.330079462839834
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -5005,8 +4949,8 @@
      "s": {
       "name": "s",
       "offset_ggb": [
-       16.530917817626715,
-       -15.540596138538383
+       16.266380648671078,
+       14.707110067357533
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -5016,8 +4960,8 @@
      "v": {
       "name": "v",
       "offset_ggb": [
-       2.5205975852813407,
-       14.75228536367428
+       9.716681688518344,
+       -15.071272909804087
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -5082,14 +5026,14 @@
        },
        "v": {
         "currentCenter": [
-         0.47712950590338077,
-         0.2086352174785964
+         0.4697007158876055,
+         0.07739326053323446
         ],
         "fixedCenter": null,
-        "preferredDirectionIndex": 1,
+        "preferredDirectionIndex": 7,
         "bisectorDirection": [
-         0.908067899309862,
-         0.4188229819899743
+         0.8550051134828959,
+         -0.5186195676197538
         ],
         "angleParams": null
        }
@@ -5140,10 +5084,10 @@
        },
        "v": {
         "center": [
-         0.3914110472164034,
-         0.3045481322062509
+         0.6407017385841847,
+         -0.026330652990716324
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5193,10 +5137,10 @@
        },
        "v": {
         "center": [
-         0.3914110472164034,
-         0.3045481322062509
+         0.4697007158876055,
+         0.07739326053323446
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5246,10 +5190,10 @@
        },
        "v": {
         "center": [
-         0.3914110472164034,
-         0.3045481322062509
+         0.4697007158876055,
+         0.07739326053323446
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5299,10 +5243,10 @@
        },
        "v": {
         "center": [
-         0.3914110472164034,
-         0.3045481322062509
+         0.4697007158876055,
+         0.07739326053323446
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5337,7 +5281,7 @@
        "M": {
         "center": [
          0.36469346112589074,
-         0.6153199315516837
+         0.5157763285081041
         ],
         "directionIndex": 2,
         "leader": null
@@ -5345,17 +5289,17 @@
        "s": {
         "center": [
          0.47712950590338077,
-         0.058648795940399304
+         0.22073400585552908
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3914110472164034,
-         0.32028017825699845
+         0.4697007158876055,
+         -0.04089737646107007
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5389,26 +5333,26 @@
        },
        "M": {
         "center": [
-         0.3632557813049445,
-         0.5697907624781607
+         0.19100429818609488,
+         0.3557191454500619
         ],
-        "directionIndex": 2,
+        "directionIndex": 3,
         "leader": null
        },
        "s": {
         "center": [
-         0.5583380441866099,
-         0.0002949330871032385
+         0.5645141374446049,
+         0.26935422973823536
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3830828433068177,
-         0.2860350156347128
+         0.44562366234359174,
+         -0.002499558032142357
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5442,26 +5386,26 @@
        },
        "M": {
         "center": [
-         0.3632557813049445,
-         0.5697907624781607
+         0.19100429818609488,
+         0.3557191454500619
         ],
-        "directionIndex": 2,
+        "directionIndex": 3,
         "leader": null
        },
        "s": {
         "center": [
-         0.5444975987296232,
-         -0.017293250919776154
+         0.5405295411952886,
+         0.3047909598520634
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3878089637792202,
-         0.3054685892968146
+         0.43196857318982046,
+         -0.010253402488761693
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5495,26 +5439,26 @@
        },
        "M": {
         "center": [
-         0.3632557813049445,
-         0.5697907624781607
+         0.19100429818609488,
+         0.3557191454500619
         ],
-        "directionIndex": 2,
+        "directionIndex": 3,
         "leader": null
        },
        "s": {
         "center": [
-         0.5444975987296232,
-         -0.017293250919776154
+         0.5405295411952886,
+         0.3047909598520634
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3878089637792202,
-         0.3054685892968146
+         0.43196857318982046,
+         -0.010253402488761693
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5548,26 +5492,26 @@
        },
        "M": {
         "center": [
-         0.3632557813049445,
-         0.5697907624781607
+         0.19100429818609488,
+         0.3557191454500619
         ],
-        "directionIndex": 2,
+        "directionIndex": 3,
         "leader": null
        },
        "s": {
         "center": [
-         0.5444975987296232,
-         -0.017293250919776154
+         0.5405295411952886,
+         0.3047909598520634
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.3878089637792202,
-         0.3054685892968146
+         0.43196857318982046,
+         -0.010253402488761693
         ],
-        "directionIndex": 2,
+        "directionIndex": 7,
         "leader": null
        }
       }
@@ -5825,17 +5769,17 @@
      ],
      "offsetPx": [
       0.0,
-      -36.59
+      -33.923
      ],
      "offsetWorld": [
       0.0,
-      0.54884807
+      0.50884807
      ],
      "box": [
       385.442,
-      253.487,
+      256.154,
       414.558,
-      273.333
+      276.0
      ],
      "leader": null,
      "overlaps": [],
@@ -5851,18 +5795,18 @@
       300.0
      ],
      "offsetPx": [
-      12.271,
-      21.006
+      13.666,
+      18.661
      ],
      "offsetWorld": [
-      0.184067928,
-      -0.315082725
+      0.204985652,
+      -0.279909504
      ],
      "box": [
-      406.925,
-      314.424,
-      417.618,
-      327.587
+      408.319,
+      312.079,
+      419.012,
+      325.242
      ],
      "leader": null,
      "overlaps": [],
@@ -5878,18 +5822,18 @@
       300.0
      ],
      "offsetPx": [
-      -16.856,
-      18.853
+      -15.998,
+      19.367
      ],
      "offsetWorld": [
-      -0.252835771,
-      -0.282793693
+      -0.239972528,
+      -0.290498133
      ],
      "box": [
-      376.766,
-      312.271,
-      389.522,
-      325.434
+      377.624,
+      312.785,
+      390.38,
+      325.948
      ],
      "leader": null,
      "overlaps": [],
@@ -5998,12 +5942,9 @@
         0
        ],
        "sourceUnitPxPerWorld": 45.0,
-       "anchor": "BC",
+       "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        -2.7704981320046573,
-        0.5160398505607366
-       ]
+       "ggbPointSize": 9
       },
       "sortKey": "e_A"
      },
@@ -6030,12 +5971,9 @@
         3
        ],
        "sourceUnitPxPerWorld": 45.0,
-       "anchor": "BC",
+       "anchor": null,
        "sourceFontSizePx": 16,
-       "centerWorld": [
-        3.195603985056377,
-        0.3288480697388033
-       ]
+       "ggbPointSize": 3
       },
       "sortKey": "e_B"
      },
@@ -6079,12 +6017,8 @@
         8
        ],
        "sourceUnitPxPerWorld": 45.0,
-       "anchor": "BC",
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        2.0901157695679715,
-        -0.11194063926930219
-       ]
+       "anchor": null,
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_s"
      },
@@ -6110,12 +6044,8 @@
         -8
        ],
        "sourceUnitPxPerWorld": 45.0,
-       "anchor": "BC",
-       "sourceFontSizePx": 16,
-       "centerWorld": [
-        0.3921036852545458,
-        0.11507056870091179
-       ]
+       "anchor": null,
+       "sourceFontSizePx": 16
       },
       "sortKey": "e_v"
      }
@@ -6212,8 +6142,8 @@
      "M": {
       "name": "M",
       "offset_ggb": [
-       1.632862398863138e-15,
-       36.589871315920234
+       1.4695761589768241e-15,
+       33.92320464925356
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -6223,8 +6153,8 @@
      "s": {
       "name": "s",
       "offset_ggb": [
-       12.27119522302204,
-       -21.005514983866185
+       13.665710126492396,
+       -18.660633575712342
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -6234,8 +6164,8 @@
      "v": {
       "name": "v",
       "offset_ggb": [
-       -16.855718036259894,
-       -18.85291287800828
+       -15.998168507213435,
+       -19.366542194981417
       ],
       "label_anchor": "MC",
       "kind": "static",
@@ -6288,13 +6218,13 @@
        "s": {
         "currentCenter": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
         "fixedCenter": null,
-        "preferredDirectionIndex": 7,
+        "preferredDirectionIndex": 1,
         "bisectorDirection": [
          0.882947592858927,
-         -0.4694715627858908
+         0.4694715627858908
         ],
         "angleParams": null
        },
@@ -6350,18 +6280,18 @@
        },
        "s": {
         "center": [
-         0.35317903714357085,
-         -0.18778862511435637
+         0.38849694085792796,
+         0.206567487625792
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.40615589271510655,
-         0.21595691888150984
+         0.01568803369457842,
+         -0.17931504565651418
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -6404,17 +6334,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.12361266300024977,
-         0.06572601879002471
+         0.01568803369457842,
+         -0.17931504565651418
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -6457,17 +6387,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.12361266300024977,
-         0.06572601879002471
+         0.01568803369457842,
+         -0.17931504565651418
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -6510,17 +6440,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.06572601879002471
+         0.06572601879002471
         ],
-        "directionIndex": 7,
+        "directionIndex": 1,
         "leader": null
        },
        "v": {
         "center": [
-         0.12361266300024977,
-         0.06572601879002471
+         0.01568803369457842,
+         -0.17931504565651418
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -6555,7 +6485,7 @@
        "M": {
         "center": [
          1.592040838891559e-17,
-         0.44752503444760794
+         0.40966354536589283
         ],
         "directionIndex": 2,
         "leader": null
@@ -6563,17 +6493,17 @@
        "s": {
         "center": [
          0.12361266300024977,
-         -0.2574860539612534
+         0.032097250621258205
         ],
-        "directionIndex": 7,
+        "directionIndex": 0,
         "leader": null
        },
        "v": {
         "center": [
-         0.12361266300024977,
-         0.06996101951364536
+         0.01568803369457842,
+         -0.29534982285364053
         ],
-        "directionIndex": 1,
+        "directionIndex": 6,
         "leader": null
        }
       }
@@ -6607,26 +6537,26 @@
        },
        "M": {
         "center": [
-         2.4492935982947068e-17,
-         0.4000000000000001
+         2.204364238465236e-17,
+         0.36000000000000004
         ],
         "directionIndex": 2,
         "leader": null
        },
        "s": {
         "center": [
-         0.10386867554316422,
-         -0.21635918802054338
+         0.12361266300024976,
+         0.032097250621258205
         ],
-        "directionIndex": 7,
+        "directionIndex": 0,
         "leader": null
        },
        "v": {
         "center": [
-         0.12361266300024977,
-         0.06996101951364536
+         -0.1322750452844969,
+         -0.17579337983833254
         ],
-        "directionIndex": 1,
+        "directionIndex": 5,
         "leader": null
        }
       }
@@ -6660,24 +6590,24 @@
        },
        "M": {
         "center": [
-         2.4492935982947068e-17,
-         0.4000000000000001
+         2.204364238465236e-17,
+         0.36000000000000004
         ],
         "directionIndex": 2,
         "leader": null
        },
        "s": {
         "center": [
-         0.10386867554316422,
-         -0.21635918802054338
+         0.12478639909521953,
+         -0.18118596689823574
         ],
         "directionIndex": 7,
         "leader": null
        },
        "v": {
         "center": [
-         -0.15716329233696624,
-         -0.1840701564326748
+         -0.14430004940126934,
+         -0.19177459618727186
         ],
         "directionIndex": 5,
         "leader": null
@@ -6713,24 +6643,24 @@
        },
        "M": {
         "center": [
-         2.4492935982947068e-17,
-         0.4000000000000001
+         2.204364238465236e-17,
+         0.36000000000000004
         ],
         "directionIndex": 2,
         "leader": null
        },
        "s": {
         "center": [
-         0.10386867554316422,
-         -0.21635918802054338
+         0.12478639909521953,
+         -0.18118596689823574
         ],
         "directionIndex": 7,
         "leader": null
        },
        "v": {
         "center": [
-         -0.15716329233696624,
-         -0.1840701564326748
+         -0.14430004940126934,
+         -0.19177459618727186
         ],
         "directionIndex": 5,
         "leader": null
@@ -6766,24 +6696,24 @@
        },
        "M": {
         "center": [
-         2.4492935982947068e-17,
-         0.4000000000000001
+         2.204364238465236e-17,
+         0.36000000000000004
         ],
         "directionIndex": 2,
         "leader": null
        },
        "s": {
         "center": [
-         0.10386867554316422,
-         -0.21635918802054338
+         0.12478639909521953,
+         -0.18118596689823574
         ],
         "directionIndex": 7,
         "leader": null
        },
        "v": {
         "center": [
-         -0.15716329233696624,
-         -0.1840701564326748
+         -0.14430004940126934,
+         -0.19177459618727186
         ],
         "directionIndex": 5,
         "leader": null

@@ -320,7 +320,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     unresolved_visibility = resolve_visibility(infos, by_label, point_of)
     from .ggb_text import snapshot_captions
     snapshot_captions(infos, point_of, sc['view'], sc.get('decimals'), classic_of, split_text_parts)
-    properties = [w for info in infos for w in property_warnings(info, sc['view'])]
+    properties = [w for info in infos for w in property_warnings(info, sc['view'], label_placement=label_placement)]
     invalid_sliders = {w['ggb_name'] for w in properties if w['code'] == 'slider_range_dropped'}
 
     diag_outputs = {}
@@ -528,7 +528,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         entries.append(e)
     doc = tr.document
     from .ggb_text import promote_texts
-    promote_texts(doc, entries, ns)
+    promote_texts(doc, entries, ns, label_placement=label_placement, view=sc['view'])
 
     def direct_refs(nid):
         el = doc['elements'].get(nid)

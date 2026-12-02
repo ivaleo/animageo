@@ -208,17 +208,18 @@
         "offsetPx": {
           "description": "Source labelOffset in pixels, right and up. [0, 0] keeps the type-specific base.",
           "type": "array",
-          "items": {"type": "number"},
+          "items": {"type": "number", "minimum": -1000000, "maximum": 1000000},
           "minItems": 2,
           "maxItems": 2
         },
-        "sourceUnitPxPerWorld": {"type": "number", "exclusiveMinimum": 0},
-        "sourceFontSizePx": {"type": "number", "exclusiveMinimum": 0},
-        "sourcePointSizePx": {"type": "number", "minimum": 0},
+        "sourceUnitPxPerWorld": {"type": "number", "minimum": 0.000001, "maximum": 1000000},
+        "sourceFontSizePx": {"type": "number", "minimum": 0.000001, "maximum": 1000000},
+        "sourcePointSizePx": {"type": "number", "minimum": 0, "maximum": 10000},
         "sourceLineThickness": {
           "description": "Raw GeoGebra lineStyle thickness, independent of the current stroke style.",
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 10000
         }
       }
     },

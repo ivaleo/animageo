@@ -349,8 +349,10 @@ def _appearance_plan(doc, unit, *, inputs=None, evaluated=None, roles=None) -> t
         if shown:
             style['label_mode'] = LABEL_MODES[mode]
         offset = label.get('offsetWorld')
+        world_edit = False
         if offset is not None:
             if _finite_pair(offset):
+                world_edit = True
                 style['label_offset_px'] = [float(offset[0]) * unit, float(offset[1]) * unit]
                 style['label_placement_locked'] = True
             else:
@@ -380,7 +382,7 @@ def _appearance_plan(doc, unit, *, inputs=None, evaluated=None, roles=None) -> t
                 else:
                     diagnostics.append({'code': 'unknown_style_key', 'elementId': el_id, 'key': key})
         plan[el_id] = {'visible': visible if isinstance(visible, bool) else True, 'style': style}
-        if 'ggbPlacement' in label and not style.get('label_placement_locked'):
+        if 'ggbPlacement' in label and not world_edit:
             plan[el_id]['ggbPlacement'] = label['ggbPlacement']
     marks = sorted(el_id for el_id, el in doc.elements.items() if el.get('type') == 'mark')
     decorations = []
@@ -480,9 +482,8 @@ def apply_appearance(construction, names, plan) -> None:
 
     Visibility (of drawn elements, not of a classic ``Var``) and the style
     keys of each entry. An element the renderer does not draw (no value, an
-    equality mark, a number, a free number's ``Var``; ``geo.is_drawn``) gets
-    ``label_visible = False``: automatic placement would otherwise see a
-    label that is never drawn.
+    equality mark, a number, a free number's ``Var``; ``geo.is_drawn``) or
+    whose renderer draws no labels (a function) gets ``label_visible = False``.
     """
     from ..geo import construction as geo
     for el_id, entry in plan.items():
@@ -495,7 +496,7 @@ def apply_appearance(construction, names, plan) -> None:
             elem._native_ggb_label_placement = entry.get('ggbPlacement')
         for key, (channel, field) in _CHANNEL_FIELDS.items():
             setattr(elem, _MARK_ATTRIBUTES[key], entry.get(channel, {}).get(field))
-        if not isinstance(elem, geo.Element) or not geo.is_drawn(elem.data):
+        if not isinstance(elem, geo.Element) or not geo.is_drawn(elem.data) or isinstance(elem.data, geo.Function):
             elem.style['label_visible'] = False
 
 

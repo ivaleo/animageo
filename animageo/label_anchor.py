@@ -372,27 +372,41 @@ def _ggb_label_seat(pos, base_px, offset_px, source_unit, style_unit,
     facing that spot, even if it is in the interior of a face.
     """
     w, h, depth = ink
+    if not math.isfinite(style_unit) or style_unit <= 0:
+        raise ValueError('GeoGebra label placement requires a finite positive style unit')
     rel = (base_px[0] + float(offset_px[0]), base_px[1] + float(offset_px[1]))
     r = source_font_px / font_px if font_px > 1e-9 else 1.0
+    if not math.isfinite(r) or r <= 0:
+        raise ValueError('GeoGebra label placement requires a finite positive font ratio')
     if attach is not None and source_unit:
         g = float(source_unit)
+        if not math.isfinite(g) or g <= 0:
+            raise ValueError('GeoGebra label placement requires a finite positive source unit')
         w0_px, h0_px, d0_px = w * r * style_unit, h * r * style_unit, depth * r * style_unit
         center = (pos[0] + (rel[0] + w0_px / 2.0) / g,
                   pos[1] + (rel[1] - d0_px + h0_px / 2.0) / g)
+        if not all(map(math.isfinite, center)):
+            raise ValueError('Non-finite GeoGebra label attachment')
         spot = attach(center)
         if spot is not None:
             rel = (rel[0] + (float(pos[0]) - float(spot[0])) * g,
                    rel[1] + (float(pos[1]) - float(spot[1])) * g)
             pos = (float(spot[0]), float(spot[1]))
     origin = (pos[0] + rel[0] / style_unit, pos[1] + rel[1] / style_unit)
+    if not all(math.isfinite(v) for v in (*pos[:2], *origin, w, h, depth)):
+        raise ValueError('Non-finite GeoGebra label geometry')
     if w < 1e-9 or h < 1e-9:
         center = (origin[0] + w / 2.0, origin[1] - depth + h / 2.0)
     else:
         w0, h0, depth0 = w * r, h * r, depth * r
+        if not (0 < w0 < math.inf and 0 < h0 < math.inf and math.isfinite(depth0)):
+            raise ValueError('Invalid GeoGebra source ink box')
         left0, bottom0 = origin[0], origin[1] - depth0
         ax = min(max(float(pos[0]), left0), left0 + w0)
         ay = min(max(float(pos[1]), bottom0), bottom0 + h0)
         fx = (ax - left0) / w0
         fy = (ay - bottom0) / h0
         center = (ax + (0.5 - fx) * w, ay + (0.5 - fy) * h)
+    if not all(map(math.isfinite, center)):
+        raise ValueError('Non-finite GeoGebra label centre')
     return _GgbLabelSeat((float(pos[0]), float(pos[1])), origin, tuple(map(float, center)))

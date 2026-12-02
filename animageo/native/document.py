@@ -176,6 +176,20 @@ def _is_number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+_GGB_LABEL_BOUNDS = {
+    'offsetPx': (-1e6, 1e6),
+    'sourceUnitPxPerWorld': (1e-6, 1e6),
+    'sourceFontSizePx': (1e-6, 1e6),
+    'sourcePointSizePx': (0, 1e4),
+    'sourceLineThickness': (0, 1e4),
+}
+
+
+def _ggb_label_number_in_range(key, value):
+    low, high = _GGB_LABEL_BOUNDS[key]
+    return _is_number(value) and low <= value <= high
+
+
 def _is_finite_number(value) -> bool:
     return _is_number(value) and math.isfinite(value)
 
@@ -616,16 +630,17 @@ class _Structure:
         self.keys(value, path, 'ggbPlacement', required, required + optional)
         if 'version' in value and (type(value['version']) is not int or value['version'] != 1):
             self.add(path + '/version', 'ggbPlacement version must be 1')
-        if 'offsetPx' in value:
-            self.numbers(value['offsetPx'], path + '/offsetPx', 'offsetPx', 2)
-        for key in (*required[2:], *optional):
-            if key not in value:
-                continue
-            number = value[key]
-            positive = key in ('sourceUnitPxPerWorld', 'sourceFontSizePx')
-            if not _is_number(number) or (number <= 0 if positive else number < 0):
-                qualifier = 'positive' if positive else 'non-negative'
-                self.add(path + '/' + key, f'{key} must be a finite {qualifier} number')
+        def bounded(key, number, field):
+            if not _ggb_label_number_in_range(key, number):
+                low, high = _GGB_LABEL_BOUNDS[key]
+                self.add(field, f'{key} must be a finite number in [{low:g}, {high:g}]')
+
+        if 'offsetPx' in value and self.numbers(value['offsetPx'], path + '/offsetPx', 'offsetPx', 2):
+            for i, number in enumerate(value['offsetPx']):
+                bounded('offsetPx', number, f'{path}/offsetPx/{i}')
+        for key in ('sourceUnitPxPerWorld', *optional):
+            if key in value:
+                bounded(key, value[key], path + '/' + key)
 
     def document(self, doc):
         self.keys(doc, '', 'the document', _REQUIRED)

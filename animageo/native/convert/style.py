@@ -105,28 +105,44 @@ def ggb_style(info: dict) -> dict:
 
 
 def _ggb_placement(info, view, font_size_px):
+    from ..document import _ggb_label_number_in_range
     from .ggb import _float
 
     cs = view.find('coordSystem') if view is not None else None
     # Classic parse_view uses scale for ptUnit_ggb, even if yscale differs.
     unit = _float(cs.get('scale')) if cs is not None else None
     offset = info.get('label_offset', (0.0, 0.0))
-    if unit is None or unit <= 0 or None in offset:
+    if not _ggb_label_number_in_range('sourceUnitPxPerWorld', unit) or any(
+            not _ggb_label_number_in_range('offsetPx', v) for v in offset):
         return None
     result = {'version': 1, 'offsetPx': [offset[0] + 0.0, -offset[1] + 0.0],
               'sourceUnitPxPerWorld': unit}
-    if font_size_px is not None and font_size_px > 0:
+    if _ggb_label_number_in_range('sourceFontSizePx', font_size_px):
         result['sourceFontSizePx'] = font_size_px
     if info.get('type') == 'point':
         size = info.get('point_size')
-        if size is not None and size >= 0:
+        if _ggb_label_number_in_range('sourcePointSizePx', size):
             result['sourcePointSizePx'] = size
     if info.get('type') == 'vector' and info.get('color') is not None:
         # Classic reads lineStyle within the objColor branch.
         thickness = info.get('line_style', {}).get('thickness')
-        if thickness is not None and thickness >= 0:
+        if _ggb_label_number_in_range('sourceLineThickness', thickness):
             result['sourceLineThickness'] = thickness
     return result
+
+
+def _appearance_offset(info, native_type, view, label_placement, font_size_px=None):
+    if label_placement == 'ggb':
+        if native_type in _GGB_PLACEMENT_TYPES:
+            return 'ggbPlacement', _ggb_placement(info, view, font_size_px)
+        if native_type == 'text' and 'label_offset' in info:
+            # Free text has a top-left position, not a geometric label base.
+            source = _ggb_placement(info, view, None)
+            unit = source['sourceUnitPxPerWorld'] if source is not None else None
+            return 'offsetWorld', [v / unit for v in source['offsetPx']] if unit is not None else None
+        if native_type == 'function':
+            return 'offsetWorld', None
+    return 'offsetWorld', _label_offset(info, view)
 
 
 def appearance(info: dict, native_type: str | None, *, view=None,
@@ -136,11 +152,12 @@ def appearance(info: dict, native_type: str | None, *, view=None,
     if info.get('show_object') is not None:
         entry['visible'] = bool(info['show_object'])
     label = label_of(info, native_type)
-    placement = label_placement == 'ggb' and native_type in _GGB_PLACEMENT_TYPES
-    offset = _ggb_placement(info, view, font_size_px) if placement else _label_offset(info, view)
+    if label_placement == 'ggb' and native_type == 'function' and label is not None:
+        label = {'mode': 'none'}
+    key, offset = _appearance_offset(info, native_type, view, label_placement, font_size_px)
     if offset is not None:
         label = label or {'mode': 'name' if native_type == 'point' else 'none'}
-        label['ggbPlacement' if placement else 'offsetWorld'] = offset
+        label[key] = offset
     if label is not None:
         entry['label'] = label
     return entry
@@ -181,7 +198,7 @@ def layer_overrides(info, native_type):
     return out
 
 
-def property_warnings(info, view):
+def property_warnings(info, view, *, label_placement='world'):
     """Properties that have no faithful native representation; never run expressions."""
     out = []
 
@@ -201,7 +218,10 @@ def property_warnings(info, view):
                 'caption_error', 'подстановки GeoGebra в caption не поддерживаются.'))
     if info['type'] == 'numeric' and (info.get('show_label') or info.get('slider') is not None):
         warn('slider_display_dropped', 'Сохранено число; полоса ползунка и её подпись на холсте не переносятся.')
-    if 'label_offset' in info and _label_offset(info, view) is None:
+    if label_placement == 'ggb' and info['type'] == 'function':
+        if info.get('show_label'):
+            warn('label_type_unsupported', 'Подписи графиков функций не рисуются в native.')
+    elif 'label_offset' in info and _appearance_offset(info, info['type'], view, label_placement)[1] is None:
         warn('label_offset_dropped', 'Смещение подписи не переносится: нет корректного масштаба вида или координат.')
     line = info.get('line_style', {})
     if info['type'] != 'penstroke' and line.get('type', 0) not in (0, 10, 15, 20, 30):

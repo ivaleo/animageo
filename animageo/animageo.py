@@ -3624,10 +3624,9 @@ class AnimaGeoScene(MovingCameraScene):
             ggb_raw = getattr(elem, 'ggb_raw', None) or {}
             spot = None
             if native_ggb is not None:
-                source, spot, _ = native_ggb
+                source, spot, _, label_offset_px = native_ggb
                 ptUnit_ggb = source['sourceUnitPxPerWorld']
                 ggb_font_px = source.get('sourceFontSizePx')
-                label_offset_px = source['offsetPx']
             elif ggb_raw and _resolve_style(self, elem, 'label_anchor', default=None) is None:
                 spot = ggb_label_anchor(elem, self.geo, ptUnit_ggb=ptUnit_ggb)
             if spot is not None:
@@ -3852,11 +3851,15 @@ class AnimaGeoScene(MovingCameraScene):
         if self._label_contrast_mode() == 'auto':
             col_label = self._contrast_adjusted_label_color(
                 col_label, self._label_center_2d(pos, ctx))
+        offset = ctx.label_offset_px
+        if ctx.auto_placed:
+            from .label_placement import _offset_from_render_spot
+            offset = _offset_from_render_spot(elem, pos, offset, ctx.ptUnit_ggb)
         label = create_label(
             elem, pos, col_label, ctx.font_size, ctx.zz_label,
             ctx.ptUnit_style, ptUnit_ggb=ctx.ptUnit_ggb, anchor=ctx.label_anchor,
             ggb_font_px=ctx.ggb_font_px, label_text=ctx.label_text,
-            label_offset_px=ctx.label_offset_px, auto_placed=ctx.auto_placed,
+            label_offset_px=offset, auto_placed=ctx.auto_placed,
             label_spec=ctx.label_spec, dynamic=ctx.label_dynamic,
             ggb_manual_base_px=ctx.ggb_manual_base_px,
             ggb_label_attach=ctx.ggb_label_attach,
@@ -4438,7 +4441,9 @@ class AnimaGeoScene(MovingCameraScene):
                 ctx, 'ends'),
         ]
         if ctx.has_label:
-            label_pos = Arc(
+            from .label_placement import _native_arc_label_spot
+            spot = _native_arc_label_spot(elem.data)
+            label_pos = [*spot, 0.0] if spot is not None else Arc(
                 arc_center=c, radius=elem.data.radius + 0.7,
                 start_angle=a1, angle=a2 - a1,
             ).point_from_proportion(0.5)
@@ -4520,10 +4525,15 @@ class AnimaGeoScene(MovingCameraScene):
                 cap_style=_CAP_MAP[ctx.cap]).set_z_index(ctx.zz),
         ]
         if ctx.has_label:
-            mid_angle = a1 + angle_diff / 2
-            label_pos = c + elem.data.radius * 0.7 * np.array(
-                [np.cos(mid_angle), np.sin(mid_angle), 0],
-            )
+            from .label_placement import _native_arc_label_spot
+            spot = _native_arc_label_spot(elem.data)
+            if spot is None:
+                mid_angle = a1 + angle_diff / 2
+                label_pos = c + elem.data.radius * 0.7 * np.array(
+                    [np.cos(mid_angle), np.sin(mid_angle), 0],
+                )
+            else:
+                label_pos = [*spot, 0.0]
             self._append_label(arr, elem, label_pos, ctx)
         return VGroup(*arr, name=elem.name)
 

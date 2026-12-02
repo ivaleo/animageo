@@ -235,7 +235,7 @@ def test_native_tex_matches_classic_and_svg(tmp_path, index):
         assert reported['anchor'] == pytest.approx(tex[eid]['point'], abs=0.02), name
 
 
-def test_paint_layout_and_task_agree_on_home():
+def test_manual_seat_and_solver_home_are_separate():
     config = style(29)
     config['overlay']['label_placement'] = {'respect_current_position': True}
     doc, report = import_scene(source(), label_placement='ggb')
@@ -248,8 +248,8 @@ def test_paint_layout_and_task_agree_on_home():
     row = next(row for row in task['labels'] if row['id'] == eid)
     assert paint['anchor'] == layout[eid]['anchor'] == 'MC'
     assert paint['offsetWorld'] == pytest.approx(layout[eid]['offsetWorld'], abs=1e-6)
-    box = paint['boxWorld']
-    assert row['manual']['centerWorld'] == pytest.approx([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+    assert 'centerWorld' not in row['manual']
+    assert row['manual']['anchor'] is None
     assert row['manual']['offsetPx'] == [12, 8]
     assert row['hintPx'] is None
     placed = native.layout_labels(doc, style_config=config, place=True)
@@ -290,3 +290,219 @@ def test_world_edit_and_explicit_anchors_take_precedence():
     edited = native.layout_labels(doc, style_config=config, place=True)[eid]
     assert edited['locked'] and not edited['placed']
     assert edited['offsetWorld'] == [0.25, -0.5]
+
+
+def _variants_xml(edit):
+    with ZipFile(BytesIO(source(20, 75))) as archive:
+        root = ET.fromstring(archive.read('geogebra.xml'))
+    edit(root)
+    buf = BytesIO()
+    with ZipFile(buf, 'w') as archive:
+        archive.writestr(ZipInfo('geogebra.xml'), ET.tostring(root))
+    return buf.getvalue()
+
+
+def _svg_agrees(doc, names, config, options, path, *, paint=True):
+    pytest.importorskip('manim')
+    tex = native.layout_labels(doc, style_config=config, export_layout=options, backend='tex')
+    svg = native.render(doc, style_config=config, export_layout=options, out=path).report
+    resolved = native.resolve_paint(doc, style_config=config, export_layout=options)['elements'] if paint else None
+    u, (ox, oy) = svg['canvas']['unit'], svg['canvas']['origin']
+    for eid in names:
+        entry, rendered = tex[eid], svg['elements'][eid]['label']
+        assert rendered['anchor'] == pytest.approx(entry['point'], abs=0.02)
+        assert rendered['box'] == pytest.approx(entry['box'], abs=0.02)
+        if resolved is not None:
+            detail = resolved[eid]['label']
+            sx, sy = detail['spotWorld']
+            assert entry['point'] == pytest.approx([ox + u * sx, oy - u * sy], abs=0.08)
+            assert detail['offsetWorld'] == pytest.approx(entry['offsetWorld'], abs=0.003)
+    return tex, svg
+
+
+@pytest.mark.parametrize('mode', ['ggb', 'anchor', 'world', 'auto'])
+def test_arc_and_sector_spot_in_render_and_canvas(tmp_path, mode):
+    doc, report = import_scene(source(), label_placement='ggb')
+    config = style(16)
+    config['overlay']['label_placement'] = {'enabled': mode == 'auto', 'respect_current_position': True}
+    names = [ids(report)[name] for name in ('a', 'q')]
+    for eid in names:
+        if mode in ('anchor', 'world'):
+            doc['appearance'][eid]['overrides'] = {'label_anchor': 'TR'}
+        if mode == 'world':
+            doc['appearance'][eid]['label']['offsetWorld'] = [0.25, -0.5]
+    options = {'content': {'world_per_style_px': 1 / 30}}
+    tex, svg = _svg_agrees(doc, names, config, options, tmp_path / 'arc.svg', paint=mode != 'auto')
+    assert all(tex[eid]['placed'] == (mode == 'auto') for eid in names)
+    if mode == 'auto':
+        from animageo.native.labels import build_document_label_task, solve_label_task
+
+        task = build_document_label_task(doc, style_config=config, export_layout=options, backend='tex')
+        solved = solve_label_task(task)
+        u, (ox, oy) = svg['canvas']['unit'], svg['canvas']['origin']
+        for eid in names:
+            row = next(r for r in task['labels'] if r['id'] == eid)
+            target = [a + off / task['style']['ptUnit_ggb']
+                      for a, off in zip(row['anchor'], solved[eid]['offset_ggb'])]
+            x, y = tex[eid]['point']
+            dx, dy = tex[eid]['offsetWorld']
+            assert [(x - ox) / u + dx, (oy - y) / u + dy] == pytest.approx(target, abs=0.001 / u)
+
+
+def test_solver_lock_does_not_change_source_seat(tmp_path):
+    from animageo.native.labels import build_document_label_task
+
+    doc, report = import_scene(source(), label_placement='ggb')
+    eid = ids(report)['A']
+    config = style(16)
+    plain = native.layout_labels(doc, style_config=config)[eid]
+    config['overlay']['per_type']['point']['label_placement_locked'] = True
+    config['overlay']['label_placement'] = {'enabled': True, 'respect_current_position': True}
+    for pinned in (False, True):
+        if pinned:
+            doc['appearance'][eid]['label']['offsetWorld'] = [0.25, -0.5]
+        layout, _ = _svg_agrees(doc, [eid], config, {}, tmp_path / 'lock.svg')
+        got = layout[eid]
+        assert got['locked'] and not got['placed']
+        assert eid not in {row['id'] for row in build_document_label_task(doc, style_config=config)['labels']}
+        if pinned:
+            assert got['offsetWorld'] == [0.25, -0.5] and got['anchor'] == 'BC'
+        else:
+            assert got['box'] == pytest.approx(plain['box'], abs=0.08)
+            assert got['anchor'] == 'MC'
+
+
+def test_style_anchor_and_offset_beat_source_offset(tmp_path):
+    from animageo.native.labels import build_document_label_task
+
+    doc, report = import_scene(source(20, 75), label_placement='ggb')
+    config = style(29)
+    eid = ids(report)['A']
+    config['overlay']['per_type']['point'].update(label_anchor='TR', label_offset_px=[50, 40])
+    config['overlay']['label_placement'] = {'respect_current_position': True}
+    view = {'content': {'world_per_style_px': 1 / 30}}
+    layout, _ = _svg_agrees(doc, [eid], config, view, tmp_path / 'offset.svg')
+    assert layout[eid]['offsetWorld'] == pytest.approx([50 / 45, 40 / 45 + 5 / 30])
+    task = build_document_label_task(doc, style_config=config, export_layout=view)
+    row = next(row for row in task['labels'] if row['id'] == eid)
+    assert row['manual']['offsetPx'] == [50, 40]
+    assert row['manual']['anchor'] == 'TR'
+    assert row['manual']['sourceUnitPxPerWorld'] == 45
+    doc['appearance'][eid]['label']['offsetWorld'] = [0.25, -0.5]
+    layout, _ = _svg_agrees(doc, [eid], config, view, tmp_path / 'offset.svg')
+    assert layout[eid]['offsetWorld'] == [0.25, -0.5]
+
+
+@pytest.mark.parametrize('axes', [45, 75])
+def test_classic_and_native_solver_hints(tmp_path, axes):
+    pytest.importorskip('manim')
+    from animageo import AnimaGeoScene
+    from animageo.native.labels import build_document_label_task, build_label_task, solve_label_task
+
+    data = source(20, axes)
+    doc, report = import_scene(data, label_placement='ggb')
+    config = style(29)
+    config['overlay']['per_type']['point']['size_px'] = 10
+    cfg = {'respect_current_position': True}
+    config['overlay']['label_placement'] = cfg
+    options = {'content': {'world_per_style_px': 1 / 45}}
+    path = tmp_path / 'matrix.ggb'
+    path.write_bytes(data)
+    scene = AnimaGeoScene()
+    scene.loadGGB(str(path), style=config, generate_stubs=False, **options)
+    # Native import uses the applet's per-axis world bounds. Compare solver
+    # inputs at the same camera bounds, since a line/ray seat follows the view.
+    export = scene.style.export
+    u, x, y = (export[k] for k in ('ptUnit', 'ptXZero', 'ptYZero'))
+    doc['viewDefaults']['bounds'] = [-x / u, (y - export['ptHeight']) / u,
+                                     (export['ptWidth'] - x) / u, y / u]
+    a = build_label_task(scene, cfg)
+    b = build_document_label_task(doc, style_config=config, export_layout=options, backend='tex')
+    classic_hints, native_hints = (solve_label_task(task, checkpoints=True)['checkpoints'][0]['labels']
+                                   for task in (a, b))
+    for name in KINDS:
+        aa, bb = classic_hints[name], native_hints[ids(report)[name]]
+        assert aa['preferredDirectionIndex'] == bb['preferredDirectionIndex'], name
+        for key in ('currentCenter', 'fixedCenter'):
+            if aa[key] is None:
+                assert bb[key] is None, (name, key)
+            else:
+                assert bb[key] == pytest.approx(aa[key], abs=0.5 / 45), (name, key)
+
+
+@pytest.mark.parametrize('key,value', [
+    ('offsetPx', [1e155, 0]), ('offsetPx', [1e308, 1e308]),
+    ('sourceFontSizePx', 5e-324), ('sourceUnitPxPerWorld', 5e-324),
+    ('sourceLineThickness', 1e308), ('sourcePointSizePx', 1e308),
+])
+def test_out_of_range_provenance_never_reaches_arithmetic(key, value):
+    from animageo.native.document import LoadError
+
+    doc, report = import_scene(source(), label_placement='ggb')
+    target = doc['appearance'][ids(report)['s']]['label']['ggbPlacement']
+    target[key] = value
+    assert any(('/ggbPlacement/' + key) in i.path for i in native.validate(doc))
+    for place in (True, False):
+        with pytest.raises(LoadError, match=key):
+            native.layout_labels(doc, place=place)
+
+
+def test_provenance_bounds_are_inclusive_and_finite_in_json():
+    doc, report = import_scene(source(), label_placement='ggb')
+    target = doc['appearance'][ids(report)['v']]['label']['ggbPlacement']
+    target.update(offsetPx=[1e6, -1e6], sourceFontSizePx=1e-6, sourceUnitPxPerWorld=1e-6,
+                  sourceLineThickness=1e4)
+    assert native.validate(doc) == []
+    config = {'overlay': {'label_placement': {'respect_current_position': True}}}
+    for place in (True, False):
+        result = native.layout_labels(doc, place=place, style_config=config)
+        json.dumps(result, allow_nan=False)
+    json.dumps(native.resolve_paint(doc), allow_nan=False)
+
+
+def test_opt_in_text_offset_and_unsupported_function_label(tmp_path):
+    pytest.importorskip('manim')
+    from animageo import AnimaGeoScene
+    from animageo.native.rendering import _leaf_boxes
+
+    def edit(root):
+        c = root.find('construction')
+        ET.SubElement(c, 'expression', label='f', exp='x^2', type='function')
+        f = ET.SubElement(c, 'element', type='function', label='f')
+        ET.SubElement(f, 'show', object='true', label='true')
+        ET.SubElement(f, 'labelOffset', x='90', y='75')
+        ET.SubElement(c, 'expression', label='T', exp='"hello"')
+        text = ET.SubElement(c, 'element', type='text', label='T')
+        ET.SubElement(text, 'show', object='true', label='false')
+        ET.SubElement(text, 'startPoint', x='-1', y='1', z='1')
+        ET.SubElement(text, 'labelOffset', x='90', y='75')
+
+    data = _variants_xml(edit)
+    doc, report = import_scene(data, label_placement='ggb')
+    names = ids(report)
+    view = {'content': {'world_per_style_px': 1 / 45}}
+    config = style(20)
+    ggb = tmp_path / 'text.ggb'
+    ggb.write_bytes(data)
+    scene = AnimaGeoScene()
+    scene.loadGGB(str(ggb), style=config, generate_stubs=False, **view)
+    rendered = native.render(doc, style_config=config, export_layout=view, out=tmp_path / 'text.svg').report
+    bounds = _leaf_boxes(scene.mobject(scene.element('T').name), labels=False)
+    assert doc['appearance'][names['T']]['label']['offsetWorld'] == [2, -75 / 45]
+    assert rendered['elements'][names['T']]['box'][:2] == pytest.approx(_box_px(bounds, rendered['canvas'])[:2],
+                                                                       abs=0.05)
+    assert rendered['elements'][names['f']]['label'] is None
+    assert not native.resolve_paint(doc)['elements'][names['f']].get('label', {}).get('shown')
+    assert names['f'] not in native.layout_labels(doc)
+    assert any(w['ggb_name'] == 'f' and w['code'] == 'label_type_unsupported' for w in report['warnings'])
+
+
+def test_offset_warning_uses_selected_view_scale():
+    def edit(root):
+        root.find('euclidianView/coordSystem').set('yscale', '0')
+
+    data = _variants_xml(edit)
+    for mode, dropped in (('world', True), ('ggb', False)):
+        _, report = import_scene(data, label_placement=mode)
+        assert any(w['code'] == 'label_offset_dropped' and w['ggb_name'] == 'B'
+                   for w in report['warnings']) == dropped

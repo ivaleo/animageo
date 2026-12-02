@@ -31,7 +31,7 @@ import re
 import threading
 import numpy as np
 from dataclasses import dataclass, field, fields, replace
-from math import pi, cos, sin, atan2, sqrt, inf, isfinite
+from math import pi, cos, sin, atan2, sqrt, hypot, inf, isfinite
 from typing import Any, Callable, Optional
 
 from .style.resolver import resolve as _resolve_style
@@ -1750,19 +1750,21 @@ def _ggb_anchor_descender(source_font_px, style_unit):
 
 
 def _document_ggb_label(scene, elem, *, before_solver=False):
-    """Source record, type-specific base (if applicable), and explicit anchor."""
+    """Source, type-specific base, explicit anchor, and resolved source-pixel offset."""
     source = getattr(elem, '_native_ggb_label_placement', None)
-    if source is None or _resolve_style(scene, elem, 'label_placement_locked', default=False):
+    if source is None:
         return None
     if elem.style.get('_auto_placed'):
         if not before_solver:
             return None
-        explicit = getattr(elem, '_native_ggb_label_anchor_before_solver', None)
+        explicit, offset = getattr(elem, '_native_ggb_label_before_solver', (None, None))
     else:
         explicit = _resolve_style(scene, elem, 'label_anchor', default=None)
+        offset = _authored_label_offset(scene, elem)
     from .label_anchor import ggb_label_anchor
-    base = ggb_label_anchor(elem, scene.geo, source['sourceUnitPxPerWorld']) if explicit is None else None
-    return source, base, explicit
+    base = (ggb_label_anchor(elem, scene.geo, source['sourceUnitPxPerWorld'])
+            if explicit is None and not before_solver else None)
+    return source, base, explicit, source['offsetPx'] if offset is None else offset
 
 
 def _document_ggb_seat(scene, elem, ggb, *, text=None, font_px=None):
@@ -1770,7 +1772,7 @@ def _document_ggb_seat(scene, elem, ggb, *, text=None, font_px=None):
     from .constants import GGB_FONT_SCALE
     from .label_anchor import _ggb_label_seat, nearest_point
 
-    source, base, _ = ggb
+    source, base, _, offset = ggb
     style_unit = _style_ptUnit(scene.style)
     if text is None:
         text = resolve_label_text(scene, elem)
@@ -1784,7 +1786,7 @@ def _document_ggb_seat(scene, elem, ggb, *, text=None, font_px=None):
     source_font_px = source.get('sourceFontSizePx', 16.0)
     current_font_px = font_size * style_unit / GGB_FONT_SCALE if font_size else source_font_px
     pos, base_px = base
-    seat = _ggb_label_seat(pos, base_px, source['offsetPx'], source['sourceUnitPxPerWorld'],
+    seat = _ggb_label_seat(pos, base_px, offset, source['sourceUnitPxPerWorld'],
                            style_unit, source_font_px, current_font_px, ink,
                            lambda xy: nearest_point(elem, xy, scene.geo))
     return seat, ink
@@ -1875,7 +1877,48 @@ def label_spot(scene, elem):
     if isinstance(elem.data, geo.Angle):
         ap = _angle_label_params(scene, elem, 0.0, 0.0)
         return compute_angle_label_base_center(elem.data, ap, _style_ptUnit(scene.style))
+    arc = _native_arc_label_spot(elem.data)
+    if arc is not None:
+        return arc
     return _get_anchor(elem, scene)
+
+
+def _is_native_label_arc(data):
+    from .geo import lib_elements as geo
+    return hasattr(data, '_native') and type(data) in (geo.Arc, geo.CircleSector)
+
+
+def _native_arc_label_spot(data):
+    """Ordinary render anchor of a native arc or sector, without Manim."""
+    from .geo import lib_elements as geo
+    if not _is_native_label_arc(data):
+        return None
+    a0, a1 = data.angles
+    mid = a0 + (a1 - a0) / 2
+    radius = data.radius + 0.7 if type(data) is geo.Arc else data.radius * 0.7
+    return (float(data.center[0] + radius * cos(mid)),
+            float(data.center[1] + radius * sin(mid)))
+
+
+def _has_classic_conic_solver_origin(elem):
+    """An imported classic conic had no shape-specific solver anchor."""
+    if getattr(elem, '_native_ggb_label_placement', None) is None:
+        return False
+    from .geo import lib_elements as geo
+    return isinstance(elem.data, geo.Conic)
+
+
+def _offset_from_render_spot(elem, spot, offset, unit):
+    """Translate a solver offset to the renderer's spot when its origin differs."""
+    if offset is not None:
+        if _is_native_label_arc(elem.data):
+            origin = elem.data.center
+        elif _has_classic_conic_solver_origin(elem):
+            origin = (0, 0)
+        else:
+            return offset
+        return tuple(offset[i] + (origin[i] - spot[i]) * unit for i in range(2))
+    return offset
 
 
 def _label_hint(scene, elem):
@@ -1927,7 +1970,7 @@ def _scene_label_facts(scene, config, *, names=None):
         if names is not None:
             _finite_task_number(font_size, f"labels[{names.get(elem.name, elem.name)!r}].fontSizePx")
         size = _measure_scene_label(scene, text, font_size)
-        anchor = _get_anchor(elem, scene)
+        anchor = np.zeros(2) if _has_classic_conic_solver_origin(elem) else _get_anchor(elem, scene)
         hint = _label_hint(scene, elem)
         label = {
             'id': elem.name, 'kind': type(d).__name__, 'isPoint': is_point,
@@ -1949,18 +1992,16 @@ def _scene_label_facts(scene, config, *, names=None):
             raw = getattr(elem, 'ggb_raw', None) or {}
             off = None if auto else _authored_label_offset(scene, elem)
             if ggb is not None:
-                source, base, explicit = ggb
+                source, _, explicit, offset = ggb
                 manual = {
-                    'autoPlaced': False, 'offsetPx': source['offsetPx'],
+                    'autoPlaced': False, 'offsetPx': list(offset),
                     'sourceUnitPxPerWorld': source['sourceUnitPxPerWorld'],
                 }
                 if not is_angle:
-                    manual['anchor'] = explicit if explicit is not None else scene.style.rendering.get('label_anchor')
+                    manual['anchor'] = explicit
                     manual['sourceFontSizePx'] = source.get('sourceFontSizePx')
-                    if base is not None:
-                        seat, ink = _document_ggb_seat(scene, elem, ggb, text=text, font_px=font_size)
-                        manual['centerWorld'] = list(seat.center)
-                        label['size'] = list(ink[:2])
+                    if is_point:
+                        manual['ggbPointSize'] = source.get('sourcePointSizePx', 5.0)
                 label['manual'] = manual
             elif off is not None or (auto and not is_angle and raw.get('label_offset_px') is not None):
                 manual = {'autoPlaced': auto, 'offsetPx': None if off is None else list(off)}
@@ -4358,7 +4399,8 @@ def solve_label_task(task, *, checkpoints=False) -> dict:
                 off = [float(raw[0]), -float(raw[1])]
             else:
                 off = manual['offsetPx']
-            mag = (float(off[0]) ** 2 + float(off[1]) ** 2) ** 0.5
+            mag = (hypot(float(off[0]), float(off[1])) if 'sourceUnitPxPerWorld' in manual else
+                   (float(off[0]) ** 2 + float(off[1]) ** 2) ** 0.5)
             if mag < 1e-6:
                 continue  # a truly zero offset carries no direction information
             # Small authored offsets carry a side preference even when they
@@ -4684,7 +4726,8 @@ def apply_label_layout(scene, layout: dict, *, rerender: bool = True) -> None:
         if elem is None:
             continue
         if getattr(elem, '_native_ggb_label_placement', None) is not None and not elem.style.get('_auto_placed'):
-            elem._native_ggb_label_anchor_before_solver = _resolve_style(scene, elem, 'label_anchor', default=None)
+            elem._native_ggb_label_before_solver = (
+                _resolve_style(scene, elem, 'label_anchor', default=None), _authored_label_offset(scene, elem))
         elem.style['label_offset_px'] = [pl.offset_ggb[0], pl.offset_ggb[1]]
         elem.style['label_anchor'] = pl.label_anchor
         elem.style['_auto_placed'] = True
