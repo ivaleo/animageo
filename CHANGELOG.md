@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Classic-style GeoGebra transfer omits the opacity paired with an omitted
+  literal color-table target. Raw and independently authored opacity still
+  transfer, including zero. The transfer also carries named fill patterns,
+  layer overrides and explicit visibility rules. In construction order it
+  preserves the classic layer of an imported conic's separate fill. Updated
+  `style_import/matrix.json` and added `style_import/fills.json`.
+- Polygon side outputs now use layer 10 in all native documents styled with
+  `rendering.polygon_boundary_layer: "top"`, including bundled presets
+  that set it. Like classic rendering, this setting overrides individual side
+  layers without raising the polygon body or unrelated segments. Covered by
+  `style_import/fills.json` and the new cases in `paint/paint_fill_order.json`.
+
 ## [1.26.0] - 2026-12-02
 
 ### Added

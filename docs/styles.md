@@ -1224,6 +1224,12 @@ per-type defaults, overlays, roles and imported layers are explicit; intrinsic
 defaults are automatic. Stored layers are preserved without guessing their
 origin from their numeric range. Automatic ranks are never written into style.
 
+`rendering.polygon_boundary_layer: "top"` puts named polygon sides on
+layer 10, independently of the polygon body's stroke and fill. It takes
+precedence over type, name and stored side layers when active. See
+[fill transfer](native/import.md#fills-and-boundaries) for reproducing a
+classic GeoGebra fill stack.
+
 Area means the whole domain before clipping: solid polygons use nonzero winding,
 patterns use even-odd. Marker area uses its final fitted size. Opacity does not
 scale area and patterns use supporting area. Public geometry measures stay the
