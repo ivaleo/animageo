@@ -906,25 +906,40 @@ as its own content, not as a label on that content.
 
 Mode 9 requests caption and value. It uses a live name-and-value label
 when no caption is supplied, or only the caption when there is no scalar.
+An empty or whitespace-only static caption counts as absent.
 When both are needed, the importer saves the combined caption and value
-as text. This saves the initial text without changing the document format.
+as text. Existing TeX fragments keep their delimiters. A mixed caption
+gets a separate math fragment for the appended value. This saves the
+initial text without changing the document format.
 
-In a GeoGebra caption, `%n` inserts the original object name. The importer
-snapshots supported `%v`, `%x`, `%y` and `%z` inserts from saved values.
-For example, point coordinates are rounded using the file's decimals,
-with trailing zeros dropped. An unavailable value or unsupported caption
-insert has a named `label_caption_unsupported` warning.
+In a GeoGebra caption, `%n` inserts the original object name. Native import
+treats `%%` as a literal percent, and unknown pairs such as `%q` remain literal.
+The importer snapshots `%v` for points, vectors, segments, angles, and
+polygons. It also snapshots `%x`, `%y`, and `%z` for 2D points and vectors
+(with a zero third component), and for saved line coefficients. The
+displayed equations of defined lines, circles, and other conics are not
+reconstructed for `%v`. A circle's scalar radius is not its equation.
+An explicitly undefined saved angle or conic is represented as `?`.
+Malformed or unavailable saved values and unsupported inserts (including
+`%c`, `%d`, `%f`) hide the label with a named `label_caption_unsupported`
+warning. An explicitly undefined or malformed saved value is never
+replaced with the value of the rebuilt geometry.
 
 A `dynamicCaption` source applies only in modes 3 and 9. Missing or
 non-text sources fall back to the ordinary caption or name. A supported
 GeoText source can supply a snapshot even when hidden or unplaced.
 Constant text needs no warning, and its own text is literal, not a second
-caption template. Unsupported source expressions and TeX get
+caption template. An intentionally empty GeoText stays empty.
+Caption snapshots use the file's decimals from 0 through 15 (default 2),
+independent of the precision limit for editable GeoText templates.
+Unsupported source expressions, cyclic text references, and TeX get
 `label_caption_unsupported`. Frozen text that would have updated
 (GeoText dependencies, value inserts, or a joined caption and value) gets
 `label_caption_simplified`. If the geometry would otherwise be editable,
 its report entry is `differs` with `value_unchecked`, but it stays live.
-Hidden labels are not evaluated.
+Labels are not evaluated when the `label` flag is off or `<show>` is
+absent. An enabled label may still be snapshotted for an object that is
+currently invisible.
 
 Visibility is retained. By default, `labelOffset` becomes `label.offsetWorld`, divided
 by the source view's x/y scales with its screen Y inverted. A missing or

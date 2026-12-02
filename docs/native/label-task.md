@@ -159,9 +159,11 @@ respectively. Both contain the resolved boxes and attachment spots.
 
 The separate `ggb_import.json` fixture contains synthetic `sourceXml`, the
 imported native `document` and expectations in `labels`, keyed by geometry
-name and native element ID. It compares mode, visible text and visibility
-against classic resolution, except for rows marked `geogebra-caption`
-where the GeoGebra substitution is the reference.
+name and native element ID. The generator compares visible text and
+visibility against classic resolution and records the native mode. Rows
+marked `geogebra-caption` or `import-policy` use explicit expectations
+for GeoGebra inserts or native import rules. In `frames`, apply each
+frame's `inputs` to the same document before comparing its listed labels.
 
 From the source checkout, regenerate and verify the checked-in fixtures:
 

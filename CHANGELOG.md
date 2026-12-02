@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ggb/ggb_function_saved_point_value.json`, their source scenes, and
   `style_import/matrix.json`. Added `labels/ggb_import.json`. Classic
   exporters are unchanged.
+- Native GeoGebra caption import preserves mixed TeX, handles literal
+  percent pairs and vector components, and distinguishes undefined saved
+  values from missing data. Caption snapshots use file precision through
+  15 decimals without changing editable GeoText precision. Updated
+  `labels/ggb_import.json`.
 
 ## [1.27.0] - 2026-12-02
 
