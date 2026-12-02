@@ -51,4 +51,3 @@ def test_triangle_center_refuses_nonliteral_or_unknown_index(index):
     _, items = imported(VERTICES + element('numeric', 'n', extra='<value val="3"/>')
                         + command('TriangleCenter', ['A', 'B', 'C', index], ['O']) + point('O', 3., 4.))
     assert items['O']['category'] == 'picture' and items['O']['native_ids'] == []
-
