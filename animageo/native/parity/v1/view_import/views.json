@@ -97,10 +97,59 @@
             "kind": "major",
             "step": 0.5
           }
+        },
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [
+            [
+              -4.0,
+              -0.04,
+              -4.0,
+              0.04
+            ],
+            [
+              -2.0,
+              -0.04,
+              -2.0,
+              0.04
+            ],
+            [
+              2.0,
+              -0.04,
+              2.0,
+              0.04
+            ],
+            [
+              4.0,
+              -0.04,
+              4.0,
+              0.04
+            ]
+          ],
+          "y": [
+            [
+              -0.04,
+              -2.0,
+              0.04,
+              -2.0
+            ],
+            [
+              -0.04,
+              2.0,
+              0.04,
+              2.0
+            ]
+          ]
         }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"true\" gridType=\"0\"/><grid distX=\"0.5\" distY=\"0.5\"/><axis id=\"0\" tickDistance=\"2\"/><axis id=\"1\" tickDistance=\"2\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
       "name": "axes_and_grid",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {},
       "viewDefaults": {
         "axes": {
@@ -124,7 +173,12 @@
         },
         "sourceBackground": "#ead8ba"
       },
-      "warnings": []
+      "warnings": [
+        {
+          "code": "view_axes_unsupported",
+          "detail": "Classic number visibility is sampled in the source frame and does not track scale or crop."
+        }
+      ]
     },
     {
       "effective": {
@@ -223,10 +277,59 @@
             "kind": "major",
             "step": 0.5
           }
+        },
+        "tickLengthPx": 8.0,
+        "tickSegments": {
+          "x": [
+            [
+              -4.0,
+              -0.08,
+              -4.0,
+              0.08
+            ],
+            [
+              -2.0,
+              -0.08,
+              -2.0,
+              0.08
+            ],
+            [
+              2.0,
+              -0.08,
+              2.0,
+              0.08
+            ],
+            [
+              4.0,
+              -0.08,
+              4.0,
+              0.08
+            ]
+          ],
+          "y": [
+            [
+              -0.08,
+              -2.0,
+              0.08,
+              -2.0
+            ],
+            [
+              -0.08,
+              2.0,
+              0.08,
+              2.0
+            ]
+          ]
         }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"true\" gridType=\"0\"/><grid distX=\"0.5\" distY=\"0.5\"/><axis id=\"0\" tickDistance=\"2\"/><axis id=\"1\" tickDistance=\"2\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
       "name": "style_background",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {
         "presets": {
           "color": {
@@ -234,6 +337,7 @@
           }
         },
         "rendering": {
+          "axes_tick_length_px": 8,
           "background": "#102030"
         }
       },
@@ -259,7 +363,12 @@
         },
         "sourceBackground": "#ead8ba"
       },
-      "warnings": []
+      "warnings": [
+        {
+          "code": "view_axes_unsupported",
+          "detail": "Classic number visibility is sampled in the source frame and does not track scale or crop."
+        }
+      ]
     },
     {
       "effective": {
@@ -322,10 +431,21 @@
             "kind": "major",
             "step": 1.0
           }
+        },
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
         }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"false\" grid=\"true\" gridType=\"3\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><construction/></geogebra>",
       "name": "major_only",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {},
       "viewDefaults": {
         "axes": {
@@ -354,10 +474,21 @@
       "effective": {
         "background": "#ffffff",
         "layout": null,
-        "settings": null
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"false\"/><axis id=\"1\" show=\"false\"/></euclidianView><construction/></geogebra>",
       "name": "asymmetric_axes",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {},
       "viewDefaults": {
         "axes": {
@@ -439,10 +570,95 @@
             "kind": "none",
             "step": 1.0
           }
+        },
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [
+            [
+              -4.0,
+              -0.04,
+              -4.0,
+              0.04
+            ],
+            [
+              -3.0,
+              -0.04,
+              -3.0,
+              0.04
+            ],
+            [
+              -2.0,
+              -0.04,
+              -2.0,
+              0.04
+            ],
+            [
+              -1.0,
+              -0.04,
+              -1.0,
+              0.04
+            ],
+            [
+              1.0,
+              -0.04,
+              1.0,
+              0.04
+            ],
+            [
+              2.0,
+              -0.04,
+              2.0,
+              0.04
+            ],
+            [
+              3.0,
+              -0.04,
+              3.0,
+              0.04
+            ],
+            [
+              4.0,
+              -0.04,
+              4.0,
+              0.04
+            ]
+          ],
+          "y": [
+            [
+              -0.04,
+              -2.0,
+              0.04,
+              -2.0
+            ],
+            [
+              -0.04,
+              -1.0,
+              0.04,
+              -1.0
+            ],
+            [
+              -0.04,
+              1.0,
+              0.04,
+              1.0
+            ],
+            [
+              -0.04,
+              2.0,
+              0.04,
+              2.0
+            ]
+          ]
         }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"true\" grid=\"false\"/><axis id=\"0\" showNumbers=\"false\"/><axis id=\"1\" showNumbers=\"false\"/></euclidianView><construction/></geogebra>",
       "name": "numbers_off",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {},
       "viewDefaults": {
         "axes": {
@@ -469,11 +685,510 @@
     {
       "effective": {
         "background": "#ffffff",
+        "layout": {
+          "axes": {
+            "x": true,
+            "y": true
+          },
+          "grid": {
+            "major": {
+              "x": [
+                -3.2,
+                -2.8,
+                -2.4,
+                -2.0,
+                -1.6,
+                -1.2,
+                -0.8,
+                -0.4,
+                0.4,
+                0.8,
+                1.2,
+                1.6,
+                2.0,
+                2.4,
+                2.8,
+                3.2,
+                3.6,
+                4.0,
+                4.4
+              ],
+              "y": [
+                -1.2,
+                -0.8,
+                -0.4,
+                0.4,
+                0.8,
+                1.2,
+                1.6,
+                2.0,
+                2.4,
+                2.8
+              ]
+            },
+            "minor": {
+              "x": [],
+              "y": []
+            }
+          },
+          "labels": {
+            "x": null,
+            "y": null
+          },
+          "numbers": {
+            "x": [],
+            "y": []
+          },
+          "ticks": {
+            "x": [
+              -3.2,
+              -2.8,
+              -2.4,
+              -2.0,
+              -1.6,
+              -1.2,
+              -0.8,
+              -0.4,
+              0.4,
+              0.8,
+              1.2,
+              1.6,
+              2.0,
+              2.4,
+              2.8,
+              3.2,
+              3.6,
+              4.0,
+              4.4
+            ],
+            "y": [
+              -1.2,
+              -0.8,
+              -0.4,
+              0.4,
+              0.8,
+              1.2,
+              1.6,
+              2.0,
+              2.4,
+              2.8
+            ]
+          }
+        },
+        "settings": {
+          "axes": {
+            "labels": {
+              "x": "",
+              "y": ""
+            },
+            "numbers": false,
+            "show": true,
+            "step": 0.4
+          },
+          "grid": {
+            "kind": "major",
+            "step": 0.4
+          }
+        },
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [
+            [
+              -3.2,
+              -0.04,
+              -3.2,
+              0.04
+            ],
+            [
+              -2.8,
+              -0.04,
+              -2.8,
+              0.04
+            ],
+            [
+              -2.4,
+              -0.04,
+              -2.4,
+              0.04
+            ],
+            [
+              -2.0,
+              -0.04,
+              -2.0,
+              0.04
+            ],
+            [
+              -1.6,
+              -0.04,
+              -1.6,
+              0.04
+            ],
+            [
+              -1.2,
+              -0.04,
+              -1.2,
+              0.04
+            ],
+            [
+              -0.8,
+              -0.04,
+              -0.8,
+              0.04
+            ],
+            [
+              -0.4,
+              -0.04,
+              -0.4,
+              0.04
+            ],
+            [
+              0.4,
+              -0.04,
+              0.4,
+              0.04
+            ],
+            [
+              0.8,
+              -0.04,
+              0.8,
+              0.04
+            ],
+            [
+              1.2,
+              -0.04,
+              1.2,
+              0.04
+            ],
+            [
+              1.6,
+              -0.04,
+              1.6,
+              0.04
+            ],
+            [
+              2.0,
+              -0.04,
+              2.0,
+              0.04
+            ],
+            [
+              2.4,
+              -0.04,
+              2.4,
+              0.04
+            ],
+            [
+              2.8,
+              -0.04,
+              2.8,
+              0.04
+            ],
+            [
+              3.2,
+              -0.04,
+              3.2,
+              0.04
+            ],
+            [
+              3.6,
+              -0.04,
+              3.6,
+              0.04
+            ],
+            [
+              4.0,
+              -0.04,
+              4.0,
+              0.04
+            ],
+            [
+              4.4,
+              -0.04,
+              4.4,
+              0.04
+            ]
+          ],
+          "y": [
+            [
+              -0.04,
+              -1.2,
+              0.04,
+              -1.2
+            ],
+            [
+              -0.04,
+              -0.8,
+              0.04,
+              -0.8
+            ],
+            [
+              -0.04,
+              -0.4,
+              0.04,
+              -0.4
+            ],
+            [
+              -0.04,
+              0.4,
+              0.04,
+              0.4
+            ],
+            [
+              -0.04,
+              0.8,
+              0.04,
+              0.8
+            ],
+            [
+              -0.04,
+              1.2,
+              0.04,
+              1.2
+            ],
+            [
+              -0.04,
+              1.6,
+              0.04,
+              1.6
+            ],
+            [
+              -0.04,
+              2.0,
+              0.04,
+              2.0
+            ],
+            [
+              -0.04,
+              2.4,
+              0.04,
+              2.4
+            ],
+            [
+              -0.04,
+              2.8,
+              0.04,
+              2.8
+            ]
+          ]
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"175\" yZero=\"149\" scale=\"50\"/><evSettings axes=\"true\" grid=\"true\"/><grid distX=\"0.4\" distY=\"0.4\"/></euclidianView><construction/></geogebra>",
+      "name": "shifted_dense_ticks",
+      "rect": [
+        -3.5,
+        -1.52,
+        4.5,
+        2.98
+      ],
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "labels": {
+            "x": "",
+            "y": ""
+          },
+          "numbers": false,
+          "show": true,
+          "step": 0.4
+        },
+        "bounds": [
+          -3.5,
+          -1.52,
+          4.5,
+          2.98
+        ],
+        "grid": {
+          "kind": "major",
+          "step": 0.4
+        }
+      },
+      "warnings": [
+        {
+          "code": "view_axes_unsupported",
+          "detail": "Classic number visibility is sampled in the source frame and does not track scale or crop."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#306090",
         "layout": null,
-        "settings": null
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><bgColor r=\"48\" g=\"96\" b=\"144\" alpha=\"0.2\"/></euclidianView><construction/></geogebra>",
+      "name": "rgb_with_alpha",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        },
+        "sourceBackground": "#306090"
+      },
+      "warnings": []
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": null,
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><bgColor r=\"48\" b=\"144\"/></euclidianView><construction/></geogebra>",
+      "name": "incomplete_rgb",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        }
+      },
+      "warnings": [
+        {
+          "code": "view_background_unsupported",
+          "detail": "Invalid RGB source background; using the style or white."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": null,
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><bgColor r=\"-1\" g=\"96\" b=\"144\"/></euclidianView><construction/></geogebra>",
+      "name": "invalid_rgb",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        }
+      },
+      "warnings": [
+        {
+          "code": "view_background_unsupported",
+          "detail": "Invalid RGB source background; using the style or white."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#ead8ba",
+        "layout": null,
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
+      },
+      "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><bgColor r=\"234\" g=\"216\" b=\"186\"/></euclidianView><euclidianView><viewNumber viewNo=\"2\"/><bgColor r=\"16\" g=\"32\" b=\"48\"/></euclidianView><construction/></geogebra>",
+      "name": "second_window",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
+      "style": {},
+      "viewDefaults": {
+        "axes": {
+          "show": false
+        },
+        "bounds": [
+          -4.0,
+          -2.25,
+          4.0,
+          2.25
+        ],
+        "grid": {
+          "kind": "none"
+        },
+        "sourceBackground": "#ead8ba"
+      },
+      "warnings": [
+        {
+          "code": "view_window_unsupported",
+          "detail": "An additional 2D view is not imported."
+        }
+      ]
+    },
+    {
+      "effective": {
+        "background": "#ffffff",
+        "layout": null,
+        "settings": null,
+        "tickLengthPx": 4.0,
+        "tickSegments": {
+          "x": [],
+          "y": []
+        }
       },
       "geogebraXml": "<geogebra format=\"5.0\"><euclidianView><size width=\"400\" height=\"225\"/><coordSystem xZero=\"200\" yZero=\"112.5\" scale=\"50\"/><evSettings axes=\"false\" grid=\"false\"/></euclidianView><construction/></geogebra>",
       "name": "blank",
+      "rect": [
+        -4.0,
+        -2.25,
+        4.0,
+        2.25
+      ],
       "style": {},
       "viewDefaults": {
         "axes": {

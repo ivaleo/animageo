@@ -155,6 +155,8 @@ def test_view_and_background_match_in_paint_and_svg(tmp_path, style, background)
     assert any(w.get('ggb_name') == 'alpha' and w['code'] == 'decoration_dropped'
                for w in report['warnings'])
     doc['appearance'][ids['A']].setdefault('overrides', {}).update(point_fill='hollow')
+    # Classic ticks are 8 px across. Override the native 4 px default only
+    # for the endpoint parity check.
     style = {**style, 'rendering': {**style.get('rendering', {}), 'axes_tick_length_px': 8}}
     paint = native.resolve_paint(doc, style, export_layout=LAYOUT)
     assert paint['background'] == paint['elements'][ids['A']]['point']['innerColor'] == background
@@ -193,3 +195,121 @@ def test_view_import_fixture_is_current():
     from animageo.native.view_import_fixtures import main
 
     assert main(['--check']) == 0
+
+
+_BACKGROUND_STYLE = {'rendering': {'background': '#124356'}, 'defaults': {
+    'circle': {'fill': 'color.background', 'fill_opacity': 1},
+    'angle': {'fill': 'color.background', 'fill_opacity': 1},
+}}
+
+
+def _legacy_paint_and_svg(tmp_path):
+    doc, _ = native.from_ggb(source_file(tmp_path, coords=WIDE_COORDS), id_namespace=NS)
+    paint = native.resolve_paint(doc, _BACKGROUND_STYLE, export_layout=LAYOUT)
+    svg = tmp_path / 'legacy.svg'
+    native.render(doc, style_config=_BACKGROUND_STYLE, export_layout=LAYOUT, out=str(svg))
+    return (json.dumps(paint, ensure_ascii=False, indent=2).encode(), svg.read_bytes())
+
+
+def test_legacy_background_exports_are_byte_identical(tmp_path):
+    pytest.importorskip('manim')
+    assert tuple(hashlib.sha256(data).hexdigest() for data in _legacy_paint_and_svg(tmp_path)) == (
+        '81d074176b3eac8d591ea694c39ad9cf95988f84df4d8a1c8ecf8eca6404285e', '5b6c913a2c787c1b5e1aa4512e8f024b5dca1cb91c8da53d316a65cdef573a66',
+    )
+
+
+@pytest.mark.parametrize('grid_step,tick_step,x_zero,numbers,classic_has_numbers', [
+    (1, 0.1, 200, False, False),    # Both axes have more than 40 divisions.
+    (0.4, 2, 200, False, False),    # The pixel cutoff tests the grid step, not the tick step.
+    (0.48, 2, 200, True, True),     # Exactly 24 style pixels.
+    (1, 0.2, 200, False, True),     # 41 divisions on x, fewer on y. The model has one flag.
+    (1, 0.2, 195, True, True),      # Exactly 40 divisions on the shifted x axis.
+])
+def test_axis_numbers_sample_the_classic_thresholds(
+        tmp_path, grid_step, tick_step, x_zero, numbers, classic_has_numbers):
+    settings = ('<evSettings axes="true" grid="false"/>'
+                f'<grid distX="{grid_step}" distY="{grid_step}"/>'
+                f'<axis id="0" tickDistance="{tick_step}"/><axis id="1" tickDistance="{tick_step}"/>')
+    path = source_file(tmp_path, settings, coords=WIDE_COORDS.replace('xZero="200"', f'xZero="{x_zero}"'))
+    doc, report = native.from_ggb(path, id_namespace=NS, view_defaults=True)
+    assert doc['viewDefaults']['axes']['numbers'] is numbers
+    messages = [w['detail'] for w in report['warnings'] if w['code'] == 'view_axes_unsupported']
+    assert any('scale' in message for message in messages)
+    if classic_has_numbers != numbers:
+        assert any('Per-axis' in message for message in messages)
+
+    manim = pytest.importorskip('manim')
+    from animageo.animageo import AnimaGeoScene
+
+    with manim.tempconfig({'pixel_width': 1920, 'pixel_height': 1080}):
+        scene = AnimaGeoScene()
+        scene.loadGGB(str(path), generate_stubs=False, **LAYOUT)
+        assert any(isinstance(m, manim.Text) for m in scene.mobject('_coordinate_background')) == classic_has_numbers
+
+
+def test_native_background_style_inputs_are_equivalent(tmp_path):
+    pytest.importorskip('manim')
+    from animageo.animageo import AnimaGeoScene
+    from animageo.style.colorspace import as_hex
+    from animageo.style.config import StyleConfig
+
+    doc, report = native.from_ggb(source_file(tmp_path), id_namespace=NS, view_defaults=True)
+    circle = next(e['native_ids'][0] for e in report['elements'] if e['ggb_name'] == 'c')
+    raw = {'defaults': {'circle': {'fill': 'color.background'}}}
+    path = tmp_path / 'style.json'
+    path.write_text(json.dumps(raw))
+    expected = native.resolve_paint(doc, raw, export_layout=LAYOUT)
+    for style in (raw, path, StyleConfig.load(raw), StyleConfig.load(path)):
+        actual = native.resolve_paint(doc, style, export_layout=LAYOUT)
+        assert actual == expected
+        assert actual['background'] == actual['elements'][circle]['fill']['color'] == '#306090'
+        scene = AnimaGeoScene()
+        scene.loadDocument(doc, style=style, **LAYOUT)
+        assert as_hex(scene.camera.background_color) == '#306090'
+
+
+@pytest.mark.parametrize('cached_before_classic', [False, True])
+def test_classic_palette_mutation_does_not_change_native_background(tmp_path, cached_before_classic):
+    pytest.importorskip('manim')
+    from animageo.animageo import AnimaGeoScene
+    from animageo.style.config import StyleConfig
+    from animageo.style.resolver import resolve
+
+    path = source_file(tmp_path, coords=WIDE_COORDS)
+    doc, report = native.from_ggb(path, id_namespace=NS, view_defaults=True)
+    circle = next(e['native_ids'][0] for e in report['elements'] if e['ggb_name'] == 'c')
+    cfg = StyleConfig.load(_BACKGROUND_STYLE)
+
+    def verify():
+        paint = native.resolve_paint(doc, cfg, export_layout=LAYOUT)
+        assert paint['background'] == paint['elements'][circle]['fill']['color'] == '#124356'
+
+    if cached_before_classic:
+        verify()
+    classic = AnimaGeoScene()
+    classic.loadGGB(str(path), style=cfg, generate_stubs=False, **LAYOUT)
+    assert cfg.presets['color']['background'] == '#124356'
+    assert cfg.defaults.get('circle', 'fill') == '#ffffff'
+    verify()
+    scene = AnimaGeoScene()
+    scene.loadDocument(doc, style=cfg, **LAYOUT)
+    assert resolve(scene, scene.geo.element(scene.native_names.by_id[circle]), 'fill') == '#124356'
+
+
+@pytest.mark.parametrize('preloaded', [False, True])
+def test_native_background_does_not_compile_redundantly(tmp_path, monkeypatch, preloaded):
+    from animageo.style.config import StyleConfig
+
+    doc, _ = native.from_ggb(source_file(tmp_path), id_namespace=NS, view_defaults=True)
+    style = StyleConfig.load({}) if preloaded else {}
+    compiled = []
+    original = StyleConfig.from_dict.__func__
+
+    def counted(cls, data):
+        compiled.append(data['presets']['color']['background'])
+        return original(cls, data)
+
+    monkeypatch.setattr(StyleConfig, 'from_dict', classmethod(counted))
+    for _ in range(3 if preloaded else 1):
+        assert native.resolve_paint(doc, style)['background'] == '#306090'
+    assert compiled == ['#306090']
