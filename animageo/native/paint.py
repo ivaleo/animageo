@@ -776,11 +776,16 @@ def _label(final, elem, value, type_, z_label):
         out['radialOffsetPx'] = _r(_num(value('label_radial_offset_px', 0.0)))
     if shown:
         out['z'] = z_label
-        spot, _center, _half, off, _ = _label_geometry(final, elem, None)
+        spot, center, half, off, resolved_anchor = _label_geometry(final, elem, None)
         out['text'] = resolve_label_text(final, elem)
         out['parts'] = resolve_label_parts(final, elem)
         out['spotWorld'] = [_r(spot[0]), _r(spot[1])]
         out['offsetWorld'] = [_r(off[0]), _r(off[1])]
+        if getattr(elem, '_native_ggb_label_placement', None) is not None:
+            out['anchor'] = resolved_anchor
+            x, y = center
+            w, h = half
+            out['boxWorld'] = [_r(x - w), _r(y - h), _r(x + w), _r(y + h)]
     return out
 
 
@@ -814,8 +819,9 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     lines or the wave in world units), ``angle`` (range, base and effective
     radius, arcs or the right-angle square), ``label`` ``{shown, color,
     fontSizePx, halo, anchor, radialOffsetPx, text, parts, spotWorld,
-    offsetWorld}`` (the placement solver is not run: :func:`layout_labels`
-    does; ``halo`` ``{widthPx, color, opacity}`` — ``labels.resolve_label_halo``,
+    offsetWorld}`` (with ``boxWorld`` when replaying source GeoGebra placement;
+    only :func:`layout_labels` can run the solver;
+    ``halo`` ``{widthPx, color, opacity}`` — ``labels.resolve_label_halo``,
     ``widthPx`` ``0`` draws none; ``parts`` — the runs of ``text``
     ``[{text, italic, script}]``, ``labels.resolve_label_parts``, ``None`` for
     a caption; a free text has ``color``, ``fontSizePx`` and ``halo``) and ``value``
@@ -840,7 +846,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     from .document import as_document
     from .kernel.bridge import build_construction
     from .kernel.evaluate import check_inputs, evaluate
-    from .labels.layout import _drawing_bounds, _load_style, frame_bounds, measure_metrics
+    from .labels.layout import _drawing_bounds, _load_style, _measure_metrics_ink, frame_bounds, measure_metrics
     from .rendering import _check_layout, appearance_plan, apply_appearance, document_at, source_view, \
         timeline_extras
 
@@ -877,7 +883,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     def scene(export):
         return LayoutInput(geo=construction, style=SimpleNamespace(export=export, rendering=rendering),
                            style_config=cfg, bounds=frame_bounds(export), measure_label=measure_metrics,
-                           label_point_clearance=True)
+                           label_point_clearance=True, measure_label_ink=_measure_metrics_ink)
 
     rendered = None
     content = normalize_content_options(layout.get('content'))

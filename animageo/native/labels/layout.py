@@ -69,12 +69,17 @@ def measure_metrics(text: str, font_size: float) -> tuple:
     ``font_size`` (the ``metrics`` backend). TeX outside the subset of
     ``labels/tex.py`` is estimated as the classic renderer does when LaTeX
     fails (``label_placement._estimate_label_bbox``)."""
+    return _measure_metrics_ink(text, font_size)[:2]
+
+
+@functools.lru_cache(maxsize=8192)
+def _measure_metrics_ink(text, font_size):
     from ...labels import correctedLabel
     try:
-        return tex.measure(correctedLabel(text), font_size)
+        return tex._measure_ink(correctedLabel(text), font_size)
     except tex.Unsupported:
         from ...label_placement import _estimate_label_bbox
-        return _estimate_label_bbox(text, font_size)
+        return (*_estimate_label_bbox(text, font_size), 0.0)
 
 
 def _tex_measurer():
@@ -147,14 +152,23 @@ def _shown(scene, elem) -> bool:
 
 
 def _label_geometry(scene, elem, placement):
-    """``(spot, center, half, offset, anchor)`` of a label as the renderer
-    draws it (scene units): the box centre is ``spot + offset / ptUnit_ggb −
-    edge · half``, ``edge`` the anchor's corner (``ui.create_label``; ``BL``
-    when no layer names one); ``anchor`` — the name of that corner (``None``
-    for a direction vector that is none of the nine)."""
-    from ...label_placement import ANCHOR_EDGES, label_size, label_spot, point_label_clearance
+    """``(spot, center, half, offset, anchor)`` in world coordinates.
+
+    The offset leads from the spot to the named anchor on the ink box.
+    A source placement with its own spot is expressed at the centre.
+    """
+    from ...label_placement import (
+        ANCHOR_EDGES, _document_ggb_label, _document_ggb_seat, _ggb_anchor_descender,
+        _style_ptUnit, label_size, label_spot, point_label_clearance,
+    )
     from ...style.resolver import resolve
 
+    ggb = _document_ggb_label(scene, elem) if placement is None else None
+    if ggb is not None and ggb[1] is not None:
+        seat, (width, height, _) = _document_ggb_seat(scene, elem, ggb)
+        sx, sy = seat.spot
+        x, y = seat.center
+        return seat.spot, seat.center, (width / 2, height / 2), (x - sx, y - sy), 'MC'
     width, height = label_size(scene, elem)
     half = (float(width) / 2, float(height) / 2)
     spot = label_spot(scene, elem)
@@ -163,7 +177,7 @@ def _label_geometry(scene, elem, placement):
     else:
         offset = resolve(scene, elem, 'label_offset_px', default=None)
         anchor = resolve(scene, elem, 'label_anchor', default=scene.style.rendering.get('label_anchor'))
-        cleared = point_label_clearance(scene, elem, anchor)
+        cleared = point_label_clearance(scene, elem, anchor) if ggb is None else None
         if cleared is not None:
             offset = cleared
         if offset is None:
@@ -178,7 +192,13 @@ def _label_geometry(scene, elem, placement):
         edge = ANCHOR_EDGES['BL']       # create_label's align_edge=DL
     export = scene.style.export
     scale = float(export.get('ptUnit_ggb') or export.get('ptUnit_style') or export['ptUnit'])
+    if ggb is not None:
+        source = ggb[0]
+        offset = source['offsetPx']
+        scale = source['sourceUnitPxPerWorld']
     off = (0.0, 0.0) if offset is None else (float(offset[0]) / scale, float(offset[1]) / scale)
+    if ggb is not None and (font := source.get('sourceFontSizePx')):
+        off = (off[0], off[1] + _ggb_anchor_descender(font, _style_ptUnit(scene.style)))
     center = (float(spot[0]) + off[0] - edge[0] * half[0], float(spot[1]) + off[1] - edge[1] * half[1])
     name = next((k for k, v in ANCHOR_EDGES.items() if v == tuple(edge)), None)
     return (float(spot[0]), float(spot[1])), center, half, off, name
@@ -287,7 +307,10 @@ def layout_labels(doc, ev=None, *, inputs=None, style_config=None, export_layout
     ``point`` is the spot of the element the label hangs from, ``offsetWorld``
     the offset in world units (y up); ``anchor`` with ``offsetWorld`` pinned
     in ``appearance`` (``label.offsetWorld``, ``overrides.label_anchor``)
-    puts the label at ``box``. ``overlaps``: the other labels whose box
+    puts an ordinary or solver-placed label at ``box``. With an unplaced
+    type-specific ``ggbPlacement`` the offset is relative to the resolved
+    source attachment, not the ordinary spot that pinning uses.
+    ``overlaps``: the other labels whose box
     covers at least 15 % of the smaller box, ``pointOverlaps``: the drawn
     points whose marker the box enters, its own included (as the report's
     ``overlaps`` and ``pointOverlaps``). An unplaced point label hangs clear
@@ -394,6 +417,10 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
     if ev is None:
         ev = evaluate(doc, inputs=inputs)
     measure = measure_metrics if backend == 'metrics' else _tex_measurer()
+    if backend == 'metrics':
+        measure_ink = _measure_metrics_ink
+    else:
+        from ...ui import _measure_label_ink as measure_ink
 
     from ...export_layout import (
         _apply_decoration_scale, _source_canvas_bounds, normalize_content_options,
@@ -425,7 +452,7 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
         return LayoutInput(geo=construction, style=SimpleNamespace(export=export, rendering=rendering),
                            style_config=cfg,
                            bounds=frame_bounds(camera or export), measure_label=measure,
-                           label_point_clearance=True)
+                           label_point_clearance=True, measure_label_ink=measure_ink)
 
     early_task = None
 

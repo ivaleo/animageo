@@ -608,6 +608,25 @@ class _Structure:
                 overrides['parallel_direction'] not in ('forward', 'backward'):
             self.add(path + '/parallel_direction', "parallel mark parallel_direction must be 'forward' or 'backward'")
 
+    def ggb_placement(self, value, path):
+        if not self.object(value, path, 'ggbPlacement'):
+            return
+        required = ('version', 'offsetPx', 'sourceUnitPxPerWorld')
+        optional = ('sourceFontSizePx', 'sourcePointSizePx', 'sourceLineThickness')
+        self.keys(value, path, 'ggbPlacement', required, required + optional)
+        if 'version' in value and (type(value['version']) is not int or value['version'] != 1):
+            self.add(path + '/version', 'ggbPlacement version must be 1')
+        if 'offsetPx' in value:
+            self.numbers(value['offsetPx'], path + '/offsetPx', 'offsetPx', 2)
+        for key in (*required[2:], *optional):
+            if key not in value:
+                continue
+            number = value[key]
+            positive = key in ('sourceUnitPxPerWorld', 'sourceFontSizePx')
+            if not _is_number(number) or (number <= 0 if positive else number < 0):
+                qualifier = 'positive' if positive else 'non-negative'
+                self.add(path + '/' + key, f'{key} must be a finite {qualifier} number')
+
     def document(self, doc):
         self.keys(doc, '', 'the document', _REQUIRED)
         if 'format' in doc and doc['format'] != DOCUMENT_FORMAT:
@@ -639,6 +658,9 @@ class _Structure:
                     self.add('/appearance' + _pointer(key) + '/role', 'role must be a string')
                 if isinstance(entry, dict) and 'drag' in entry:
                     self.drag(entry['drag'], '/appearance' + _pointer(key) + '/drag')
+                label = entry.get('label') if isinstance(entry, dict) else None
+                if isinstance(label, dict) and 'ggbPlacement' in label:
+                    self.ggb_placement(label['ggbPlacement'], '/appearance' + _pointer(key) + '/label/ggbPlacement')
                 self.mark_appearance(doc, key, entry)
         if 'steps' in doc:
             self.steps(doc['steps'], '/steps')

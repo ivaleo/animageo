@@ -27,6 +27,8 @@ __all__ = ['ggb_style', 'appearance', 'label_of', 'layer_overrides', 'property_w
 LABEL_MODES = {0: 'name', 1: 'name_value', 2: 'value', 3: 'caption'}
 _FILLED = ('angle', 'polygon', 'arc', 'conic', 'conicpart', 'sector')
 _VALUE_LABELS = ('segment', 'vector', 'polygon', 'angle', 'numeric')
+_GGB_PLACEMENT_TYPES = ('point', 'segment', 'line', 'ray', 'vector', 'polygon',
+                        'circle', 'conic', 'conicpart', 'arc', 'sector', 'angle')
 
 
 def _dynamic_caption(info):
@@ -102,16 +104,43 @@ def ggb_style(info: dict) -> dict:
     return {k: out[k] for k in sorted(out)}
 
 
-def appearance(info: dict, native_type: str | None, *, view=None) -> dict:
+def _ggb_placement(info, view, font_size_px):
+    from .ggb import _float
+
+    cs = view.find('coordSystem') if view is not None else None
+    # Classic parse_view uses scale for ptUnit_ggb, even if yscale differs.
+    unit = _float(cs.get('scale')) if cs is not None else None
+    offset = info.get('label_offset', (0.0, 0.0))
+    if unit is None or unit <= 0 or None in offset:
+        return None
+    result = {'version': 1, 'offsetPx': [offset[0] + 0.0, -offset[1] + 0.0],
+              'sourceUnitPxPerWorld': unit}
+    if font_size_px is not None and font_size_px > 0:
+        result['sourceFontSizePx'] = font_size_px
+    if info.get('type') == 'point':
+        size = info.get('point_size')
+        if size is not None and size >= 0:
+            result['sourcePointSizePx'] = size
+    if info.get('type') == 'vector' and info.get('color') is not None:
+        # Classic reads lineStyle within the objColor branch.
+        thickness = info.get('line_style', {}).get('thickness')
+        if thickness is not None and thickness >= 0:
+            result['sourceLineThickness'] = thickness
+    return result
+
+
+def appearance(info: dict, native_type: str | None, *, view=None,
+               label_placement='world', font_size_px=None) -> dict:
     """``appearance`` entry of the document: visibility and the label."""
     entry: dict = {}
     if info.get('show_object') is not None:
         entry['visible'] = bool(info['show_object'])
     label = label_of(info, native_type)
-    offset = _label_offset(info, view)
+    placement = label_placement == 'ggb' and native_type in _GGB_PLACEMENT_TYPES
+    offset = _ggb_placement(info, view, font_size_px) if placement else _label_offset(info, view)
     if offset is not None:
         label = label or {'mode': 'name' if native_type == 'point' else 'none'}
-        label['offsetWorld'] = offset
+        label['ggbPlacement' if placement else 'offsetWorld'] = offset
     if label is not None:
         entry['label'] = label
     return entry

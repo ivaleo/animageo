@@ -62,6 +62,13 @@
           },
           "drag": {
             "$ref": "#/$defs/dragHint"
+          },
+          "label": {
+            "properties": {
+              "ggbPlacement": {
+                "$ref": "#/$defs/ggbLabelPlacement"
+              }
+            }
           }
         }
       }
@@ -191,6 +198,30 @@
     }
   },
   "$defs": {
+    "ggbLabelPlacement": {
+      "description": "Original GeoGebra label placement. A manual offsetWorld takes precedence.",
+      "type": "object",
+      "required": ["version", "offsetPx", "sourceUnitPxPerWorld"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {"const": 1},
+        "offsetPx": {
+          "description": "Source labelOffset in pixels, right and up. [0, 0] keeps the type-specific base.",
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "sourceUnitPxPerWorld": {"type": "number", "exclusiveMinimum": 0},
+        "sourceFontSizePx": {"type": "number", "exclusiveMinimum": 0},
+        "sourcePointSizePx": {"type": "number", "minimum": 0},
+        "sourceLineThickness": {
+          "description": "Raw GeoGebra lineStyle thickness, independent of the current stroke style.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
     "equalityMarkOverrides": {
       "description": "Appearance overrides of mark.equal_segments / mark.equal_angles. Apply after resolving the appearance ID to its producer; load enforces these constraints. Missing stroke inherits the target stroke, missing tick_count uses the semantic count. Other style keys keep their existing contract.",
       "type": "object",

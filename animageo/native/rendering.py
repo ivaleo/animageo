@@ -193,7 +193,8 @@ def appearance_plan(doc, unit: float, *, inputs=None, evaluated=None, roles=None
     point and ``none`` otherwise (as the web canvas); a name label needs a
     ``displayName``. ``offsetWorld`` (world units) becomes ``label_offset_px``
     at the source ``unit`` (y up) and locks the label against automatic
-    placement. ``overrides`` set :data:`APPEARANCE_STYLE_KEYS` only.
+    placement. Otherwise ``ggbPlacement`` carries source label provenance,
+    without a lock. ``overrides`` set :data:`APPEARANCE_STYLE_KEYS` only.
 
     Roles (1.9.0a1): ``role`` (given, aux, sought) puts the keys of
     ``roles[role]`` (the style's ``roles`` section, :func:`role_style`)
@@ -379,6 +380,8 @@ def _appearance_plan(doc, unit, *, inputs=None, evaluated=None, roles=None) -> t
                 else:
                     diagnostics.append({'code': 'unknown_style_key', 'elementId': el_id, 'key': key})
         plan[el_id] = {'visible': visible if isinstance(visible, bool) else True, 'style': style}
+        if 'ggbPlacement' in label and not style.get('label_placement_locked'):
+            plan[el_id]['ggbPlacement'] = label['ggbPlacement']
     marks = sorted(el_id for el_id, el in doc.elements.items() if el.get('type') == 'mark')
     decorations = []
     mark_counts = {}
@@ -488,6 +491,8 @@ def apply_appearance(construction, names, plan) -> None:
             elem.visible = entry['visible']
         for key, value in entry['style'].items():
             elem.style[key] = value
+        if 'ggbPlacement' in entry or hasattr(elem, '_native_ggb_label_placement'):
+            elem._native_ggb_label_placement = entry.get('ggbPlacement')
         for key, (channel, field) in _CHANNEL_FIELDS.items():
             setattr(elem, _MARK_ATTRIBUTES[key], entry.get(channel, {}).get(field))
         if not isinstance(elem, geo.Element) or not geo.is_drawn(elem.data):

@@ -698,8 +698,13 @@ def measure(tex: str, font_size: float) -> tuple:
     """``(width, height)`` in manim units of ``Tex(tex)`` at manim
     ``font_size`` — ``tex`` already through ``correctedLabel``.
     :class:`Unsupported` outside the subset."""
+    return _measure_ink(tex, font_size)[:2]
+
+
+def _measure_ink(tex: str, font_size: float) -> tuple:
+    """Width, height and baseline depth in manim units."""
     ink = ink_box(tex)
     if ink is None:
-        return (0.0, 0.0)
+        return (0.0, 0.0, 0.0)
     k = metrics()['muPerPtPerFontSize'] * float(font_size)
-    return ((ink[2] - ink[0]) * k, (ink[3] - ink[1]) * k)
+    return ((ink[2] - ink[0]) * k, (ink[3] - ink[1]) * k, max(-ink[1], 0.0) * k)

@@ -222,7 +222,8 @@ def _text_of(expr: str) -> str:
 
 
 def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None, name: str | None = None,
-             empty_document: bool = False, style_input: bool = False):
+             empty_document: bool = False, style_input: bool = False,
+             label_placement: str = 'world'):
     """A ``.ggb`` (path or bytes) as ``(document | None, import_report.v1)``.
 
     Limits refuse the file before parsing (:class:`ImportRefused`); each
@@ -234,6 +235,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
 
     ``style_input=True`` includes versioned raw style records in report
     elements where source metadata is available. The document is unchanged.
+
+    ``label_placement='ggb'`` keeps the source label placement in the document.
+    The default ``'world'`` retains the legacy world offsets.
     """
     from .. import content_hash
     from ... import __version__
@@ -246,6 +250,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .style import appearance, ggb_style, label_of, layer_overrides, property_warnings
     if mode not in ('strict', 'partial'):
         raise ValueError('mode must be strict or partial')
+    if label_placement not in ('world', 'ggb'):
+        raise ValueError("label_placement must be 'world' or 'ggb'")
     ns = namespace_of(id_namespace)
     lim = dict(LIMITS)
     lim.update(limits or {})
@@ -388,7 +394,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                       else f'команда {command} не переносится')
         if reason:
             ctx.forced[n] = reason
-        app = appearance(info, t, view=sc['view'])
+        app = appearance(info, t, view=sc['view'], label_placement=label_placement,
+                         font_size_px=sc['font_size_px'])
         if (app.get('label') or {}).get('mode') in ('value', 'name_value') and t != 'numeric':
             decimals = sc.get('decimals')
             if decimals is not None and 0 <= decimals <= 15 and decimals == int(decimals):
