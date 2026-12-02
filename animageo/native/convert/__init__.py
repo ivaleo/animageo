@@ -417,7 +417,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     read_equations(infos, norm, ctx)
     from .ggb_function import read_functions
     read_functions(infos, norm, ctx)
-    from .ggb_locus import read_locus_definitions, read_locus_points
+    from .ggb_locus import finish_locus_checks, read_locus_definitions, read_locus_points
     read_locus_definitions(infos, norm, ctx, point_of)
     read_locus_points(infos, norm, ctx)
     from .ggb_inline import read_angle_arguments
@@ -443,6 +443,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         tr = translate(constr, ctx)
     from .ggb_conic import check_line_orientations
     check_line_orientations(tr.document, tr.records, infos, norm)
+    finish_locus_checks(tr, ctx, infos, norm)
     # one entry per <element>
 
     def root_reason(rec, seen=()):

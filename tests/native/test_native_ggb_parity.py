@@ -27,7 +27,8 @@ def import_scene(name):
                    {'B': ('point', [8., 2.])}, {'B': ('point', [0., 0.])}]
     elif name == 'ggb_locus_chord':
         from tests.native.test_native_ggb_locus import circle_locus_scene
-        body, changes = circle_locus_scene(), []
+        body = circle_locus_scene()
+        changes = [{'B': ('point', [0., 3.]), 'Q': ('pathParameter', .375)}]
     elif name == 'ggb_slider':
         body = slider_body()
         changes = [{'n': ('number', -10.)}, {'n': ('number', 4.)}, {'n': ('number', 10.)}]

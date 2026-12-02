@@ -321,6 +321,22 @@
  "cases": [
   {
    "name": "saved"
+  },
+  {
+   "name": "changed-1",
+   "inputs": {
+    "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+     "kind": "point",
+     "value": [
+      0.0,
+      3.0
+     ]
+    },
+    "1cc2e827-1641-5f53-b275-592edc8a15fa": {
+     "kind": "pathParameter",
+     "value": 0.375
+    }
+   }
   }
  ]
 }

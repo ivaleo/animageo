@@ -740,28 +740,36 @@ different from the saved coordinates are `differs` / `value_mismatch`.
 ### Loci without saved samples (decision 12)
 
 A GeoGebra `Locus(T, P)` driven by `P = Point(path)` can pass by
-definition. Its native operation must reference the same trace and mover,
-and the mover must reference the same path. Both points must match their
-saved coordinates, and the path must pass its value check with source
-evidence for the whole path, not just its carrier. Supported evidence is
-the saved line, circle or polygon value, or both saved endpoints of a
-segment. The evaluated locus must also have a nondegenerate connected
-chord. Otherwise a translated locus remains `differs/value_unchecked`.
-This verifies the defining construction at the saved state. It does not
-compare polylines, certify GeoGebra's sampling order, or add locus values
-to the report. A locus from `from_construction` remains unchecked.
+definition after the input checks are final. The source and native bindings
+must agree. The verified profile is a two-point segment or a center-point
+circle defined by saved free points, followed by one or more two-point
+midpoints of the mover and saved free anchors. Each midpoint applies a
+positive uniform scale and a translation, so the trace preserves the
+mover's traversal and cannot switch branches. The mover and midpoints
+must match their saved coordinates. The path must pass its source value
+check, including the endpoints of a segment. The native trace must cover
+the corresponding parameter interval with a nondegenerate, unbroken
+polyline.
 
-For `Point(locus)`, the saved coordinate is projected as before. If its
-coordinate check fails but its locus passed by definition, the importer
-can allow the sag of the selected native chord. It evaluates the trace
-at the middle of that chord's mover-parameter interval and measures its
-perpendicular distance to the chord. The allowance applies only to
-interior projections on a continuous, nondegenerate chord when that
-midpoint is defined and projects inside the same chord. The effective
-tolerance is the larger of that local estimate and `tol.import`. A
-larger error still differs, and other objects, including
-`Point(locus, t)`, keep the ordinary check. Sampling density, saved
-input parameters, drag and kernel geometry do not change.
+The segment traverses its ordered endpoints over `[0, 1]`. The circle
+traverses a full turn, up to the phase of its parameter origin. This checks
+the defining curve, not GeoGebra's adaptive samples, the index order of its
+chords, or its rendering. The source traversal is specified by
+[AlgoLocusND](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/algos/AlgoLocusND.java#L400-L539)
+and the path parameters of
+[GeoSegment](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/geos/GeoSegment.java)
+and [GeoConicND](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/kernelND/GeoConicND.java).
+Unbounded paths, arcs, branch-dependent traces such as intersections, and
+other unproved cases remain `differs/value_unchecked` when translated.
+A locus from `from_construction` remains unchecked as well.
+
+For `Point(locus)` on a verified circular trace, a saved coordinate that
+fails the ordinary tolerance can still pass if it projects to the interior
+of a chord and lies in the local circular cap between that chord and its
+minor arc. The saved point must be on the arc side of the chord and inside
+the analytic disk. Endpoint projections and unproved traces get only
+the ordinary tolerance, as does `Point(locus, t)`. Sampling density,
+saved input parameters, drag and kernel geometry do not change.
 
 ## 5. The report `import_report.v1`
 

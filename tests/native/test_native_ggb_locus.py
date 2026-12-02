@@ -6,6 +6,7 @@ import pytest
 from animageo import native
 from tests.native.ggb_synth import command, element, point
 from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_ggb_line_equation import line
 
 
 def locus_body():
@@ -112,6 +113,60 @@ def test_unchecked_locus_does_not_give_its_glider_a_chord_allowance():
     _, items = imported(body)
     assert items['g']['reason'] == 'value_unchecked'
     assert items['Q']['reason'] == 'value_mismatch'
+
+
+def unbounded_locus(normal, *, anchor=100.):
+    return (line('l', 'y = 0', (0, normal, 0))
+            + command('Point', ['l'], ['P']) + point('P', 0., 0.) + point('A', anchor, 0.)
+            + command('Midpoint', ['P', 'A'], ['T']) + point('T', anchor / 2, 0.)
+            + command('Locus', ['T', 'P'], ['g']) + element('locus', 'g'))
+
+
+@pytest.mark.parametrize(('normal', 'line_check'), [(1, 'passed'), (-1, 'failed')])
+def test_unbounded_locus_is_unchecked_even_when_the_line_matches(normal, line_check):
+    doc, items = imported(unbounded_locus(normal))
+    assert items['l']['value_check'] == line_check
+    assert items['T']['value_check'] == 'passed'
+    points = native.evaluate(doc).elements[eid(items, 'g')]['value']['points']
+    assert sorted([points[0][0], points[-1][0]]) == pytest.approx([34., 66.])
+    assert items['g']['reason'] == 'value_unchecked'
+
+
+def test_bounded_locus_through_a_changing_intersection_is_unchecked():
+    body = (point('A', -8., 0.) + point('B', 8., 0.) + point('C', 0., 0.) + point('R', 0., 5.)
+            + command('Segment', ['A', 'B'], ['s']) + element('segment', 's')
+            + command('Point', ['s'], ['P']) + point('P', 0., 0.)
+            + command('OrthogonalLine', ['P', 's'], ['l'])
+            + element('line', 'l', extra='<coords x="1" y="0" z="0"/>')
+            + command('Circle', ['C', 'R'], ['c'])
+            + element('conic', 'c', extra='<matrix A0="1" A1="1" A2="-25" A3="0" A4="0" A5="0"/>')
+            + command('Intersect', ['l', 'c'], ['D']) + point('D', 0., 5.)
+            + command('Midpoint', ['D', 'P'], ['T']) + point('T', 0., 2.5)
+            + command('Locus', ['T', 'P'], ['g']) + element('locus', 'g'))
+    doc, items = imported(body)
+    assert all(items[name]['value_check'] == 'passed' for name in ('s', 'P', 'D', 'T')), items
+    points = native.evaluate(doc).elements[eid(items, 'g')]['value']['points']
+    assert any(p is None for p in points) and any(p is not None for p in points)
+    assert items['g']['reason'] == 'value_unchecked'
+
+
+def test_circular_chord_report_respects_local_extent_and_side():
+    angle = .05 * math.tau / 256
+    body = circle_locus_scene()
+    for label, radius in (('Outside', 1.000020), ('WrongSide', .99994)):
+        body += (command('Point', ['g'], [label])
+                 + point(label, radius * math.cos(angle), radius * math.sin(angle)))
+    # Keep an independent negative definition case in the same report.
+    body += unbounded_locus(1, anchor=2.).replace('"g"', '"OpenTrace"').replace('"P"', '"Driver"') \
+        .replace('"A"', '"Anchor"').replace('"T"', '"Trace"')
+    _, items = imported(body)
+    expected = {'g': ('editable', 'passed', None), 'Q': ('editable', 'passed', None),
+                'Outside': ('differs', 'failed', 'value_mismatch'),
+                'WrongSide': ('differs', 'failed', 'value_mismatch'),
+                'OpenTrace': ('differs', 'not_checked', 'value_unchecked')}
+    actual = {name: (items[name]['category'], items[name]['value_check'], items[name].get('reason'))
+              for name in expected}
+    assert actual == expected
 
 
 @pytest.mark.parametrize('parameter,x', [('0.375', .75), ('-2', 0), ('2', 2)])
