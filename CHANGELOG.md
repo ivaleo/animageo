@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Native GGB import keeps literal triangle centers 1–4, equal nonzero
+  trilinears, positioned literal text, mixed line/segment bisectors, and
+  supported segment angles editable through existing operations.
+
+### Changed
+
+- Native GGB import uses saved values to resolve supported show conditions
+  and reports conditions that could not be resolved. Conditions do not stay live.
+- GGB object scripts are dropped without dropping supported geometry or its
+  dependents. Scripted buttons remain unsupported and no scripts are run.
+
 ## [1.23.0] - 2026-12-02
 
 ### Added

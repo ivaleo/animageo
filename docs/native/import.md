@@ -365,6 +365,23 @@ DSL, which passes the values of its variables) stays a free point.
 `native.has("convert.command_synonyms")`); the classic `loadGGB` reads the
 file as it is.
 
+Some GGB signatures lower directly from XML without adding registry operations:
+
+- `TriangleCenter(A, B, C, n)` uses `triangle.incenter`, `triangle.centroid`,
+  `triangle.circumcenter` or `triangle.orthocenter` for literal indices
+  1 through 4, respectively. `Trilinear(A, B, C, k, k, k)` uses
+  `triangle.incenter` when all three coefficients are equal nonzero literals.
+  The three points remain live and in argument order. Other indices and
+  coefficients keep their existing fallback.
+- `AngularBisector(line, segment)` and the reverse use the segment's carrier
+  line. The two outputs of `line.angle_bisectors_of_lines` are matched to
+  the saved lines by geometry, as for two lines or two segments.
+- `Angle(segment, line)` uses `angle.between_lines` and checks the raw
+  saved value. `Angle(segment, segment)` uses the same operation only
+  when both the raw value and the directed sector agree. A saved reflex
+  angle displayed as a minor angle is not interchangeable with a native
+  minor angle: the raw values differ even when the displayed sweep agrees.
+
 Every op and free row has three cases in `tests/native/test_native_l5_convert.py`
 (1.10.0a2): the general one, another configuration (the next variant of
 each input — for a `byValue` row the classic outputs meet the slots in
@@ -602,10 +619,13 @@ Reasons: `no_registry_op`, `random_point`, `formula_unsupported` (an argument
 is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
 `spreadsheet`, `image`, `latex_macros`, `fixed_text`, `unsupported_signature`,
 `list`, `macro`, `ui_object`, `parse_error`, `depends_on_unsupported`,
-`value_mismatch`, `slot_ambiguous`, `value_unchecked`. An object with a GGB
-script is `script` (the script is never run; its siblings of one command stay
-editable); an object the classic froze (a command it cannot run, an
-expression it cannot parse) is not editable.
+`value_mismatch`, `slot_ambiguous`, `value_unchecked`. Object handlers do not
+prevent the import of otherwise supported geometry, appearance, or live
+dependents. GGBScript and JavaScript handlers are never run or transferred
+and remain reported as `dropped: script`. Scripted UI objects such as
+buttons remain unsupported. An object the classic froze (a command it
+cannot run, an expression it cannot parse) is not editable unless a direct
+source lowering can rebuild and verify it.
 
 Each entry also carries `command`, `signature`, `detail` (Russian), `ggb_value`,
 `native_value`, `delta`, `label {visible, mode, caption?}`, `ggb_style` (keys
@@ -623,6 +643,18 @@ with `names` (≤ 50). `warnings`: `{code, ggb_name?, detail?}`.
 `report_problems(report, document)` checks the rules the schema cannot.
 
 ### Imported appearance and sliders
+
+When an object has `<condition showObject="…">`, a supported condition
+overrides the raw `show.object` flag. The importer sets
+`appearance.visible` and the report's `hidden` field from saved XML values.
+The supported syntax is Boolean references (including saved checkboxes),
+`true` and `false`, parentheses, `!` / `¬`, `&&` / `∧`, `||` / `∨`,
+and numerical comparisons (`<`, `≤`, `>`, `≥`, `=`, `≟`, `≠`),
+including chained comparisons, saved measures and `x(A)` / `y(A)`.
+Unknown or unavailable values and unsupported syntax leave the raw flag in
+place and include the condition in the `conditional_visibility_dropped`
+warning. The condition itself is always reported as dropped: visibility
+does not recompute when an input changes.
 
 `lineStyle` types 0, 10, 15, 20 and 30 use the pixel sequences of
 [GeoGebra's `EuclidianStatic.getStroke`](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/euclidian/EuclidianStatic.java).
@@ -703,7 +735,10 @@ decimals?, shown?}`:
 - `shown` — the text as the file shows it, from the saved values (the
   classic `resolve_text_string` gives the same).
 
-The importer builds `text.free` for supported literal/reference concatenations.
+The importer builds `text.free` for supported literal/reference concatenations
+and for `Text("literal", (x, y))` or `Text("literal", A)`. The command's
+string follows the same text and TeX checks, and its position must be a
+literal pair of finite coordinates or a point reference.
 The anchor is `anchor_ref` or a hidden fixed point at `anchor`; segment lengths,
 polygon areas and geometric angles use hidden measure operations. A text becomes
 `editable` only when its evaluated string and anchor match the saved values.
