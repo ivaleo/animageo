@@ -264,32 +264,37 @@ def build_ggb_style_input(info: dict | None = None, *, raw: dict | None = None, 
     ``name`` is the normalized classic name. If omitted, normalize the scanner
     label exactly as the classic parser does. Pass the actual classic style
     type when known, not a guess from an ambiguous XML type such as conicpart.
-    Classic raw wins over scanner fallbacks. The scanner can supply the free
-    text's local font, while ``font_size_px`` is the optional source GUI font.
+    A supplied classic raw record is authoritative, including its omissions.
+    The scanner supplies paint only if there is no classic raw record.
+    It can also supply the free text's local font, while ``font_size_px``
+    is the optional source GUI font.
     """
     if not (info or raw):
         return None
     info = info or {}
-    raw = raw or {}
     if name is None and info.get('label'):
         from ...geo.construction import normalize_name
         name = normalize_name(info['label'])
-    result = {'version': _STYLE_INPUT_VERSION, 'name': name, 'elem_type': raw.get('elem_type', info.get('type')),
+    result = {'version': _STYLE_INPUT_VERSION, 'name': name, 'elem_type': (raw or {}).get('elem_type', info.get('type')),
               'classic_style_type': classic_style_type}
-    result.update({k: info[src] for src, k in _SCAN_KEYS.items() if src in info and info[src] is not None})
-    color = info.get('color')
-    if color is not None:
-        result['obj_color'] = dict(zip('rgb', color['rgb']),
-                                   alpha=info.get('style_alpha', color.get('alpha')))
-    line = info.get('line_style')
-    if line is not None:
-        code = info.get('style_line_type', line.get('type'))
-        result['line_type'] = int(code) if _integer(code) else code
-        result['line_thickness'] = line.get('thickness')
-        opacity = line.get('opacity')
-        result['line_opacity'] = info.get('style_line_opacity', 255 if opacity is None else opacity)
+    if raw is not None:
+        result.update({k: raw[k] for k in _RAW_FIELDS if k in raw})
+        if 'text_font_size_px' not in result and info.get('text_font_size_px') is not None:
+            result['text_font_size_px'] = info['text_font_size_px']
+    else:
+        result.update({k: info[src] for src, k in _SCAN_KEYS.items() if src in info and info[src] is not None})
+        color = info.get('color')
+        if color is not None:
+            result['obj_color'] = dict(zip('rgb', color['rgb']),
+                                       alpha=info.get('style_alpha', color.get('alpha')))
+        line = info.get('line_style')
+        if line is not None:
+            code = info.get('style_line_type', line.get('type'))
+            result['line_type'] = int(code) if _integer(code) else code
+            result['line_thickness'] = line.get('thickness')
+            opacity = line.get('opacity')
+            result['line_opacity'] = info.get('style_line_opacity', 255 if opacity is None else opacity)
 
-    result.update({k: raw[k] for k in _RAW_FIELDS if k in raw})
     if font_size_px is not None:
         result['font_size_px'] = font_size_px
     return {k: _copy_raw_field(k, v) for k, v in result.items()}
@@ -311,7 +316,6 @@ class _CompiledAppearanceStyle:
     import_layer: object
     types: dict
     rendering: dict
-    shared_palette: frozenset[str]
 
 
 def compile_ggb_appearance_style(style_config: dict | None, *,
@@ -327,7 +331,7 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
     from ...style import _is_concrete_color, _resolve_import_refs
     from ...style.ggb_import import compile_ggb_import
     from ..labels.layout import _load_style
-    from ..paint import _builtin, style_keys
+    from ..paint import style_keys
 
     if style_config is not None and not isinstance(style_config, dict):
         raise TypeError('style_config must be a JSON style object or None')
@@ -336,13 +340,12 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
     native, rendering = _load_style(snapshot)
     # Map targets are expanded before the classic source background is bound.
     section = snapshot.get('import', {})
-    expanded = _resolve_import_refs(section, native.source.get('presets', {}))
-    palette = native.presets.get('color', {})
-    color_tokens = {
-        key: _palette_token(value.split(' ')[0], palette, allow_bare=True)
-        for key, value in section.get('colors', {}).items() if isinstance(value, str)
-    }
+    presets = native.source.get('presets', {})
+    expanded = _resolve_import_refs(section, presets)
+    map_tokens = _map_preset_tokens(section, presets)
     policy = section.get('policy') or {}
+    if section.get('enabled', True) is not False:
+        _validate_arithmetic_policy(policy)
     policy_tokens = {key: _preset_token(value, native.presets)
                      for key, value in policy.items() if key in _PROJECTION_KEYS}
     classic = native
@@ -351,10 +354,9 @@ def compile_ggb_appearance_style(style_config: dict | None, *,
             and not _is_concrete_color(snapshot.get('rendering', {}).get('background'))):
         classic = deepcopy(native)
         classic.presets.setdefault('color', {})['background'] = source_background
-    imported = compile_ggb_import(expanded, color_tokens=color_tokens, policy_tokens=policy_tokens,
+    imported = compile_ggb_import(expanded, map_tokens=map_tokens, policy_tokens=policy_tokens,
                                   policy_directives=policy)
-    shared_palette = frozenset(_builtin().presets.get('color', {}))
-    return _CompiledAppearanceStyle(classic, native, imported, style_keys()['types'], rendering, shared_palette)
+    return _CompiledAppearanceStyle(classic, native, imported, style_keys()['types'], rendering)
 
 
 # Stroke is projected before a style fill that follows it.
@@ -378,17 +380,40 @@ def _preset_token(value, presets):
     return None
 
 
-def _palette_token(value, palette, *, allow_bare=False):
-    if not isinstance(value, str):
-        return None
-    ref = value.strip().removeprefix('presets.')
-    if ref.startswith('color.'):
-        slot = ref.removeprefix('color.')
-    elif allow_bare:
-        slot = ref
-    else:
-        return None
-    return f'presets.color.{slot}' if slot in palette and '.' not in slot else None
+def _map_preset_tokens(section, presets):
+    tokens = {}
+    for table, group in (('colors', 'color'), ('point_size', 'point_size'), ('line_width', 'line_width')):
+        group_values = presets.get(group, {})
+        table_tokens = tokens[table] = {}
+        for key, value in section.get(table, {}).items():
+            if not isinstance(value, str):
+                continue
+            if table == 'colors':
+                value = value.split(' ')[0]  # Match expansion of color targets with opacity.
+            token = _preset_token(value, {group: group_values})
+            if token is None and isinstance(group_values, dict) and value in group_values:
+                token = f'presets.{group}.{value}'
+            if token is not None:
+                table_tokens[key] = token
+    return tokens
+
+
+_NUMERIC_POLICY_INPUTS = frozenset({
+    'point_size', 'point_style', 'line_thickness', 'line_type', 'line_opacity',
+    'arc_size', 'angle_style', 'decoration_lines', 'label_mode', 'obj_color.opacity',
+})
+
+
+def _validate_arithmetic_policy(policy):
+    from ...style.import_policy import _FIELD_MAP
+    from ...style.schema import StyleSchemaError
+
+    if not isinstance(policy, dict):
+        return
+    for key, value in policy.items():
+        if (key in _FIELD_MAP and isinstance(value, str) and value.startswith(('scale:', 'quantize:'))
+                and _FIELD_MAP[key][0] not in _NUMERIC_POLICY_INPUTS):
+            raise StyleSchemaError(f'import.policy.{key} needs a numeric GeoGebra input for {value.split(":")[0]}:')
 
 
 def _fallback(config, rendering, type_, key):
@@ -456,7 +481,7 @@ def _wire_ggb_style_input(info, *, name, elem, font_size_px):
     from ...style.resolver import etype_of
 
     record = build_ggb_style_input(
-        info, raw=getattr(elem, 'ggb_raw', None), name=name, font_size_px=font_size_px,
+        info, raw=getattr(elem, 'ggb_raw', None) or None, name=name, font_size_px=font_size_px,
         classic_style_type=etype_of(elem) if getattr(elem, 'data', None) is not None else None,
     )
     kind = record['elem_type']
@@ -530,7 +555,7 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
         original, rule = trace(compiled.classic, classic_subject, key)
         definition = native['keys'].get(key)
         token = None
-        constant_preset = False
+        phase = None
         if original == 'overlay.per_name':
             source = 'per_name'
         elif original == 'ggb_style':
@@ -539,18 +564,16 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
                 source = 'table'
             elif phase in ('baseline', 'font'):
                 source = 'ggb'
+            elif phase == 'policy.remap':
+                source = 'policy'
             else:
                 source = phase
             token = layer.tokens.get(key)
-            if phase in ('style', 'policy') and key in compiled.import_layer.policy_constants:
-                # Direct targets were captured before expanding presets.
-                # A const directive can also return a reference verbatim.
+            if phase == 'policy.remap' or (phase in ('style', 'policy') and key in compiled.import_layer.policy_constants):
+                # Remap hits and const directives can return a reference verbatim.
                 token = token or _preset_token(layer.values[key], compiled.classic.presets)
                 if token:
                     source = 'policy'
-                    constant_preset = True
-            elif key in _COLOR_KEYS and phase == 'policy':
-                token = token or _palette_token(layer.values[key], compiled.classic.presets.get('color', {}))
         else:
             source = 'style'
 
@@ -579,8 +602,15 @@ def resolve_ggb_appearance(record: Mapping | None, style_config: dict | _Compile
             diagnostic('ggb_style_value_invalid', key, 'winner cannot be represented by this native paint key')
         elif token is not None:
             if not same:
-                slot = token.rsplit('.', 1)[-1]
-                patch['overrides'][key] = token if constant_preset or slot in compiled.shared_palette else value.lower()
+                proposed = _StyleSubject(None, target_type, {**patch['overrides'], key: token}, {})
+                resolved = resolve(compiled.native, proposed, key,
+                                   _fallback(compiled.native, compiled.rendering, target_type, key))
+                if _same_value(value, resolved, key):
+                    patch['overrides'][key] = token
+                else:
+                    diagnostic('ggb_style_projection', key, 'native preset token does not resolve to the classic value')
+        elif key in _COLOR_KEYS and phase in ('map.colors', 'policy.remap'):
+            diagnostic('ggb_style_literal_color_omitted', key, 'literal color target is not pinned in native')
         elif definition['unit'] == 'color':
             patch['overrides'][key] = value.lower()
         elif definition['unit'] == 'px[]':

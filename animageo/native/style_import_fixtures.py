@@ -102,7 +102,7 @@ def _check_case(scene, elem, patch, paint, bare_paint, *, allow_missing=False):
     _, bare = paint_channels(scene, elem, bare_paint)
     explain = {}
     for d in patch['diagnostics']:
-        if d['code'] in ('ggb_style_projection', 'ggb_style_value_invalid'):
+        if d['code'] in ('ggb_style_projection', 'ggb_style_value_invalid', 'ggb_style_literal_color_omitted'):
             key = d['key']
             key = 'dash_px' if key.startswith('stroke_dash_') else key
             explain[key] = d['code']

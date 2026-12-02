@@ -5,62 +5,33 @@ angle marks, arrow tips, fonts. Loads configuration from JSON style files.
 """
 import json
 import logging
-from dataclasses import dataclass
+from functools import lru_cache as _lru_cache
 import numpy as np
 
 from .schema import validate_style_json
 from .config import BUILTIN_STYLE_PATH, deep_merge, resolve_preset_ref
+from .import_colors import ImportColorTarget, _FallbackColor, _lookup_import_color, _rgba_with
 
-try:
-    from manim import config as manim_config, ManimColor, WHITE, BLACK
-except ModuleNotFoundError:
-    class _FallbackManimConfig:
-        pixel_width = 1920
-        pixel_height = 1080
+class _FallbackManimConfig:
+    pixel_width = 1920
+    pixel_height = 1080
 
-    class ManimColor:
-        _NAMED = {
-            'white': (1.0, 1.0, 1.0),
-            'black': (0.0, 0.0, 0.0),
-            'red': (1.0, 0.0, 0.0),
-            'green': (0.0, 1.0, 0.0),
-            'blue': (0.0, 0.0, 1.0),
-        }
 
-        def __init__(self, color, opacity=None):
-            self.color = color
-            self.opacity = opacity
+@_lru_cache(maxsize=1)
+def _manim_bindings():
+    try:
+        from manim import config, ManimColor, WHITE, BLACK
+    except ModuleNotFoundError:
+        return _FallbackManimConfig(), _FallbackColor, '#ffffff', '#000000'
+    return config, ManimColor, WHITE, BLACK
 
-        def _rgb(self):
-            color = self.color
-            if isinstance(color, str):
-                color = color.strip()
-                if color.startswith('#') and len(color) in (4, 7):
-                    if len(color) == 4:
-                        vals = [int(ch * 2, 16) for ch in color[1:]]
-                    else:
-                        vals = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
-                    return tuple(v / 255 for v in vals)
-                lowered = color.lower()
-                if lowered in self._NAMED:
-                    return self._NAMED[lowered]
-                raise ValueError(f"unsupported fallback color: {color!r}")
-            vals = list(color)
-            if len(vals) < 3:
-                raise ValueError("color sequence must have at least 3 channels")
-            return tuple(float(v) for v in vals[:3])
 
-        def to_rgb(self):
-            return self._rgb()
+def __getattr__(name):
+    symbols = ('manim_config', 'ManimColor', 'WHITE', 'BLACK')
+    if name in symbols:
+        return _manim_bindings()[symbols.index(name)]
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
 
-        def to_rgba(self):
-            rgb = self._rgb()
-            alpha = 1.0 if self.opacity is None else float(self.opacity)
-            return (*rgb, alpha)
-
-    manim_config = _FallbackManimConfig()
-    WHITE = '#ffffff'
-    BLACK = '#000000'
 
 logger = logging.getLogger(__name__)
 
@@ -80,21 +51,7 @@ def isnan(x):
 
 def rgba(arr):
     """Convert a color specification to RGBA array. Accepts hex string, [r,g,b], [r,g,b,a]."""
-    if isinstance(arr, str): arr = arr.split(' ')
-
-    try:
-        if len(arr) == 1:
-            return ManimColor(arr[0]).to_rgb()
-        elif len(arr) == 2:
-            if arr[1] is None: return ManimColor(arr[0]).to_rgb()
-            else: return ManimColor(arr[0], arr[1]).to_rgba()
-        elif len(arr) == 3:
-            return ManimColor(arr).to_rgb()
-        elif len(arr) == 4:
-            return ManimColor(arr).to_rgba()
-    except Exception:
-        return None
-    return None
+    return _rgba_with(arr, _manim_bindings()[1])
 
 
 def equal(arr1, arr2, eps=None):
@@ -105,97 +62,6 @@ def equal(arr1, arr2, eps=None):
     return all(np.abs(arr1[i] - arr2[i]) <= eps for i in range(len(arr1)))
 
 
-@dataclass(frozen=True)
-class ImportColorTarget:
-    """Normalized target for an ``import.colors`` mapping."""
-
-    color: str
-    opacity: float | None = None
-
-
-def _split_color_opacity(value):
-    """Return ``(color, opacity, has_opacity)`` for import color specs."""
-    if isinstance(value, str):
-        parts = value.split()
-        if len(parts) >= 2:
-            try:
-                return parts[0], float(parts[1]), True
-            except (TypeError, ValueError):
-                return parts[0], None, False
-        return value, None, False
-
-    if isinstance(value, (list, tuple)):
-        if len(value) == 2 and isinstance(value[0], str):
-            if value[1] is None:
-                return value[0], None, False
-            try:
-                return value[0], float(value[1]), True
-            except (TypeError, ValueError):
-                return value[0], None, False
-        if len(value) == 4:
-            try:
-                return list(value[:3]), float(value[3]), True
-            except (TypeError, ValueError):
-                return list(value[:3]), None, False
-
-    return value, None, False
-
-
-def _rgb_to_hex(rgb):
-    vals = []
-    for channel in rgb[:3]:
-        value = float(channel)
-        if value <= 1:
-            value *= 255
-        vals.append(max(0, min(255, int(round(value)))))
-    return '#{:02x}{:02x}{:02x}'.format(*vals)
-
-
-def _color_to_hex(value):
-    if isinstance(value, str):
-        color = value.strip()
-        if color.startswith('#'):
-            digits = color[1:]
-            if len(digits) == 3:
-                return '#' + ''.join(ch * 2 for ch in digits).lower()
-            if len(digits) == 6:
-                return '#' + digits.lower()
-
-    rgb_value = rgba(value)
-    if rgb_value is None or len(rgb_value) < 3:
-        return None
-    return _rgb_to_hex(rgb_value[:3])
-
-
-def _normalize_import_color_target(value):
-    color, opacity, has_opacity = _split_color_opacity(value)
-    color_hex = _color_to_hex(color)
-    if color_hex is None:
-        return None
-    return ImportColorTarget(color=color_hex, opacity=opacity if has_opacity else None)
-
-
-def _import_color_matches(source_rgba, key, eps):
-    key_rgba = rgba(key)
-    if key_rgba is None:
-        return False
-    _, _, key_has_opacity = _split_color_opacity(key)
-    if key_has_opacity:
-        return equal(source_rgba, key_rgba, eps)
-    return len(source_rgba) >= 3 and len(key_rgba) >= 3 and equal(source_rgba[:3], key_rgba[:3], eps)
-
-
-def _lookup_import_color(color_dict, col, eps=0.01):
-    """Return both the selected table key and its normalized target."""
-    col = rgba(col)
-    if col is not None:
-        keys = sorted(color_dict, key=lambda key: 0 if _split_color_opacity(key)[2] else 1)
-        for key in keys:
-            if _import_color_matches(col, key, eps):
-                return key, _normalize_import_color_target(color_dict[key])
-    return None, None
-
-
 def getColorFromDict(color_dict, col, eps=0.01):
     """Look up an import color mapping and return ``ImportColorTarget``.
 
@@ -203,7 +69,7 @@ def getColorFromDict(color_dict, col, eps=0.01):
     when it was explicit in the target mapping, so callers can preserve the
     element's current opacity for color-only mappings.
     """
-    return _lookup_import_color(color_dict, col, eps)[1]
+    return _lookup_import_color(color_dict, col, eps, decode=rgba)[1]
 
 
 def updateMin(minX, x):
@@ -380,6 +246,7 @@ class GeoStyle:
     """
 
     def __init__(self, style=None):
+        manim_config, _, white, black = _manim_bindings()
         # Point sizes
         self.dot_size = 2.8346456692916
 
@@ -408,9 +275,9 @@ class GeoStyle:
         self.font_size = 16 * 3.42578088
 
         # Colors
-        self.background = WHITE
+        self.background = white
         self.background_explicit = False
-        self.strong = BLACK
+        self.strong = black
         self.col_shade = '#eeeeee'
         self.col = '#6688c2'
         self.col_light = '#dee7f5'

@@ -4,9 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from types import SimpleNamespace
 
-from . import _lookup_import_color
+from .import_colors import _lookup_import_color, json_rgba
 from .ggb_resolver import resolve_ggb_style
-from .import_policy import ImportPolicy
+from .import_policy import ImportPolicy, _FIELD_MAP, _get_raw_value
 
 
 @dataclass(frozen=True)
@@ -19,8 +19,9 @@ class CompiledGgbImport:
     line_width: dict | None = None
     policy: ImportPolicy | None = None
     policy_constants: frozenset[str] = frozenset()
-    color_tokens: dict | None = None
+    map_tokens: dict | None = None
     policy_tokens: dict | None = None
+    decode_color: object = json_rgba
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,7 @@ def policy_constant_keys(policy):
 
 
 def compile_ggb_import(import_config, *, import_policy=None, maps_only=False,
-                       color_tokens=None, policy_tokens=None, policy_directives=None):
+                       map_tokens=None, policy_tokens=None, policy_directives=None, decode_color=json_rgba):
     """Compile the already expanded import section for a batch of elements.
 
     The classic adapter may defer policy construction to its layout phase.
@@ -68,8 +69,9 @@ def compile_ggb_import(import_config, *, import_policy=None, maps_only=False,
         policy_constants=(frozenset() if maps_only or import_policy is not None else
                           policy_constant_keys(policy_directives if policy_directives is not None
                                                else import_config.get('policy'))),
-        color_tokens=color_tokens,
+        map_tokens=map_tokens,
         policy_tokens=policy_tokens,
+        decode_color=decode_color,
     )
 
 
@@ -87,8 +89,8 @@ def _map_lookup(mapping, *values):
             keys.append(str(int(numeric)))
         for key in keys:
             if key in mapping:
-                return mapping[key]
-    return None
+                return key, mapping[key]
+    return None, None
 
 
 def _number(value):
@@ -136,23 +138,26 @@ def resolve_ggb_import_layer(record, compiled_style, *, baseline=None, font_size
         return GgbImportLayer(values, sources, tokens)
 
     if values and phase in ('all', 'maps'):
+        map_tokens = compiled_style.map_tokens or {}
         if compiled_style.colors is not None:
             for channel in ('stroke', 'fill'):
                 opacity = f'{channel}_opacity'
-                key, target = _lookup_import_color(compiled_style.colors, [values.get(channel), values.get(opacity)])
+                key, target = _lookup_import_color(
+                    compiled_style.colors, [values.get(channel), values.get(opacity)], decode=compiled_style.decode_color,
+                )
                 if target is not None:
-                    token = (compiled_style.color_tokens or {}).get(key)
+                    token = map_tokens.get('colors', {}).get(key)
                     put(channel, target.color, 'map.colors', token)
                     if target.opacity is not None:
                         put(opacity, target.opacity, 'map.colors')
-        for mapping, raw_key, style_key, source in (
-            (compiled_style.point_size, 'point_size', 'size_px', 'map.point_size'),
-            (compiled_style.line_width, 'line_thickness', 'stroke_width_px', 'map.line_width'),
+        for section, mapping, raw_key, style_key in (
+            ('point_size', compiled_style.point_size, 'point_size', 'size_px'),
+            ('line_width', compiled_style.line_width, 'line_thickness', 'stroke_width_px'),
         ):
             if mapping:
-                target = _map_lookup(mapping, raw.get(raw_key), values.get(style_key))
+                key, target = _map_lookup(mapping, raw.get(raw_key), values.get(style_key))
                 if target is not None:
-                    put(style_key, _number(target), source)
+                    put(style_key, _number(target), f'map.{section}', map_tokens.get(section, {}).get(key))
 
     if raw and phase in ('all', 'font'):
         font = font_size_px if font_size_px is not None else raw.get('font_size_px')
@@ -165,5 +170,11 @@ def resolve_ggb_import_layer(record, compiled_style, *, baseline=None, font_size
         for key, value in overrides.items():
             token = (compiled_style.policy_tokens or {}).get(key)
             source = 'style' if key in compiled_style.policy_constants and token is None else 'policy'
+            if elem is None:  # Source tracking does not run extra lookups on classic Python callbacks.
+                targets = getattr(getattr(compiled_style.policy, key, None), '_remap_targets', None)
+                if targets is not None:
+                    raw_key, _ = _FIELD_MAP[key]
+                    if (None if raw_key is None else _get_raw_value(raw, raw_key)) in targets:
+                        source = 'policy.remap'
             put(key, value, source, token)
     return GgbImportLayer(values, sources, tokens)

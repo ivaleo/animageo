@@ -91,6 +91,7 @@ def parse_directive(value):
 
         def _remap(ggb, *_):
             return mapping.get(ggb, ggb)
+        _remap._remap_targets = mapping
         return _remap
 
     # Unreachable: _PREFIX_RE guards the kinds.

@@ -25,6 +25,7 @@ from .dash import (
     path_length, rendering_dash_period_px, set_dash,
 )
 from .style import GeoStyle, isnan, getColorFromDict, updateMin, updateMax, hasParam, GGB_FONT_SCALE, Z_FILL, Z_FILL_LABEL, Z_ANGLE, Z_STROKE, Z_POINT, Z_LABEL, _is_concrete_color
+from .style import rgba as _classic_rgba
 from .style.scaling import (
     ggb_font_px_to_manim_fontsize,
     stroke_width_to_manim,
@@ -851,7 +852,7 @@ class AnimaGeoScene(MovingCameraScene):
                             
         import_enabled = self._import_enabled(style_obj)
 
-        import_maps = _compile_ggb_import(style_obj.imp, maps_only=True)
+        import_maps = _compile_ggb_import(style_obj.imp, maps_only=True, decode_color=_classic_rgba)
         if import_enabled and (import_maps.colors is not None or import_maps.point_size or import_maps.line_width):
             self._apply_ggb_import_layer(import_maps, phase='maps')
 

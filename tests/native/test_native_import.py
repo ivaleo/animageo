@@ -2,6 +2,8 @@
 import subprocess
 import sys
 
+import pytest
+
 import animageo
 from tests.native.conftest import REPO_ROOT
 
@@ -228,3 +230,26 @@ def test_package_import_loads_nothing_heavy():
     assert proc.returncode == 0, proc.stderr
     assert 'LOADED []' in proc.stdout
     assert not hasattr(animageo, '_running_package_main')
+
+
+def test_ggb_appearance_does_not_load_installed_manim():
+    code = """
+import importlib.util
+import sys
+assert importlib.util.find_spec('manim') is not None
+from animageo.native.convert import compile_ggb_appearance_style, resolve_ggb_appearance
+
+r = {'version': 1, 'name': 'L', 'elem_type': 'line', 'classic_style_type': 'line',
+     'obj_color': {'r': 32, 'g': 64, 'b': 96, 'alpha': 0.1},
+     'line_thickness': 5, 'line_type': 0, 'line_opacity': 255}
+s = compile_ggb_appearance_style({'import': {'colors': {'#204060': 'presets.color.accent'}}})
+assert not any(k == 'manim' or k.startswith('manim.') for k in sys.modules)
+p = resolve_ggb_appearance(r, s, native_type='line')
+assert p['overrides']['stroke'] == 'presets.color.accent'
+assert not any(k == 'manim' or k.startswith('manim.') for k in sys.modules)
+"""
+    import importlib.util
+    if importlib.util.find_spec('manim') is None:
+        pytest.skip('requires installed manim to verify it stays unloaded')
+    proc = _run(code)
+    assert proc.returncode == 0, proc.stderr
