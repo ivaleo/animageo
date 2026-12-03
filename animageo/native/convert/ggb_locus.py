@@ -191,21 +191,22 @@ def _inside_circular_cap(saved, t, f, circle):
 
 
 def finish_locus_checks(tr, ctx, infos, norm):
-    """Use final input checks before applying the source proof or cap allowance."""
+    """Apply midpoint proofs and the cap allowance, returning proved locus IDs."""
     if not ctx.locus_definitions:
-        return
+        return set()
     source = {norm[info['label']]: info for info in infos}
-    circles = {}
+    proved, circles = set(), {}
     for name, definition in ctx.locus_definitions.items():
         proof = _verified_geometry(tr, ctx, source, norm, name, definition)
         if proof is not None:
             f, circle = proof
             rec = tr.records[name]
             rec.value_check = 'passed'
+            proved.add(rec.native_ids[0])
             if circle is not None:
                 circles[name] = rec.native_ids[0], f, circle
     if not circles:
-        return
+        return proved
 
     for rec in tr.records.values():
         if (rec.signature != 'point_L' or rec.value_check != 'failed' or rec.delta is None
@@ -225,3 +226,4 @@ def finish_locus_checks(tr, ctx, infos, norm):
         t = tr.document['inputs'][rec.native_ids[0]]['value']
         if _inside_circular_cap(ctx.free_points[rec.name], t, f, circle):
             rec.value_check = 'passed'
+    return proved

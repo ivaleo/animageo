@@ -51,7 +51,7 @@ def _rotate(p, angle):
 class _Source:
     """Match both the source argument roles and their actual native bindings."""
 
-    def __init__(self, tr, ctx, infos, norm, constr):
+    def __init__(self, tr, ctx, infos, norm, constr, midpoint_loci):
         self.tr, self.ctx, self.norm = tr, ctx, norm
         self.constr = constr
         self.infos = {norm[i['label']]: i for i in infos}
@@ -60,6 +60,7 @@ class _Source:
         self.tol = tr.scale * TOL_IMPORT
         self.helpers = {}
         self.witnesses = {}
+        self.midpoint_loci = midpoint_loci
         self._users = None
 
     def eid(self, source_name):
@@ -159,6 +160,7 @@ class _Source:
     def finish(self, document, entries, caption_snapshots):
         """Check report values on the returned document, without editing it."""
         from ..kernel.evaluate import evaluate
+        from ..kernel.paths import frame, locus_reason
         from .ggb_source_commands import unmatched_segment_angles
         from .report import categorize
 
@@ -167,7 +169,8 @@ class _Source:
                    for eid in e['native_ids']}
         self.by_id = {eid: e['rec'] for eid, e in carried.items() if 'rec' in e}
         roots = self.witnesses.keys() & carried.keys()
-        if not roots:
+        midpoints = self.midpoint_loci & carried.keys()
+        if not roots and not midpoints:
             return
         evaluated = evaluate(document)
         scale = evaluated.tolerances.scale
@@ -182,7 +185,14 @@ class _Source:
                     check.value_check, check.delta = 'failed', None
                     check.detail = 'Сохранённое значение или сектор угла не воспроизводится.'
 
-        projected = {}
+        proved_paths = set()
+        for eid in midpoints:
+            state = states[eid]
+            if state['state'] != 'defined':
+                continue
+            f = frame('locus', state['value'], scale=scale)
+            if locus_reason(f, evaluated.tolerances.decide_length) is None:
+                proved_paths.add(eid)
         for eid in sorted(roots):
             rec = replace(self.by_id[eid])
             checked[rec.name] = rec
@@ -192,20 +202,29 @@ class _Source:
             rec.native_value = native_report_value(rec.type, value)
             try:
                 _need(value is not None)
-                frame = verify(value, scale)
+                f = verify(value, scale)
             except _Unproved:
                 rec.value_check, rec.delta = 'not_checked', None
                 continue
             rec.value_check, rec.delta = 'passed', None
+            proved_paths.add(eid)
             if circle is not None:
-                projected.update(_check_gliders(self, eid, checked, frame, circle))
-        _explain_zero_radius(self, checked, states, projected)
+                _check_gliders(self, eid, checked, f, circle)
+        zero_radius = _zero_radius_diagnostics(self, checked, states, proved_paths)
+        checked.update(self.check_records(document, evaluated, {
+            eid for eid in zero_radius if self.by_id[eid].name not in checked
+        }))
 
-        for eid in sorted(downstream - roots):
+        for eid in sorted((downstream - roots) | zero_radius.keys()):
             entry = carried.get(eid)
             if entry is not None and entry['rec'].type == 'text':
                 rec = _check_text(entry, states[eid], scale)
                 checked[rec.name] = rec
+
+        for eid, detail in zero_radius.items():
+            rec = checked.get(self.by_id[eid].name)
+            if rec is not None and not (rec.detail or '').startswith(detail):
+                rec.detail = f'{detail} {rec.detail}' if rec.detail else detail
 
         changed = []
         for e in entries:
@@ -469,11 +488,17 @@ def _circular(source, lowering, trace, mover, path, sampled):
     return value
 
 
+def _saved_glider(source, op, rec):
+    info = source.infos.get(rec.name, {})
+    if op['op'] == 'point.on_path' and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1:
+        return source.ctx.free_points.get(rec.name)
+    return None
+
+
 def _check_gliders(source, locus_id, records, f, circle, *, trial=False):
     """Keep the projected parameter and allow only the proved local circular cap."""
     from .ggb_locus import _inside_circular_cap
 
-    projected = {}
     for op in source.children(locus_id):
         if op['op'] not in ('point.on_path', 'point.on_locus'):
             _need(not trial)
@@ -486,30 +511,31 @@ def _check_gliders(source, locus_id, records, f, circle, *, trial=False):
         checked = records[rec.name]
         if trial:
             _need(compare(rec.native_value, checked.native_value, source.tr.scale)[0] == 'passed')
-        info = source.infos.get(rec.name, {})
-        if (op['op'] == 'point.on_path' and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1
-                and rec.name in source.ctx.free_points):
-            xy = source.ctx.free_points[rec.name]
+        xy = _saved_glider(source, op, rec)
+        if xy is not None:
             t = source.doc['inputs'][eid]['value']
-            projected[eid] = xy
             if (checked.value_check == 'failed' and checked.native_value is not None
                     and _inside_circular_cap(xy, t, f, circle)):
                 checked.value_check = 'passed'
             if not trial and checked.value_check == 'failed' and checked.native_value is not None and checked.detail is None:
                 checked.detail = ('Сохранённая точка вне допуска выбранной хорды. '
                                   'Параметр найден проекцией, исходные координаты сохранены в отчёте.')
-    return projected
 
 
-def _explain_zero_radius(source, records, states, projected):
+def _zero_radius_diagnostics(source, records, states, proved_paths):
     # Keep the existing undefined operations and explain the saved zero-radius
     # case rather than synthesizing a replacement circle or its dependents.
-    def explain(rec, detail):
-        if rec is not None and rec.name in records:
-            checked = records[rec.name]
-            if not (checked.detail or '').startswith(detail):
-                checked.detail = f'{detail} {checked.detail}' if checked.detail else detail
+    projected = {}
+    for locus_id in sorted(proved_paths):
+        for op in source.children(locus_id):
+            if op['op'] == 'point.on_path' and op['args'].get('path') == _ref(locus_id):
+                eid, = (out['elementId'] for out in op['outputs'])
+                rec = source.by_id.get(eid)
+                xy = _saved_glider(source, op, rec) if rec is not None else None
+                if xy is not None:
+                    projected[eid] = xy
 
+    diagnostics = {}
     seen = set()
     for point in projected:
         for op in source.children(point):
@@ -521,21 +547,23 @@ def _explain_zero_radius(source, records, states, projected):
                 continue
             eid = next((out['elementId'] for out in op['outputs'] if out['slot'] == 'circle'), None)
             rec = source.by_id.get(eid)
-            checked = records.get(rec.name) if rec is not None else None
+            checked = records.get(rec.name, rec) if rec is not None else None
             expected = checked.expected if checked is not None else None
             if (not expected or expected.get('kind') != 'circle' or not expected.get('value')
                     or expected['value']['radius'] != 0 or states[eid]['state'] == 'defined'):
                 continue
-            explain(rec, 'Три сохранённые точки совпадают. Окружность нулевого радиуса не определена в native.')
+            diagnostics[eid] = 'Три сохранённые точки совпадают. Окружность нулевого радиуса не определена в native.'
             for dep in source.descendants(eid, follow=lambda d: states[d].get('reason') == 'upstream'):
-                explain(source.by_id.get(dep), 'Построение зависит от неопределённой окружности нулевого радиуса.')
+                if dep in source.by_id:
+                    diagnostics[dep] = 'Построение зависит от неопределённой окружности нулевого радиуса.'
+    return diagnostics
 
 
-def prove_loci(tr, ctx, infos, norm, constr):
+def prove_loci(tr, ctx, infos, norm, constr, midpoint_loci):
     """Lower proved profiles. Other loci keep their previous import status."""
     if not ctx.locus_definitions:
         return None
-    source = _Source(tr, ctx, infos, norm, constr)
+    source = _Source(tr, ctx, infos, norm, constr, midpoint_loci)
     for name, definition in ctx.locus_definitions.items():
         rec = tr.records.get(name)
         if rec is None or rec.value_check != 'not_checked' or definition.sampled is None:
@@ -550,4 +578,4 @@ def prove_loci(tr, ctx, infos, norm, constr):
         except _Unproved:
             continue
         lowering.apply(value)
-    return source if source.witnesses else None
+    return source if source.witnesses or midpoint_loci else None

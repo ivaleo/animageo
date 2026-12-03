@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   schema validation. This includes GeoGebra imports written by this release.
   The construction format and operation registry versions are unchanged.
 
+### Fixed
+
+- Native GeoGebra import reports the cause of undefined zero-radius circles
+  and their descendants even when the coincident points lie on loci verified
+  by different proofs.
+
 ## [1.33.0] - 2026-12-03
 
 ### Fixed

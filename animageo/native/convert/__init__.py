@@ -443,9 +443,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         tr = translate(constr, ctx)
     from .ggb_conic import check_line_orientations
     check_line_orientations(tr.document, tr.records, infos, norm)
-    finish_locus_checks(tr, ctx, infos, norm)
+    midpoint_loci = finish_locus_checks(tr, ctx, infos, norm)
     from .ggb_locus_proofs import prove_loci
-    locus_proofs = prove_loci(tr, ctx, infos, norm, constr)
+    locus_proofs = prove_loci(tr, ctx, infos, norm, constr, midpoint_loci)
     # one entry per <element>
 
     def root_reason(rec, seen=()):

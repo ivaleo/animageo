@@ -76,7 +76,7 @@ def affine_locus_scene(*, dependent=False):
 
 
 def circular_locus_scene(*, gliders=True, chord_steps=4., deep_zero=False,
-                        anchors=((-1., 0.), (1., 1.), (2., -1.))):
+                        anchors=((-1., 0.), (1., 1.), (2., -1.)), midpoint_gliders=()):
     d, e = (0., 0.), (2., 0.)
     t = .31
     step = math.tau / 3
@@ -102,16 +102,25 @@ def circular_locus_scene(*, gliders=True, chord_steps=4., deep_zero=False,
         body += command('Intersect', [f'l{k}', f'l{(k+1)%3}'], [f'P{k}']) + point(f'P{k}', *vertices[k])
     body += (command('Circle', ['P0', 'P1', 'P2'], ['circ'])
              + element('conic', 'circ', extra=_matrix(center, math.dist(center, vertices[0])))
-             + command('Center', ['circ'], ['T']) + point('T', *center)
-             + _locus('T', 'F0', color=(20, 33, 55)))
+             + command('Center', ['circ'], ['T']) + point('T', *center))
+    if len(midpoint_gliders) < 3:
+        body += _locus('T', 'F0', color=(20, 33, 55))
     if gliders:
         mid = 2 if chord_steps == 4 else .5
         step_size = math.tau / 256
         a = trace((mid - chord_steps / 2) * step_size)[-1]
         b = trace((mid + chord_steps / 2) * step_size)[-1]
         xy = ((a[0]+b[0])/2, (a[1]+b[1])/2)
+        if midpoint_gliders:
+            x, y = xy
+            body += (point('B', x-1, y) + point('W', x+1, y)
+                     + command('Circle', ['B', 'W'], ['base'])
+                     + element('conic', 'base', extra=_matrix((x-1, y), 2.))
+                     + command('Point', ['base'], ['U']) + point('U', x+1, y)
+                     + command('Midpoint', ['U', 'B'], ['V']) + point('V', x, y)
+                     + command('Locus', ['V', 'U'], ['simple']) + element('locus', 'simple'))
         for label in ('M', 'N', 'O'):
-            body += command('Point', ['loc'], [label]) + point(label, *xy)
+            body += command('Point', ['simple' if label in midpoint_gliders else 'loc'], [label]) + point(label, *xy)
         body += (command('Circle', ['M', 'N', 'O'], ['zero'])
                  + element('conic', 'zero', extra=_matrix(xy, 0.))
                  + command('Center', ['zero'], ['C0']) + point('C0', *xy))
@@ -265,6 +274,23 @@ def test_zero_radius_diagnostic_combines_gliders_from_two_verified_loci():
         assert ev.elements[eid(items, label)]['state'] == 'undefined'
         assert items[label]['category'] == 'differs'
         assert 'нулевого радиуса' in items[label]['detail']
+
+
+@pytest.mark.parametrize('midpoint_gliders', [('O',), ('M', 'N', 'O')])
+def test_zero_radius_diagnostic_includes_midpoint_locus_proofs(midpoint_gliders):
+    doc, items = imported(circular_locus_scene(deep_zero=True, midpoint_gliders=midpoint_gliders))
+    assert items['simple']['category'] == 'editable'
+    assert items['simple']['value_check'] == 'passed'
+    if len(midpoint_gliders) == 1:
+        assert items['loc']['category'] == 'editable'
+        assert items['loc']['value_check'] == 'passed'
+    else:
+        assert 'loc' not in items
+    states = native.evaluate(doc).elements
+    for label in ('zero', 'C0', 'Down1', 'Down2'):
+        assert states[eid(items, label)]['state'] == 'undefined'
+        assert items[label]['reason'] == 'value_mismatch'
+        assert 'нулевого радиуса' in items[label].get('detail', '')
 
 
 def test_zero_radius_diagnostic_reaches_all_undefined_descendants():
