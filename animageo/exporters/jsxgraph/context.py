@@ -37,6 +37,9 @@ class JsxContext:
         self.scene = scene
         self.opt = options
         self.geo = scene.geo
+        from ..paint_plan import enabled, has_source_order
+        self.ranked_construction = scene._fill_order_mode() == 'construction' and has_source_order(scene)
+        self.paint_plan_enabled = self.ranked_construction or enabled(scene)
         # The independents dict (from Construction.get_independents); set by the
         # builder so emitters can detect slider-driven values (e.g. a circle
         # whose radius is a draggable number → live function radius).

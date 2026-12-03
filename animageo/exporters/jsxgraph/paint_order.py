@@ -6,7 +6,7 @@ import json
 import math
 
 from ...fill_order import _pattern_domain, arc_sweep
-from ..paint_plan import enabled, owner_name, paint_plan, label_position
+from ..paint_plan import owner_name, paint_plan, label_position
 from .spec import SpecElement, classify_parent
 from .style_map import _hex, label_name, paint_part_attrs
 
@@ -83,7 +83,7 @@ def _statement(el):
 
 def prepare_paint_order(ctx, model):
     scene = ctx.scene
-    if not enabled(scene):
+    if not ctx.paint_plan_enabled:
         return
     runs = {}
     by_name = {el.name: el for el in model.elements if el.form != 'stmt'}

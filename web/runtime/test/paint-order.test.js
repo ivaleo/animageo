@@ -5,22 +5,24 @@ import { sampleSpec } from './mock-engine.js';
 
 import { domEngine } from './paint-engine.js';
 
-test('exported part order moves actual render nodes once and survives local input changes', () => {
-  const spec = sampleSpec();
-  spec.paintOrder = { mode: 'area', static: true, fillOrder: ['c'], partOrder: [
-    { id: 'A', part: 'label', targets: [{ name: 'A', node: 'label' }] },
-    { id: 'c', part: 'fill', targets: [{ name: 'c', node: 'self' }] },
-    { id: 'B', part: 'body', targets: [{ name: 'B', node: 'self' }] },
-  ] };
-  const h = createBoard(spec, {}, { engine: domEngine() });
-  const wanted = [h.S.A.label.rendNode, h.S.c.rendNode, h.S.B.rendNode];
-  assert.deepEqual(h.board.nodes.slice(-3), wanted);
-  const before = [...h.board.nodes];
-  h.setValue('A', { x: 20, y: 30 });
-  h.S.A._fire('drag');
-  h.board._fire('update');
-  assert.deepEqual(h.board.nodes, before);
-});
+for (const mode of ['area', 'construction']) {
+  test(`exported ${mode} part order moves actual render nodes once and survives local input changes`, () => {
+    const spec = sampleSpec();
+    spec.paintOrder = { mode, static: true, fillOrder: ['c'], partOrder: [
+      { id: 'A', part: 'label', targets: [{ name: 'A', node: 'label' }] },
+      { id: 'c', part: 'fill', targets: [{ name: 'c', node: 'self' }] },
+      { id: 'B', part: 'body', targets: [{ name: 'B', node: 'self' }] },
+    ] };
+    const h = createBoard(spec, {}, { engine: domEngine() });
+    const wanted = [h.S.A.label.rendNode, h.S.c.rendNode, h.S.B.rendNode];
+    assert.deepEqual(h.board.nodes.slice(-3), wanted);
+    const before = [...h.board.nodes];
+    h.setValue('A', { x: 20, y: 30 });
+    h.S.A._fire('drag');
+    h.board._fire('update');
+    assert.deepEqual(h.board.nodes, before);
+  });
+}
 
 test('Python board order consumes the portable paint fixture without sorting it', async () => {
   const { readFile } = await import('node:fs/promises');

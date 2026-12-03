@@ -90,6 +90,7 @@ class BoardModel:
     ptunit_export: Optional[float] = None
 
     paint_order: Optional[dict] = None
+    paint_order_in_legacy_json: bool = False
 
     def counts(self) -> Dict[str, int]:
         out: Dict[str, int] = {}
@@ -367,6 +368,7 @@ def build_board(scene, options) -> BoardModel:
     _annotate_spec(ctx, model, dynamic)
     from .paint_order import prepare_paint_order
     prepare_paint_order(ctx, model)
+    model.paint_order_in_legacy_json = ctx.ranked_construction
     return model
 
 
@@ -592,7 +594,7 @@ def _emit_polygon_live(ctx, cmd, outs, create, raw, raw_stmt, emitted, model) ->
         if bi is None:
             _emit_static(ctx, oname, "Polygon", set(), ctx.opt, create, model)
             continue
-        if ctx.scene._fill_display_enabled():
+        if ctx.paint_plan_enabled:
             # The polygon outline and its named edge are separate paint owners.
             # Sharing one DOM border would make the later part steal that node.
             parents = [ctx.ref(vnames[bi]), ctx.ref(vnames[(bi + 1) % n])]
@@ -802,7 +804,7 @@ def _emit_static_marks(ctx, elem, decorated, create, model) -> None:
     t = ctx.data_typename(elem)
     unit = float((getattr(ctx.scene.style, "export", {}) or {}).get("ptUnit_style", 1) or 1)
     if t == "Angle":
-        if not ctx.scene._fill_display_enabled() and (ctx.resolve(elem, "fill_pattern", default="solid") or "solid") != "solid":
+        if not ctx.paint_plan_enabled and (ctx.resolve(elem, "fill_pattern", default="solid") or "solid") != "solid":
             model.coverage.append((f"__hatch_{name}", "skip", f"fill_pattern of {name}: no hatch in JSXGraph"))
         marks = angle_mark_geometry(ctx.scene, elem)
         if marks is None or native_dashed_arc(ctx, elem):
@@ -1046,7 +1048,7 @@ def _curve_polylines(ctx, elem):
     if t in ("Arc", "CircleSector", "CircleSegment"):
         cx, cy = float(d.center[0]), float(d.center[1])
         r = float(d.radius); a1, a2 = d.angles
-        if ctx.scene._fill_display_enabled() and t == "Arc":
+        if ctx.paint_plan_enabled and t == "Arc":
             from ...fill_order import arc_sweep
             a2 = a1 + arc_sweep(d, mode=ctx.scene._fill_order_mode())
         arc = [(cx + r * math.cos(a1 + (a2 - a1) * k / 64),
@@ -1178,7 +1180,7 @@ def _emit_static(ctx, name, cmd_name, dynamic, options, create, model):
         elif t == "Polygon":
             verts = [_coord(ctx, v) for v in d.vertices]
             create(name, "polygon", verts, base_attrs(ctx, elem))
-        elif t in ("Conic", "Function", "ImplicitCurve", "LocusCurve", "Arc", "CircleSector", "Region") or (t == "CircleSegment" and ctx.scene._fill_display_enabled()):
+        elif t in ("Conic", "Function", "ImplicitCurve", "LocusCurve", "Arc", "CircleSector", "Region") or (t == "CircleSegment" and ctx.paint_plan_enabled):
             polys = _curve_polylines(ctx, elem)
             if not polys:
                 model.coverage.append((name, "skip", f"{t} ({cmd_name}) — empty"))

@@ -19,6 +19,14 @@ def _cdn(opt: JSXGraphOptions) -> Dict[str, str]:
     }
 
 
+def _paint_statements(model, *, isolated=False):
+    if model.paint_order is None:
+        return []
+    lines = [f"var paintOrder = {json.dumps(model.paint_order, ensure_ascii=False)};", _PAINT_ORDER_SCRIPT]
+    # Legacy JSON consumers can execute each statement in its own scope.
+    return ["\n".join(["(function () {", *lines, "})();"])] if isolated else lines
+
+
 def board_script(model: BoardModel, opt: JSXGraphOptions, indent: str = "  ",
                  *, board_id_js: Optional[str] = None, expose: bool = True) -> str:
     """The self-invoking board script (shared by html/js/moodle output).
@@ -46,9 +54,7 @@ def board_script(model: BoardModel, opt: JSXGraphOptions, indent: str = "  ",
     ]
     lines += [f"{indent}{s}" for s in _chrome_statements(chrome)]
     lines += [f"{indent}{s}" for s in model.statements]
-    if model.paint_order is not None:
-        lines.append(f"{indent}var paintOrder = {json.dumps(model.paint_order, ensure_ascii=False)};")
-        lines.append(f"{indent}" + _PAINT_ORDER_SCRIPT)
+    lines += [f"{indent}{s}" for s in _paint_statements(model)]
     if expose:
         # Expose board + element map for debugging / programmatic access.
         lines += [f"{indent}window.agboard = board;", f"{indent}window.agS = S;"]
@@ -98,7 +104,8 @@ def render(model: BoardModel, opt: JSXGraphOptions, *, width: int, height: int) 
                 "xTickDistance": chrome.x_tick_distance,
                 "yTickDistance": chrome.y_tick_distance,
             },
-            "statements": model.statements,
+            "statements": (model.statements + _paint_statements(model, isolated=True)
+                           if model.paint_order_in_legacy_json else model.statements),
             "coverage": [
                 {"name": n, "kind": k, "detail": d} for n, k, d in model.coverage
             ],

@@ -1525,10 +1525,13 @@ structural plan. TikZ separates fills, outlines and labels, preserving their
 relative layers even when an explicit fill sits above a label. Geometry
 remains clipped and labels remain outside the geometry clip.
 
-JSXGraph HTML, JS and `animageo-board/v1` exports include an additive
-`paintOrder` snapshot when area order or an independent fill override is
-active. It contains `mode`, `static: true`, `fillOrder`, and bottom-to-top
-`partOrder` entries with `{id, part, targets}`. Native owners use document
+JSXGraph HTML, JS, Moodle and `animageo-board/v1` exports include an additive
+`paintOrder` snapshot when area order, an independent fill override, or
+native paint ranks are active. The legacy JSON export applies the same
+snapshot from its executable statements for ranked native documents in
+construction mode. The snapshot contains `mode`, `static: true`,
+`fillOrder`, and bottom-to-top `partOrder` entries with
+`{id, part, targets}`. Native owners use document
 IDs; each target names an exported element and its `self`, `label`, or
 `borders` render nodes. An optional target `fillRule` preserves the solid
 nonzero domain. Build creators in their original topological order, then

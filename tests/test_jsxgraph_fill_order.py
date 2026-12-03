@@ -8,6 +8,119 @@ from animageo import AnimaGeoScene, native
 from animageo.exporters.jsxgraph.spec import load_schema
 
 
+CONSTRUCTION_STYLE = {'rendering': {'fill_order': 'construction'}}
+
+
+def _assert_construction_plan(scene, doc, expected):
+    spec = json.loads(scene.exportJSXGraph(output='spec'))
+    paint = native.resolve_paint(doc, style_config=CONSTRUCTION_STYLE)
+    snapshot = spec['paintOrder']
+    assert snapshot['mode'] == 'construction'
+    assert snapshot['static'] is True
+    assert snapshot['fillOrder'] == paint['fillOrder'] == []
+    assert [{k: run[k] for k in ('id', 'part')} for run in snapshot['partOrder']] == paint['partOrder'] == expected
+    return spec
+
+
+@pytest.mark.parametrize('order', [('z', 'a'), ('a', 'z')])
+def test_native_construction_strokes_follow_source_ranks_in_all_board_outputs(order, tmp_path):
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+    from tests.native.test_native_paint_order import _ranked_export_overlap
+
+    doc, _, _ = _ranked_export_overlap(order)
+    for eid in 'ABCD':
+        doc['appearance'][eid] = {'visible': False}
+    scene = AnimaGeoScene()
+    scene.loadDocument(doc, style=CONSTRUCTION_STYLE)
+    spec = _assert_construction_plan(scene, doc, [{'id': eid, 'part': 'stroke'} for eid in order])
+    (tmp_path / 'board.spec').write_text(json.dumps(spec))
+    for fmt in ('html', 'js', 'json', 'moodle'):
+        text = scene.exportJSXGraph(output=fmt, mathjax=False)
+        if fmt == 'html':
+            text = re.search(r'<script>\s*(\(function[\s\S]+?)</script>', text).group(1)
+        elif fmt == 'moodle':
+            text = text.split('\n', 1)[1].rsplit('</jsxgraph>', 1)[0]
+        elif fmt == 'json':
+            statements = json.loads(text)['statements']
+            text = ('var board = JXG.JSXGraph.initBoard("fixture", {}), S = {};\n'
+                    f'{json.dumps(statements)}.forEach(s => new Function("board", "S", s)(board, S));')
+        (tmp_path / f'board.{fmt}').write_text(text)
+    if not shutil.which('node'):
+        pytest.skip('node not installed')
+    script = r'''
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { pathToFileURL } from 'node:url';
+const [root, tmp] = process.argv.slice(1);
+const { domEngine } = await import(pathToFileURL(root+'/web/runtime/test/paint-engine.js'));
+const { createBoard } = await import(pathToFileURL(root+'/web/runtime/src/index.js'));
+const spec = JSON.parse(fs.readFileSync(tmp+'/board.spec','utf8'));
+const colors = spec.paintOrder.partOrder.map(r => r.id === 'a' ? '#FF0000' : '#0000FF');
+const verify = (board, objects, fmt) => {
+  const targets = spec.paintOrder.partOrder.map(r => r.targets[0].name);
+  const nodes = targets.map(n => objects[n].rendNode);
+  assert.deepEqual(board.nodes.filter(n => nodes.includes(n)), nodes, fmt);
+  assert.deepEqual(targets.map(n => objects[n].attrs.strokeColor.toUpperCase()), colors, fmt);
+};
+const result = createBoard(spec, {}, { engine: domEngine() });
+verify(result.board, result.S, 'spec');
+for (const fmt of ['html','js','json','moodle']) {
+  const JXG = domEngine(), init = JXG.JSXGraph.initBoard;
+  const context = { JXG, BOARDID: 'fixture', window: {} };
+  let board, objects = {};
+  JXG.JSXGraph.initBoard = (...args) => {
+    board = init(...args);
+    const create = board.create;
+    const names = spec.elements.filter(el => (el.form ?? 'create') === 'create').map(el => el.name);
+    board.create = (...args) => {
+      const obj = create(...args);
+      objects[names.shift()] = obj;
+      return obj;
+    };
+    return board;
+  };
+  vm.runInNewContext(fs.readFileSync(tmp+'/board.'+fmt,'utf8'),context);
+  verify(board, objects, fmt);
+}
+'''
+    result = subprocess.run(['node', '--input-type=module', '-e', script, str(Path(__file__).parents[1]), str(tmp_path)],
+                            capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+
+
+def test_native_construction_snapshot_preserves_overlapping_gliders_and_creator_dependencies():
+    from animageo.native.paint_fixtures import _Doc, _ref
+
+    d = _Doc('reverse-live-pairs').free('A', -2, 0).free('B', 2, 0)
+    d.look('A', visible=False).look('B', visible=False)
+    expected = []
+    for i in range(21):
+        s, p = f's{i:02}', f'p{i:02}'
+        d.segment(s, 'A', 'B')
+        d.op('point.on_path', {'path': _ref(s)}, [('point', p, 'point')])
+        d.doc['inputs'][p] = {'kind': 'pathParameter', 'value': .5}
+        d.look(s, overrides={'z_index': 5}).look(p, overrides={'z_index': 5})
+        for eid, part in ((p, 'body'), (s, 'stroke')):
+            d.doc['elements'][eid]['paintOrder'] = len(expected)
+            expected.append({'id': eid, 'part': part})
+    expected += [{'id': f'p{i:02}', 'part': 'label'} for i in range(21)]
+    scene = AnimaGeoScene()
+    scene.loadDocument(d.doc, style=CONSTRUCTION_STYLE)
+    spec = _assert_construction_plan(scene, d.doc, expected)
+    elements = {el['name']: el for el in spec['elements']}
+    creation_order = list(elements)
+    for i in range(21):
+        s, p = (scene.native_names.by_id[f'{kind}{i:02}'] for kind in ('s', 'p'))
+        assert elements[p]['engine'] == 'glider'
+        assert elements[p]['parents'][-1] == {'ref': s}
+        assert creation_order.index(s) < creation_order.index(p)
+    pytest.importorskip('jsonschema').validate(spec, load_schema())
+
+
 def test_area_exports_snapshot_order_and_separate_fill_geometry():
     scene = classic_scene({'rendering': {'fill_order': 'area'}})
     spec = json.loads(scene.exportJSXGraph(output='spec'))

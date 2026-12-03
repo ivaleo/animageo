@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- JSXGraph exports preserve native paint ranks in construction fill order.
+  The existing paint snapshot orders render nodes after their dependencies
+  have been created.
+
 ## [1.34.0] - 2026-12-03
 
 ### Changed
