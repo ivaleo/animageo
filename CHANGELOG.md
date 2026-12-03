@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-03
+
 ### Changed
 
-- Native GeoGebra import records its source drawing order in the optional
-  `elements[id].paintOrder` field. It breaks ties within a paint layer
-  without relying on operation IDs.
+- Native GeoGebra import records the GeoGebra drawing order (layer, object
+  type priority, construction step, output slot) in the optional
+  `elements[id].paintOrder` field, an integer from 0 to 2^53 − 1. Within a
+  paint layer, elements with a rank are drawn by rank, elements without one
+  follow them in construction order, so the result no longer depends on
+  operation IDs. Documents without the field draw exactly as before.
+  Library edits give new elements the next ranks and keep the relative
+  order of copied elements. TikZ and SVG exports follow the same order.
 - Earlier library releases reject documents containing `paintOrder` during
   schema validation. This includes GeoGebra imports written by this release.
   The construction format and operation registry versions are unchanged.
@@ -4364,7 +4371,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.33.0...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.34.0...HEAD
+[1.34.0]: https://github.com/ivaleo/animageo/compare/v1.33.0...v1.34.0
 [1.33.0]: https://github.com/ivaleo/animageo/compare/v1.32.1...v1.33.0
 [1.32.1]: https://github.com/ivaleo/animageo/compare/v1.32.0...v1.32.1
 [1.32.0]: https://github.com/ivaleo/animageo/compare/v1.31.0...v1.32.0
