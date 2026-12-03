@@ -22,6 +22,7 @@ from pathlib import Path
 from .canonical import canonical_json, sha256_of
 from .expr import MAX_TEMPLATE_LENGTH, template_problems
 from .expr import problems as expr_problems
+from .paint_order import PAINT_ORDER_REQUIREMENT, valid_paint_order
 from .registry import FREE_INPUT_DEFAULTS, REGISTRY_VERSION, free_slot, input_set_matches, registry
 
 __all__ = [
@@ -389,8 +390,8 @@ class _Structure:
             self.string(el['displayName'], path + '/displayName', 'displayName')
         if 'origin' in el:
             self.object(el['origin'], path + '/origin', 'origin')
-        if 'paintOrder' in el and (type(el['paintOrder']) is not int or el['paintOrder'] < 0):
-            self.add(path + '/paintOrder', 'paintOrder must be a nonnegative integer', elementId=key)
+        if 'paintOrder' in el and not valid_paint_order(el['paintOrder']):
+            self.add(path + '/paintOrder', PAINT_ORDER_REQUIREMENT, elementId=key)
         prod = el.get('producer')
         if 'producer' in el and self.object(prod, path + '/producer', 'producer'):
             ppath = path + '/producer'
@@ -784,16 +785,28 @@ def dump(doc) -> dict:
 def dumps(doc) -> str:
     """Canonical JSON text of the document (``canonical.py``)."""
     doc = doc if isinstance(doc, NativeDocument) else load(doc, strict=False)
+    _check_canonical_paint_order(doc.data)
     return canonical_json(doc.data)
+
+
+def _check_canonical_paint_order(data):
+    """Do not let the generic ECMAScript number encoder round document ranks."""
+    elements = data.get('elements') if data.get('format') == DOCUMENT_FORMAT else None
+    if isinstance(elements, dict):
+        issues = [Issue('schema', _pointer('elements', eid, 'paintOrder'), PAINT_ORDER_REQUIREMENT,
+                        elementId=eid)
+                  for eid, el in elements.items() if isinstance(el, dict)
+                  and 'paintOrder' in el and not valid_paint_order(el['paintOrder'])]
+        if issues:
+            raise LoadError(issues)
 
 
 def content_hash(doc) -> str:
     """``"sha256:" + hex(sha256(utf8(dumps(doc))))``; a plain dict is hashed as is."""
-    if isinstance(doc, NativeDocument):
-        return sha256_of(doc.data)
-    if isinstance(doc, dict):
-        return sha256_of(doc)
-    return sha256_of(load(doc, strict=False).data)
+    if not isinstance(doc, dict):
+        doc = (doc if isinstance(doc, NativeDocument) else load(doc, strict=False)).data
+    _check_canonical_paint_order(doc)
+    return sha256_of(doc)
 
 
 def iter_refs(arg):

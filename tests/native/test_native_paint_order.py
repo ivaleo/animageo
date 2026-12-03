@@ -38,6 +38,122 @@ def test_order_must_be_a_nonnegative_integer(bad):
         native.load(doc)
 
 
+def test_paint_rank_limit_survives_canonical_round_trip():
+    doc = _overlap()
+    doc['elements']['z']['paintOrder'] = 2**53 - 1
+    doc['elements']['a']['paintOrder'] = 2**53 - 2
+    text = native.dumps(doc)
+    loaded = native.load(text)
+    assert loaded.elements['z']['paintOrder'] == 9007199254740991
+    assert loaded.elements['a']['paintOrder'] == 9007199254740990
+    before = native.content_hash(doc)
+    doc['elements']['a']['paintOrder'] = 2**53 - 1
+    assert native.content_hash(doc) != before
+
+
+@pytest.mark.parametrize('operation', [native.load, native.dumps, native.content_hash])
+def test_out_of_range_paint_order_is_rejected_before_it_can_be_rounded(operation):
+    doc = _overlap()
+    doc['elements']['z']['paintOrder'] = 2**53
+    with pytest.raises(LoadError, match=r'/elements/z/paintOrder.*integer'):
+        operation(doc)
+
+
+def test_schema_rejects_integer_above_paint_order_limit():
+    from pathlib import Path
+    from animageo.native import document
+
+    jsonschema = pytest.importorskip('jsonschema')
+    schema = json.loads((Path(document.__file__).parent / 'schema/construction.v1.schema.json').read_text())
+    doc = _overlap()
+    doc['elements']['z']['paintOrder'] = 2**53 - 1
+    jsonschema.Draft202012Validator(schema).validate(doc)
+    doc['elements']['z']['paintOrder'] += 1
+    with pytest.raises(jsonschema.ValidationError, match='maximum'):
+        jsonschema.Draft202012Validator(schema).validate(doc)
+
+
+def test_edit_at_paint_order_limit_reports_exhaustion():
+    doc = _overlap()
+    doc['elements']['z']['paintOrder'] = 2**53 - 1
+    with pytest.raises(ValueError, match='paintOrder.*exhausted'):
+        parse_commands(native.print_commands(doc).text + '\nP = (0, 2)', base=doc)
+
+
+def test_copied_group_gets_consecutive_ranks_in_source_order():
+    from animageo.native.paint_order import append_paint_order
+
+    before = {'elements': {'a': {'paintOrder': 1}, 'z': {'paintOrder': 0}}}
+    data = {'elements': dict(before['elements'], a_copy={}, z_copy={}, z_copy2={}, free={})}
+    append_paint_order(data, before, source_ranks={'a_copy': 1, 'z_copy': 0, 'z_copy2': 0})
+    assert [data['elements'][el]['paintOrder'] for el in ('z_copy', 'z_copy2', 'a_copy', 'free')] == [2, 3, 4, 5]
+    assert {el: data['elements'][el] for el in before['elements']} == before['elements']
+
+
+def test_group_overflow_does_not_assign_a_partial_rank():
+    from animageo.native.paint_order import append_paint_order
+
+    before = {'elements': {'s': {'paintOrder': 2**53 - 2}}}
+    data = {'elements': dict(before['elements'], p={}, q={})}
+    with pytest.raises(ValueError, match='paintOrder.*exhausted'):
+        append_paint_order(data, before)
+    assert data['elements']['p'] == data['elements']['q'] == {}
+
+
+@pytest.mark.manim
+@pytest.mark.parametrize('order', [('z', 'a'), ('a', 'z')])
+def test_native_plan_and_tikz_use_same_overlap_order(order, tmp_path):
+    import re
+
+    doc, colors, style = _ranked_export_overlap(order)
+    assert _strokes(native.resolve_paint(doc, style_config=style), colors) == list(order)
+    for fmt in ('tikz', 'tex'):
+        out = tmp_path / f'overlap.{fmt}'
+        native.render(doc, style_config=style, fmt=fmt, out=out, report=False)
+        text = out.read_text()
+        palette = dict(re.findall(r'\\definecolor\{(\w+)\}\{HTML\}\{([0-9A-F]+)\}', text))
+        strokes = [palette[macro] for macro in re.findall(r'\\draw\[draw=(\w+)', text) if palette[macro] in colors.values()]
+        assert strokes == [colors[el] for el in order]
+
+
+def _ranked_export_overlap(order):
+    doc = _overlap()
+    doc['viewDefaults']['bounds'] = [-3, -2, 3, 2]
+    colors = {'a': 'FF0000', 'z': '0000FF'}
+    for rank, eid in enumerate(order):
+        doc['elements'][eid]['paintOrder'] = rank
+    for eid, color in colors.items():
+        doc['appearance'][eid] = {'overrides': {'stroke': '#' + color, 'stroke_width_px': 8}}
+    doc['appearance']['m'] = {'visible': False}
+    return doc, colors, {'rendering': {'fill_order': 'construction'}}
+
+
+@pytest.mark.manim
+@pytest.mark.parametrize('fmt', ['svg', 'pdf', 'eps', 'png'])
+@pytest.mark.parametrize('order', [('z', 'a'), ('a', 'z')])
+def test_native_cairo_exports_have_the_top_stroke_at_the_overlap(fmt, order, tmp_path):
+    import shutil
+    import subprocess
+    from PIL import Image
+
+    doc, colors, style = _ranked_export_overlap(order)
+    out = tmp_path / f'overlap.{fmt}'
+    png = tmp_path / 'overlap.png'
+    if fmt in ('pdf', 'eps') and not shutil.which('gs'):
+        pytest.skip('Ghostscript is needed to rasterize PDF/EPS')
+    if fmt == 'svg':
+        cairosvg = pytest.importorskip('cairosvg')
+    layout = {'content': {'source': 'ggb_view'}, 'export': {'size': [240, 160]}}
+    native.render(doc, style_config=style, fmt=fmt, out=out, export_layout=layout, report=False)
+    if fmt == 'svg':
+        cairosvg.svg2png(url=str(out), write_to=str(png))
+    elif fmt in ('pdf', 'eps'):
+        subprocess.run(['gs', '-q', '-dBATCH', '-dNOPAUSE', '-dEPSCrop', '-sDEVICE=png16m',
+                        '-r96', f'-sOutputFile={png}', str(out)], check=True)
+    with Image.open(png) as image:
+        assert image.convert('RGB').getpixel((image.width//2, image.height//2)) == tuple(bytes.fromhex(colors[order[-1]]))
+
+
 def test_ranked_strokes_precede_unranked_strokes_in_same_tier():
     doc = _overlap()
     assert _strokes(native.resolve_paint(doc), 'azm') == ['a', 'm', 'z']

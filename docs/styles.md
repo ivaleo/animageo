@@ -1005,7 +1005,7 @@ classic API only.
 |---|---|---|
 | **Labels** | One-shot `autoPlaceLabels()` | `keyframe_snapshots` + offset interpolation, or the per-frame tracker |
 | **Angles** | Bisector computed once | `dynamic_angles` → analytical recompute every frame |
-| **Z-index** | Read at export time | Reassigned during `updateGeoElements`; equal layers are stabilized by the construction-order tie-breaker |
+| **Z-index** | Read at export time | Reassigned during `updateGeoElements`; equal layers use the construction-order tie-breaker, or the effective paint rank in a ranked native document |
 | **stroke_linecap** | Visible | Visible; `butt` gives a sharp end, `round` a smooth one |
 | **Font** | GGB descender correction | Same correction, but `_auto_placed=True` disables it |
 | **ptUnit** | Fixed after `applyStyle` | Fixed; camera changes do not recompute it |

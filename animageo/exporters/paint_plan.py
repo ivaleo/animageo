@@ -14,8 +14,9 @@ def owner_name(scene, id):
     return names.by_id.get(id, id) if names else id
 
 
-def enabled(scene):
-    return scene._fill_display_enabled()
+def enabled(scene, *, source_order=False):
+    return scene._fill_display_enabled() or source_order and any(
+        getattr(elem, '_native_paint_index', None) is not None for elem in scene.geo.elements)
 
 
 def paint_plan(scene, runs):

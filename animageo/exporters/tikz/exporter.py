@@ -77,7 +77,7 @@ def export_tikz(
         doc.line(f"\\fill[{doc.color(bg)}] {rect};")
 
     from ..paint_plan import enabled
-    if enabled(scene):
+    if enabled(scene, source_order=True):
         _emit_ordered(ctx, rect)
     else:
         clip = bool(options.clip)

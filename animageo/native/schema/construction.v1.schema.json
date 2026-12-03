@@ -566,7 +566,8 @@
         "paintOrder": {
           "description": "Drawing order in the source; lower values are painted first within a layer.",
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       },
       "additionalProperties": false

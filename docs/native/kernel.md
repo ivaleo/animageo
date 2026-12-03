@@ -1034,24 +1034,31 @@ this rectangle.
   exact type, in that order of layers); a number, an equality mark and an
   undefined element are not drawn (`geo.is_drawn`).
 - Elements are created in the operation order of `evaluate` (Kahn, ties by
-  operation ID; outputs by slot), as a DSL creates them line by line; the
-  renderer breaks z-index ties by this order. Elements of structurally
+  operation ID; outputs by slot), as a DSL creates them line by line. This
+  order breaks z-index ties when no source paint rank takes precedence
+  (§9.3). Elements of structurally
   broken operations come last in ID order and stay undefined.
 
 ### 9.3 Appearance
 
 An element's optional `paintOrder` records its drawing order in the
-source. It is a nonnegative integer, with smaller values painted first
+source. It is an integer from `0` to `2**53 - 1` (JavaScript's
+`Number.MAX_SAFE_INTEGER`), with smaller values painted first
 within the same native z tier. Explicit ranks come before unranked
 elements, and equal or missing ranks use the topological order. The
 same tie-break applies to the element's labels and other paint parts.
 It does not replace a style's z tier, the selected fill-order policy
 or operation evaluation.
+To keep distinct z tiers separate, space them by more than the element
+count multiplied by `1e-6`.
 
 Edits that add elements to a ranked document allocate consecutive ranks
-above the previous maximum. A group of new elements keeps its relative
-order. A plain document stays unranked, deletion does not renumber,
-and copying a whole document keeps the original ranks.
+above the previous maximum and report an error if the range is exhausted.
+A plain document stays unranked, deletion does not renumber, and copying
+a whole document keeps the original ranks. The library does not expose
+a group copy or paste API. An editor that copies a group into a ranked
+document must allocate those consecutive ranks in the group's effective
+source paint order, not in the order in which the copies were created.
 
 `appearance` is `{elementId: {visible?, label?: {mode?, text?,
 offsetWorld?, ggbPlacement?}, overrides?}}`. Each element gets:
@@ -1471,8 +1478,9 @@ In area mode, automatic fills share layer `0.01` without a numeric rank or
 tie offset. Larger domains draw below smaller ones. Sort positive, unrounded
 areas in descending order, then group from the largest remaining reference
 area while `reference - area <= 1e-9 * reference`. Within a group use the
-canonical construction index, with ID as the final tie. This reference rule
-is transitive and stateless; pairwise approximate comparison is unsuitable.
+same paint rank as other parts (§9.3), with ID as the final tie. This
+reference rule is transitive and stateless; pairwise approximate comparison
+is unsuitable.
 Equal-layer fixed fills and nonfill parts retain their canonical slots.
 Merge using exact effective z before paint's numeric rounding. Consumers must
 use the order arrays rather than reconstructing them from rounded `fill.z`.
@@ -1489,8 +1497,8 @@ only its own channel. Resolver defaults, roles, overlays, enabled imports and
 authored writes count as explicit; intrinsic clean defaults do not. Existing
 stored layers, including imported layer zero, remain explicit. No numeric
 range is interpreted as an automatic layer and documents are never migrated.
-Fixed fills preserve their previous effective z, including the construction
-tie: an explicit fill can still draw above an outline or a label.
+Fixed fills preserve their effective z, including the paint rank tie.
+An explicit fill can still draw above an outline or a label.
 
 Areas describe the entire fill domain before clipping and occlusion, in
 style pixels squared (`world area * ptUnitStyle²`). Opacity does not weight
@@ -1544,8 +1552,8 @@ world unit (a decoration of `n` px is `n / ptUnitStyle` world units),
 `order` — the drawn elements by their layer, bottom up, `diagnostics` —
 those of `appearance_plan` (§9.3). Every element has an entry: `type`,
 `styleType` (the type of `style_keys()`), `style` (the classic style type),
-`drawn`; a drawn element also has `z` (its layer, the construction order
-breaking ties by `1e-6`) and, by type:
+`drawn`; a drawn element also has `z` (its layer with the effective paint
+rank multiplied by `1e-6`) and, by type:
 
 - `stroke`: `color`, `opacity`, `widthPx`, `cap` (`stroke_linecap`, by
   default `rendering.line_cap`, for a segment, a line, a ray, a vector, an
