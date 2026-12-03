@@ -44,7 +44,10 @@ def _rename(doc, ids, operations=None):
 
 
 def _style(config):
-    return {'overlay': {'label_placement': config}}
+    overlay = {'label_placement': config}
+    if config is FULL:
+        overlay['per_type'] = {'point': {'label_hint_px': [3, 8]}}
+    return {'overlay': overlay}
 
 
 def _boxes(doc, config=CROWD, **kwargs):
@@ -93,7 +96,6 @@ def _mixed():
     b.polygon('face', 'S', 'T', 'U')
     b.doc['appearance'] = {name: {'label': {'mode': 'name'}} for name in
                            ('line1', 'line2', 'corner', 'circle1', 'circle2')}
-    b.doc['appearance']['S'] = {'overrides': {'label_hint_px': [3, 8]}}
     b.doc['appearance']['face'] = {'overrides': {'fill_opacity': 0.8, 'fill': '#445566'}}
     return b.doc
 
@@ -101,6 +103,10 @@ def _mixed():
 @pytest.mark.parametrize('builder', [_points, _mixed])
 def test_random_bijective_renames(builder):
     doc = builder()
+    if builder is _mixed:
+        task, _ = _trace(doc, FULL)
+        assert any(row['hintPx'] is not None for row in task['labels'])
+        assert all(task['figureGeometry'].values())
     rng = random.Random(73)
     for _ in range(5):
         ids = {eid: f'obj-{rng.getrandbits(64):016x}' for eid in doc['elements']}
@@ -154,15 +160,52 @@ def test_label_payload_keeps_different_paint_distinguishable(field, values):
 
 
 def test_missing_name_does_not_leak_the_bridge_id_into_text():
-    # A value label on a circle has no scalar and falls back to its name.
-    # An unnamed circle must not display the bridge implementation name.
+    # A line has no scalar label value and falls back to its name.
     builder = DocBuilder('unnamed')
-    builder.free('A', 0, 0).free('B', 1, 0).circle('C', 'A', 'B')
+    builder.free('A', 0, 0).free('B', 1, 0).line('C', 'A', 'B')
     doc = builder.doc
     doc['elements']['C']['displayName'] = ''
     doc['appearance'] = {'C': {'label': {'mode': 'value'}}}
     ids = {'A': 'light', 'B': 'shade', 'C': 'renamed'}
-    _assert_same_scene(doc, _rename(doc, ids), ids)
+    renamed = _rename(doc, ids)
+    _assert_same_scene(doc, renamed, ids)
+    for frame, eid in [(doc, 'C'), (renamed, ids['C'])]:
+        task, _ = _trace(frame)
+        row = next(row for row in task['labels'] if row['id'] == eid)
+        assert row['text'] == native.layout_labels(frame)[eid]['text'] == '$$'
+        assert native.resolve_paint(frame)['elements'][eid]['label']['text'] == '$$'
+
+
+@pytest.mark.parametrize('field', ['label_color', 'label_halo_color'])
+def test_resolved_color_key_is_canonical(field):
+    doc = _points()
+    variants = ([1, 0, 0], [1.0, 0.0, 0.0], [255, 0, 0], '#F00', '#fF0000')
+    keys = set()
+    for color in variants:
+        doc['appearance'] = {'A': {'overrides': {field: color}}}
+        options = {'style_config': _style(FULL)}
+        task = build_document_label_task(doc, **options)
+        keys.add(next(row for row in task['labels'] if row['id'] == 'A')['sortKey'])
+        paint = native.resolve_paint(doc, **options)['elements']['A']['label']
+        assert (paint['color'] if field == 'label_color' else paint['halo']['color']) == '#ff0000'
+    assert len(keys) == 1
+
+
+def test_native_task_collection_does_not_scan_construction_per_label(monkeypatch, tmp_path):
+    from animageo.geo.construction import Construction
+    from animageo.native.labels import build_label_task
+    from animageo.native.labels.fixtures import _input_scene
+    from animageo.native.labels.layout import _as_metrics_input
+
+    monkeypatch.chdir(tmp_path)
+    scene = _input_scene()
+    scene.loadDocument(_points())
+
+    def forbid_linear_lookup(self, name):
+        pytest.fail(f'linear point lookup while collecting a task: {name}')
+
+    monkeypatch.setattr(Construction, 'element', forbid_linear_lookup)
+    assert len(build_label_task(_as_metrics_input(scene))['labels']) == 2
 
 
 def test_native_tracker_and_keyframe_snapshots_follow_renamed_objects(monkeypatch, tmp_path):

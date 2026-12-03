@@ -4150,8 +4150,8 @@ def build_label_task(scene, cfg=None) -> dict:
     return _build_label_task(scene, cfg)
 
 
-def _native_label_presentation(scene, name):
-    elem = scene.geo.element(name)
+def _native_label_presentation(scene, elem):
+    from .style.colorspace import as_hex
     # Angles already carry their vertex, arms and marker facts. Arcs and
     # imported conics can have a different render spot and solver anchor.
     spot = _native_arc_label_spot(elem.data)
@@ -4161,8 +4161,10 @@ def _native_label_presentation(scene, name):
     for key in ('label_color', 'label_halo_color', 'label_halo_opacity', 'label_halo_px',
                 'label_mode', 'z_index', 'z_index_label'):
         value = _resolve_style(scene, elem, key, default=None)
+        if key.endswith('_color') and not isinstance(value, str):
+            value = as_hex(value)
         if value is not None:
-            paint[key] = str(value) if key.endswith('_color') else _json_value(value)
+            paint[key] = _json_value(value)
     return _json_value(spot), paint
 
 
@@ -4208,9 +4210,11 @@ def _build_label_task(scene, cfg, *, names=None):
     })
     _validate_label_task(task, sources=sources, names=names, labels_checked=True)
     metadata = getattr(scene.geo, '_native_label_order', None)
-    if metadata is not None:
+    if metadata is not None and labels:
         from .native.labels.order import order_native_task
-        order_native_task(task, metadata, lambda name: _native_label_presentation(scene, name))
+        # Match the construction's first-name lookup without scanning per label.
+        by_name = {elem.name: elem for elem in reversed(scene.geo.elements)}
+        order_native_task(task, metadata, lambda name: _native_label_presentation(scene, by_name[name]))
     return task
 
 

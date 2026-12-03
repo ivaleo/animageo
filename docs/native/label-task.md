@@ -108,9 +108,11 @@ U+E000 precedes U+10000. Do not normalize Unicode.
 A document task writes this string (juxtaposition means concatenation):
 
 ```text
-S(displayName) R(paintOrder) S(text) S(kind) E(anchor) E(renderSpot) E(labelPaint) E(rest)
+"v1:" S(displayName) R(paintOrder) S(text) S(kind) E(anchor) E(renderSpot) E(labelPaint) E(rest)
 ```
 
+- The literal `v1:` is the sort-key encoding version, not a document or
+  task format version. The solver treats the complete string as opaque.
 - `S(s)` replaces each U+0000 with U+0000 U+0001, then appends U+0000
   U+0000. Missing or empty `displayName` means the empty string. This
   preserves string order even for prefixes and embedded U+0000. The source
@@ -122,17 +124,41 @@ S(displayName) R(paintOrder) S(text) S(kind) E(anchor) E(renderSpot) E(labelPain
 - `renderSpot` is the ordinary render attachment `[x,y]` for native arcs,
   native sectors and imported conics with a legacy solver origin. It is
   null for the other kinds, whose render attachment is determined by the
-  row. `labelPaint` is an object containing the non-null resolved values
+  row.
+- `labelPaint` is an object containing only the non-null resolved values
   of `label_color`, `label_halo_color`, `label_halo_opacity`,
-  `label_halo_px`, `label_mode`, `z_index` and `z_index_label`. Use strings
-  for the two colour keys.
-- `rest` is the label record excluding `id`, `sortKey`, `text`, `kind`
-  and `anchor`. Use the fields actually present. A missing field and a
-  field set to null are distinct.
+  `label_halo_px`, `label_mode`, `z_index` and `z_index_label`. Resolve
+  style and palette references first. For either colour key, lowercase
+  hexadecimal literals and double each digit in `#rgb` or `#rgba`.
+  Encode an integer from 0 to 16777215 as a six-digit packed RGB value.
+  For an RGB or RGBA array of finite numbers in [0, 255], use a scale of
+  255 if all channels are in [0, 1], otherwise 1. Encode each channel
+  as two hex digits using `floor(channel * scale + 0.5)`. For example,
+  `[1, 0, 0]`, `[1.0, 0.0, 0.0]` and `#F00` all become `#ff0000`.
+  Prefix the hexadecimal result with `#`. Drop a terminal alpha byte
+  if it is `ff`, or for any halo colour (its opacity is a separate
+  property). Keep non-hex colour strings verbatim for renderer
+  compatibility. Only strings are used in the key for colour keys.
+- `rest` is an array of slots for exactly the fields below, in order.
+  A slot is `[]` for a missing field or `[value]` for a present one.
+  For a present, non-null subrecord, replace its value by its own array
+  of slots following the appropriate list. Unknown fields at any of
+  these levels do not participate in the key.
+
+  | Record | Fields in order |
+  | --- | --- |
+  | Label | `size`, `fontSizePx`, `hintPx`, `isPoint`, `pointSizePx`, `angle`, `luminance`, `manual` |
+  | `angle` | `side1`, `side2`, `size`, `range`, `radialOffsetPx`, `fittedMarker`, `arcSizePx`, `arcCount`, `autoRadius`, `rightMarker`, `forcesArcs`, `rightRadiusUsesArc`, `rightSizePx` |
+  | `angle.fittedMarker` | `right`, `labelRadiusPx`, `inwardShiftPx` |
+  | `manual` | `autoPlaced`, `offsetPx`, `anchor`, `ggbPointSize`, `ggbOffsetPx`, `sourceUnitPxPerWorld`, `sourceFontSizePx` |
+
 - `E(v)` encodes a JSON value. Null is `z`, true is `t` and false is
   `f`. A string is `s` followed by `S(v)`. An array is `[`, the
   concatenated encodings of its items, then `]`. An object is `{`, each
-  `S(key) E(value)` in code-point key order, then `}`. A number is `n`
+  `E(key) E(value)` in code-point key order, then `}`. Each object
+  key starts with the string tag `s`, so even an empty key or one that
+  contains braces cannot be mistaken for a container delimiter.
+  A number is `n`
   followed by 16 zero-padded lowercase hexadecimal digits. Convert the
   finite number to IEEE 754 binary64, normalizing negative zero to positive
   zero. In its unsigned 64-bit bit pattern, complement all bits if the sign
@@ -146,9 +172,13 @@ slot order, independent of element IDs). IDs never break label ties. If
 operation IDs are also renamed, exact ties can exchange identities. At one
 frame this only permutes seats among rows with the same solver facts, text,
 render attachment and label paint. All passes see the same inputs in the same
-slots, so the multiset of drawn boxes and leaders is unchanged. Use explicit
-paint ranks to distinguish otherwise identical labels if correspondence
-across a producer rename matters.
+slots, so the multiset of drawn boxes and leaders is unchanged in that
+frame. This does not guarantee identical animation between frames. The
+tracker's exponential smoothing (EMA) and keyframe interpolation keep
+placements by object name, so swapping the assignment of tied seats can
+change the motion when those objects later diverge. Give the objects
+different `paintOrder` values or display names when an operation-ID rename
+must preserve each object's assignment across frames.
 
 For document tasks, sort each obstacle array and each figure geometry
 array lexicographically by the contents of its records, using numeric
@@ -159,10 +189,12 @@ endpoints or marker angles). This fixes the order of geometric reductions
 and point hint searches without changing construction order. Classic task
 collection and its name-based comparison are unchanged.
 
-The guarantee is for identical resolved layout inputs. The separate native
-appearance contract still resolves conflicting marks on one target by
-mark ID. If renaming those marks changes the drawn angle extent or other
-obstacles, it changes the layout inputs, not just their identifiers.
+The guarantee is for identical resolved layout inputs. Style rules
+addressed by bridge name, such as `overlay.per_name.e_<id>`, are references
+to the element ID. Remap them to the new bridge names along with the other
+references. The separate native paint contract still resolves conflicting
+marks on one target by mark ID. If that changes a drawn angle extent or
+another obstacle, the layout input has changed, not just its identifiers.
 
 ### Obstacles
 

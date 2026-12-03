@@ -7,6 +7,9 @@ Oklab: perceptually even midpoints, no gray dead zone or hue detours that
 naive sRGB-space lerp produces (CSS Color 4 makes the same default).
 """
 
+import math
+
+
 COLOR_SPACES = ('oklab', 'srgb')
 
 
@@ -48,6 +51,26 @@ def as_hex(value):
         return normalize_hex(value)
     except (ValueError, TypeError):
         return None
+
+
+def native_label_color(value, *, opaque=False):
+    """Normalize native JSON colour literals without Python int/float dispatch."""
+    if isinstance(value, str):
+        digits = value[1:].lower() if value.startswith('#') else ''
+        if len(digits) not in (3, 4, 6, 8) or any(c not in '0123456789abcdef' for c in digits):
+            return value  # retain legacy named colours for the renderer
+        if len(digits) in (3, 4):
+            digits = ''.join(c * 2 for c in digits)
+    elif type(value) in (int, float) and 0 <= value <= 0xffffff and value == int(value):
+        digits = f'{int(value):06x}'
+    elif isinstance(value, (list, tuple)) and len(value) in (3, 4):
+        if not all(type(c) in (int, float) and 0 <= c <= 255 for c in value):
+            return value
+        scale = 255 if all(c <= 1 for c in value) else 1
+        digits = ''.join(f'{math.floor(c * scale + 0.5):02x}' for c in value)
+    else:
+        return value
+    return '#' + (digits[:6] if opaque or digits[6:] == 'ff' else digits)
 
 
 def same_color(a, b):

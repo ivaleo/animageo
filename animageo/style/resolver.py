@@ -89,6 +89,11 @@ def resolve(scene, elem, key: str, default: Any = None) -> Any:
 
     value = _resolve_key(scene, elem, key, default)
 
+    if key in ('label_color', 'label_halo_color') and getattr(
+            getattr(scene, 'geo', None), '_native_label_order', None) is not None:
+        from .colorspace import native_label_color
+        return native_label_color(value, opaque=(key == 'label_halo_color'))
+
     # ``fill: "stroke"`` — the fill follows the element's OWN stroke colour
     # instead of a fixed palette slot. Used by the Basic 'Заливка фигур'
     # control so a shape is filled with a translucent tint of its own outline

@@ -885,6 +885,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     from .kernel.bridge import build_construction
     from .kernel.evaluate import check_inputs, evaluate
     from .labels.layout import _drawing_bounds, _load_style, _measure_metrics_ink, frame_bounds, measure_metrics
+    from .labels.order import bind_label_order
     from .rendering import _check_layout, appearance_plan, apply_appearance, apply_paint_order, document_at, source_view, \
         timeline_extras
 
@@ -911,6 +912,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     view = source_view(doc)
     view['ptUnit_ggb'] = view['ptUnit']
     construction, names = build_construction(doc, inputs=inputs)
+    bind_label_order(construction, names, doc)
     apply_paint_order(construction, names, doc)
     construction.rebuild(full=True)
     plan, diagnostics = appearance_plan(doc, view['ptUnit'], inputs=inputs, evaluated=ev,

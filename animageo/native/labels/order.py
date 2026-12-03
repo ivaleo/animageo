@@ -35,14 +35,38 @@ def _encode(value) -> str:
         return 's' + _string(value)
     if isinstance(value, list):
         return '[' + ''.join(map(_encode, value)) + ']'
-    return '{' + ''.join(_string(k) + _encode(value[k]) for k in sorted(value)) + '}'
+    return '{' + ''.join(_encode(k) + _encode(value[k]) for k in sorted(value)) + '}'
+
+
+# Fixed key v1 schemas. Keep additions to task records out of the key, even
+# inside nested objects. Each slot distinguishes an absent field from null.
+_FITTED_MARKER = ('right', 'labelRadiusPx', 'inwardShiftPx')
+_ANGLE = ('side1', 'side2', 'size', 'range', 'radialOffsetPx', ('fittedMarker', _FITTED_MARKER),
+          'arcSizePx', 'arcCount', 'autoRadius', 'rightMarker', 'forcesArcs',
+          'rightRadiusUsesArc', 'rightSizePx')
+_MANUAL = ('autoPlaced', 'offsetPx', 'anchor', 'ggbPointSize', 'ggbOffsetPx',
+           'sourceUnitPxPerWorld', 'sourceFontSizePx')
+_REST = ('size', 'fontSizePx', 'hintPx', 'isPoint', 'pointSizePx', ('angle', _ANGLE),
+         'luminance', ('manual', _MANUAL))
+
+
+def _project(record, fields):
+    slots = []
+    for field in fields:
+        name, nested = (field, None) if isinstance(field, str) else field
+        if name not in record:
+            slots.append([])
+            continue
+        value = record[name]
+        slots.append([_project(value, nested) if nested is not None and value is not None else value])
+    return slots
 
 
 def _key(display_name, paint_order, label, render_spot, paint):
-    rest = {k: v for k, v in label.items() if k not in ('id', 'sortKey', 'text', 'kind', 'anchor')}
-    return (_string(display_name) + ('~' if paint_order is None else f'{paint_order:014x}')
-            + _string(label['text']) + _string(label['kind']) + _encode(label['anchor'])
-            + _encode(render_spot) + _encode(paint) + _encode(rest))
+    rank = '~' if paint_order is None else f'{paint_order:014x}'
+    return ('v1:' + _string(display_name) + rank + _string(label['text']) + _string(label['kind'])
+            + _encode(label['anchor']) + _encode(render_spot) + _encode(paint)
+            + _encode(_project(label, _REST)))
 
 
 def order_native_task(task, metadata, presentation):
