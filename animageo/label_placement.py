@@ -4150,6 +4150,22 @@ def build_label_task(scene, cfg=None) -> dict:
     return _build_label_task(scene, cfg)
 
 
+def _native_label_presentation(scene, name):
+    elem = scene.geo.element(name)
+    # Angles already carry their vertex, arms and marker facts. Arcs and
+    # imported conics can have a different render spot and solver anchor.
+    spot = _native_arc_label_spot(elem.data)
+    if _has_classic_conic_solver_origin(elem):
+        spot = label_spot(scene, elem)
+    paint = {}
+    for key in ('label_color', 'label_halo_color', 'label_halo_opacity', 'label_halo_px',
+                'label_mode', 'z_index', 'z_index_label'):
+        value = _resolve_style(scene, elem, key, default=None)
+        if value is not None:
+            paint[key] = str(value) if key.endswith('_color') else _json_value(value)
+    return _json_value(spot), paint
+
+
 def _build_label_task(scene, cfg, *, names=None):
     if cfg is None:
         cfg = _overlay_label_placement_config(scene)
@@ -4191,6 +4207,10 @@ def _build_label_task(scene, cfg, *, names=None):
         'obstacles': obstacles, 'figureGeometry': geometry,
     })
     _validate_label_task(task, sources=sources, names=names, labels_checked=True)
+    metadata = getattr(scene.geo, '_native_label_order', None)
+    if metadata is not None:
+        from .native.labels.order import order_native_task
+        order_native_task(task, metadata, lambda name: _native_label_presentation(scene, name))
     return task
 
 

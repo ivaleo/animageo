@@ -73,16 +73,18 @@ def test_native_task_uses_document_ids_and_input_positions():
     assert [v / task['style']['ptUnit_ggb'] for v in placed['offset_ggb']] == pytest.approx(entry['offsetWorld'])
 
 
-def test_native_task_preserves_classic_name_tiebreaking():
+def test_native_task_uses_display_name_instead_of_bridge_name():
     from animageo import native
     from tests.native.conftest import DocBuilder
 
     doc = DocBuilder('sort', registry_version='1.3', bounds=(-6, -4, 6, 4))
     doc.free('A-1', 0, 0).free('A0', 0, 0)
+    doc.doc['appearance'] = {eid: {'label': {'mode': 'caption', 'text': '$P$'}}
+                             for eid in doc.doc['elements']}
     task = labels.build_document_label_task(doc.doc)
     answer = labels.solve_label_task(roundtrip(task), checkpoints=True)
-    # The hyphen becomes an underscore in the classic name, reversing raw ID order.
-    assert answer['checkpoints'][1]['order'] == ['A0', 'A-1']
+    # Unlike a bridge name, the display name keeps the hyphen.
+    assert answer['checkpoints'][1]['order'] == ['A-1', 'A0']
     laid_out = native.layout_labels(doc.doc, place=True)
     for name, placement in answer['placements'].items():
         assert placement['label_anchor'] == laid_out[name]['anchor']

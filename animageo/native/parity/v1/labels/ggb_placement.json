@@ -1118,7 +1118,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 9
       },
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc022000000000000offsetPx\u0000\u0000[n8000000000000000n8000000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd983d6167cbdc9nbfdaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -1147,7 +1147,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 3
       },
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc008000000000000offsetPx\u0000\u0000[n3fffffffffffffffnc008000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfda8e711ca12e04nbfd967457a668d2f]}"
      },
      {
       "id": "M",
@@ -1165,7 +1165,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfe2a255d279b3a6nbfd967457a668d2f]}"
      },
      {
       "id": "s",
@@ -1192,7 +1192,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_s"
+      "sortKey": "s\u0000\u0000~$s$\u0000\u0000Segment\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc056c00000000000nc020000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfcb5feaea993d10nbfd0d94c1116aa1b]}"
      },
      {
       "id": "v",
@@ -1219,7 +1219,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_v"
+      "sortKey": "v\u0000\u0000~$v$\u0000\u0000Vector\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc02c000000000000n3fdfffffffffffff]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfd053fe8e0471fcnbfd0d94c1116aa1b]}"
      }
     ],
     "obstacles": {
@@ -1254,11 +1254,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -1270,12 +1270,12 @@
        0.11999999999999998
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.11999999999999998
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.11999999999999998
       ]
@@ -2326,7 +2326,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 9
       },
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc022000000000000offsetPx\u0000\u0000[n8000000000000000n8000000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc983d6167cbdc9nbfcaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -2355,7 +2355,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 3
       },
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc008000000000000offsetPx\u0000\u0000[n3fffffffffffffffnc008000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfca8e711ca12e04nbfc967457a668d2f]}"
      },
      {
       "id": "M",
@@ -2373,7 +2373,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd2a255d279b3a6nbfc967457a668d2f]}"
      },
      {
       "id": "s",
@@ -2400,7 +2400,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_s"
+      "sortKey": "s\u0000\u0000~$s$\u0000\u0000Segment\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc056c00000000000nc020000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfbb5feaea993d10nbfc0d94c1116aa1b]}"
      },
      {
       "id": "v",
@@ -2427,7 +2427,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_v"
+      "sortKey": "v\u0000\u0000~$v$\u0000\u0000Vector\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc02c000000000000n3fdfffffffffffff]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfc053fe8e0471fcnbfc0d94c1116aa1b]}"
      }
     ],
     "obstacles": {
@@ -2462,11 +2462,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -2478,12 +2478,12 @@
        0.05999999999999999
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.05999999999999999
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.05999999999999999
       ]
@@ -3530,7 +3530,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 9
       },
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc022000000000000offsetPx\u0000\u0000[n8000000000000000n8000000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfb983d6167cbdc9nbfbaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -3559,7 +3559,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 3
       },
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc008000000000000offsetPx\u0000\u0000[n3fffffffffffffffnc008000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfba8e711ca12e04nbfb967457a668d2f]}"
      },
      {
       "id": "M",
@@ -3577,7 +3577,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc2a255d279b3a6nbfb967457a668d2f]}"
      },
      {
       "id": "s",
@@ -3604,7 +3604,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_s"
+      "sortKey": "s\u0000\u0000~$s$\u0000\u0000Segment\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc056c00000000000nc020000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfab5feaea993d10nbfb0d94c1116aa1b]}"
      },
      {
       "id": "v",
@@ -3631,7 +3631,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_v"
+      "sortKey": "v\u0000\u0000~$v$\u0000\u0000Vector\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc02c000000000000n3fdfffffffffffff]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfb053fe8e0471fcnbfb0d94c1116aa1b]}"
      }
     ],
     "obstacles": {
@@ -3666,11 +3666,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -3682,12 +3682,12 @@
        0.029999999999999995
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.029999999999999995
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.029999999999999995
       ]
@@ -4742,7 +4742,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 9
       },
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ffd999999999999nbfd3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc022000000000000offsetPx\u0000\u0000[n8000000000000000n8000000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc983d6167cbdc9nbfcaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -4771,7 +4771,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 3
       },
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc008000000000000offsetPx\u0000\u0000[n3fffffffffffffffnc008000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfca8e711ca12e04nbfc967457a668d2f]}"
      },
      {
       "id": "M",
@@ -4789,7 +4789,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[nbfd6666666666668nbfc3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd2a255d279b3a6nbfc967457a668d2f]}"
      },
      {
       "id": "s",
@@ -4816,7 +4816,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_s"
+      "sortKey": "s\u0000\u0000~$s$\u0000\u0000Segment\u0000\u0000[nbfd6666666666668nbfc3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc056c00000000000nc020000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfbb5feaea993d10nbfc0d94c1116aa1b]}"
      },
      {
       "id": "v",
@@ -4843,7 +4843,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_v"
+      "sortKey": "v\u0000\u0000~$v$\u0000\u0000Vector\u0000\u0000[nbfd6666666666668nbfc3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc02c000000000000n3fdfffffffffffff]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfc053fe8e0471fcnbfc0d94c1116aa1b]}"
      }
     ],
     "obstacles": {
@@ -4878,12 +4878,12 @@
        0.3
       ],
       [
-       3.0,
-       0.0
-      ],
-      [
        0.3500000000000001,
        0.15
+      ],
+      [
+       3.0,
+       0.0
       ]
      ],
      "fills": [],
@@ -4894,13 +4894,13 @@
        0.05999999999999999
       ],
       [
-       3.0,
-       0.0,
+       0.3500000000000001,
+       0.15,
        0.05999999999999999
       ],
       [
-       0.3500000000000001,
-       0.15,
+       3.0,
+       0.0,
        0.05999999999999999
       ]
      ],
@@ -5946,7 +5946,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 9
       },
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc022000000000000offsetPx\u0000\u0000[n8000000000000000n8000000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd322e090dd8e57nbfd3f91d2383fad0]}"
      },
      {
       "id": "B",
@@ -5975,7 +5975,7 @@
        "sourceFontSizePx": 16,
        "ggbPointSize": 3
       },
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000fggbPointSize\u0000\u0000nc008000000000000offsetPx\u0000\u0000[n3fffffffffffffffnc008000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}pointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd3ead4d578e283nbfd30d741bcce9e4]}"
      },
      {
       "id": "M",
@@ -5993,7 +5993,7 @@
       "fontSizePx": 21.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfdbf380bbb68d7anbfd30d741bcce9e4]}"
      },
      {
       "id": "s",
@@ -6020,7 +6020,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_s"
+      "sortKey": "s\u0000\u0000~$s$\u0000\u0000Segment\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc056c00000000000nc020000000000000]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfc487f02ff2edccnbfc945f219a1ff29]}"
      },
      {
       "id": "v",
@@ -6047,7 +6047,7 @@
        "anchor": null,
        "sourceFontSizePx": 16
       },
-      "sortKey": "e_v"
+      "sortKey": "v\u0000\u0000~$v$\u0000\u0000Vector\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc014000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000fmanual\u0000\u0000{anchor\u0000\u0000zautoPlaced\u0000\u0000foffsetPx\u0000\u0000[nc02c000000000000n3fdfffffffffffff]sourceFontSizePx\u0000\u0000nc030000000000000sourceUnitPxPerWorld\u0000\u0000nc046800000000000}size\u0000\u0000[nbfc87dfdd506aafanbfc945f219a1ff29]}"
      }
     ],
     "obstacles": {
@@ -6082,11 +6082,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -6098,12 +6098,12 @@
        0.05999999999999999
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.05999999999999999
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.05999999999999999
       ]

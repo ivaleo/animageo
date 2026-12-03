@@ -135,7 +135,11 @@ def _display_name(scene, elem) -> str:
     explicit = elem.style.get("display_name") if hasattr(elem, "style") else None
     if explicit:
         return str(explicit)
-    nm = getattr(getattr(scene, "geo", None), "name_mapping", None)
+    construction = getattr(scene, "geo", None)
+    native_order = getattr(construction, "_native_label_order", {})
+    if elem.name in native_order:
+        return native_order[elem.name][0]
+    nm = getattr(construction, "name_mapping", None)
     if nm:
         for original, normalized in nm.items():
             if normalized == elem.name and original != normalized:

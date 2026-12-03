@@ -1271,6 +1271,7 @@ class AnimaGeoScene(MovingCameraScene):
         """
         from .native.document import as_document
         from .native.kernel.bridge import build_construction
+        from .native.labels.order import bind_label_order
         from .native.rendering import _appearance_plan, apply_appearance, apply_paint_order, source_view
 
         doc = as_document(doc)
@@ -1286,6 +1287,7 @@ class AnimaGeoScene(MovingCameraScene):
         self.style.export = dict(view)
         self.style.export['ptUnit_ggb'] = view['ptUnit']
         construction, names = build_construction(doc, inputs=inputs)
+        bind_label_order(construction, names, doc)
         apply_paint_order(construction, names, doc)
         self.geo = construction
         self.native_names = names

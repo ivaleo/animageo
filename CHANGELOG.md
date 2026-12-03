@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Native automatic label placement breaks ties by display name and resolved
+  label facts, not element IDs. Document label tasks, dynamic placement and
+  keyframe snapshots use the same ordering. Classic placement is unchanged.
+
 ## [1.34.1] - 2026-12-03
 
 ### Fixed

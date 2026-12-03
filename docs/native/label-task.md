@@ -36,9 +36,9 @@ trace = solve_label_task(task, checkpoints=True)
 | `config` | All keys of `label_placement.DEFAULT_CONFIG`, overlaid with the resolved placement settings. `canonicalize_anchor` defaults to false. |
 | `style` | `ptUnit` is style pixels per scene unit. `ptUnit_ggb` is the scale of stored label offsets. `outputPtUnit` is output pixels per scene unit. `ggbFontSizePx` is the optional applet font size. `angleArcShiftPx` and `angleRadius` are the resolved marker settings. |
 | `bounds` | The picture rectangle `[left, bottom, right, top]` in scene units, or null if no frame is known. When available, this is the export canvas intersected with the camera frame. |
-| `labels` | Ordered array of visible, unlocked label records. The scene order is significant. |
+| `labels` | Ordered array of visible, unlocked label records. Classic tasks use scene order. Document tasks use the order below. |
 | `obstacles` | The flat geometry seen by the configured solver, described below. |
-| `figureGeometry` | Visible `polygons` and original `segments` for point hints, in construction order. The solver discovers any additional closed faces. |
+| `figureGeometry` | Visible `polygons` and original `segments` for point hints. The solver discovers any additional closed faces. |
 
 Scene coordinates use an upward y-axis. Coordinate pairs are two-element
 arrays unless otherwise noted. Numbers are written without rounding and
@@ -60,7 +60,8 @@ Each record contains an `id` (scene name or native document element ID),
 `anchor` and measured `size: [width, height]` in scene units, `fontSizePx`,
 and `hintPx` (a desired offset from the anchor, or null). Native records
 also give a `sortKey` for the classic solver's name-based tie break. When
-omitted, the tie-break key is the ID.
+omitted, the tie-break key is the ID (the classic element name for a
+classic task).
 
 A point adds `pointSizePx`, the drawn marker diameter. An angle adds
 `angle`, with raw `side1` and `side2` vectors and `size` in radians. Its
@@ -94,6 +95,74 @@ and font in `manual`. For matching placement, use the solver from AnimaGeo
 1.26.0 or use the resolved positions from `layout_labels`. Those positions
 already account for cases where the solver's anchor and the render spot
 differ, such as arcs and sectors.
+
+### Native ordering
+
+The greedy pass sorts by difficulty, then by `sortKey` (or `id` if
+omitted), then keeps the task array order on exact ties. Later passes
+consume that order. Compare strings lexicographically by Unicode code
+point, with a proper prefix first. In JavaScript, compare the code points
+from `Array.from(s)`, not UTF-16 code units or locale collation. For example,
+U+E000 precedes U+10000. Do not normalize Unicode.
+
+A document task writes this string (juxtaposition means concatenation):
+
+```text
+S(displayName) R(paintOrder) S(text) S(kind) E(anchor) E(renderSpot) E(labelPaint) E(rest)
+```
+
+- `S(s)` replaces each U+0000 with U+0000 U+0001, then appends U+0000
+  U+0000. Missing or empty `displayName` means the empty string. This
+  preserves string order even for prefixes and embedded U+0000. The source
+  name is first so ordinary GeoGebra name ties resolve like classic ones,
+  without sorting by the bridge's escaped identifiers.
+- `R(r)` is the paint rank in 14 zero-padded lowercase hexadecimal
+  digits, or the single character `~` if absent. An explicit rank comes
+  before an absent one.
+- `renderSpot` is the ordinary render attachment `[x,y]` for native arcs,
+  native sectors and imported conics with a legacy solver origin. It is
+  null for the other kinds, whose render attachment is determined by the
+  row. `labelPaint` is an object containing the non-null resolved values
+  of `label_color`, `label_halo_color`, `label_halo_opacity`,
+  `label_halo_px`, `label_mode`, `z_index` and `z_index_label`. Use strings
+  for the two colour keys.
+- `rest` is the label record excluding `id`, `sortKey`, `text`, `kind`
+  and `anchor`. Use the fields actually present. A missing field and a
+  field set to null are distinct.
+- `E(v)` encodes a JSON value. Null is `z`, true is `t` and false is
+  `f`. A string is `s` followed by `S(v)`. An array is `[`, the
+  concatenated encodings of its items, then `]`. An object is `{`, each
+  `S(key) E(value)` in code-point key order, then `}`. A number is `n`
+  followed by 16 zero-padded lowercase hexadecimal digits. Convert the
+  finite number to IEEE 754 binary64, normalizing negative zero to positive
+  zero. In its unsigned 64-bit bit pattern, complement all bits if the sign
+  bit is set and otherwise flip just the sign bit. In JavaScript this uses a
+  big-endian `DataView` and `BigInt`. There is no decimal rounding or
+  coordinate quantization, so nearby but distinct anchors remain distinct.
+
+The builder stably sorts the native label array by this string before
+solving. Equal keys keep bridge construction order (producer and output
+slot order, independent of element IDs). IDs never break label ties. If
+operation IDs are also renamed, exact ties can exchange identities. At one
+frame this only permutes seats among rows with the same solver facts, text,
+render attachment and label paint. All passes see the same inputs in the same
+slots, so the multiset of drawn boxes and leaders is unchanged. Use explicit
+paint ranks to distinguish otherwise identical labels if correspondence
+across a producer rename matters.
+
+For document tasks, sort each obstacle array and each figure geometry
+array lexicographically by the contents of its records, using numeric
+order for numbers, false before true and recursive lexicographic order
+for nested arrays. For fills compare kind first by code point, then the
+rest of the row. Do not reorder the contents of a record (vertices,
+endpoints or marker angles). This fixes the order of geometric reductions
+and point hint searches without changing construction order. Classic task
+collection and its name-based comparison are unchanged.
+
+The guarantee is for identical resolved layout inputs. The separate native
+appearance contract still resolves conflicting marks on one target by
+mark ID. If renaming those marks changes the drawn angle extent or other
+obstacles, it changes the layout inputs, not just their identifiers.
 
 ### Obstacles
 

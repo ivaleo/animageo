@@ -31,6 +31,7 @@ from ..rendering import (
     source_view,
 )
 from . import tex
+from .order import bind_label_order
 
 __all__ = ['BACKENDS', 'FRAME_RATIO', 'frame_bounds', 'build_label_task', 'solve_label_task',
            'build_document_label_task', 'layout_labels', 'measure_metrics']
@@ -413,7 +414,6 @@ def build_document_label_task(doc, ev=None, *, inputs=None, style_config=None,
     )
     task = early_task if placements is not None else _build_label_task(final, config, names=names.by_name)
     for label in task['labels']:
-        label['sortKey'] = label['id']
         label['id'] = names.by_name[label['id']]
     return task
 
@@ -456,6 +456,7 @@ def _prepare_layout(doc, ev, *, inputs, style_config, export_layout, backend, pl
     view = source_view(doc)
     view['ptUnit_ggb'] = view['ptUnit']     # offsets in world units, as loadDocument
     construction, names = build_construction(doc, inputs=inputs)
+    bind_label_order(construction, names, doc)
     construction.rebuild(full=True)
     plan, _ = appearance_plan(doc, view['ptUnit'], inputs=inputs, evaluated=ev, roles=cfg.source.get('roles'))
     apply_appearance(construction, names, plan)

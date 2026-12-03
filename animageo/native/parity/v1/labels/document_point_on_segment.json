@@ -740,7 +740,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd983d6167cbdc9nbfdaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -758,7 +758,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfda8e711ca12e04nbfd967457a668d2f]}"
      },
      {
       "id": "M",
@@ -776,7 +776,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfe2a255d279b3a6nbfd967457a668d2f]}"
      }
     ],
     "obstacles": {
@@ -800,11 +800,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -816,12 +816,12 @@
        0.11999999999999998
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.11999999999999998
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.11999999999999998
       ]
@@ -1371,7 +1371,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc983d6167cbdc9nbfcaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -1389,7 +1389,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfca8e711ca12e04nbfc967457a668d2f]}"
      },
      {
       "id": "M",
@@ -1407,7 +1407,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd2a255d279b3a6nbfc967457a668d2f]}"
      }
     ],
     "obstacles": {
@@ -1431,11 +1431,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -1447,12 +1447,12 @@
        0.05999999999999999
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.05999999999999999
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.05999999999999999
       ]
@@ -2002,7 +2002,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfb983d6167cbdc9nbfbaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -2020,7 +2020,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfba8e711ca12e04nbfb967457a668d2f]}"
      },
      {
       "id": "M",
@@ -2038,7 +2038,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc2a255d279b3a6nbfb967457a668d2f]}"
      }
     ],
     "obstacles": {
@@ -2062,11 +2062,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -2078,12 +2078,12 @@
        0.029999999999999995
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.029999999999999995
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.029999999999999995
       ]
@@ -2641,7 +2641,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ffd999999999999nbfd3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfc983d6167cbdc9nbfcaa17c2f5aa3c0]}"
      },
      {
       "id": "B",
@@ -2659,7 +2659,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfca8e711ca12e04nbfc967457a668d2f]}"
      },
      {
       "id": "M",
@@ -2677,7 +2677,7 @@
       "fontSizePx": 14.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[nbfd6666666666668nbfc3333333333333]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc02c000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd2a255d279b3a6nbfc967457a668d2f]}"
      }
     ],
     "obstacles": {
@@ -2701,12 +2701,12 @@
        0.3
       ],
       [
-       3.0,
-       0.0
-      ],
-      [
        0.3500000000000001,
        0.15
+      ],
+      [
+       3.0,
+       0.0
       ]
      ],
      "fills": [],
@@ -2717,13 +2717,13 @@
        0.05999999999999999
       ],
       [
-       3.0,
-       0.0,
+       0.3500000000000001,
+       0.15,
        0.05999999999999999
       ],
       [
-       0.3500000000000001,
-       0.15,
+       3.0,
+       0.0,
        0.05999999999999999
       ]
      ],
@@ -3272,7 +3272,7 @@
       "fontSizePx": 21.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_A"
+      "sortKey": "A\u0000\u0000~$A$\u0000\u0000Point\u0000\u0000[n3ff7ffffffffffffn8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd322e090dd8e57nbfd3f91d2383fad0]}"
      },
      {
       "id": "B",
@@ -3290,7 +3290,7 @@
       "fontSizePx": 21.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_B"
+      "sortKey": "B\u0000\u0000~$B$\u0000\u0000Point\u0000\u0000[nc008000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfd3ead4d578e283nbfd30d741bcce9e4]}"
      },
      {
       "id": "M",
@@ -3308,7 +3308,7 @@
       "fontSizePx": 21.0,
       "hintPx": null,
       "pointSizePx": 6,
-      "sortKey": "e_M"
+      "sortKey": "M\u0000\u0000~$M$\u0000\u0000Point\u0000\u0000[n8000000000000000n8000000000000000]z{label_color\u0000\u0000s#000000\u0000\u0000label_mode\u0000\u0000slabel\u0000\u0000z_index\u0000\u0000nc049000000000000}{fontSizePx\u0000\u0000nc035000000000000hintPx\u0000\u0000zisPoint\u0000\u0000tpointSizePx\u0000\u0000nc018000000000000size\u0000\u0000[nbfdbf380bbb68d7anbfd30d741bcce9e4]}"
      }
     ],
     "obstacles": {
@@ -3332,11 +3332,11 @@
        0.0
       ],
       [
-       3.0,
+       0.0,
        0.0
       ],
       [
-       0.0,
+       3.0,
        0.0
       ]
      ],
@@ -3348,12 +3348,12 @@
        0.05999999999999999
       ],
       [
-       3.0,
+       0.0,
        0.0,
        0.05999999999999999
       ],
       [
-       0.0,
+       3.0,
        0.0,
        0.05999999999999999
       ]
