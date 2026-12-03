@@ -825,10 +825,11 @@ parameter, but the point remains `differs/value_mismatch`. The file has
 no chord samples or original path parameter to recover the exact saved
 location from. A downstream circle saved with radius zero at three
 coincident gliders, and objects depending on that undefined circle, are
-diagnosed through the entire undefined dependency chain without
-replacing the circle with a drawable approximation. After a trace
-replacement, all transitive dependants are checked again against their
-saved values before the import report assigns categories.
+diagnosed through the entire undefined dependency chain, even when the
+gliders belong to different proved loci. The circle is not replaced with
+a drawable approximation. After a trace replacement, all transitive
+dependants are checked again against their saved values on the final
+document and its scale, including any added text anchors.
 
 ## 5. The report `import_report.v1`
 

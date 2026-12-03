@@ -6,6 +6,7 @@ import math
 import re
 from collections import defaultdict
 from dataclasses import replace
+from functools import partial
 
 from .construction import _check_record_value
 from .ggb_inline import HELPER_APPEARANCE
@@ -57,6 +58,8 @@ class _Source:
         self.by_id = {eid: rec for rec in tr.records.values() for eid in rec.native_ids}
         self.doc = tr.document
         self.tol = tr.scale * TOL_IMPORT
+        self.helpers = {}
+        self.witnesses = {}
         self._users = None
 
     def eid(self, source_name):
@@ -137,6 +140,103 @@ class _Source:
         self.by_id.update((eid, rec) for rec in records.values() for eid in rec.native_ids)
         self._users = None
 
+    def check_records(self, document, evaluated, ids):
+        from .ggb_conic import check_line_orientations
+
+        checked = {}
+        for eid in ids:
+            rec = self.by_id.get(eid)
+            if rec is None or rec.status != 'translated' or rec.type == 'text' or rec.name in checked:
+                continue
+            copy = replace(rec)
+            _check_record_value(copy, evaluated.elements[rec.native_ids[0]], ctx=self.ctx,
+                                operations=document['operations'], scale=evaluated.tolerances.scale,
+                                data_of=self.data_of, element_of=self.element_of)
+            checked[rec.name] = copy
+        check_line_orientations(document, checked, self.infos.values(), self.norm, evaluated=evaluated)
+        return checked
+
+    def finish(self, document, entries, caption_snapshots):
+        """Check report values on the returned document, without editing it."""
+        from ..kernel.evaluate import evaluate
+        from .ggb_source_commands import unmatched_segment_angles
+        from .report import categorize
+
+        self.doc, self._users = document, None
+        carried = {eid: e for e in entries if e['category'] in ('editable', 'differs')
+                   for eid in e['native_ids']}
+        self.by_id = {eid: e['rec'] for eid, e in carried.items() if 'rec' in e}
+        roots = self.witnesses.keys() & carried.keys()
+        if not roots:
+            return
+        evaluated = evaluate(document)
+        scale = evaluated.tolerances.scale
+        states = evaluated.elements
+        downstream = {eid for root in roots for eid in self.descendants(root)}
+        checked = self.check_records(document, evaluated, downstream - roots)
+        for op_id in unmatched_segment_angles(self.ctx, checked, states, scale):
+            for out in document['operations'][op_id]['outputs']:
+                rec = self.by_id.get(out['elementId'])
+                if rec is not None and rec.name in checked:
+                    check = checked[rec.name]
+                    check.value_check, check.delta = 'failed', None
+                    check.detail = 'Сохранённое значение или сектор угла не воспроизводится.'
+
+        projected = {}
+        for eid in sorted(roots):
+            rec = replace(self.by_id[eid])
+            checked[rec.name] = rec
+            verify, circle = self.witnesses[eid]
+            state = states[eid]
+            value = state.get('value') if state['state'] == 'defined' else None
+            rec.native_value = native_report_value(rec.type, value)
+            try:
+                _need(value is not None)
+                frame = verify(value, scale)
+            except _Unproved:
+                rec.value_check, rec.delta = 'not_checked', None
+                continue
+            rec.value_check, rec.delta = 'passed', None
+            if circle is not None:
+                projected.update(_check_gliders(self, eid, checked, frame, circle))
+        _explain_zero_radius(self, checked, states, projected)
+
+        for eid in sorted(downstream - roots):
+            entry = carried.get(eid)
+            if entry is not None and entry['rec'].type == 'text':
+                rec = _check_text(entry, states[eid], scale)
+                checked[rec.name] = rec
+
+        changed = []
+        for e in entries:
+            rec = e.get('rec')
+            if rec is not None and rec.name in checked and e['category'] in ('editable', 'differs'):
+                rec = checked[rec.name]
+                e.update(rec=rec, value_check=rec.value_check, reason=rec.reason, detail=rec.detail)
+                changed.append(e)
+        categorize(changed)  # Only retained entries are reclassified; their geometry is unchanged.
+        for e in changed:
+            if e['category'] == 'editable' and e['name'] in caption_snapshots:
+                e.update(category='differs', reason='value_unchecked', value_check='not_checked',
+                         detail=caption_snapshots[e['name']])
+
+
+def _check_text(entry, state, scale):
+    """Recheck the promoted template against its verified text and saved anchor."""
+    rec = replace(entry['rec'])
+    shown = rec.native_value['text']
+    anchor = entry['ggb_value']['anchor']
+    value = state.get('value') if state['state'] == 'defined' else None
+    rec.native_value = None
+    rec.value_check, rec.delta = 'failed', None
+    if value is not None:
+        rec.native_value = {'kind': 'text', 'text': value['text'], 'anchor': value['anchor']}
+        delta = math.dist(value['anchor'], anchor)
+        rec.delta = delta if value['text'] == shown else None
+        if value['text'] == shown and delta <= TOL_IMPORT * scale:
+            rec.value_check = 'passed'
+    return rec
+
 
 class _Lowering:
     """An atomic trial, with private helpers owned by the original operation."""
@@ -146,6 +246,7 @@ class _Lowering:
         self.doc = source.doc
         self.ops, self.elements = {}, {}
         self.rechecked = {}
+        self.circle = None
         self.eid, = rec.native_ids
 
     def emit(self, suffix, op, args, slot, kind=None):
@@ -177,25 +278,14 @@ class _Lowering:
         return evaluate(self.candidate)
 
     def check_dependants(self, evaluated):
-        from .ggb_conic import check_line_orientations
         from .ggb_source_commands import unmatched_segment_angles
 
         source = self.source
-        states = evaluated.elements
-        for eid in source.descendants(self.eid):
-            rec = source.by_id.get(eid)
-            if rec is None or rec.status != 'translated' or rec.name in self.rechecked:
-                continue
-            checked = replace(rec)
-            _check_record_value(checked, states[rec.native_ids[0]], ctx=source.ctx,
-                                operations=self.candidate['operations'], scale=source.tr.scale,
-                                data_of=source.data_of, element_of=source.element_of)
-            self.rechecked[rec.name] = checked
+        self.rechecked = source.check_records(self.candidate, evaluated, source.descendants(self.eid))
         # If the ordinary importer would have dropped a translated sector,
         # keep the original graph rather than committing a partial lowering.
-        _need(not any(unmatched_segment_angles(source.ctx, self.rechecked, states, source.tr.scale)))
-        check_line_orientations(self.candidate, self.rechecked, source.infos.values(), source.norm,
-                                evaluated=evaluated)
+        _need(not any(unmatched_segment_angles(source.ctx, self.rechecked, evaluated.elements,
+                                              evaluated.tolerances.scale)))
 
     def apply(self, value):
         from .style import ggb_style
@@ -213,7 +303,8 @@ class _Lowering:
         self.rec.value_check = 'passed'
         self.rec.native_value = native_report_value(self.rec.type, value)
         self.source.apply_checks(self.rechecked)
-        return set(self.elements)
+        self.source.helpers[self.eid] = set(self.elements)
+        self.source.witnesses[self.eid] = self.verify, self.circle
 
 
 def _agree(sampled, trace_at, interval, closed, tol):
@@ -288,15 +379,29 @@ def _affine(source, lowering, trace, mover, path, sampled):
     ev = lowering.trial('line.by_points', {'a': aa, 'b': bb}, 'line')
     expected = native_report_value('line', {'p': ca, 'dir': direction})
     state = ev.elements[lowering.eid]
-    _need(state['state'] == 'defined'
-          and compare(expected, native_report_value('line', state['value']), source.tr.scale)[0] == 'passed')
+    _need(state['state'] == 'defined')
+    lowering.verify = partial(_verify_line, expected)
+    lowering.verify(state['value'], ev.tolerances.scale)
     return state['value']
+
+
+def _verify_line(expected, value, scale):
+    _need(compare(expected, native_report_value('line', value), scale)[0] == 'passed')
+
+
+def _verify_circle(trace_at, value, scale):
+    from ..kernel.numeric import tolerances
+    from ..kernel.paths import frame
+
+    _agree(value, trace_at, [0., math.tau], True, TOL_IMPORT * scale)
+    f = frame('locus', value, scale=scale)
+    decide = tolerances(scale).decide_length
+    _need(all(decide < math.dist(a, b) <= f.gap for a, b in zip(f.vertices, f.vertices[1:])))
+    return f
 
 
 def _circular(source, lowering, trace, mover, path, sampled):
     """Pairwise intersections of three directions turning 120 degrees apart."""
-    from ..kernel.paths import frame
-    from ..kernel.numeric import tolerances
 
     center, through = source.match(path, 'circle.center_point', 'Circle', 'center', 'through')
     _need(math.dist(source.free(center), source.free(through)) > source.tol)
@@ -356,40 +461,44 @@ def _circular(source, lowering, trace, mover, path, sampled):
     state = ev.elements[lowering.eid]
     _need(state['state'] == 'defined')
     value = state['value']
-    _agree(value, center_at, interval, True, source.tol)
-    f = frame('locus', value, scale=source.tr.scale)
-    decide = tolerances(source.tr.scale).decide_length
-    _need(all(decide < math.dist(a, b) <= f.gap for a, b in zip(f.vertices, f.vertices[1:])))
+    lowering.circle = mean, radius
+    lowering.verify = partial(_verify_circle, center_at)
+    f = lowering.verify(value, ev.tolerances.scale)
     lowering.check_dependants(ev)
-    _check_gliders(source, lowering, ev, f, (mean, radius))
+    _check_gliders(source, lowering.eid, lowering.rechecked, f, lowering.circle, trial=True)
     return value
 
 
-def _check_gliders(source, lowering, evaluated, f, circle):
+def _check_gliders(source, locus_id, records, f, circle, *, trial=False):
     """Keep the projected parameter and allow only the proved local circular cap."""
     from .ggb_locus import _inside_circular_cap
 
     projected = {}
-    for op in source.children(lowering.eid):
-        _need(op['op'] in ('point.on_path', 'point.on_locus'))
+    for op in source.children(locus_id):
+        if op['op'] not in ('point.on_path', 'point.on_locus'):
+            _need(not trial)
+            continue
         eid, = (out['elementId'] for out in op['outputs'])
         rec = source.by_id.get(eid)
-        _need(rec is not None and rec.type == 'point' and rec.name in lowering.rechecked)
-        checked = lowering.rechecked[rec.name]
-        _need(compare(rec.native_value, checked.native_value, source.tr.scale)[0] == 'passed')
+        if rec is None or rec.type != 'point' or rec.name not in records:
+            _need(not trial)
+            continue
+        checked = records[rec.name]
+        if trial:
+            _need(compare(rec.native_value, checked.native_value, source.tr.scale)[0] == 'passed')
         info = source.infos.get(rec.name, {})
         if (op['op'] == 'point.on_path' and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1
                 and rec.name in source.ctx.free_points):
             xy = source.ctx.free_points[rec.name]
             t = source.doc['inputs'][eid]['value']
             projected[eid] = xy
-            if checked.value_check == 'failed' and _inside_circular_cap(xy, t, f, circle):
+            if (checked.value_check == 'failed' and checked.native_value is not None
+                    and _inside_circular_cap(xy, t, f, circle)):
                 checked.value_check = 'passed'
-            if checked.value_check == 'failed' and checked.detail is None:
+            if not trial and checked.value_check == 'failed' and checked.native_value is not None and checked.detail is None:
                 checked.detail = ('Сохранённая точка вне допуска выбранной хорды. '
                                   'Параметр найден проекцией, исходные координаты сохранены в отчёте.')
-
-    _explain_zero_radius(source, lowering.rechecked, evaluated.elements, projected)
+    return projected
 
 
 def _explain_zero_radius(source, records, states, projected):
@@ -412,7 +521,8 @@ def _explain_zero_radius(source, records, states, projected):
                 continue
             eid = next((out['elementId'] for out in op['outputs'] if out['slot'] == 'circle'), None)
             rec = source.by_id.get(eid)
-            expected = rec.expected if rec is not None else None
+            checked = records.get(rec.name) if rec is not None else None
+            expected = checked.expected if checked is not None else None
             if (not expected or expected.get('kind') != 'circle' or not expected.get('value')
                     or expected['value']['radius'] != 0 or states[eid]['state'] == 'defined'):
                 continue
@@ -424,9 +534,8 @@ def _explain_zero_radius(source, records, states, projected):
 def prove_loci(tr, ctx, infos, norm, constr):
     """Lower proved profiles. Other loci keep their previous import status."""
     if not ctx.locus_definitions:
-        return {}
+        return None
     source = _Source(tr, ctx, infos, norm, constr)
-    helpers = {}
     for name, definition in ctx.locus_definitions.items():
         rec = tr.records.get(name)
         if rec is None or rec.value_check != 'not_checked' or definition.sampled is None:
@@ -440,5 +549,5 @@ def prove_loci(tr, ctx, infos, norm, constr):
             value = profile(source, lowering, trace, mover, path, definition.sampled)
         except _Unproved:
             continue
-        helpers[lowering.eid] = lowering.apply(value)
-    return helpers
+        lowering.apply(value)
+    return source if source.witnesses else None

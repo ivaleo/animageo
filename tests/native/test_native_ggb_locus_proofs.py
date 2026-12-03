@@ -1,4 +1,6 @@
 """Analytic locus imports, using only synthetic GeoGebra constructions."""
+import copy
+import importlib
 import math
 
 import pytest
@@ -6,6 +8,7 @@ import pytest
 from animageo import native
 from tests.native.ggb_synth import command, element, point
 from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_ggb_texts import text
 from tests.native.test_native_l3a4_timeline import timeline
 
 
@@ -198,6 +201,70 @@ def test_circle_and_transitive_consumers_are_rechecked_after_locus_lowering():
         assert (r['state'], r['reason']) == ('undefined', reason)
         assert (items[label]['category'], items[label]['value_check']) == ('differs', 'failed')
         assert 'native_value' not in items[label] and 'delta' not in items[label]
+
+
+def late_scale_locus_scene():
+    m = (1.1552480731754653, -1.354031403466607)
+    q = (1.1552480731754653, -1.354031393466607)
+    return (circular_locus_scene(gliders=False, chord_steps=.8)
+            + command('Point', ['loc'], ['M']) + point('M', *m) + point('Q', *q)
+            + command('Circle', ['M', 'Q'], ['cc']) + element('conic', 'cc', extra=_matrix(m, math.dist(m, q)))
+            + command('Center', ['cc'], ['Down1']) + point('Down1', *m)
+            + command('Midpoint', ['Down1', 'A0'], ['Down2']) + point('Down2', (m[0]-1)/2, m[1]/2)
+            + text('note', '"note"', latex=False, anchor='<startPoint x="98.972287123005" y="0" z="1"/>'))
+
+
+def test_locus_dependants_use_the_final_text_anchor_scale():
+    doc, items = imported(late_scale_locus_scene())
+    assert all(items[label]['category'] == 'editable' for label in ('loc', 'M', 'note'))
+    ev = native.evaluate(doc)
+    assert ev.tolerances.decide_length == pytest.approx(9.9999998282e-9, abs=1e-18)
+    for label, reason in [('cc', 'nonpositive_radius'), ('Down1', 'upstream'), ('Down2', 'upstream')]:
+        r = ev.elements[eid(items, label)]
+        assert (r['state'], r['reason']) == ('undefined', reason)
+        assert (items[label]['category'], items[label]['value_check']) == ('differs', 'failed')
+        assert 'native_value' not in items[label] and 'delta' not in items[label]
+
+
+def test_locus_report_uses_the_returned_document_without_further_edits(monkeypatch):
+    from animageo.native.convert.ggb_locus_proofs import _Source
+
+    kernel = importlib.import_module('animageo.native.kernel.evaluate')
+    evaluate, finish = kernel.evaluate, _Source.finish
+    checking = False
+    evaluated = []
+
+    def finish_report(source, *args):
+        nonlocal checking
+        checking = True
+        try:
+            return finish(source, *args)
+        finally:
+            checking = False
+
+    def remember(doc, **kwargs):
+        if checking:
+            evaluated.append(copy.deepcopy(native.dump(doc)))
+        return evaluate(doc, **kwargs)
+
+    monkeypatch.setattr(_Source, 'finish', finish_report)
+    monkeypatch.setattr(kernel, 'evaluate', remember)
+    doc, _ = imported(late_scale_locus_scene())
+    assert evaluated == [native.dump(doc)]
+
+
+def test_zero_radius_diagnostic_combines_gliders_from_two_verified_loci():
+    body = circular_locus_scene(deep_zero=True)
+    glider = command('Point', ['loc'], ['O'])
+    body = body.replace(glider, command('Locus', ['T', 'F0'], ['other']) + element('locus', 'other')
+                        + command('Point', ['other'], ['O']))
+    doc, items = imported(body)
+    assert items['loc']['category'] == items['other']['category'] == 'editable'
+    ev = native.evaluate(doc)
+    for label in ('zero', 'C0', 'Down1', 'Down2'):
+        assert ev.elements[eid(items, label)]['state'] == 'undefined'
+        assert items[label]['category'] == 'differs'
+        assert 'нулевого радиуса' in items[label]['detail']
 
 
 def test_zero_radius_diagnostic_reaches_all_undefined_descendants():

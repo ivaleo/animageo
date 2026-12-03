@@ -445,7 +445,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     check_line_orientations(tr.document, tr.records, infos, norm)
     finish_locus_checks(tr, ctx, infos, norm)
     from .ggb_locus_proofs import prove_loci
-    locus_helpers = prove_loci(tr, ctx, infos, norm, constr)
+    locus_proofs = prove_loci(tr, ctx, infos, norm, constr)
     # one entry per <element>
 
     def root_reason(rec, seen=()):
@@ -554,7 +554,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         return [r for arg in (op or {}).get('args', {}).values() if isinstance(arg, dict) for r in iter_refs(arg)]
     from .ggb_inline import inline_arguments
     helpers = inline_arguments(doc, entries, tr.records, direct_refs)
-    helpers.update(locus_helpers)
+    if locus_proofs is not None:
+        helpers.update(locus_proofs.helpers)
 
     def refs_of(nid):
         # Report closure is expressed in source objects, through hidden helpers.
@@ -579,8 +580,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     settle(entries, refs_of)
     classify_controls(entries)
     from .ggb_labels import apply_labels
-    properties.extend(apply_labels(doc, entries, classic_of, sc.get('decimals'), point_of=point_of,
-                                   split_text=split_text_parts, label_placement=label_placement))
+    label_warnings = apply_labels(doc, entries, classic_of, sc.get('decimals'), point_of=point_of,
+                                  split_text=split_text_parts, label_placement=label_placement)
+    properties.extend(label_warnings)
     if view_defaults:
         from .report import omitted_ggb_parts
         properties.extend(w for e in entries if e['category'] in ('editable', 'differs')
@@ -640,6 +642,13 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         document = doc
     else:
         document = None
+    # Graph construction is finished. In particular, text anchors and
+    # pruning must already have contributed to the final scene scale.
+    # Only report data may change after this evaluation.
+    if document is not None and locus_proofs is not None:
+        caption_snapshots = {w['ggb_name']: w['detail'] for w in label_warnings
+                             if w['code'] == 'label_caption_simplified'}
+        locus_proofs.finish(document, entries, caption_snapshots)
     elements = []
     wire_warnings = []
     for e in entries:
