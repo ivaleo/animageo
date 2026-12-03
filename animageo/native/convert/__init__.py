@@ -444,6 +444,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .ggb_conic import check_line_orientations
     check_line_orientations(tr.document, tr.records, infos, norm)
     finish_locus_checks(tr, ctx, infos, norm)
+    from .ggb_locus_proofs import prove_loci
+    locus_helpers = prove_loci(tr, ctx, infos, norm)
     # one entry per <element>
 
     def root_reason(rec, seen=()):
@@ -552,6 +554,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         return [r for arg in (op or {}).get('args', {}).values() if isinstance(arg, dict) for r in iter_refs(arg)]
     from .ggb_inline import inline_arguments
     helpers = inline_arguments(doc, entries, tr.records, direct_refs)
+    helpers.update(locus_helpers)
 
     def refs_of(nid):
         # Report closure is expressed in source objects, through hidden helpers.

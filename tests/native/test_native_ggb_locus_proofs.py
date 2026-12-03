@@ -1,0 +1,177 @@
+"""Analytic locus imports, using only synthetic GeoGebra constructions."""
+import math
+
+import pytest
+
+from animageo import native
+from tests.native.ggb_synth import command, element, point
+from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_l3a4_timeline import timeline
+
+
+def _add(a, b):
+    return a[0] + b[0], a[1] + b[1]
+
+
+def _sub(a, b):
+    return a[0] - b[0], a[1] - b[1]
+
+
+def _rot(p, t):
+    x, y = p
+    c, s = math.cos(t), math.sin(t)
+    return c*x - s*y, s*x + c*y
+
+
+def _cross(a, b):
+    return a[0]*b[1] - a[1]*b[0]
+
+
+def _meet(a, v, b, w):
+    f = _cross(_sub(b, a), w) / _cross(v, w)
+    return _add(a, (f*v[0], f*v[1]))
+
+
+def _line(name, args, a, direction, cmd='Line'):
+    x, y = -direction[1], direction[0]
+    return (command(cmd, args, [name]) + element('line', name,
+            extra=f'<coords x="{x}" y="{y}" z="{-x*a[0]-y*a[1]}"/>'))
+
+
+def _matrix(center, r):
+    x, y = center
+    return f'<matrix A0="1" A1="1" A2="{x*x+y*y-r*r}" A3="0" A4="{-x}" A5="{-y}"/>'
+
+
+def _locus(trace, mover, *, color):
+    return command('Locus', [trace, mover], ['loc']) + element('locus', 'loc', color=color).replace(
+        '<layer val="0"/>', '<layer val="3"/>')
+
+
+def affine_locus_scene(*, dependent=False):
+    a, b, c, x = (0., 0.), (4., 0.), (4., 3.), (2., 0.)
+    r = -math.pi / 3
+    d = _rot(_sub(c, a), r)
+    o = _add(x, _rot(_sub(a, x), r))
+    z = _meet(b, _sub(c, b), o, d)
+    y = _add(x, _rot(_sub(z, x), -r))
+    t = tuple((u+v+w)/3 for u, v, w in zip(x, z, y))
+    body = (point('A', *a) + point('B', *b) + point('C', *c)
+            + _line('f', ['A', 'B'], a, _sub(b, a))
+            + _line('g', ['B', 'C'], b, _sub(c, b)) + _line('h', ['A', 'C'], a, _sub(c, a))
+            + command('Point', ['f'], ['X']) + point('X', *x)
+            + _line('turned', ['h', '-60°', 'X'], o, d, cmd='Rotate')
+            + command('Intersect', ['g', 'turned'], ['Z']) + point('Z', *z)
+            + command('Polygon', ['X', 'Z', '3'], ['triangle', 's1', 's2', 's3', 'Y'])
+            + element('polygon', 'triangle') + element('segment', 's1') + element('segment', 's2')
+            + element('segment', 's3') + point('Y', *y)
+            + command('Centroid', ['triangle'], ['T']) + point('T', *t)
+            + _locus('T', 'X', color=(204, 0, 0)))
+    if dependent:
+        body += command('Point', ['loc'], ['Q']) + point('Q', *t)
+    return body
+
+
+def circular_locus_scene(*, gliders=True, chord_steps=4.):
+    anchors = ((-1., 0.), (1., 1.), (2., -1.))
+    d, e = (0., 0.), (2., 0.)
+    t = .31
+    step = math.tau / 3
+
+    def trace(angle):
+        fs = [_rot(e, angle + k*step) for k in range(3)]
+        directions = [_sub(fs[(k+1)%3], fs[k]) for k in range(3)]
+        vertices = [_meet(anchors[k], directions[k], anchors[(k+1)%3], directions[(k+1)%3])
+                    for k in range(3)]
+        center = tuple(sum(p[j] for p in vertices)/3 for j in (0, 1))
+        return fs, directions, vertices, center
+
+    fs, directions, vertices, center = trace(t)
+    body = (point('D', *d) + point('E', *e)
+            + command('Circle', ['D', 'E'], ['c']) + element('conic', 'c', extra=_matrix(d, 2.))
+            + command('Point', ['c'], ['F0']) + point('F0', *fs[0]))
+    for k in (1, 2):
+        body += command('Rotate', [f'F{k-1}', '120°', 'D'], [f'F{k}']) + point(f'F{k}', *fs[k])
+    for k in range(3):
+        body += (point(f'A{k}', *anchors[k]) + _line(f'b{k}', [f'F{k}', f'F{(k+1)%3}'], fs[k], directions[k])
+                 + _line(f'l{k}', [f'A{k}', f'b{k}'], anchors[k], directions[k]))
+    for k in range(3):
+        body += command('Intersect', [f'l{k}', f'l{(k+1)%3}'], [f'P{k}']) + point(f'P{k}', *vertices[k])
+    body += (command('Circle', ['P0', 'P1', 'P2'], ['circ'])
+             + element('conic', 'circ', extra=_matrix(center, math.dist(center, vertices[0])))
+             + command('Center', ['circ'], ['T']) + point('T', *center)
+             + _locus('T', 'F0', color=(20, 33, 55)))
+    if gliders:
+        mid = 2 if chord_steps == 4 else .5
+        step_size = math.tau / 256
+        a = trace((mid - chord_steps / 2) * step_size)[-1]
+        b = trace((mid + chord_steps / 2) * step_size)[-1]
+        xy = ((a[0]+b[0])/2, (a[1]+b[1])/2)
+        for label in ('M', 'N', 'O'):
+            body += command('Point', ['loc'], [label]) + point(label, *xy)
+        body += (command('Circle', ['M', 'N', 'O'], ['zero'])
+                 + element('conic', 'zero', extra=_matrix(xy, 0.))
+                 + command('Center', ['zero'], ['C0']) + point('C0', *xy))
+    return body
+
+
+def test_affine_locus_is_a_live_full_line_with_a_stable_id():
+    doc, items = imported(affine_locus_scene())
+    repeat, repeated = imported(affine_locus_scene())
+    loc = eid(items, 'loc')
+    assert repeat == doc and loc == eid(repeated, 'loc')
+    assert items['loc']['category'] == 'editable'
+    assert doc['elements'][loc]['type'] == 'line'
+    assert doc['appearance'][loc]['visible'] is True
+    assert doc['appearance'][loc]['overrides']['stroke'] == '#cc0000'
+    assert doc['appearance'][loc]['overrides']['z_index'] > 300
+    before = native.evaluate(doc).elements[loc]
+    after = native.evaluate(doc, inputs={eid(items, 'C'): {'kind': 'point', 'value': [4., 4.]}}).elements[loc]
+    assert before['state'] == after['state'] == 'defined'
+    assert before['value'] != after['value']
+
+
+def test_affine_locus_with_a_path_consumer_is_not_retyped():
+    doc, items = imported(affine_locus_scene(dependent=True))
+    assert doc['elements'][eid(items, 'loc')]['type'] == 'locus'
+    assert items['loc']['reason'] == 'value_unchecked'
+
+
+def test_circular_locus_is_closed_and_controls_visibility_without_faking_gliders():
+    doc, items = imported(circular_locus_scene())
+    loc = eid(items, 'loc')
+    assert loc == eid(imported(circular_locus_scene())[1], 'loc')
+    assert items['loc']['category'] == 'editable'
+    assert doc['appearance'][loc]['overrides']['stroke'] == '#142137'
+    ev = native.evaluate(doc)
+    value = ev.elements[loc]['value']
+    assert value['closed'] and value['range'] == [0, math.tau] and all(value['points'])
+    center = (2/3, 0.)
+    r = math.dist(center, value['points'][0])
+    assert r > .1
+    assert all(math.dist(center, p) == pytest.approx(r) for p in value['points'])
+    assert value['points'][0] == pytest.approx(value['points'][len(value['points'])//2])
+    tm = timeline({'t': 0, 'hide': [loc]}, {'t': 1, 'show': [loc]})
+    assert not native.sample_timeline(doc, tm, 0)['visible'][loc]
+    assert native.sample_timeline(doc, tm, 1)['visible'][loc]
+    saved = native.resolve_paint(doc)['elements'][loc]
+    assert saved['drawn'] and saved['stroke']['color'] == '#142137' and saved['z'] > 300
+    assert not native.resolve_paint(doc, t=0, timeline=tm)['elements'][loc]['drawn']
+    shown = native.resolve_paint(doc, t=1, timeline=tm)['elements'][loc]
+    assert shown['drawn'] and shown['stroke'] == saved['stroke'] and shown['z'] == saved['z']
+    assert len({tuple(items[n]['ggb_value']['value']) for n in ('M', 'N', 'O')}) == 1
+    assert len({doc['inputs'][eid(items, n)]['value'] for n in ('M', 'N', 'O')}) == 1
+    assert all(items[n]['reason'] == 'value_mismatch' for n in ('M', 'N', 'O', 'zero', 'C0'))
+    assert 'проекцией' in items['M']['detail']
+    assert 'нулевого радиуса' in items['zero']['detail']
+    assert 'неопределённой' in items['C0']['detail']
+    assert ev.elements[eid(items, 'zero')]['state'] == 'undefined'
+    assert ev.elements[eid(items, 'C0')]['reason'] == 'upstream'
+
+
+def test_finer_saved_chord_is_admitted_by_the_proved_circular_cap():
+    _, items = imported(circular_locus_scene(chord_steps=.8))
+    for label in ('M', 'N', 'O'):
+        e = items[label]
+        assert e['value_check'] == 'passed'
+        assert math.dist(e['ggb_value']['value'], e['native_value']['value']) > 1.6e-5

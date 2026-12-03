@@ -767,9 +767,40 @@ chords, or its rendering. The source traversal is specified by
 and the path parameters of
 [GeoSegment](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/geos/GeoSegment.java)
 and [GeoConicND](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/kernelND/GeoConicND.java).
-Unbounded paths, arcs, branch-dependent traces such as intersections, and
-other unproved cases remain `differs/value_unchecked` when translated.
-A locus from `from_construction` remains unchecked as well.
+Unproved cases, including arc movers and branch-selecting intersections,
+remain `differs/value_unchecked` when translated. A locus from
+`from_construction` remains unchecked as well.
+
+Two additional definitions admit analytic proofs:
+
+- A point moving on `Line(A,B)` can drive the centroid of an equilateral
+  triangle on its side with a unique line–line intersection. The importer
+  checks the profile in which the intersection is of `Line(B,C)` and
+  `Line(A,C)` rotated by a fixed angle about the mover, with saved free
+  points `A,B,C`. The rotated direction is fixed. The intersection and
+  centroid are affine in the mover, and the triangle side cannot vanish.
+  The sampled values must agree with this model. If the locus has no
+  geometric consumers, two private constructions evaluate the centroid
+  at the mover line's defining points and a live line spans the image of the
+  full mover. The viewport clips the line, not the locus sampler's
+  finite mover window. A locus with path consumers is not retyped.
+- Three parallel translations of the sides of an equilateral triangle
+  on the mover circle can define the three vertices of a second
+  equilateral triangle. The trace of its circumcenter is a circle
+  traversed twice per full mover turn. The importer requires the two
+  literal 120° rotations about the mover circle's center, the three
+  distinct sides translated through saved free anchors, and all three
+  pairwise intersections. The center follows a second harmonic of the
+  mover angle. Both the original and the lowered samples must agree
+  with this analytic trace, and the lowered trace must close without
+  gaps. The locus traces a private arithmetic mean of the three
+  intersections, equal to the circumcenter of an equilateral triangle,
+  including the coincident limit. The source circle and center
+  operations stay unchanged. GeoGebra treats three coincident points
+  as a single-point circle. [GeoGebra AlgoCircleThreePoints](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/algos/AlgoCircleThreePoints.java#L196-L223)
+
+Both lowerings keep the source locus ID, visibility, color and layer.
+They change neither the registry nor kernel evaluation.
 
 For `Point(locus)` on a verified circular trace, a saved coordinate that
 fails the ordinary tolerance can still pass if it projects to the interior
@@ -778,6 +809,13 @@ minor arc. The saved point must be on the arc side of the chord and inside
 the analytic disk. Endpoint projections and unproved traces get only
 the ordinary tolerance, as does `Point(locus, t)`. Sampling density,
 saved input parameters, drag and kernel geometry do not change.
+When the point is outside this envelope, its saved coordinate remains
+available in `ggb_value` and the candidate retains the projected
+parameter, but the point remains `differs/value_mismatch`. The file has
+no chord samples or original path parameter to recover the exact saved
+location from. A downstream circle saved with radius zero at three
+coincident gliders, and objects depending on that undefined circle, are
+diagnosed without replacing the circle with a drawable approximation.
 
 ## 5. The report `import_report.v1`
 

@@ -15,7 +15,7 @@ from tests.native.test_native_ggb_texts import text_body
 NAMES = ('ggb_text_math', 'ggb_conic_ellipse', 'ggb_conic_hyperbola', 'ggb_conic_parabola',
          'ggb_conic_equation', 'ggb_regular_outputs', 'ggb_axis_projection',
          'ggb_slider', 'ggb_labels', 'ggb_layers', 'ggb_rotate_angle_formula', 'ggb_line_equation',
-         'ggb_locus_point', 'ggb_locus_chord')
+         'ggb_locus_point', 'ggb_locus_chord', 'ggb_locus_proof_line', 'ggb_locus_proof_circle')
 
 
 def import_scene(name):
@@ -29,6 +29,12 @@ def import_scene(name):
         from tests.native.test_native_ggb_locus import circle_locus_scene
         body = circle_locus_scene()
         changes = [{'B': ('point', [0., 3.]), 'Q': ('pathParameter', .375)}]
+    elif name in ('ggb_locus_proof_line', 'ggb_locus_proof_circle'):
+        from tests.native.test_native_ggb_locus_proofs import affine_locus_scene, circular_locus_scene
+        if name.endswith('_line'):
+            body, changes = affine_locus_scene(), [{'C': ('point', [4., 4.])}]
+        else:
+            body, changes = circular_locus_scene(gliders=False), [{'A0': ('point', [-1., .7])}]
     elif name == 'ggb_slider':
         body = slider_body()
         changes = [{'n': ('number', -10.)}, {'n': ('number', 4.)}, {'n': ('number', 10.)}]
