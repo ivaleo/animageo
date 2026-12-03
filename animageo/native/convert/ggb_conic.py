@@ -34,7 +34,7 @@ def read_equations(infos, norm, ctx):
         ctx.equations[name] = info['type']
 
 
-def check_line_orientations(document, records, infos, norm):
+def check_line_orientations(document, records, infos, norm, *, evaluated=None):
     """Compare the signed XML normals of equation lines after value checks."""
     import math
     from ..kernel.evaluate import evaluate
@@ -44,7 +44,7 @@ def check_line_orientations(document, records, infos, norm):
                   if info['type'] == 'line' and info.get('command') == 'Expression' and info.get('coords')]
     if not candidates:
         return
-    ev = evaluate(document)
+    ev = evaluate(document) if evaluated is None else evaluated
     for info, rec in candidates:
         if rec is None or rec.status != 'translated' or rec.value_check != 'passed' or not rec.native_ids:
             continue

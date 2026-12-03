@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   centroid and a closed circle traced by a rotating equilateral triangle
   center. Both keep the locus ID and source appearance. Gliders outside
   the proved chord envelope and zero-radius descendants remain diagnosed.
+- After GeoGebra locus lowering, native import rechecks all dependent
+  values and reports an undefined zero-radius circle throughout its
+  dependent chain.
 
 ## [1.32.1] - 2026-12-03
 

@@ -72,8 +72,8 @@ def affine_locus_scene(*, dependent=False):
     return body
 
 
-def circular_locus_scene(*, gliders=True, chord_steps=4.):
-    anchors = ((-1., 0.), (1., 1.), (2., -1.))
+def circular_locus_scene(*, gliders=True, chord_steps=4., deep_zero=False,
+                        anchors=((-1., 0.), (1., 1.), (2., -1.))):
     d, e = (0., 0.), (2., 0.)
     t = .31
     step = math.tau / 3
@@ -112,6 +112,11 @@ def circular_locus_scene(*, gliders=True, chord_steps=4.):
         body += (command('Circle', ['M', 'N', 'O'], ['zero'])
                  + element('conic', 'zero', extra=_matrix(xy, 0.))
                  + command('Center', ['zero'], ['C0']) + point('C0', *xy))
+        if deep_zero:
+            p = tuple((x+y)/2 for x, y in zip(xy, anchors[0]))
+            q = tuple((x+y)/2 for x, y in zip(p, anchors[1]))
+            body += (command('Midpoint', ['C0', 'A0'], ['Down1']) + point('Down1', *p)
+                     + command('Midpoint', ['Down1', 'A1'], ['Down2']) + point('Down2', *q))
     return body
 
 
@@ -175,3 +180,55 @@ def test_finer_saved_chord_is_admitted_by_the_proved_circular_cap():
         e = items[label]
         assert e['value_check'] == 'passed'
         assert math.dist(e['ggb_value']['value'], e['native_value']['value']) > 1.6e-5
+
+
+def test_circle_and_transitive_consumers_are_rechecked_after_locus_lowering():
+    m = (1.1552480731754653, -1.354031403466607)
+    q = (1.1552480731754653, -1.3540314018666069)
+    body = (circular_locus_scene(gliders=False, chord_steps=.8)
+            + command('Point', ['loc'], ['M']) + point('M', *m) + point('Q', *q)
+            + command('Circle', ['M', 'Q'], ['cc']) + element('conic', 'cc', extra=_matrix(m, math.dist(m, q)))
+            + command('Center', ['cc'], ['Down1']) + point('Down1', *m)
+            + command('Midpoint', ['Down1', 'A0'], ['Down2']) + point('Down2', (m[0]-1)/2, m[1]/2))
+    doc, items = imported(body)
+    assert items['loc']['category'] == items['M']['category'] == 'editable'
+    ev = native.evaluate(doc)
+    for label, reason in [('cc', 'nonpositive_radius'), ('Down1', 'upstream'), ('Down2', 'upstream')]:
+        r = ev.elements[eid(items, label)]
+        assert (r['state'], r['reason']) == ('undefined', reason)
+        assert (items[label]['category'], items[label]['value_check']) == ('differs', 'failed')
+        assert 'native_value' not in items[label] and 'delta' not in items[label]
+
+
+def test_zero_radius_diagnostic_reaches_all_undefined_descendants():
+    doc, items = imported(circular_locus_scene(deep_zero=True))
+    ev = native.evaluate(doc)
+    assert ev.elements[eid(items, 'zero')]['state'] == 'undefined'
+    for label in ('C0', 'Down1', 'Down2'):
+        assert ev.elements[eid(items, label)]['reason'] == 'upstream'
+        assert items[label]['category'] == 'differs'
+        assert 'окружности нулевого радиуса' in items[label]['detail']
+
+
+def test_affine_proof_does_not_change_the_type_if_the_image_collapses_later():
+    doc, items = imported(affine_locus_scene())
+    ev = native.evaluate(doc, inputs={eid(items, 'C'): {'kind': 'point', 'value': [2., 2*math.sqrt(3)]}})
+    assert ev.elements[eid(items, 'T')]['state'] == 'defined'
+    assert ev.elements[eid(items, 'loc')]['reason'] == 'coincident_points'
+
+
+def test_circular_locus_with_an_undefined_original_sample_remains_unchecked():
+    doc, items = imported(circular_locus_scene(gliders=False, anchors=((0., 0.), (0., 0.), (math.sqrt(3), 1.))))
+    assert items['T']['value_check'] == 'passed'
+    assert native.evaluate(doc).elements[eid(items, 'loc')]['value']['points'][0] is None
+    assert items['loc']['reason'] == 'value_unchecked'
+
+
+def test_verified_circular_locus_can_degenerate_after_import():
+    doc, items = imported(circular_locus_scene())
+    overrides = {eid(items, f'A{k}'): {'kind': 'point', 'value': [0., 0.]} for k in range(3)}
+    states = native.evaluate(doc, inputs=overrides).elements
+    assert states[eid(items, 'loc')]['state'] == 'defined'
+    assert states[eid(items, 'M')]['reason'] == 'degenerate_locus'
+    states = native.evaluate(doc, inputs={eid(items, 'E'): {'kind': 'point', 'value': [0., 0.]}}).elements
+    assert states[eid(items, 'loc')]['reason'] == 'upstream'

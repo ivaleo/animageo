@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import math
 import re
+from collections import defaultdict
+from dataclasses import replace
 
+from .construction import _check_record_value
 from .ggb_inline import HELPER_APPEARANCE
 from .keys import element_id, operation_id
 from .values import TOL_IMPORT, compare, native_report_value
@@ -47,12 +50,14 @@ def _rotate(p, angle):
 class _Source:
     """Match both the source argument roles and their actual native bindings."""
 
-    def __init__(self, tr, ctx, infos, norm):
+    def __init__(self, tr, ctx, infos, norm, constr):
         self.tr, self.ctx, self.norm = tr, ctx, norm
+        self.constr = constr
         self.infos = {norm[i['label']]: i for i in infos}
         self.by_id = {eid: rec for rec in tr.records.values() for eid in rec.native_ids}
         self.doc = tr.document
         self.tol = tr.scale * TOL_IMPORT
+        self._users = None
 
     def eid(self, source_name):
         rec = self.tr.records.get(source_name)
@@ -99,8 +104,38 @@ class _Source:
     def children(self, eid):
         """Real graph users, not style or visibility references."""
         from ..document import iter_refs
-        return [op for op in self.doc['operations'].values()
-                if any(eid in iter_refs(arg) for arg in op['args'].values())]
+
+        if self._users is None:
+            self._users = defaultdict(list)
+            for op in self.doc['operations'].values():
+                for ref in {ref for arg in op['args'].values() for ref in iter_refs(arg)}:
+                    self._users[ref].append(op)
+        return self._users.get(eid, ())
+
+    def descendants(self, eid, *, follow=None):
+        """Walk element bindings, including unnamed helper outputs."""
+        seen, pending = {eid}, [eid]
+        while pending:
+            for op in self.children(pending.pop()):
+                for out in op['outputs']:
+                    dep = out['elementId']
+                    if dep not in seen and (follow is None or follow(dep)):
+                        seen.add(dep)
+                        pending.append(dep)
+                        yield dep
+
+    def data_of(self, name):
+        obj = self.constr.objectByName(name)
+        return obj.data if obj is not None else None
+
+    def element_of(self, name):
+        rec = self.tr.records.get(name)
+        return rec.native_ids[-1] if rec is not None and rec.native_ids else None
+
+    def apply_checks(self, records):
+        self.tr.records.update(records)
+        self.by_id.update((eid, rec) for rec in records.values() for eid in rec.native_ids)
+        self._users = None
 
 
 class _Lowering:
@@ -110,7 +145,7 @@ class _Lowering:
         self.source, self.rec = source, rec
         self.doc = source.doc
         self.ops, self.elements = {}, {}
-        self.gliders, self.details = [], []
+        self.rechecked = {}
         self.eid, = rec.native_ids
 
     def emit(self, suffix, op, args, slot, kind=None):
@@ -137,8 +172,30 @@ class _Lowering:
         el = dict(self.doc['elements'][eid], type=kind, producer={'slot': kind, 'operationId': oid})
         self.ops[oid] = op
         self.result = el
-        return evaluate(dict(self.doc, operations=self.doc['operations'] | self.ops,
-                             elements=self.doc['elements'] | self.elements | {eid: el}))
+        self.candidate = dict(self.doc, operations=self.doc['operations'] | self.ops,
+                              elements=self.doc['elements'] | self.elements | {eid: el})
+        return evaluate(self.candidate)
+
+    def check_dependants(self, evaluated):
+        from .ggb_conic import check_line_orientations
+        from .ggb_source_commands import unmatched_segment_angles
+
+        source = self.source
+        states = evaluated.elements
+        for eid in source.descendants(self.eid):
+            rec = source.by_id.get(eid)
+            if rec is None or rec.status != 'translated' or rec.name in self.rechecked:
+                continue
+            checked = replace(rec)
+            _check_record_value(checked, states[rec.native_ids[0]], ctx=source.ctx,
+                                operations=self.candidate['operations'], scale=source.tr.scale,
+                                data_of=source.data_of, element_of=source.element_of)
+            self.rechecked[rec.name] = checked
+        # If the ordinary importer would have dropped a translated sector,
+        # keep the original graph rather than committing a partial lowering.
+        _need(not any(unmatched_segment_angles(source.ctx, self.rechecked, states, source.tr.scale)))
+        check_line_orientations(self.candidate, self.rechecked, source.infos.values(), source.norm,
+                                evaluated=evaluated)
 
     def apply(self, value):
         from .style import ggb_style
@@ -155,11 +212,7 @@ class _Lowering:
         self.rec.type = self.result['type']
         self.rec.value_check = 'passed'
         self.rec.native_value = native_report_value(self.rec.type, value)
-        for rec, actual, status, delta in self.gliders:
-            rec.native_value, rec.value_check, rec.delta = actual, status, delta
-        for rec, detail in self.details:
-            if rec.detail is None:
-                rec.detail = detail
+        self.source.apply_checks(self.rechecked)
         return set(self.elements)
 
 
@@ -307,6 +360,7 @@ def _circular(source, lowering, trace, mover, path, sampled):
     f = frame('locus', value, scale=source.tr.scale)
     decide = tolerances(source.tr.scale).decide_length
     _need(all(decide < math.dist(a, b) <= f.gap for a, b in zip(f.vertices, f.vertices[1:])))
+    lowering.check_dependants(ev)
     _check_gliders(source, lowering, ev, f, (mean, radius))
     return value
 
@@ -320,26 +374,33 @@ def _check_gliders(source, lowering, evaluated, f, circle):
         _need(op['op'] in ('point.on_path', 'point.on_locus'))
         eid, = (out['elementId'] for out in op['outputs'])
         rec = source.by_id.get(eid)
-        _need(rec is not None)
-        state = evaluated.elements[eid]
-        actual = native_report_value('point', state.get('value'))
-        status, delta = compare(rec.expected, actual, source.tr.scale)
-        _need(status == rec.value_check and compare(rec.native_value, actual, source.tr.scale)[0] == 'passed')
+        _need(rec is not None and rec.type == 'point' and rec.name in lowering.rechecked)
+        checked = lowering.rechecked[rec.name]
+        _need(compare(rec.native_value, checked.native_value, source.tr.scale)[0] == 'passed')
         info = source.infos.get(rec.name, {})
         if (op['op'] == 'point.on_path' and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1
                 and rec.name in source.ctx.free_points):
             xy = source.ctx.free_points[rec.name]
             t = source.doc['inputs'][eid]['value']
             projected[eid] = xy
-            if status == 'failed' and _inside_circular_cap(xy, t, f, circle):
-                status = 'passed'
-            if status == 'failed':
-                lowering.details.append((rec, 'Сохранённая точка вне допуска выбранной хорды. '
-                                              'Параметр найден проекцией, исходные координаты сохранены в отчёте.'))
-        lowering.gliders.append((rec, actual, status, delta))
+            if checked.value_check == 'failed' and _inside_circular_cap(xy, t, f, circle):
+                checked.value_check = 'passed'
+            if checked.value_check == 'failed' and checked.detail is None:
+                checked.detail = ('Сохранённая точка вне допуска выбранной хорды. '
+                                  'Параметр найден проекцией, исходные координаты сохранены в отчёте.')
 
+    _explain_zero_radius(source, lowering.rechecked, evaluated.elements, projected)
+
+
+def _explain_zero_radius(source, records, states, projected):
     # Keep the existing undefined operations and explain the saved zero-radius
     # case rather than synthesizing a replacement circle or its dependents.
+    def explain(rec, detail):
+        if rec is not None and rec.name in records:
+            checked = records[rec.name]
+            if not (checked.detail or '').startswith(detail):
+                checked.detail = f'{detail} {checked.detail}' if checked.detail else detail
+
     seen = set()
     for point in projected:
         for op in source.children(point):
@@ -353,23 +414,18 @@ def _check_gliders(source, lowering, evaluated, f, circle):
             rec = source.by_id.get(eid)
             expected = rec.expected if rec is not None else None
             if (not expected or expected.get('kind') != 'circle' or not expected.get('value')
-                    or expected['value']['radius'] != 0 or evaluated.elements[eid]['state'] == 'defined'):
+                    or expected['value']['radius'] != 0 or states[eid]['state'] == 'defined'):
                 continue
-            lowering.details.append((rec, 'Три сохранённые точки совпадают. '
-                                          'Окружность нулевого радиуса не определена в native.'))
-            for user in source.children(eid):
-                for out in user['outputs']:
-                    child = source.by_id.get(out['elementId'])
-                    if child is not None and evaluated.elements[out['elementId']].get('reason') == 'upstream':
-                        lowering.details.append((child, 'Построение зависит от неопределённой '
-                                                        'окружности нулевого радиуса.'))
+            explain(rec, 'Три сохранённые точки совпадают. Окружность нулевого радиуса не определена в native.')
+            for dep in source.descendants(eid, follow=lambda d: states[d].get('reason') == 'upstream'):
+                explain(source.by_id.get(dep), 'Построение зависит от неопределённой окружности нулевого радиуса.')
 
 
-def prove_loci(tr, ctx, infos, norm):
+def prove_loci(tr, ctx, infos, norm, constr):
     """Lower proved profiles. Other loci keep their previous import status."""
     if not ctx.locus_definitions:
         return {}
-    source = _Source(tr, ctx, infos, norm)
+    source = _Source(tr, ctx, infos, norm, constr)
     helpers = {}
     for name, definition in ctx.locus_definitions.items():
         rec = tr.records.get(name)

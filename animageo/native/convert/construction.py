@@ -865,7 +865,10 @@ def _validate(builder: _Builder):
 
 
 def _expected(builder: _Builder, rec: Record):
-    ctx = builder.ctx
+    return _source_expected(builder.ctx, rec, builder.data_of)
+
+
+def _source_expected(ctx: Context, rec: Record, data_of):
     exp = ctx.expected.get(rec.name)
     if rec.native_value is not None and rec.name in ctx.zero_segment_ends:
         return ctx.zero_segment_ends[rec.name]
@@ -880,7 +883,37 @@ def _expected(builder: _Builder, rec: Record):
         return exp
     if rec.type is None:
         return None
-    return classic_report_value(rec.type, builder.data_of(rec.name))
+    return classic_report_value(rec.type, data_of(rec.name))
+
+
+def _check_record_value(rec: Record, st, *, ctx, operations, scale, data_of, element_of):
+    """Check one record against the same source evidence on any evaluated graph."""
+    value = st.get('value') if st.get('state') == 'defined' else None
+    rec.native_value = native_report_value(rec.type, value)
+    conic = value if rec.type == 'conic' else None
+    if rec.type == 'function':
+        from .ggb_function import coordinate_suffix, source_ref_names, source_ref_values, verify_function
+        spec = ctx.functions.get(rec.name)
+        names = source_ref_names(spec, ctx) if spec is not None else []
+        expected_ids = [element_id(ctx.namespace, f'{rec.key}/inline/{coordinate_suffix(i)}/signed')
+                        if isinstance(spec.refs[i], tuple) else element_of(n)
+                        for i, n in enumerate(names)]
+        op = operations[rec.op_id]
+        actual_ids = [item.get('elementId') for item in op['args']['refs']['items']]
+        rec.expected = ctx.expected.get(rec.name)
+        rec.value_check, rec.delta = verify_function(spec, st.get('value'), actual_ids, expected_ids,
+            source_ref_values(spec, ctx) if spec is not None else None, scale)
+        if spec is not None and spec.inlined_calls:
+            rec.detail = ('Снимок формулы без живой связи с вызываемыми графиками: '
+                          + ', '.join(spec.inlined_calls))
+        return
+    if rec.free:
+        rec.expected = ctx.expected.get(rec.name) or rec.native_value
+        status, delta = compare(rec.expected, rec.native_value, scale, conic=conic)
+        rec.value_check, rec.delta = ('passed', 0.0) if status == 'not_checked' else (status, delta)
+        return
+    rec.expected = _source_expected(ctx, rec, data_of)
+    rec.value_check, rec.delta = compare(rec.expected, rec.native_value, scale, conic=conic)
 
 
 def _match_outputs(outputs, expected, values, scale):
@@ -1048,34 +1081,9 @@ def translate(constr, ctx: Context) -> Translation:
     for rec in builder.records.values():
         if rec.status != 'translated' or not rec.native_ids:
             continue
-        eid = rec.native_ids[0]
-        st = ev.elements.get(eid, {})
-        value = st.get('value') if st.get('state') == 'defined' else None
-        rec.native_value = native_report_value(rec.type, value)
-        conic = value if rec.type == 'conic' else None
-        if rec.type == 'function':
-            from .ggb_function import coordinate_suffix, source_ref_names, source_ref_values, verify_function
-            spec = ctx.functions.get(rec.name)
-            names = source_ref_names(spec, ctx) if spec is not None else []
-            expected_ids = [element_id(builder.ns, f'{rec.key}/inline/{coordinate_suffix(i)}/signed')
-                            if isinstance(spec.refs[i], tuple) else builder.element_of.get(n)
-                            for i, n in enumerate(names)]
-            op = builder.doc['operations'][rec.op_id]
-            actual_ids = [item.get('elementId') for item in op['args']['refs']['items']]
-            rec.expected = ctx.expected.get(rec.name)
-            rec.value_check, rec.delta = verify_function(spec, st.get('value'), actual_ids, expected_ids,
-                source_ref_values(spec, ctx) if spec is not None else None, scale)
-            if spec is not None and spec.inlined_calls:
-                rec.detail = ('Снимок формулы без живой связи с вызываемыми графиками: '
-                              + ', '.join(spec.inlined_calls))
-            continue
-        if rec.free:
-            rec.expected = builder.ctx.expected.get(rec.name) or rec.native_value
-            status, delta = compare(rec.expected, rec.native_value, scale, conic=conic)
-            rec.value_check, rec.delta = ('passed', 0.0) if status == 'not_checked' else (status, delta)
-            continue
-        rec.expected = _expected(builder, rec)
-        rec.value_check, rec.delta = compare(rec.expected, rec.native_value, scale, conic=conic)
+        _check_record_value(rec, ev.elements.get(rec.native_ids[0], {}), ctx=ctx,
+                            operations=builder.doc['operations'], scale=scale,
+                            data_of=builder.data_of, element_of=builder.element_of.get)
         if rec.name in ambiguous:
             rec.reason = 'slot_ambiguous'
     if ctx.locus_definitions:

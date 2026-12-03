@@ -778,12 +778,15 @@ Two additional definitions admit analytic proofs:
   checks the profile in which the intersection is of `Line(B,C)` and
   `Line(A,C)` rotated by a fixed angle about the mover, with saved free
   points `A,B,C`. The rotated direction is fixed. The intersection and
-  centroid are affine in the mover, and the triangle side cannot vanish.
+  centroid are affine in the mover, and the triangle side must stay
+  nonzero throughout the traversal in the saved pose.
   The sampled values must agree with this model. If the locus has no
   geometric consumers, two private constructions evaluate the centroid
   at the mover line's defining points and a live line spans the image of the
   full mover. The viewport clips the line, not the locus sampler's
   finite mover window. A locus with path consumers is not retyped.
+  If a later edit collapses the image to a single point, the live line
+  becomes undefined instead of drawing the GeoGebra point trace.
 - Three parallel translations of the sides of an equilateral triangle
   on the mover circle can define the three vertices of a second
   equilateral triangle. The trace of its circumcenter is a circle
@@ -793,11 +796,18 @@ Two additional definitions admit analytic proofs:
   pairwise intersections. The center follows a second harmonic of the
   mover angle. Both the original and the lowered samples must agree
   with this analytic trace, and the lowered trace must close without
-  gaps. The locus traces a private arithmetic mean of the three
-  intersections, equal to the circumcenter of an equilateral triangle,
-  including the coincident limit. The source circle and center
-  operations stay unchanged. GeoGebra treats three coincident points
+  gaps. If the original intersections coincide at a sample and the
+  native circumcenter is undefined there, the proof is not applied and
+  the locus remains unchecked. The lowered locus traces a private
+  arithmetic mean of the three intersections, equal to the circumcenter
+  of an equilateral triangle, including the coincident limit. The source
+  circle and center operations stay unchanged. GeoGebra treats three coincident points
   as a single-point circle. [GeoGebra AlgoCircleThreePoints](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/kernel/algos/AlgoCircleThreePoints.java#L196-L223)
+
+  Later edits can collapse the traced circle to repeated samples, for
+  example by bringing the three fixed anchors together. In that case
+  `Point(locus)` is undefined with `degenerate_locus`. If the driving
+  circle itself becomes undefined, the locus is undefined upstream.
 
 Both lowerings keep the source locus ID, visibility, color and layer.
 They change neither the registry nor kernel evaluation.
@@ -815,7 +825,10 @@ parameter, but the point remains `differs/value_mismatch`. The file has
 no chord samples or original path parameter to recover the exact saved
 location from. A downstream circle saved with radius zero at three
 coincident gliders, and objects depending on that undefined circle, are
-diagnosed without replacing the circle with a drawable approximation.
+diagnosed through the entire undefined dependency chain without
+replacing the circle with a drawable approximation. After a trace
+replacement, all transitive dependants are checked again against their
+saved values before the import report assigns categories.
 
 ## 5. The report `import_report.v1`
 
