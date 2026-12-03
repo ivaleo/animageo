@@ -488,7 +488,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 4
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -497,7 +498,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 5
       },
       "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
         "id": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1",
@@ -506,7 +508,8 @@
           "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
           "slot": "point"
         },
-        "displayName": "O"
+        "displayName": "O",
+        "paintOrder": 6
       },
       "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
         "id": "d3854594-e95f-59c3-8ff7-1ff02a55eaa0",
@@ -515,7 +518,8 @@
           "operationId": "a768ac95-7422-591e-871e-7ed780013ba1",
           "slot": "number"
         },
-        "displayName": "a"
+        "displayName": "a",
+        "paintOrder": 2
       },
       "b7de2a5a-64e9-520b-a229-47432ebf4f92": {
         "id": "b7de2a5a-64e9-520b-a229-47432ebf4f92",
@@ -524,7 +528,8 @@
           "operationId": "c0fa6260-f34e-525e-9fcc-86a8dd06ba8f",
           "slot": "number"
         },
-        "displayName": "α"
+        "displayName": "α",
+        "paintOrder": 3
       },
       "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
         "id": "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca",
@@ -533,7 +538,8 @@
           "operationId": "2353dfa9-daff-575e-9a94-620283604290",
           "slot": "vector"
         },
-        "displayName": "v"
+        "displayName": "v",
+        "paintOrder": 1
       },
       "d0509cdd-9fc0-5548-8ff2-145463111520": {
         "id": "d0509cdd-9fc0-5548-8ff2-145463111520",
@@ -542,7 +548,8 @@
           "operationId": "90ded85f-f883-5f26-a8a0-42a65cbd87d8",
           "slot": "point"
         },
-        "displayName": "P_points"
+        "displayName": "P_points",
+        "paintOrder": 8
       },
       "fbb7803f-fb76-59c2-8b26-e9ec08199554": {
         "id": "fbb7803f-fb76-59c2-8b26-e9ec08199554",
@@ -551,7 +558,8 @@
           "operationId": "8ba77707-92c2-5a89-8530-20781e95e440",
           "slot": "point"
         },
-        "displayName": "P_pair"
+        "displayName": "P_pair",
+        "paintOrder": 9
       },
       "d63d86e1-28f3-5710-b412-fa324c57c039": {
         "id": "d63d86e1-28f3-5710-b412-fa324c57c039",
@@ -560,7 +568,8 @@
           "operationId": "86490848-f7a3-5bd8-a96b-e0eb5fa2482e",
           "slot": "point"
         },
-        "displayName": "P_sum"
+        "displayName": "P_sum",
+        "paintOrder": 7
       },
       "7381003a-c131-598f-a9bb-43c860a099c4": {
         "id": "7381003a-c131-598f-a9bb-43c860a099c4",
@@ -569,7 +578,8 @@
           "operationId": "127523fc-d655-585b-8b1a-d397fbc7352b",
           "slot": "function"
         },
-        "displayName": "f"
+        "displayName": "f",
+        "paintOrder": 0
       },
       "30b1c169-b087-53e0-ac05-88282b2e36f5": {
         "id": "30b1c169-b087-53e0-ac05-88282b2e36f5",
@@ -578,7 +588,8 @@
           "operationId": "fe734417-156e-5d30-b9cd-be9f55985b5d",
           "slot": "point"
         },
-        "displayName": "P_linear"
+        "displayName": "P_linear",
+        "paintOrder": 10
       },
       "68e85549-10bc-558a-b7e4-072447850103": {
         "id": "68e85549-10bc-558a-b7e4-072447850103",
@@ -587,7 +598,8 @@
           "operationId": "1bf56d1a-a22b-5cf0-b151-74cace367616",
           "slot": "point"
         },
-        "displayName": "P_coords"
+        "displayName": "P_coords",
+        "paintOrder": 11
       },
       "8fbfb5e2-c89a-5921-8357-dcdd20a8e8c5": {
         "id": "8fbfb5e2-c89a-5921-8357-dcdd20a8e8c5",
@@ -596,7 +608,8 @@
           "operationId": "0e9f4fcb-f2d2-5148-bd9f-bb24598bb086",
           "slot": "point"
         },
-        "displayName": "P_trig"
+        "displayName": "P_trig",
+        "paintOrder": 12
       },
       "0ddf10c0-efc5-544f-b1c1-54f645896cde": {
         "id": "0ddf10c0-efc5-544f-b1c1-54f645896cde",
@@ -605,7 +618,8 @@
           "operationId": "20953088-70b8-5265-b3fd-28c2c8c97d7e",
           "slot": "point"
         },
-        "displayName": "P_fn"
+        "displayName": "P_fn",
+        "paintOrder": 13
       },
       "5633d7e5-b01d-5629-9596-6832e9f3e7ba": {
         "id": "5633d7e5-b01d-5629-9596-6832e9f3e7ba",
@@ -614,7 +628,8 @@
           "operationId": "c7d5d791-c46e-58b1-ba1a-1d3218b4ff58",
           "slot": "point"
         },
-        "displayName": "P_div"
+        "displayName": "P_div",
+        "paintOrder": 14
       }
     },
     "inputs": {

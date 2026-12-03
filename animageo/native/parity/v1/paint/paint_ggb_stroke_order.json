@@ -1,0 +1,3569 @@
+{
+ "format": "animageo-paint-parity/v1",
+ "id": "paint_ggb_stroke_order",
+ "registry": "1.12",
+ "generatedBy": "animageo 1.32.1",
+ "cases": [
+  {
+   "name": "side-last-1",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ce34bf9f-e297-513e-a7ca-640213c43421",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "c2329ee1-3a8d-5cc9-b539-58d531121bdc": {
+      "id": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      ],
+      "seq": 1
+     },
+     "397cac7d-c205-5421-a2b6-e29df2e44680": {
+      "id": "397cac7d-c205-5421-a2b6-e29df2e44680",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       }
+      ],
+      "seq": 2
+     },
+     "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4": {
+      "id": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+       }
+      ],
+      "seq": 3
+     },
+     "f3ad7be7-3841-5000-9bda-32320f370373": {
+      "id": "f3ad7be7-3841-5000-9bda-32320f370373",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "a1de7a7e-000b-53cb-bf35-5a222dfafac0"
+       }
+      ],
+      "seq": 4
+     },
+     "ca3b9501-c0ff-5e54-ae2f-66687465babd": {
+      "id": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+         },
+         {
+          "kind": "ref",
+          "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+         },
+         {
+          "kind": "ref",
+          "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "62ecb86a-abfb-5d7b-b727-459d02758938"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "31ea934e-f981-52c4-9c9c-2fc39826fd7c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "819b4099-879b-59e4-8e5e-2b851e7e6ddc"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "id": "5913c97c-4dcb-549d-bc44-7a457c4bdd14",
+      "type": "point",
+      "producer": {
+       "operationId": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "id": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b",
+      "type": "point",
+      "producer": {
+       "operationId": "397cac7d-c205-5421-a2b6-e29df2e44680",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "id": "260a23ee-3d7b-569f-b9e7-3c3f769b619f",
+      "type": "point",
+      "producer": {
+       "operationId": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "type": "segment",
+      "producer": {
+       "operationId": "f3ad7be7-3841-5000-9bda-32320f370373",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 1
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "id": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "type": "polygon",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 2
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "id": "31ea934e-f981-52c4-9c9c-2fc39826fd7c",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 3
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "id": "819b4099-879b-59e4-8e5e-2b851e7e6ddc",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "5913c97c-4dcb-549d-bc44-7a457c4bdd14": "A",
+      "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": "B",
+      "260a23ee-3d7b-569f-b9e7-3c3f769b619f": "C",
+      "a1de7a7e-000b-53cb-bf35-5a222dfafac0": "accent",
+      "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": "triangle",
+      "62ecb86a-abfb-5d7b-b727-459d02758938": "edge",
+      "31ea934e-f981-52c4-9c9c-2fc39826fd7c": "right",
+      "819b4099-879b-59e4-8e5e-2b851e7e6ddc": "left"
+     }
+    }
+   },
+   "style": null,
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000002,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000002,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+     "62ecb86a-abfb-5d7b-b727-459d02758938"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "part": "stroke"
+     },
+     {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "side-last-2",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "52bcffd4-868b-5508-b927-46b27671c759",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "72662b5e-734c-5cd7-957d-342ac97c12c5": {
+      "id": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      ],
+      "seq": 1
+     },
+     "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d": {
+      "id": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       }
+      ],
+      "seq": 2
+     },
+     "f6da12ed-f3e3-57ae-83bd-0838b9d87354": {
+      "id": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+       }
+      ],
+      "seq": 3
+     },
+     "b987d433-8989-5a2d-b93f-ac7130930f68": {
+      "id": "b987d433-8989-5a2d-b93f-ac7130930f68",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "069c2c87-4651-534f-9e76-61bd2332643c"
+       }
+      ],
+      "seq": 4
+     },
+     "6868de65-e662-5940-9ae3-9cdba1c2a087": {
+      "id": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+         },
+         {
+          "kind": "ref",
+          "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+         },
+         {
+          "kind": "ref",
+          "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "5db07852-d24a-551d-be8a-bf659993953c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "e185dd7e-ff7a-5e04-8dac-54f20630b102"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "id": "b4f277d0-1d81-5baf-b279-0fc22e64a258",
+      "type": "point",
+      "producer": {
+       "operationId": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "id": "a68c138b-e85d-56c1-931d-63cd43e9bce3",
+      "type": "point",
+      "producer": {
+       "operationId": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "id": "70da5f44-5792-5b44-b147-c1f735701ad7",
+      "type": "point",
+      "producer": {
+       "operationId": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "type": "segment",
+      "producer": {
+       "operationId": "b987d433-8989-5a2d-b93f-ac7130930f68",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 1
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "id": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "type": "polygon",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 2
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "id": "5db07852-d24a-551d-be8a-bf659993953c",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 3
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "id": "e185dd7e-ff7a-5e04-8dac-54f20630b102",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "b4f277d0-1d81-5baf-b279-0fc22e64a258": "A",
+      "a68c138b-e85d-56c1-931d-63cd43e9bce3": "B",
+      "70da5f44-5792-5b44-b147-c1f735701ad7": "C",
+      "069c2c87-4651-534f-9e76-61bd2332643c": "accent",
+      "e7ee8086-917e-5a9d-8bf6-89ec508b4047": "triangle",
+      "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": "edge",
+      "5db07852-d24a-551d-be8a-bf659993953c": "right",
+      "e185dd7e-ff7a-5e04-8dac-54f20630b102": "left"
+     }
+    }
+   },
+   "style": null,
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000002,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000002,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+     "069c2c87-4651-534f-9e76-61bd2332643c",
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "part": "stroke"
+     },
+     {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "accent-last-1",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ce34bf9f-e297-513e-a7ca-640213c43421",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "c2329ee1-3a8d-5cc9-b539-58d531121bdc": {
+      "id": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      ],
+      "seq": 1
+     },
+     "397cac7d-c205-5421-a2b6-e29df2e44680": {
+      "id": "397cac7d-c205-5421-a2b6-e29df2e44680",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       }
+      ],
+      "seq": 2
+     },
+     "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4": {
+      "id": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+       }
+      ],
+      "seq": 3
+     },
+     "ca3b9501-c0ff-5e54-ae2f-66687465babd": {
+      "id": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+         },
+         {
+          "kind": "ref",
+          "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+         },
+         {
+          "kind": "ref",
+          "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "62ecb86a-abfb-5d7b-b727-459d02758938"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "31ea934e-f981-52c4-9c9c-2fc39826fd7c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "819b4099-879b-59e4-8e5e-2b851e7e6ddc"
+       }
+      ],
+      "seq": 4
+     },
+     "f3ad7be7-3841-5000-9bda-32320f370373": {
+      "id": "f3ad7be7-3841-5000-9bda-32320f370373",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "a1de7a7e-000b-53cb-bf35-5a222dfafac0"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "id": "5913c97c-4dcb-549d-bc44-7a457c4bdd14",
+      "type": "point",
+      "producer": {
+       "operationId": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "id": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b",
+      "type": "point",
+      "producer": {
+       "operationId": "397cac7d-c205-5421-a2b6-e29df2e44680",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "id": "260a23ee-3d7b-569f-b9e7-3c3f769b619f",
+      "type": "point",
+      "producer": {
+       "operationId": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "id": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "type": "polygon",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 1
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "id": "31ea934e-f981-52c4-9c9c-2fc39826fd7c",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 2
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "id": "819b4099-879b-59e4-8e5e-2b851e7e6ddc",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 3
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "type": "segment",
+      "producer": {
+       "operationId": "f3ad7be7-3841-5000-9bda-32320f370373",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "5913c97c-4dcb-549d-bc44-7a457c4bdd14": "A",
+      "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": "B",
+      "260a23ee-3d7b-569f-b9e7-3c3f769b619f": "C",
+      "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": "triangle",
+      "62ecb86a-abfb-5d7b-b727-459d02758938": "edge",
+      "31ea934e-f981-52c4-9c9c-2fc39826fd7c": "right",
+      "819b4099-879b-59e4-8e5e-2b851e7e6ddc": "left",
+      "a1de7a7e-000b-53cb-bf35-5a222dfafac0": "accent"
+     }
+    }
+   },
+   "style": null,
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000004,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000004,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+     "62ecb86a-abfb-5d7b-b727-459d02758938",
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "part": "stroke"
+     },
+     {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "accent-last-2",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "52bcffd4-868b-5508-b927-46b27671c759",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "72662b5e-734c-5cd7-957d-342ac97c12c5": {
+      "id": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      ],
+      "seq": 1
+     },
+     "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d": {
+      "id": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       }
+      ],
+      "seq": 2
+     },
+     "f6da12ed-f3e3-57ae-83bd-0838b9d87354": {
+      "id": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+       }
+      ],
+      "seq": 3
+     },
+     "6868de65-e662-5940-9ae3-9cdba1c2a087": {
+      "id": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+         },
+         {
+          "kind": "ref",
+          "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+         },
+         {
+          "kind": "ref",
+          "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "5db07852-d24a-551d-be8a-bf659993953c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "e185dd7e-ff7a-5e04-8dac-54f20630b102"
+       }
+      ],
+      "seq": 4
+     },
+     "b987d433-8989-5a2d-b93f-ac7130930f68": {
+      "id": "b987d433-8989-5a2d-b93f-ac7130930f68",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "069c2c87-4651-534f-9e76-61bd2332643c"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "id": "b4f277d0-1d81-5baf-b279-0fc22e64a258",
+      "type": "point",
+      "producer": {
+       "operationId": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "id": "a68c138b-e85d-56c1-931d-63cd43e9bce3",
+      "type": "point",
+      "producer": {
+       "operationId": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "id": "70da5f44-5792-5b44-b147-c1f735701ad7",
+      "type": "point",
+      "producer": {
+       "operationId": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "id": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "type": "polygon",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 1
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "id": "5db07852-d24a-551d-be8a-bf659993953c",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 2
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "id": "e185dd7e-ff7a-5e04-8dac-54f20630b102",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 3
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "type": "segment",
+      "producer": {
+       "operationId": "b987d433-8989-5a2d-b93f-ac7130930f68",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "b4f277d0-1d81-5baf-b279-0fc22e64a258": "A",
+      "a68c138b-e85d-56c1-931d-63cd43e9bce3": "B",
+      "70da5f44-5792-5b44-b147-c1f735701ad7": "C",
+      "e7ee8086-917e-5a9d-8bf6-89ec508b4047": "triangle",
+      "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": "edge",
+      "5db07852-d24a-551d-be8a-bf659993953c": "right",
+      "e185dd7e-ff7a-5e04-8dac-54f20630b102": "left",
+      "069c2c87-4651-534f-9e76-61bd2332643c": "accent"
+     }
+    }
+   },
+   "style": null,
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000004,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000004,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+     "069c2c87-4651-534f-9e76-61bd2332643c"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "part": "stroke"
+     },
+     {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "side-layer-top",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ce34bf9f-e297-513e-a7ca-640213c43421",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "c2329ee1-3a8d-5cc9-b539-58d531121bdc": {
+      "id": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      ],
+      "seq": 1
+     },
+     "397cac7d-c205-5421-a2b6-e29df2e44680": {
+      "id": "397cac7d-c205-5421-a2b6-e29df2e44680",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       }
+      ],
+      "seq": 2
+     },
+     "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4": {
+      "id": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+       }
+      ],
+      "seq": 3
+     },
+     "ca3b9501-c0ff-5e54-ae2f-66687465babd": {
+      "id": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+         },
+         {
+          "kind": "ref",
+          "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+         },
+         {
+          "kind": "ref",
+          "elementId": "260a23ee-3d7b-569f-b9e7-3c3f769b619f"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "62ecb86a-abfb-5d7b-b727-459d02758938"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "31ea934e-f981-52c4-9c9c-2fc39826fd7c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "819b4099-879b-59e4-8e5e-2b851e7e6ddc"
+       }
+      ],
+      "seq": 4
+     },
+     "f3ad7be7-3841-5000-9bda-32320f370373": {
+      "id": "f3ad7be7-3841-5000-9bda-32320f370373",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "5913c97c-4dcb-549d-bc44-7a457c4bdd14"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "a1de7a7e-000b-53cb-bf35-5a222dfafac0"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "id": "5913c97c-4dcb-549d-bc44-7a457c4bdd14",
+      "type": "point",
+      "producer": {
+       "operationId": "c2329ee1-3a8d-5cc9-b539-58d531121bdc",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "id": "6438aaf4-afeb-5e13-82d8-08ed8a4f972b",
+      "type": "point",
+      "producer": {
+       "operationId": "397cac7d-c205-5421-a2b6-e29df2e44680",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "id": "260a23ee-3d7b-569f-b9e7-3c3f769b619f",
+      "type": "point",
+      "producer": {
+       "operationId": "ad54e8ac-97dd-56bc-9228-c74eb17e3aa4",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "id": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "type": "polygon",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 1
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "id": "31ea934e-f981-52c4-9c9c-2fc39826fd7c",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 2
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "id": "819b4099-879b-59e4-8e5e-2b851e7e6ddc",
+      "type": "segment",
+      "producer": {
+       "operationId": "ca3b9501-c0ff-5e54-ae2f-66687465babd",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 3
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "type": "segment",
+      "producer": {
+       "operationId": "f3ad7be7-3841-5000-9bda-32320f370373",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "5913c97c-4dcb-549d-bc44-7a457c4bdd14": "A",
+      "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": "B",
+      "260a23ee-3d7b-569f-b9e7-3c3f769b619f": "C",
+      "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": "triangle",
+      "62ecb86a-abfb-5d7b-b727-459d02758938": "edge",
+      "31ea934e-f981-52c4-9c9c-2fc39826fd7c": "right",
+      "819b4099-879b-59e4-8e5e-2b851e7e6ddc": "left",
+      "a1de7a7e-000b-53cb-bf35-5a222dfafac0": "accent"
+     }
+    }
+   },
+   "style": {
+    "rendering": {
+     "polygon_boundary_layer": "top"
+    }
+   },
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "260a23ee-3d7b-569f-b9e7-3c3f769b619f": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "31ea934e-f981-52c4-9c9c-2fc39826fd7c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5913c97c-4dcb-549d-bc44-7a457c4bdd14": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "62ecb86a-abfb-5d7b-b727-459d02758938": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 10.000001,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 10.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "6438aaf4-afeb-5e13-82d8-08ed8a4f972b": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "819b4099-879b-59e4-8e5e-2b851e7e6ddc": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000004,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000004,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+     "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+     "62ecb86a-abfb-5d7b-b727-459d02758938"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "a1de7a7e-000b-53cb-bf35-5a222dfafac0",
+      "part": "stroke"
+     },
+     {
+      "id": "62ecb86a-abfb-5d7b-b727-459d02758938",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "3def87d7-5d35-5fd0-8c9f-c0d7e039fa33",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hidden-accent-shown-by-timeline",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "52bcffd4-868b-5508-b927-46b27671c759",
+    "operationRegistryVersion": "1.0",
+    "operations": {
+     "72662b5e-734c-5cd7-957d-342ac97c12c5": {
+      "id": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      ],
+      "seq": 1
+     },
+     "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d": {
+      "id": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       }
+      ],
+      "seq": 2
+     },
+     "f6da12ed-f3e3-57ae-83bd-0838b9d87354": {
+      "id": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+       }
+      ],
+      "seq": 3
+     },
+     "6868de65-e662-5940-9ae3-9cdba1c2a087": {
+      "id": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+      "op": "polygon.by_points",
+      "args": {
+       "vertices": {
+        "kind": "list",
+        "items": [
+         {
+          "kind": "ref",
+          "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+         },
+         {
+          "kind": "ref",
+          "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+         },
+         {
+          "kind": "ref",
+          "elementId": "70da5f44-5792-5b44-b147-c1f735701ad7"
+         }
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "slot": "polygon",
+        "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047"
+       },
+       {
+        "slot": "side.1",
+        "elementId": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8"
+       },
+       {
+        "slot": "side.2",
+        "elementId": "5db07852-d24a-551d-be8a-bf659993953c"
+       },
+       {
+        "slot": "side.3",
+        "elementId": "e185dd7e-ff7a-5e04-8dac-54f20630b102"
+       }
+      ],
+      "seq": 4
+     },
+     "b987d433-8989-5a2d-b93f-ac7130930f68": {
+      "id": "b987d433-8989-5a2d-b93f-ac7130930f68",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "a68c138b-e85d-56c1-931d-63cd43e9bce3"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "b4f277d0-1d81-5baf-b279-0fc22e64a258"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "069c2c87-4651-534f-9e76-61bd2332643c"
+       }
+      ],
+      "seq": 5
+     }
+    },
+    "elements": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "id": "b4f277d0-1d81-5baf-b279-0fc22e64a258",
+      "type": "point",
+      "producer": {
+       "operationId": "72662b5e-734c-5cd7-957d-342ac97c12c5",
+       "slot": "point"
+      },
+      "displayName": "A",
+      "paintOrder": 5
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "id": "a68c138b-e85d-56c1-931d-63cd43e9bce3",
+      "type": "point",
+      "producer": {
+       "operationId": "99fd8af3-f314-5cf6-b4bd-84ca4436ce3d",
+       "slot": "point"
+      },
+      "displayName": "B",
+      "paintOrder": 6
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "id": "70da5f44-5792-5b44-b147-c1f735701ad7",
+      "type": "point",
+      "producer": {
+       "operationId": "f6da12ed-f3e3-57ae-83bd-0838b9d87354",
+       "slot": "point"
+      },
+      "displayName": "C",
+      "paintOrder": 7
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "id": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "type": "polygon",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "polygon"
+      },
+      "displayName": "triangle",
+      "paintOrder": 0
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.1"
+      },
+      "displayName": "edge",
+      "paintOrder": 1
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "id": "5db07852-d24a-551d-be8a-bf659993953c",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.2"
+      },
+      "displayName": "right",
+      "paintOrder": 2
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "id": "e185dd7e-ff7a-5e04-8dac-54f20630b102",
+      "type": "segment",
+      "producer": {
+       "operationId": "6868de65-e662-5940-9ae3-9cdba1c2a087",
+       "slot": "side.3"
+      },
+      "displayName": "left",
+      "paintOrder": 3
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "type": "segment",
+      "producer": {
+       "operationId": "b987d433-8989-5a2d-b93f-ac7130930f68",
+       "slot": "segment"
+      },
+      "displayName": "accent",
+      "paintOrder": 4
+     }
+    },
+    "inputs": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "kind": "point",
+      "value": [
+       -2.0,
+       0.0
+      ]
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "kind": "point",
+      "value": [
+       2.0,
+       0.0
+      ]
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "kind": "point",
+      "value": [
+       0.0,
+       2.0
+      ]
+     }
+    },
+    "appearance": {
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      }
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "fill": "#000000",
+       "fill_opacity": 0.0,
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "visible": true,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#2d4b96",
+       "stroke": "#2d4b96",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#000000",
+       "stroke": "#000000",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 0.0
+      }
+     },
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "visible": false,
+      "label": {
+       "mode": "none"
+      },
+      "overrides": {
+       "label_color": "#c44328",
+       "stroke": "#c44328",
+       "stroke_dash_pattern_px": [],
+       "stroke_dash_ratio": 0.0,
+       "stroke_opacity": 1.0,
+       "stroke_width_px": 4.0
+      }
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -4.0,
+      -3.2,
+      4.0,
+      3.2
+     ]
+    },
+    "bindings": {
+     "legacyNames": {
+      "b4f277d0-1d81-5baf-b279-0fc22e64a258": "A",
+      "a68c138b-e85d-56c1-931d-63cd43e9bce3": "B",
+      "70da5f44-5792-5b44-b147-c1f735701ad7": "C",
+      "e7ee8086-917e-5a9d-8bf6-89ec508b4047": "triangle",
+      "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": "edge",
+      "5db07852-d24a-551d-be8a-bf659993953c": "right",
+      "e185dd7e-ff7a-5e04-8dac-54f20630b102": "left",
+      "069c2c87-4651-534f-9e76-61bd2332643c": "accent"
+     }
+    }
+   },
+   "style": null,
+   "t": 1,
+   "timeline": {
+    "version": 2,
+    "keyframes": [
+     {
+      "t": 0
+     },
+     {
+      "t": 1,
+      "show": [
+       "069c2c87-4651-534f-9e76-61bd2332643c"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": 1.0,
+    "elements": {
+     "069c2c87-4651-534f-9e76-61bd2332643c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "effect": {
+       "phase": "enter",
+       "effect": "fade",
+       "progress": 1.0
+      },
+      "z": 5.000004,
+      "stroke": {
+       "color": "#c44328",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000004,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#c44328",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "5db07852-d24a-551d-be8a-bf659993953c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "70da5f44-5792-5b44-b147-c1f735701ad7": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "a68c138b-e85d-56c1-931d-63cd43e9bce3": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#2d4b96",
+       "opacity": 1.0,
+       "widthPx": 4.0,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#2d4b96",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "b4f277d0-1d81-5baf-b279-0fc22e64a258": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "e185dd7e-ff7a-5e04-8dac-54f20630b102": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": false
+     },
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047": {
+      "type": "polygon",
+      "styleType": "polygon",
+      "style": "polygon",
+      "drawn": true,
+      "z": 0.01,
+      "stroke": {
+       "color": "#000000",
+       "opacity": 1.0,
+       "widthPx": 0.0,
+       "cap": null,
+       "z": 5.0
+      },
+      "fill": {
+       "color": null,
+       "opacity": 0.0,
+       "isBackground": false,
+       "z": 0.01,
+       "pattern": "solid",
+       "hatch": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+     "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+     "069c2c87-4651-534f-9e76-61bd2332643c"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "acd3a2d9-e2a2-56ec-9e0e-6e5d189d2ce8",
+      "part": "stroke"
+     },
+     {
+      "id": "069c2c87-4651-534f-9e76-61bd2332643c",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_pattern_px",
+      "type": "polygon",
+      "reason": "not_read"
+     },
+     {
+      "code": "style_key_ineffective",
+      "elementId": "e7ee8086-917e-5a9d-8bf6-89ec508b4047",
+      "key": "stroke_dash_ratio",
+      "type": "polygon",
+      "reason": "not_read"
+     }
+    ]
+   }
+  },
+  {
+   "name": "partial-overlap-with-unranked-segment",
+   "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "mixed-stroke-order",
+    "operationRegistryVersion": "1.12",
+    "operations": {
+     "op_A": {
+      "id": "op_A",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "A"
+       }
+      ]
+     },
+     "op_B": {
+      "id": "op_B",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "B"
+       }
+      ]
+     },
+     "op_C": {
+      "id": "op_C",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "C"
+       }
+      ]
+     },
+     "op_D": {
+      "id": "op_D",
+      "op": "point.free",
+      "args": {},
+      "outputs": [
+       {
+        "slot": "point",
+        "elementId": "D"
+       }
+      ]
+     },
+     "op_a": {
+      "id": "op_a",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "A"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "B"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "a"
+       }
+      ]
+     },
+     "op_b": {
+      "id": "op_b",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "C"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "D"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "b"
+       }
+      ]
+     },
+     "op_c": {
+      "id": "op_c",
+      "op": "segment.by_points",
+      "args": {
+       "a": {
+        "kind": "ref",
+        "elementId": "A"
+       },
+       "b": {
+        "kind": "ref",
+        "elementId": "D"
+       }
+      },
+      "outputs": [
+       {
+        "slot": "segment",
+        "elementId": "c"
+       }
+      ]
+     }
+    },
+    "elements": {
+     "A": {
+      "id": "A",
+      "type": "point",
+      "displayName": "A",
+      "producer": {
+       "operationId": "op_A",
+       "slot": "point"
+      }
+     },
+     "B": {
+      "id": "B",
+      "type": "point",
+      "displayName": "B",
+      "producer": {
+       "operationId": "op_B",
+       "slot": "point"
+      }
+     },
+     "C": {
+      "id": "C",
+      "type": "point",
+      "displayName": "C",
+      "producer": {
+       "operationId": "op_C",
+       "slot": "point"
+      }
+     },
+     "D": {
+      "id": "D",
+      "type": "point",
+      "displayName": "D",
+      "producer": {
+       "operationId": "op_D",
+       "slot": "point"
+      }
+     },
+     "a": {
+      "id": "a",
+      "type": "segment",
+      "displayName": "a",
+      "producer": {
+       "operationId": "op_a",
+       "slot": "segment"
+      }
+     },
+     "b": {
+      "id": "b",
+      "type": "segment",
+      "displayName": "b",
+      "producer": {
+       "operationId": "op_b",
+       "slot": "segment"
+      },
+      "paintOrder": 3
+     },
+     "c": {
+      "id": "c",
+      "type": "segment",
+      "displayName": "c",
+      "producer": {
+       "operationId": "op_c",
+       "slot": "segment"
+      },
+      "paintOrder": 2
+     }
+    },
+    "inputs": {
+     "A": {
+      "kind": "point",
+      "value": [
+       -2,
+       0
+      ]
+     },
+     "B": {
+      "kind": "point",
+      "value": [
+       1,
+       0
+      ]
+     },
+     "C": {
+      "kind": "point",
+      "value": [
+       -1,
+       0
+      ]
+     },
+     "D": {
+      "kind": "point",
+      "value": [
+       2,
+       0
+      ]
+     }
+    },
+    "viewDefaults": {
+     "bounds": [
+      -1,
+      -1,
+      7,
+      5
+     ]
+    },
+    "appearance": {
+     "a": {
+      "overrides": {
+       "stroke": "#663399"
+      }
+     },
+     "b": {
+      "overrides": {
+       "stroke": "#008055"
+      }
+     },
+     "c": {
+      "overrides": {
+       "stroke": "#cc5544"
+      }
+     },
+     "A": {
+      "visible": false
+     },
+     "B": {
+      "visible": false
+     },
+     "C": {
+      "visible": false
+     },
+     "D": {
+      "visible": false
+     }
+    }
+   },
+   "style": null,
+   "t": null,
+   "timeline": null,
+   "expect": {
+    "format": "animageo-paint/v1",
+    "background": "#ffffff",
+    "ptUnit": 100.0,
+    "ptUnitStyle": 100.0,
+    "t": null,
+    "elements": {
+     "A": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "B": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "C": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "D": {
+      "type": "point",
+      "styleType": "point",
+      "style": "point",
+      "drawn": false
+     },
+     "a": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000008,
+      "stroke": {
+       "color": "#663399",
+       "opacity": 1.0,
+       "widthPx": 1.5,
+       "cap": "butt",
+       "z": 5.000008,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "b": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.000001,
+      "stroke": {
+       "color": "#008055",
+       "opacity": 1.0,
+       "widthPx": 1.5,
+       "cap": "butt",
+       "z": 5.000001,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     },
+     "c": {
+      "type": "segment",
+      "styleType": "segment",
+      "style": "segment",
+      "drawn": true,
+      "z": 5.0,
+      "stroke": {
+       "color": "#cc5544",
+       "opacity": 1.0,
+       "widthPx": 1.5,
+       "cap": "butt",
+       "z": 5.0,
+       "dash": null
+      },
+      "ticks": {
+       "count": 0,
+       "style": "line",
+       "lengthPx": 9.0,
+       "widthPx": 1.5,
+       "shiftPx": 2.0,
+       "radiusPx": null
+      },
+      "label": {
+       "color": "#000000",
+       "fontSizePx": 14.0,
+       "halo": {
+        "widthPx": 0.0,
+        "color": "#ffffff",
+        "opacity": 1.0
+       },
+       "shown": false,
+       "anchor": "BL"
+      },
+      "value": {
+       "precision": 1,
+       "stripZeros": true,
+       "separator": " = ",
+       "angleUnit": "degree"
+      }
+     }
+    },
+    "order": [
+     "c",
+     "b",
+     "a"
+    ],
+    "fillOrder": [],
+    "partOrder": [
+     {
+      "id": "c",
+      "part": "stroke"
+     },
+     {
+      "id": "b",
+      "part": "stroke"
+     },
+     {
+      "id": "a",
+      "part": "stroke"
+     }
+    ],
+    "diagnostics": []
+   }
+  }
+ ]
+}

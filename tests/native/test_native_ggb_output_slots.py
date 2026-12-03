@@ -144,6 +144,10 @@ def test_parity_scene_reproduces_imported_xml(name):
     doc, _items = imported(bodies[name])
     doc['documentId'] = name
     scene_dir = REPO_ROOT / 'tests/native/import/scenes' if name == 'ggb_inline_arguments' else SCENES_DIR
+    if scene_dir == SCENES_DIR:
+        # These pre-field documents are also the frozen kernel parity inputs.
+        for element in doc['elements'].values():
+            element.pop('paintOrder')
     assert doc == json.loads((scene_dir / f'{name}.json').read_text())['document']
 
 

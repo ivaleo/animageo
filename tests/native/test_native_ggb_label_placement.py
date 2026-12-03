@@ -146,6 +146,11 @@ def classic(data, font, layout, path, *, svg=None):
 
 def test_default_wire_bytes():
     doc, report = import_scene(source())
+    # The optional paint rank belongs to the source-drawing contract, not
+    # the legacy world-label wire shape checked by this snapshot.
+    for element in doc['elements'].values():
+        element.pop('paintOrder')
+    report['document_hash'] = native.content_hash(doc)
     # The producing library version is informational and changes every release.
     report = {key: value for key, value in report.items() if key != 'library'}
     actual = json.dumps([doc, report], ensure_ascii=False, indent=2, allow_nan=False) + '\n'

@@ -45,6 +45,9 @@ def source_file(tmp_path, settings=SETTINGS, *, extra='', body=BODY, coords=COOR
 def test_default_wire_unchanged_except_for_saved_arc_size(tmp_path):
     path = source_file(tmp_path)
     doc, report = native.from_ggb(path, id_namespace=NS)
+    for element in doc['elements'].values():
+        element.pop('paintOrder')
+    report['document_hash'] = native.content_hash(doc)
     report.pop('library')
     assert set(doc['viewDefaults']) == {'bounds'}
     angle = next(row for row in report['elements'] if row['ggb_name'] == 'alpha')
@@ -207,6 +210,8 @@ _BACKGROUND_STYLE = {'rendering': {'background': '#124356'}, 'defaults': {
 
 def _legacy_paint_and_svg(tmp_path):
     doc, _ = native.from_ggb(source_file(tmp_path, coords=WIDE_COORDS), id_namespace=NS)
+    for element in doc['elements'].values():
+        element.pop('paintOrder')
     paint = native.resolve_paint(doc, _BACKGROUND_STYLE, export_layout=LAYOUT)
     svg = tmp_path / 'legacy.svg'
     native.render(doc, style_config=_BACKGROUND_STYLE, export_layout=LAYOUT, out=str(svg))

@@ -385,12 +385,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000008
+              "z": 50.000022
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000008
+            "z": 50.000022
           },
           "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
             "drawn": true,
@@ -400,7 +400,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "solid",
-              "z": 0.010012
+              "z": 0.010002
             },
             "label": {
               "anchor": "BL",
@@ -428,7 +428,7 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000012
+              "z": 4.000002
             },
             "style": "circle",
             "styleType": "circle",
@@ -439,7 +439,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 4.000012
+            "z": 4.000002
           },
           "0631d9da-2cc2-52d4-8887-83411eea13b1": {
             "drawn": true,
@@ -469,7 +469,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000017
             },
             "style": "segment",
             "styleType": "segment",
@@ -488,7 +488,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000023
+            "z": 5.000017
           },
           "067501ff-10cc-5f22-8516-458e94d83569": {
             "drawn": false,
@@ -524,7 +524,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.00002
+              "z": 5.000016
             },
             "style": "segment",
             "styleType": "segment",
@@ -543,7 +543,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.00002
+            "z": 5.000016
           },
           "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
             "drawn": true,
@@ -573,12 +573,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000003
+              "z": 50.000023
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000003
+            "z": 50.000023
           },
           "3a603240-f05a-5a44-a710-b419bb856d82": {
             "drawn": true,
@@ -608,7 +608,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000024
+              "z": 5.000018
             },
             "style": "segment",
             "styleType": "segment",
@@ -627,7 +627,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000024
+            "z": 5.000018
           },
           "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
             "drawn": true,
@@ -648,12 +648,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000021
+              "z": 4.000009
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000021
+            "z": 4.000009
           },
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
@@ -687,7 +687,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 3.000027
+              "z": 3.000007
             },
             "label": {
               "anchor": "BL",
@@ -706,7 +706,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100027
+              "z": 3.100007
             },
             "style": "angle",
             "styleType": "angle",
@@ -717,7 +717,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000027
+            "z": 3.000007
           },
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
             "drawn": true,
@@ -725,7 +725,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 4.000016
+              "z": 4.000003
             },
             "label": {
               "anchor": "BL",
@@ -749,12 +749,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000016
+              "z": 4.000003
             },
             "style": "conic",
             "styleType": "conic",
             "type": "conic",
-            "z": 4.000016
+            "z": 4.000003
           },
           "52ffaef8-3c40-5852-8902-57f489da5969": {
             "drawn": true,
@@ -784,12 +784,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000011
+              "z": 50.000021
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000011
+            "z": 50.000021
           },
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
             "drawn": true,
@@ -799,7 +799,7 @@
               "isBackground": false,
               "opacity": 0.0,
               "pattern": "solid",
-              "z": 0.010017
+              "z": 0.01
             },
             "label": {
               "anchor": "BL",
@@ -817,7 +817,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000017
+              "z": 5.0
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -828,7 +828,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010017
+            "z": 0.01
           },
           "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
             "drawn": true,
@@ -844,7 +844,7 @@
             "style": "text",
             "styleType": "text",
             "type": "text",
-            "z": 50.000004
+            "z": 50.000024
           },
           "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
             "drawn": true,
@@ -854,12 +854,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 4.000007
+              "z": 4.000008
             },
             "style": "function",
             "styleType": "function",
             "type": "function",
-            "z": 4.000007
+            "z": 4.000008
           },
           "80483752-c615-512e-8f14-bfa83ecfc866": {
             "drawn": true,
@@ -889,12 +889,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000014
+              "z": 4.000012
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000014
+            "z": 4.000012
           },
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
             "drawn": true,
@@ -924,7 +924,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000025
+              "z": 5.000019
             },
             "style": "segment",
             "styleType": "segment",
@@ -943,7 +943,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000025
+            "z": 5.000019
           },
           "a005bf58-d176-511b-97b0-cd0b936457b8": {
             "drawn": true,
@@ -973,12 +973,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000005
+              "z": 50.00002
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000005
+            "z": 50.00002
           },
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
             "drawn": true,
@@ -1008,12 +1008,12 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 4.00001
+              "z": 4.000011
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.00001
+            "z": 4.000011
           },
           "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
             "drawn": true,
@@ -1043,12 +1043,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000006
+              "z": 4.000013
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000006
+            "z": 4.000013
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
@@ -1092,7 +1092,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 3.000013
+              "z": 3.000006
             },
             "label": {
               "anchor": "BL",
@@ -1111,7 +1111,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100013
+              "z": 3.100006
             },
             "style": "angle",
             "styleType": "angle",
@@ -1122,7 +1122,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000013
+            "z": 3.000006
           },
           "d1d3f611-0a16-5809-80aa-51f13552e65b": {
             "drawn": true,
@@ -1152,7 +1152,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000018
+              "z": 5.000014
             },
             "style": "segment",
             "styleType": "segment",
@@ -1171,7 +1171,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000018
+            "z": 5.000014
           },
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
@@ -1179,7 +1179,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 0.010026
+              "z": 0.010005
             },
             "label": {
               "anchor": "BL",
@@ -1198,7 +1198,7 @@
               "dash": null,
               "opacity": 0.6,
               "widthPx": 1.5,
-              "z": 5.000026
+              "z": 5.000005
             },
             "style": "arc",
             "styleType": "arc",
@@ -1209,7 +1209,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000026
+            "z": 5.000005
           },
           "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
             "drawn": true,
@@ -1219,7 +1219,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "solid",
-              "z": 0.010015
+              "z": 0.010004
             },
             "label": {
               "anchor": "BL",
@@ -1237,7 +1237,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000015
+              "z": 5.000004
             },
             "style": "circlesector",
             "styleType": "sector",
@@ -1248,7 +1248,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000015
+            "z": 5.000004
           },
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
             "drawn": true,
@@ -1278,12 +1278,12 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000009
+              "z": 4.00001
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000009
+            "z": 4.00001
           },
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
             "drawn": true,
@@ -1293,7 +1293,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "solid",
-              "z": 0.010022
+              "z": 0.010001
             },
             "label": {
               "anchor": "BL",
@@ -1311,7 +1311,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000022
+              "z": 5.000001
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -1322,7 +1322,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010022
+            "z": 0.010001
           },
           "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
             "drawn": true,
@@ -1352,7 +1352,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000019
+              "z": 5.000015
             },
             "style": "segment",
             "styleType": "segment",
@@ -1371,13 +1371,13 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000019
+            "z": 5.000015
           }
         },
         "fillOrder": [
+          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
@@ -1389,39 +1389,39 @@
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
-          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
           "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "80483752-c615-512e-8f14-bfa83ecfc866",
-          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
-          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "d1d3f611-0a16-5809-80aa-51f13552e65b",
           "f9d044c9-f840-51cd-9db8-6b084ee9407c",
           "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
           "0631d9da-2cc2-52d4-8887-83411eea13b1",
           "3a603240-f05a-5a44-a710-b419bb856d82",
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
-          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-          "697b1397-36b7-5fea-b1a9-565bff13a7b8",
           "a005bf58-d176-511b-97b0-cd0b936457b8",
+          "52ffaef8-3c40-5852-8902-57f489da5969",
           "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
-          "52ffaef8-3c40-5852-8902-57f489da5969"
+          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+          "697b1397-36b7-5fea-b1a9-565bff13a7b8"
         ],
         "partOrder": [
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "part": "fill"
+          },
           {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
             "part": "fill"
           },
           {
             "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-            "part": "fill"
-          },
-          {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "fill"
           },
           {
@@ -1445,23 +1445,7 @@
             "part": "stroke"
           },
           {
-            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
-            "part": "stroke"
-          },
-          {
-            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
-            "part": "stroke"
-          },
-          {
-            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-            "part": "stroke"
-          },
-          {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "stroke"
-          },
-          {
-            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
             "part": "stroke"
           },
           {
@@ -1473,7 +1457,31 @@
             "part": "stroke"
           },
           {
+            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+            "part": "stroke"
+          },
+          {
             "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+            "part": "stroke"
+          },
+          {
+            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "part": "stroke"
+          },
+          {
+            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "part": "stroke"
+          },
+          {
+            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+            "part": "stroke"
+          },
+          {
+            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "part": "stroke"
+          },
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "stroke"
           },
           {
@@ -1481,7 +1489,7 @@
             "part": "stroke"
           },
           {
-            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
             "part": "stroke"
           },
           {
@@ -1497,10 +1505,6 @@
             "part": "stroke"
           },
           {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
-            "part": "stroke"
-          },
-          {
             "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
             "part": "stroke"
           },
@@ -1513,19 +1517,11 @@
             "part": "stroke"
           },
           {
-            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-            "part": "stroke"
-          },
-          {
-            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-            "part": "body"
-          },
-          {
-            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
-            "part": "body"
-          },
-          {
             "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "part": "body"
+          },
+          {
+            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
             "part": "body"
           },
           {
@@ -1533,7 +1529,11 @@
             "part": "body"
           },
           {
-            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "part": "body"
+          },
+          {
+            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
             "part": "body"
           }
         ],
@@ -2752,12 +2752,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000008
+              "z": 50.000022
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000008
+            "z": 50.000022
           },
           "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
             "drawn": true,
@@ -2767,7 +2767,7 @@
               "isBackground": true,
               "opacity": 0.4,
               "pattern": "solid",
-              "z": 0.010012
+              "z": 0.010002
             },
             "label": {
               "anchor": "BL",
@@ -2795,7 +2795,7 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000012
+              "z": 4.000002
             },
             "style": "circle",
             "styleType": "circle",
@@ -2806,7 +2806,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 4.000012
+            "z": 4.000002
           },
           "0631d9da-2cc2-52d4-8887-83411eea13b1": {
             "drawn": true,
@@ -2836,7 +2836,7 @@
               },
               "opacity": 0.8,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000017
             },
             "style": "segment",
             "styleType": "segment",
@@ -2855,7 +2855,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000023
+            "z": 5.000017
           },
           "067501ff-10cc-5f22-8516-458e94d83569": {
             "drawn": false,
@@ -2891,7 +2891,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.00002
+              "z": 5.000016
             },
             "style": "segment",
             "styleType": "segment",
@@ -2910,7 +2910,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.00002
+            "z": 5.000016
           },
           "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
             "drawn": true,
@@ -2940,12 +2940,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000003
+              "z": 50.000023
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000003
+            "z": 50.000023
           },
           "3a603240-f05a-5a44-a710-b419bb856d82": {
             "drawn": true,
@@ -2975,7 +2975,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000024
+              "z": 5.000018
             },
             "style": "segment",
             "styleType": "segment",
@@ -2994,7 +2994,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000024
+            "z": 5.000018
           },
           "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
             "drawn": true,
@@ -3015,12 +3015,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000021
+              "z": 4.000009
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000021
+            "z": 4.000009
           },
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
@@ -3054,7 +3054,7 @@
               "color": "#689abc",
               "isBackground": false,
               "opacity": 0.4,
-              "z": 3.000027
+              "z": 3.000007
             },
             "label": {
               "anchor": "BL",
@@ -3073,7 +3073,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100027
+              "z": 3.100007
             },
             "style": "angle",
             "styleType": "angle",
@@ -3084,7 +3084,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000027
+            "z": 3.000007
           },
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
             "drawn": true,
@@ -3092,7 +3092,7 @@
               "color": "#ffffff",
               "isBackground": true,
               "opacity": 0.4,
-              "z": 4.000016
+              "z": 4.000003
             },
             "label": {
               "anchor": "BL",
@@ -3116,12 +3116,12 @@
               },
               "opacity": 0.3,
               "widthPx": 3.5,
-              "z": 4.000016
+              "z": 4.000003
             },
             "style": "conic",
             "styleType": "conic",
             "type": "conic",
-            "z": 4.000016
+            "z": 4.000003
           },
           "52ffaef8-3c40-5852-8902-57f489da5969": {
             "drawn": true,
@@ -3151,12 +3151,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000011
+              "z": 50.000021
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000011
+            "z": 50.000021
           },
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
             "drawn": true,
@@ -3166,7 +3166,7 @@
               "isBackground": false,
               "opacity": 0.0,
               "pattern": "solid",
-              "z": 0.010017
+              "z": 0.01
             },
             "label": {
               "anchor": "BL",
@@ -3184,7 +3184,7 @@
               "color": "#765482",
               "opacity": 0.3,
               "widthPx": 2.5,
-              "z": 5.000017
+              "z": 5.0
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -3195,7 +3195,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010017
+            "z": 0.01
           },
           "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
             "drawn": true,
@@ -3211,7 +3211,7 @@
             "style": "text",
             "styleType": "text",
             "type": "text",
-            "z": 50.000004
+            "z": 50.000024
           },
           "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
             "drawn": true,
@@ -3221,12 +3221,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 4.000007
+              "z": 4.000008
             },
             "style": "function",
             "styleType": "function",
             "type": "function",
-            "z": 4.000007
+            "z": 4.000008
           },
           "80483752-c615-512e-8f14-bfa83ecfc866": {
             "drawn": true,
@@ -3256,12 +3256,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000014
+              "z": 4.000012
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000014
+            "z": 4.000012
           },
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
             "drawn": true,
@@ -3291,7 +3291,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000025
+              "z": 5.000019
             },
             "style": "segment",
             "styleType": "segment",
@@ -3310,7 +3310,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000025
+            "z": 5.000019
           },
           "a005bf58-d176-511b-97b0-cd0b936457b8": {
             "drawn": true,
@@ -3340,12 +3340,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000005
+              "z": 50.00002
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000005
+            "z": 50.00002
           },
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
             "drawn": true,
@@ -3375,12 +3375,12 @@
               },
               "opacity": 0.3,
               "widthPx": 2.5,
-              "z": 4.00001
+              "z": 4.000011
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.00001
+            "z": 4.000011
           },
           "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
             "drawn": true,
@@ -3410,12 +3410,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000006
+              "z": 4.000013
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000006
+            "z": 4.000013
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
@@ -3459,7 +3459,7 @@
               "color": null,
               "isBackground": true,
               "opacity": 0.0,
-              "z": 3.000013
+              "z": 3.000006
             },
             "label": {
               "anchor": "BL",
@@ -3478,7 +3478,7 @@
               "color": "#765482",
               "opacity": 0.3,
               "widthPx": 2.5,
-              "z": 3.100013
+              "z": 3.100006
             },
             "style": "angle",
             "styleType": "angle",
@@ -3489,7 +3489,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000013
+            "z": 3.000006
           },
           "d1d3f611-0a16-5809-80aa-51f13552e65b": {
             "drawn": true,
@@ -3519,7 +3519,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000018
+              "z": 5.000014
             },
             "style": "segment",
             "styleType": "segment",
@@ -3538,7 +3538,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000018
+            "z": 5.000014
           },
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
@@ -3546,7 +3546,7 @@
               "color": "#ffffff",
               "isBackground": true,
               "opacity": 0.4,
-              "z": 0.010026
+              "z": 0.010005
             },
             "label": {
               "anchor": "BL",
@@ -3565,7 +3565,7 @@
               "dash": null,
               "opacity": 0.3,
               "widthPx": 1.5,
-              "z": 5.000026
+              "z": 5.000005
             },
             "style": "arc",
             "styleType": "arc",
@@ -3576,7 +3576,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000026
+            "z": 5.000005
           },
           "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
             "drawn": true,
@@ -3586,7 +3586,7 @@
               "isBackground": true,
               "opacity": 0.4,
               "pattern": "solid",
-              "z": 0.010015
+              "z": 0.010004
             },
             "label": {
               "anchor": "BL",
@@ -3604,7 +3604,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000015
+              "z": 5.000004
             },
             "style": "circlesector",
             "styleType": "sector",
@@ -3615,7 +3615,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000015
+            "z": 5.000004
           },
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
             "drawn": true,
@@ -3645,12 +3645,12 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000009
+              "z": 4.00001
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000009
+            "z": 4.00001
           },
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
             "drawn": true,
@@ -3660,7 +3660,7 @@
               "isBackground": true,
               "opacity": 0.4,
               "pattern": "solid",
-              "z": 0.010022
+              "z": 0.010001
             },
             "label": {
               "anchor": "BL",
@@ -3678,7 +3678,7 @@
               "color": "#765482",
               "opacity": 0.3,
               "widthPx": 0.0,
-              "z": 5.000022
+              "z": 5.000001
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -3689,7 +3689,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010022
+            "z": 0.010001
           },
           "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
             "drawn": true,
@@ -3719,7 +3719,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000019
+              "z": 5.000015
             },
             "style": "segment",
             "styleType": "segment",
@@ -3738,13 +3738,13 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000019
+            "z": 5.000015
           }
         },
         "fillOrder": [
+          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf"
@@ -3755,39 +3755,39 @@
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
-          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
           "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "80483752-c615-512e-8f14-bfa83ecfc866",
-          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
-          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "d1d3f611-0a16-5809-80aa-51f13552e65b",
           "f9d044c9-f840-51cd-9db8-6b084ee9407c",
           "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
           "0631d9da-2cc2-52d4-8887-83411eea13b1",
           "3a603240-f05a-5a44-a710-b419bb856d82",
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
-          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-          "697b1397-36b7-5fea-b1a9-565bff13a7b8",
           "a005bf58-d176-511b-97b0-cd0b936457b8",
+          "52ffaef8-3c40-5852-8902-57f489da5969",
           "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
-          "52ffaef8-3c40-5852-8902-57f489da5969"
+          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+          "697b1397-36b7-5fea-b1a9-565bff13a7b8"
         ],
         "partOrder": [
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "part": "fill"
+          },
           {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
             "part": "fill"
           },
           {
             "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-            "part": "fill"
-          },
-          {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "fill"
           },
           {
@@ -3807,23 +3807,7 @@
             "part": "stroke"
           },
           {
-            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
-            "part": "stroke"
-          },
-          {
-            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
-            "part": "stroke"
-          },
-          {
-            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-            "part": "stroke"
-          },
-          {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "stroke"
-          },
-          {
-            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
             "part": "stroke"
           },
           {
@@ -3835,7 +3819,27 @@
             "part": "stroke"
           },
           {
+            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+            "part": "stroke"
+          },
+          {
             "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+            "part": "stroke"
+          },
+          {
+            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "part": "stroke"
+          },
+          {
+            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "part": "stroke"
+          },
+          {
+            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+            "part": "stroke"
+          },
+          {
+            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
             "part": "stroke"
           },
           {
@@ -3843,7 +3847,7 @@
             "part": "stroke"
           },
           {
-            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
             "part": "stroke"
           },
           {
@@ -3871,19 +3875,11 @@
             "part": "stroke"
           },
           {
-            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-            "part": "stroke"
-          },
-          {
-            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-            "part": "body"
-          },
-          {
-            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
-            "part": "body"
-          },
-          {
             "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "part": "body"
+          },
+          {
+            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
             "part": "body"
           },
           {
@@ -3891,7 +3887,11 @@
             "part": "body"
           },
           {
-            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "part": "body"
+          },
+          {
+            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
             "part": "body"
           }
         ],
@@ -5178,12 +5178,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000008
+              "z": 50.000022
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000008
+            "z": 50.000022
           },
           "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
             "drawn": true,
@@ -5193,7 +5193,7 @@
               "isBackground": true,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010012
+              "z": 0.010002
             },
             "label": {
               "anchor": "BL",
@@ -5221,7 +5221,7 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000012
+              "z": 4.000002
             },
             "style": "circle",
             "styleType": "circle",
@@ -5232,7 +5232,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 4.000012
+            "z": 4.000002
           },
           "0631d9da-2cc2-52d4-8887-83411eea13b1": {
             "drawn": true,
@@ -5262,7 +5262,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000017
             },
             "style": "segment",
             "styleType": "segment",
@@ -5281,7 +5281,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000023
+            "z": 5.000017
           },
           "067501ff-10cc-5f22-8516-458e94d83569": {
             "drawn": false,
@@ -5317,7 +5317,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.00002
+              "z": 5.000016
             },
             "style": "segment",
             "styleType": "segment",
@@ -5336,7 +5336,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.00002
+            "z": 5.000016
           },
           "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
             "drawn": true,
@@ -5366,12 +5366,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000003
+              "z": 50.000023
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000003
+            "z": 50.000023
           },
           "3a603240-f05a-5a44-a710-b419bb856d82": {
             "drawn": true,
@@ -5401,7 +5401,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000024
+              "z": 5.000018
             },
             "style": "segment",
             "styleType": "segment",
@@ -5420,7 +5420,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000024
+            "z": 5.000018
           },
           "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
             "drawn": true,
@@ -5441,12 +5441,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000021
+              "z": 4.000009
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000021
+            "z": 4.000009
           },
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
@@ -5480,7 +5480,7 @@
               "color": null,
               "isBackground": true,
               "opacity": 0.0,
-              "z": 3.000027
+              "z": 3.000007
             },
             "label": {
               "anchor": "BL",
@@ -5499,7 +5499,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100027
+              "z": 3.100007
             },
             "style": "angle",
             "styleType": "angle",
@@ -5510,7 +5510,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000027
+            "z": 3.000007
           },
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
             "drawn": true,
@@ -5518,7 +5518,7 @@
               "color": "#ffffff",
               "isBackground": true,
               "opacity": 1.0,
-              "z": 4.000016
+              "z": 4.000003
             },
             "label": {
               "anchor": "BL",
@@ -5542,12 +5542,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000016
+              "z": 4.000003
             },
             "style": "conic",
             "styleType": "conic",
             "type": "conic",
-            "z": 4.000016
+            "z": 4.000003
           },
           "52ffaef8-3c40-5852-8902-57f489da5969": {
             "drawn": true,
@@ -5577,12 +5577,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000011
+              "z": 50.000021
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000011
+            "z": 50.000021
           },
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
             "drawn": true,
@@ -5592,7 +5592,7 @@
               "isBackground": false,
               "opacity": 0.0,
               "pattern": "solid",
-              "z": 0.010017
+              "z": 0.01
             },
             "label": {
               "anchor": "BL",
@@ -5610,7 +5610,7 @@
               "color": "#000000",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000017
+              "z": 5.0
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -5621,7 +5621,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010017
+            "z": 0.01
           },
           "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
             "drawn": true,
@@ -5637,7 +5637,7 @@
             "style": "text",
             "styleType": "text",
             "type": "text",
-            "z": 50.000004
+            "z": 50.000024
           },
           "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
             "drawn": true,
@@ -5647,12 +5647,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 4.000007
+              "z": 4.000008
             },
             "style": "function",
             "styleType": "function",
             "type": "function",
-            "z": 4.000007
+            "z": 4.000008
           },
           "80483752-c615-512e-8f14-bfa83ecfc866": {
             "drawn": true,
@@ -5682,12 +5682,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000014
+              "z": 4.000012
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000014
+            "z": 4.000012
           },
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
             "drawn": true,
@@ -5717,7 +5717,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000025
+              "z": 5.000019
             },
             "style": "segment",
             "styleType": "segment",
@@ -5736,7 +5736,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000025
+            "z": 5.000019
           },
           "a005bf58-d176-511b-97b0-cd0b936457b8": {
             "drawn": true,
@@ -5766,12 +5766,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000005
+              "z": 50.00002
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000005
+            "z": 50.00002
           },
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
             "drawn": true,
@@ -5801,12 +5801,12 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 4.00001
+              "z": 4.000011
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.00001
+            "z": 4.000011
           },
           "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
             "drawn": true,
@@ -5836,12 +5836,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000006
+              "z": 4.000013
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000006
+            "z": 4.000013
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
@@ -5885,7 +5885,7 @@
               "color": null,
               "isBackground": true,
               "opacity": 0.0,
-              "z": 3.000013
+              "z": 3.000006
             },
             "label": {
               "anchor": "BL",
@@ -5904,7 +5904,7 @@
               "color": "#000000",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100013
+              "z": 3.100006
             },
             "style": "angle",
             "styleType": "angle",
@@ -5915,7 +5915,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000013
+            "z": 3.000006
           },
           "d1d3f611-0a16-5809-80aa-51f13552e65b": {
             "drawn": true,
@@ -5945,7 +5945,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000018
+              "z": 5.000014
             },
             "style": "segment",
             "styleType": "segment",
@@ -5964,7 +5964,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000018
+            "z": 5.000014
           },
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
@@ -5972,7 +5972,7 @@
               "color": "#111111",
               "isBackground": false,
               "opacity": 1.0,
-              "z": 0.010026
+              "z": 0.010005
             },
             "label": {
               "anchor": "BL",
@@ -5991,7 +5991,7 @@
               "dash": null,
               "opacity": 0.6,
               "widthPx": 1.5,
-              "z": 5.000026
+              "z": 5.000005
             },
             "style": "arc",
             "styleType": "arc",
@@ -6002,7 +6002,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000026
+            "z": 5.000005
           },
           "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
             "drawn": true,
@@ -6012,7 +6012,7 @@
               "isBackground": true,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010015
+              "z": 0.010004
             },
             "label": {
               "anchor": "BL",
@@ -6030,7 +6030,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000015
+              "z": 5.000004
             },
             "style": "circlesector",
             "styleType": "sector",
@@ -6041,7 +6041,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000015
+            "z": 5.000004
           },
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
             "drawn": true,
@@ -6071,12 +6071,12 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000009
+              "z": 4.00001
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000009
+            "z": 4.00001
           },
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
             "drawn": true,
@@ -6086,7 +6086,7 @@
               "isBackground": true,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010022
+              "z": 0.010001
             },
             "label": {
               "anchor": "BL",
@@ -6104,7 +6104,7 @@
               "color": "#000000",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000022
+              "z": 5.000001
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -6115,7 +6115,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010022
+            "z": 0.010001
           },
           "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
             "drawn": true,
@@ -6145,7 +6145,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000019
+              "z": 5.000015
             },
             "style": "segment",
             "styleType": "segment",
@@ -6164,13 +6164,13 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000019
+            "z": 5.000015
           }
         },
         "fillOrder": [
+          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf"
         ],
@@ -6180,39 +6180,39 @@
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
-          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
           "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "80483752-c615-512e-8f14-bfa83ecfc866",
-          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
-          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "d1d3f611-0a16-5809-80aa-51f13552e65b",
           "f9d044c9-f840-51cd-9db8-6b084ee9407c",
           "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
           "0631d9da-2cc2-52d4-8887-83411eea13b1",
           "3a603240-f05a-5a44-a710-b419bb856d82",
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
-          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-          "697b1397-36b7-5fea-b1a9-565bff13a7b8",
           "a005bf58-d176-511b-97b0-cd0b936457b8",
+          "52ffaef8-3c40-5852-8902-57f489da5969",
           "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
-          "52ffaef8-3c40-5852-8902-57f489da5969"
+          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+          "697b1397-36b7-5fea-b1a9-565bff13a7b8"
         ],
         "partOrder": [
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "part": "fill"
+          },
           {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
             "part": "fill"
           },
           {
             "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-            "part": "fill"
-          },
-          {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "fill"
           },
           {
@@ -6228,23 +6228,7 @@
             "part": "stroke"
           },
           {
-            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
-            "part": "stroke"
-          },
-          {
-            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
-            "part": "stroke"
-          },
-          {
-            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-            "part": "stroke"
-          },
-          {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "stroke"
-          },
-          {
-            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
             "part": "stroke"
           },
           {
@@ -6256,7 +6240,31 @@
             "part": "stroke"
           },
           {
+            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+            "part": "stroke"
+          },
+          {
             "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+            "part": "stroke"
+          },
+          {
+            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "part": "stroke"
+          },
+          {
+            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "part": "stroke"
+          },
+          {
+            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+            "part": "stroke"
+          },
+          {
+            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "part": "stroke"
+          },
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "stroke"
           },
           {
@@ -6264,7 +6272,7 @@
             "part": "stroke"
           },
           {
-            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
             "part": "stroke"
           },
           {
@@ -6280,10 +6288,6 @@
             "part": "stroke"
           },
           {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
-            "part": "stroke"
-          },
-          {
             "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
             "part": "stroke"
           },
@@ -6296,19 +6300,11 @@
             "part": "stroke"
           },
           {
-            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-            "part": "stroke"
-          },
-          {
-            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-            "part": "body"
-          },
-          {
-            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
-            "part": "body"
-          },
-          {
             "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "part": "body"
+          },
+          {
+            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
             "part": "body"
           },
           {
@@ -6316,7 +6312,11 @@
             "part": "body"
           },
           {
-            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "part": "body"
+          },
+          {
+            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
             "part": "body"
           }
         ],
@@ -7662,12 +7662,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000008
+              "z": 50.000022
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000008
+            "z": 50.000022
           },
           "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
             "drawn": true,
@@ -7684,7 +7684,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "dots",
-              "z": 0.010012
+              "z": 0.010002
             },
             "label": {
               "anchor": "BL",
@@ -7712,7 +7712,7 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000012
+              "z": 4.000002
             },
             "style": "circle",
             "styleType": "circle",
@@ -7723,7 +7723,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 4.000012
+            "z": 4.000002
           },
           "0631d9da-2cc2-52d4-8887-83411eea13b1": {
             "drawn": false,
@@ -7765,7 +7765,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 10.00002
+              "z": 10.000016
             },
             "style": "segment",
             "styleType": "segment",
@@ -7784,7 +7784,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 10.00002
+            "z": 10.000016
           },
           "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
             "drawn": true,
@@ -7814,12 +7814,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000003
+              "z": 50.000023
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000003
+            "z": 50.000023
           },
           "3a603240-f05a-5a44-a710-b419bb856d82": {
             "drawn": true,
@@ -7849,7 +7849,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 10.000024
+              "z": 10.000018
             },
             "style": "segment",
             "styleType": "segment",
@@ -7868,7 +7868,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 10.000024
+            "z": 10.000018
           },
           "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
             "drawn": true,
@@ -7889,12 +7889,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000021
+              "z": 4.000009
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000021
+            "z": 4.000009
           },
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
@@ -7930,7 +7930,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "none",
-              "z": 3.000027
+              "z": 3.000007
             },
             "label": {
               "anchor": "BL",
@@ -7949,7 +7949,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100027
+              "z": 3.100007
             },
             "style": "angle",
             "styleType": "angle",
@@ -7960,7 +7960,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000027
+            "z": 3.000007
           },
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
             "drawn": true,
@@ -7968,7 +7968,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 4.000016
+              "z": 4.000003
             },
             "label": {
               "anchor": "BL",
@@ -7992,12 +7992,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000016
+              "z": 4.000003
             },
             "style": "conic",
             "styleType": "conic",
             "type": "conic",
-            "z": 4.000016
+            "z": 4.000003
           },
           "52ffaef8-3c40-5852-8902-57f489da5969": {
             "drawn": true,
@@ -8027,12 +8027,12 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000011
+              "z": 50.000021
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000011
+            "z": 50.000021
           },
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
             "drawn": true,
@@ -8049,7 +8049,7 @@
               "isBackground": false,
               "opacity": 0.0,
               "pattern": "crosshatch",
-              "z": -1.999983
+              "z": -2.0
             },
             "label": {
               "anchor": "BL",
@@ -8067,7 +8067,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000017
+              "z": 5.0
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -8078,7 +8078,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 1.000017
+            "z": 1.0
           },
           "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
             "drawn": true,
@@ -8094,7 +8094,7 @@
             "style": "text",
             "styleType": "text",
             "type": "text",
-            "z": 50.000004
+            "z": 50.000024
           },
           "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
             "drawn": true,
@@ -8104,12 +8104,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 4.000007
+              "z": 4.000008
             },
             "style": "function",
             "styleType": "function",
             "type": "function",
-            "z": 4.000007
+            "z": 4.000008
           },
           "80483752-c615-512e-8f14-bfa83ecfc866": {
             "drawn": true,
@@ -8139,12 +8139,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000014
+              "z": 4.000012
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000014
+            "z": 4.000012
           },
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
             "drawn": true,
@@ -8174,7 +8174,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 10.000025
+              "z": 10.000019
             },
             "style": "segment",
             "styleType": "segment",
@@ -8193,7 +8193,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 10.000025
+            "z": 10.000019
           },
           "a005bf58-d176-511b-97b0-cd0b936457b8": {
             "drawn": true,
@@ -8231,12 +8231,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000005
+              "z": 50.00002
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000005
+            "z": 50.00002
           },
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
             "drawn": true,
@@ -8266,12 +8266,12 @@
               },
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 4.00001
+              "z": 4.000011
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.00001
+            "z": 4.000011
           },
           "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
             "drawn": true,
@@ -8301,12 +8301,12 @@
               },
               "opacity": 0.6,
               "widthPx": 3.5,
-              "z": 4.000006
+              "z": 4.000013
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000006
+            "z": 4.000013
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
@@ -8350,7 +8350,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 3.000013
+              "z": 3.000006
             },
             "label": {
               "anchor": "BL",
@@ -8369,7 +8369,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 3.100013
+              "z": 3.100006
             },
             "style": "angle",
             "styleType": "angle",
@@ -8380,7 +8380,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000013
+            "z": 3.000006
           },
           "d1d3f611-0a16-5809-80aa-51f13552e65b": {
             "drawn": true,
@@ -8410,7 +8410,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 10.000018
+              "z": 10.000014
             },
             "style": "segment",
             "styleType": "segment",
@@ -8429,7 +8429,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 10.000018
+            "z": 10.000014
           },
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
@@ -8437,7 +8437,7 @@
               "color": "#204060",
               "isBackground": false,
               "opacity": 0.1,
-              "z": 0.010026
+              "z": 0.010005
             },
             "label": {
               "anchor": "BL",
@@ -8456,7 +8456,7 @@
               "dash": null,
               "opacity": 0.6,
               "widthPx": 1.5,
-              "z": 5.000026
+              "z": 5.000005
             },
             "style": "arc",
             "styleType": "arc",
@@ -8467,7 +8467,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000026
+            "z": 5.000005
           },
           "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
             "drawn": true,
@@ -8484,7 +8484,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "hatch",
-              "z": 0.010015
+              "z": 0.010004
             },
             "label": {
               "anchor": "BL",
@@ -8502,7 +8502,7 @@
               "color": "#204060",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000015
+              "z": 5.000004
             },
             "style": "circlesector",
             "styleType": "sector",
@@ -8513,7 +8513,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000015
+            "z": 5.000004
           },
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
             "drawn": true,
@@ -8543,12 +8543,12 @@
               },
               "opacity": 0.0,
               "widthPx": 2.5,
-              "z": 4.000009
+              "z": 4.00001
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000009
+            "z": 4.00001
           },
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
             "drawn": true,
@@ -8558,7 +8558,7 @@
               "isBackground": false,
               "opacity": 0.1,
               "pattern": "solid",
-              "z": 0.010022
+              "z": 0.010001
             },
             "label": {
               "anchor": "BL",
@@ -8576,7 +8576,7 @@
               "color": "#204060",
               "opacity": 0.6,
               "widthPx": 2.5,
-              "z": 5.000022
+              "z": 5.000001
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -8587,7 +8587,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010022
+            "z": 0.010001
           },
           "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
             "drawn": true,
@@ -8617,7 +8617,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 10.000019
+              "z": 10.000015
             },
             "style": "segment",
             "styleType": "segment",
@@ -8636,14 +8636,14 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 10.000019
+            "z": 10.000015
           }
         },
         "fillOrder": [
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-          "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf"
@@ -8654,14 +8654,14 @@
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
-          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
           "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "80483752-c615-512e-8f14-bfa83ecfc866",
-          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
-          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "d1d3f611-0a16-5809-80aa-51f13552e65b",
@@ -8669,15 +8669,19 @@
           "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
           "3a603240-f05a-5a44-a710-b419bb856d82",
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
-          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-          "697b1397-36b7-5fea-b1a9-565bff13a7b8",
           "a005bf58-d176-511b-97b0-cd0b936457b8",
+          "52ffaef8-3c40-5852-8902-57f489da5969",
           "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
-          "52ffaef8-3c40-5852-8902-57f489da5969"
+          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+          "697b1397-36b7-5fea-b1a9-565bff13a7b8"
         ],
         "partOrder": [
           {
             "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "part": "fill"
+          },
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "fill"
           },
           {
@@ -8686,10 +8690,6 @@
           },
           {
             "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-            "part": "fill"
-          },
-          {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "fill"
           },
           {
@@ -8709,23 +8709,7 @@
             "part": "stroke"
           },
           {
-            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
-            "part": "stroke"
-          },
-          {
-            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
-            "part": "stroke"
-          },
-          {
-            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-            "part": "stroke"
-          },
-          {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "stroke"
-          },
-          {
-            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
             "part": "stroke"
           },
           {
@@ -8737,11 +8721,23 @@
             "part": "stroke"
           },
           {
+            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+            "part": "stroke"
+          },
+          {
             "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
             "part": "stroke"
           },
           {
-            "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "part": "stroke"
+          },
+          {
+            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "part": "stroke"
+          },
+          {
+            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
             "part": "stroke"
           },
           {
@@ -8750,6 +8746,10 @@
           },
           {
             "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "part": "stroke"
+          },
+          {
+            "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
             "part": "stroke"
           },
           {
@@ -8777,15 +8777,11 @@
             "part": "stroke"
           },
           {
-            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-            "part": "body"
-          },
-          {
-            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
-            "part": "body"
-          },
-          {
             "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "part": "body"
+          },
+          {
+            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
             "part": "body"
           },
           {
@@ -8793,7 +8789,11 @@
             "part": "body"
           },
           {
-            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "part": "body"
+          },
+          {
+            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
             "part": "body"
           }
         ],
@@ -10212,12 +10212,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000008
+              "z": 50.000022
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000008
+            "z": 50.000022
           },
           "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
             "drawn": true,
@@ -10227,7 +10227,7 @@
               "isBackground": true,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010012
+              "z": 0.010002
             },
             "label": {
               "anchor": "BL",
@@ -10255,7 +10255,7 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000012
+              "z": 4.000002
             },
             "style": "circle",
             "styleType": "circle",
@@ -10266,7 +10266,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 4.000012
+            "z": 4.000002
           },
           "0631d9da-2cc2-52d4-8887-83411eea13b1": {
             "drawn": true,
@@ -10296,7 +10296,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000023
+              "z": 5.000017
             },
             "style": "segment",
             "styleType": "segment",
@@ -10315,7 +10315,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000023
+            "z": 5.000017
           },
           "067501ff-10cc-5f22-8516-458e94d83569": {
             "drawn": false,
@@ -10351,7 +10351,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.00002
+              "z": 5.000016
             },
             "style": "segment",
             "styleType": "segment",
@@ -10370,7 +10370,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.00002
+            "z": 5.000016
           },
           "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
             "drawn": true,
@@ -10400,12 +10400,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000003
+              "z": 50.000023
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000003
+            "z": 50.000023
           },
           "3a603240-f05a-5a44-a710-b419bb856d82": {
             "drawn": true,
@@ -10435,7 +10435,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000024
+              "z": 5.000018
             },
             "style": "segment",
             "styleType": "segment",
@@ -10454,7 +10454,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000024
+            "z": 5.000018
           },
           "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
             "drawn": true,
@@ -10475,12 +10475,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000021
+              "z": 4.000009
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000021
+            "z": 4.000009
           },
           "4074cbe7-4519-5483-b63a-49abc2622d0b": {
             "angle": {
@@ -10514,7 +10514,7 @@
               "color": null,
               "isBackground": true,
               "opacity": 0.0,
-              "z": 3.000027
+              "z": 3.000007
             },
             "label": {
               "anchor": "BL",
@@ -10533,7 +10533,7 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100027
+              "z": 3.100007
             },
             "style": "angle",
             "styleType": "angle",
@@ -10544,7 +10544,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000027
+            "z": 3.000007
           },
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
             "drawn": true,
@@ -10552,7 +10552,7 @@
               "color": "#ffffff",
               "isBackground": true,
               "opacity": 1.0,
-              "z": 4.000016
+              "z": 4.000003
             },
             "label": {
               "anchor": "BL",
@@ -10576,12 +10576,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000016
+              "z": 4.000003
             },
             "style": "conic",
             "styleType": "conic",
             "type": "conic",
-            "z": 4.000016
+            "z": 4.000003
           },
           "52ffaef8-3c40-5852-8902-57f489da5969": {
             "drawn": true,
@@ -10611,12 +10611,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.0,
-              "z": 50.000011
+              "z": 50.000021
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000011
+            "z": 50.000021
           },
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
             "drawn": true,
@@ -10626,7 +10626,7 @@
               "isBackground": false,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010017
+              "z": 0.01
             },
             "label": {
               "anchor": "BL",
@@ -10644,7 +10644,7 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 5.000017
+              "z": 5.0
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -10655,7 +10655,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010017
+            "z": 0.01
           },
           "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
             "drawn": true,
@@ -10671,7 +10671,7 @@
             "style": "text",
             "styleType": "text",
             "type": "text",
-            "z": 50.000004
+            "z": 50.000024
           },
           "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
             "drawn": true,
@@ -10681,12 +10681,12 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 4.000007
+              "z": 4.000008
             },
             "style": "function",
             "styleType": "function",
             "type": "function",
-            "z": 4.000007
+            "z": 4.000008
           },
           "80483752-c615-512e-8f14-bfa83ecfc866": {
             "drawn": true,
@@ -10716,12 +10716,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000014
+              "z": 4.000012
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000014
+            "z": 4.000012
           },
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
             "drawn": true,
@@ -10751,7 +10751,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000025
+              "z": 5.000019
             },
             "style": "segment",
             "styleType": "segment",
@@ -10770,7 +10770,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000025
+            "z": 5.000019
           },
           "a005bf58-d176-511b-97b0-cd0b936457b8": {
             "drawn": true,
@@ -10800,12 +10800,12 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 1.0,
-              "z": 50.000005
+              "z": 50.00002
             },
             "style": "point",
             "styleType": "point",
             "type": "point",
-            "z": 50.000005
+            "z": 50.00002
           },
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
             "drawn": true,
@@ -10835,12 +10835,12 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.00001
+              "z": 4.000011
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.00001
+            "z": 4.000011
           },
           "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
             "drawn": true,
@@ -10870,12 +10870,12 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 4.000006
+              "z": 4.000013
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000006
+            "z": 4.000013
           },
           "cb886f09-dd1d-5249-8b80-26996ab810c8": {
             "angle": {
@@ -10919,7 +10919,7 @@
               "color": null,
               "isBackground": true,
               "opacity": 0.0,
-              "z": 3.000013
+              "z": 3.000006
             },
             "label": {
               "anchor": "BL",
@@ -10938,7 +10938,7 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 3.100013
+              "z": 3.100006
             },
             "style": "angle",
             "styleType": "angle",
@@ -10949,7 +10949,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 3.000013
+            "z": 3.000006
           },
           "d1d3f611-0a16-5809-80aa-51f13552e65b": {
             "drawn": true,
@@ -10979,7 +10979,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000018
+              "z": 5.000014
             },
             "style": "segment",
             "styleType": "segment",
@@ -10998,7 +10998,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000018
+            "z": 5.000014
           },
           "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
             "drawn": true,
@@ -11006,7 +11006,7 @@
               "color": "#ffffff",
               "isBackground": true,
               "opacity": 1.0,
-              "z": 0.010026
+              "z": 0.010005
             },
             "label": {
               "anchor": "BL",
@@ -11025,7 +11025,7 @@
               "dash": null,
               "opacity": 1.0,
               "widthPx": 1.5,
-              "z": 5.000026
+              "z": 5.000005
             },
             "style": "arc",
             "styleType": "arc",
@@ -11036,7 +11036,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000026
+            "z": 5.000005
           },
           "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
             "drawn": true,
@@ -11046,7 +11046,7 @@
               "isBackground": true,
               "opacity": 0.6,
               "pattern": "solid",
-              "z": 0.010015
+              "z": 0.010004
             },
             "label": {
               "anchor": "BL",
@@ -11064,7 +11064,7 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000015
+              "z": 5.000004
             },
             "style": "circlesector",
             "styleType": "sector",
@@ -11075,7 +11075,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000015
+            "z": 5.000004
           },
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
             "drawn": true,
@@ -11105,12 +11105,12 @@
               },
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 4.000009
+              "z": 4.00001
             },
             "style": "line",
             "styleType": "line",
             "type": "line",
-            "z": 4.000009
+            "z": 4.00001
           },
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
             "drawn": true,
@@ -11120,7 +11120,7 @@
               "isBackground": false,
               "opacity": 1.0,
               "pattern": "solid",
-              "z": 0.010022
+              "z": 0.010001
             },
             "label": {
               "anchor": "BL",
@@ -11138,7 +11138,7 @@
               "color": "#000000",
               "opacity": 1.0,
               "widthPx": 2.5,
-              "z": 5.000022
+              "z": 5.000001
             },
             "style": "polygon",
             "styleType": "polygon",
@@ -11149,7 +11149,7 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 0.010022
+            "z": 0.010001
           },
           "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
             "drawn": true,
@@ -11179,7 +11179,7 @@
               },
               "opacity": 1.0,
               "widthPx": 3.5,
-              "z": 5.000019
+              "z": 5.000015
             },
             "style": "segment",
             "styleType": "segment",
@@ -11198,14 +11198,14 @@
               "separator": " = ",
               "stripZeros": true
             },
-            "z": 5.000019
+            "z": 5.000015
           }
         },
         "fillOrder": [
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-          "dfc78f30-3e77-556a-be8a-1f0267709eb2",
           "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "dfc78f30-3e77-556a-be8a-1f0267709eb2",
           "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "4233b3d2-4255-5780-b9fc-935e3aaf3dcf"
         ],
@@ -11215,43 +11215,43 @@
           "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
           "cb886f09-dd1d-5249-8b80-26996ab810c8",
           "4074cbe7-4519-5483-b63a-49abc2622d0b",
-          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
           "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
           "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
           "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-          "045cecd6-585f-5d1c-a708-5349f9c74a9e",
           "80483752-c615-512e-8f14-bfa83ecfc866",
-          "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
-          "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+          "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
           "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
           "d1d3f611-0a16-5809-80aa-51f13552e65b",
           "f9d044c9-f840-51cd-9db8-6b084ee9407c",
           "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
           "0631d9da-2cc2-52d4-8887-83411eea13b1",
           "3a603240-f05a-5a44-a710-b419bb856d82",
           "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
-          "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-          "697b1397-36b7-5fea-b1a9-565bff13a7b8",
           "a005bf58-d176-511b-97b0-cd0b936457b8",
+          "52ffaef8-3c40-5852-8902-57f489da5969",
           "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
-          "52ffaef8-3c40-5852-8902-57f489da5969"
+          "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+          "697b1397-36b7-5fea-b1a9-565bff13a7b8"
         ],
         "partOrder": [
-          {
-            "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "fill"
-          },
-          {
-            "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
-            "part": "fill"
-          },
           {
             "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
             "part": "fill"
           },
           {
             "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+            "part": "fill"
+          },
+          {
+            "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+            "part": "fill"
+          },
+          {
+            "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
             "part": "fill"
           },
           {
@@ -11267,27 +11267,7 @@
             "part": "stroke"
           },
           {
-            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
-            "part": "stroke"
-          },
-          {
-            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
-            "part": "stroke"
-          },
-          {
-            "id": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
-            "part": "stroke"
-          },
-          {
-            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
-            "part": "stroke"
-          },
-          {
             "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
-            "part": "stroke"
-          },
-          {
-            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
             "part": "stroke"
           },
           {
@@ -11299,7 +11279,35 @@
             "part": "stroke"
           },
           {
+            "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+            "part": "stroke"
+          },
+          {
             "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+            "part": "stroke"
+          },
+          {
+            "id": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
+            "part": "stroke"
+          },
+          {
+            "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+            "part": "stroke"
+          },
+          {
+            "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+            "part": "stroke"
+          },
+          {
+            "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+            "part": "stroke"
+          },
+          {
+            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "part": "stroke"
+          },
+          {
+            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
             "part": "stroke"
           },
           {
@@ -11307,7 +11315,7 @@
             "part": "stroke"
           },
           {
-            "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
             "part": "stroke"
           },
           {
@@ -11323,10 +11331,6 @@
             "part": "stroke"
           },
           {
-            "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
-            "part": "stroke"
-          },
-          {
             "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
             "part": "stroke"
           },
@@ -11339,19 +11343,11 @@
             "part": "stroke"
           },
           {
-            "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
-            "part": "stroke"
-          },
-          {
-            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
-            "part": "body"
-          },
-          {
-            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
-            "part": "body"
-          },
-          {
             "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+            "part": "body"
+          },
+          {
+            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
             "part": "body"
           },
           {
@@ -11359,7 +11355,11 @@
             "part": "body"
           },
           {
-            "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+            "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+            "part": "body"
+          },
+          {
+            "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
             "part": "body"
           }
         ],
@@ -12794,6 +12794,7 @@
       "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8": {
         "displayName": "C",
         "id": "00f8070a-ade7-5f95-aa6f-78d8b54bf8d8",
+        "paintOrder": 22,
         "producer": {
           "operationId": "ee623ae8-aee4-5308-992a-2124cd4afab7",
           "slot": "point"
@@ -12803,6 +12804,7 @@
       "045cecd6-585f-5d1c-a708-5349f9c74a9e": {
         "displayName": "O",
         "id": "045cecd6-585f-5d1c-a708-5349f9c74a9e",
+        "paintOrder": 2,
         "producer": {
           "operationId": "255b72b5-9747-5c9c-ac7e-ddd1bf894008",
           "slot": "circle"
@@ -12812,6 +12814,7 @@
       "0631d9da-2cc2-52d4-8887-83411eea13b1": {
         "displayName": "s10",
         "id": "0631d9da-2cc2-52d4-8887-83411eea13b1",
+        "paintOrder": 17,
         "producer": {
           "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
           "slot": "side.1"
@@ -12825,6 +12828,7 @@
           "kind": "auto",
           "source": "7232727c-4de0-56bb-a08e-fa2a3873c183"
         },
+        "paintOrder": 25,
         "producer": {
           "operationId": "06c1901b-de30-562b-bcb4-ba7dae82c7d5",
           "slot": "point"
@@ -12834,6 +12838,7 @@
       "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1": {
         "displayName": "s02",
         "id": "0e62fa34-fed3-5a64-82ee-bfa76ef8b5b1",
+        "paintOrder": 16,
         "producer": {
           "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
           "slot": "side.3"
@@ -12843,6 +12848,7 @@
       "2815d87e-0f24-5ae9-99c5-83c1f2e89f79": {
         "displayName": "D",
         "id": "2815d87e-0f24-5ae9-99c5-83c1f2e89f79",
+        "paintOrder": 23,
         "producer": {
           "operationId": "14bf1db7-a360-595b-816b-b98e20a7c88c",
           "slot": "point"
@@ -12852,6 +12858,7 @@
       "3a603240-f05a-5a44-a710-b419bb856d82": {
         "displayName": "s11",
         "id": "3a603240-f05a-5a44-a710-b419bb856d82",
+        "paintOrder": 18,
         "producer": {
           "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
           "slot": "side.2"
@@ -12861,6 +12868,7 @@
       "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1": {
         "displayName": "L0",
         "id": "3bd0eb44-b520-52e5-a4e2-7bcfda24c5d1",
+        "paintOrder": 9,
         "producer": {
           "operationId": "bfdaa565-b2b6-57ae-9b54-335fa6cd75e0",
           "slot": "line"
@@ -12870,6 +12878,7 @@
       "4074cbe7-4519-5483-b63a-49abc2622d0b": {
         "displayName": "right",
         "id": "4074cbe7-4519-5483-b63a-49abc2622d0b",
+        "paintOrder": 7,
         "producer": {
           "operationId": "fa37329d-ea8d-5768-be6a-031176daec07",
           "slot": "angle"
@@ -12879,6 +12888,7 @@
       "4233b3d2-4255-5780-b9fc-935e3aaf3dcf": {
         "displayName": "E",
         "id": "4233b3d2-4255-5780-b9fc-935e3aaf3dcf",
+        "paintOrder": 3,
         "producer": {
           "operationId": "7d765cd3-6597-533c-a664-661ede5ef599",
           "slot": "conic"
@@ -12888,6 +12898,7 @@
       "52ffaef8-3c40-5852-8902-57f489da5969": {
         "displayName": "B",
         "id": "52ffaef8-3c40-5852-8902-57f489da5969",
+        "paintOrder": 21,
         "producer": {
           "operationId": "f8351fd3-79be-5ea0-89fd-d6d018d733e0",
           "slot": "point"
@@ -12897,6 +12908,7 @@
       "65b50b24-b739-5b1b-bcc0-24fc41059fa8": {
         "displayName": "P0",
         "id": "65b50b24-b739-5b1b-bcc0-24fc41059fa8",
+        "paintOrder": 0,
         "producer": {
           "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
           "slot": "polygon"
@@ -12906,6 +12918,7 @@
       "697b1397-36b7-5fea-b1a9-565bff13a7b8": {
         "displayName": "Note",
         "id": "697b1397-36b7-5fea-b1a9-565bff13a7b8",
+        "paintOrder": 24,
         "producer": {
           "operationId": "7232727c-4de0-56bb-a08e-fa2a3873c183",
           "slot": "text"
@@ -12915,6 +12928,7 @@
       "73e76948-d10e-50f4-9e98-679a0fbd04eb": {
         "displayName": "f",
         "id": "73e76948-d10e-50f4-9e98-679a0fbd04eb",
+        "paintOrder": 8,
         "producer": {
           "operationId": "d919b58e-c979-5537-b6c5-e073f46a14a4",
           "slot": "function"
@@ -12924,6 +12938,7 @@
       "80483752-c615-512e-8f14-bfa83ecfc866": {
         "displayName": "L3",
         "id": "80483752-c615-512e-8f14-bfa83ecfc866",
+        "paintOrder": 12,
         "producer": {
           "operationId": "5c7370ae-f4c1-5a24-8ea7-09efa1d68230",
           "slot": "line"
@@ -12933,6 +12948,7 @@
       "9bb46409-c100-5873-96f0-47c5dd5b5f0d": {
         "displayName": "s12",
         "id": "9bb46409-c100-5873-96f0-47c5dd5b5f0d",
+        "paintOrder": 19,
         "producer": {
           "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
           "slot": "side.3"
@@ -12942,6 +12958,7 @@
       "a005bf58-d176-511b-97b0-cd0b936457b8": {
         "displayName": "A",
         "id": "a005bf58-d176-511b-97b0-cd0b936457b8",
+        "paintOrder": 20,
         "producer": {
           "operationId": "80f7ab46-0f59-5717-a362-08fd1cc4ba55",
           "slot": "point"
@@ -12951,6 +12968,7 @@
       "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac": {
         "displayName": "L2",
         "id": "a746cb81-f0c1-5ca4-b4a1-8f6d0af0d4ac",
+        "paintOrder": 11,
         "producer": {
           "operationId": "f093b1ba-206f-51f7-b70f-952adb953d34",
           "slot": "line"
@@ -12960,6 +12978,7 @@
       "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed": {
         "displayName": "L4",
         "id": "cb53fa6d-fd7a-5ed5-ace6-fe017ef1b9ed",
+        "paintOrder": 13,
         "producer": {
           "operationId": "69109468-1bdc-5e81-bf10-0627d27df321",
           "slot": "line"
@@ -12969,6 +12988,7 @@
       "cb886f09-dd1d-5249-8b80-26996ab810c8": {
         "displayName": "corner",
         "id": "cb886f09-dd1d-5249-8b80-26996ab810c8",
+        "paintOrder": 6,
         "producer": {
           "operationId": "41ed774a-b599-5835-bbc2-a9524bda036a",
           "slot": "angle"
@@ -12978,6 +12998,7 @@
       "d1d3f611-0a16-5809-80aa-51f13552e65b": {
         "displayName": "s00",
         "id": "d1d3f611-0a16-5809-80aa-51f13552e65b",
+        "paintOrder": 14,
         "producer": {
           "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
           "slot": "side.1"
@@ -12987,6 +13008,7 @@
       "dae371bf-9d02-5495-af7b-3b619aac4d2a": {
         "displayName": "arc",
         "id": "dae371bf-9d02-5495-af7b-3b619aac4d2a",
+        "paintOrder": 5,
         "producer": {
           "operationId": "ec64cf60-e1e7-5861-b411-c0d200f5b9bb",
           "slot": "arc"
@@ -12996,6 +13018,7 @@
       "dfc78f30-3e77-556a-be8a-1f0267709eb2": {
         "displayName": "S",
         "id": "dfc78f30-3e77-556a-be8a-1f0267709eb2",
+        "paintOrder": 4,
         "producer": {
           "operationId": "770d4cb4-1373-5d8e-9927-c36350a0cfe3",
           "slot": "sector"
@@ -13005,6 +13028,7 @@
       "ed965ceb-8afe-5618-83fd-ddd1ec02a098": {
         "displayName": "L1",
         "id": "ed965ceb-8afe-5618-83fd-ddd1ec02a098",
+        "paintOrder": 10,
         "producer": {
           "operationId": "df6f9559-8743-5d18-a18c-464a18522a73",
           "slot": "line"
@@ -13014,6 +13038,7 @@
       "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9": {
         "displayName": "P1",
         "id": "f260576f-cbe9-5c45-9e0c-b6aa260e6ae9",
+        "paintOrder": 1,
         "producer": {
           "operationId": "d7b75553-16c7-5342-984b-1baae578003f",
           "slot": "polygon"
@@ -13023,6 +13048,7 @@
       "f9d044c9-f840-51cd-9db8-6b084ee9407c": {
         "displayName": "s01",
         "id": "f9d044c9-f840-51cd-9db8-6b084ee9407c",
+        "paintOrder": 15,
         "producer": {
           "operationId": "93673fd6-66fb-5cee-aa4e-b621c0487da5",
           "slot": "side.2"

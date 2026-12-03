@@ -345,7 +345,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 4
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -354,7 +355,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 5
       },
       "26bc55aa-ed46-5173-b631-cea482c97f2b": {
         "id": "26bc55aa-ed46-5173-b631-cea482c97f2b",
@@ -363,7 +365,8 @@
           "operationId": "987dfe11-ff28-5495-adff-786f32381ba7",
           "slot": "point"
         },
-        "displayName": "L"
+        "displayName": "L",
+        "paintOrder": 9
       },
       "1f56871c-7fbf-51ce-826a-f704ca7420a1": {
         "id": "1f56871c-7fbf-51ce-826a-f704ca7420a1",
@@ -372,7 +375,8 @@
           "operationId": "d2eecc6a-a291-5274-a6d3-5243f6c88877",
           "slot": "point"
         },
-        "displayName": "R"
+        "displayName": "R",
+        "paintOrder": 10
       },
       "a61ac389-5302-59cd-8eb3-f2d888d36a1a": {
         "id": "a61ac389-5302-59cd-8eb3-f2d888d36a1a",
@@ -381,7 +385,8 @@
           "operationId": "13f8a98e-dee7-5d1c-a817-19c7a07925fc",
           "slot": "conic"
         },
-        "displayName": "q"
+        "displayName": "q",
+        "paintOrder": 0
       },
       "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
         "id": "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca",
@@ -390,7 +395,8 @@
           "operationId": "2353dfa9-daff-575e-9a94-620283604290",
           "slot": "vector"
         },
-        "displayName": "v"
+        "displayName": "v",
+        "paintOrder": 3
       },
       "b0793190-4d40-5b9e-9533-366aaede1eeb": {
         "id": "b0793190-4d40-5b9e-9533-366aaede1eeb",
@@ -399,7 +405,8 @@
           "operationId": "0979b979-5d7e-53a6-993f-89311acc2c5e",
           "slot": "image"
         },
-        "displayName": "T"
+        "displayName": "T",
+        "paintOrder": 1
       },
       "59a7766c-e0bb-5d47-a2bf-e8ca08fa9882": {
         "id": "59a7766c-e0bb-5d47-a2bf-e8ca08fa9882",
@@ -408,7 +415,8 @@
           "operationId": "3e32c16f-c8fc-5a97-9c0e-199d37afc97e",
           "slot": "center"
         },
-        "displayName": "C"
+        "displayName": "C",
+        "paintOrder": 6
       },
       "d7cefb66-f900-578e-b0de-26a8e9c44e03": {
         "id": "d7cefb66-f900-578e-b0de-26a8e9c44e03",
@@ -417,7 +425,8 @@
           "operationId": "b488abc9-a1ed-5612-adeb-6cd0f5bf16a6",
           "slot": "point"
         },
-        "displayName": "Aq"
+        "displayName": "Aq",
+        "paintOrder": 7
       },
       "847111ba-3bb0-58fc-b345-8ef4d0c9b376": {
         "id": "847111ba-3bb0-58fc-b345-8ef4d0c9b376",
@@ -426,7 +435,8 @@
           "operationId": "00a98de5-45b7-5455-a6eb-5d4afb504743",
           "slot": "point"
         },
-        "displayName": "Pt"
+        "displayName": "Pt",
+        "paintOrder": 8
       },
       "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408": {
         "id": "346f8b7c-0f59-52aa-8c61-b6f8a6fb6408",
@@ -435,7 +445,8 @@
           "operationId": "7fc5d567-6884-5e4d-8dac-d0a18696164e",
           "slot": "line"
         },
-        "displayName": "d"
+        "displayName": "d",
+        "paintOrder": 2
       },
       "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f": {
         "id": "e4fb9ac1-f5c8-5c4a-abfd-3ffdfae6db8f",
@@ -444,7 +455,8 @@
           "operationId": "c8e2d8fd-a851-5323-8e59-9547b17e05b8",
           "slot": "first"
         },
-        "displayName": "I"
+        "displayName": "I",
+        "paintOrder": 11
       },
       "be59797c-5fec-5c3f-9322-ad1e91f125cb": {
         "id": "be59797c-5fec-5c3f-9322-ad1e91f125cb",
@@ -453,7 +465,8 @@
           "operationId": "c8e2d8fd-a851-5323-8e59-9547b17e05b8",
           "slot": "second"
         },
-        "displayName": "J"
+        "displayName": "J",
+        "paintOrder": 12
       }
     },
     "inputs": {

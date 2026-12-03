@@ -855,11 +855,48 @@ def _fill_order_scenes():
     return rows
 
 
+def _ggb_stroke_order():
+    from uuid import UUID
+    from . import from_ggb
+    from .style_import_cases import coincident_strokes_ggb
+
+    def imported(namespace, **kwargs):
+        doc, report = from_ggb(coincident_strokes_ggb(**kwargs), id_namespace=UUID(int=namespace))
+        ids = {}
+        for item in report['elements']:
+            eid, = item['native_ids']
+            ids[item['ggb_name']] = eid
+            if item.get('ggb_style'):
+                doc['appearance'].setdefault(eid, {}).setdefault('overrides', {}).update(item['ggb_style'])
+        return doc, ids
+
+    for accent_last in (False, True):
+        name = 'accent-last' if accent_last else 'side-last'
+        for namespace in (1, 2):
+            doc, _ = imported(namespace, accent_last=accent_last)
+            yield f'{name}-{namespace}', doc, None
+    doc, _ = imported(1, accent_last=True)
+    yield 'side-layer-top', doc, {'rendering': {'polygon_boundary_layer': 'top'}}
+    doc, ids = imported(2, accent_last=True, hide_accent=True)
+    timeline = {'version': 2, 'keyframes': [{'t': 0}, {'t': 1, 'show': [ids['accent']]}]}
+    yield 'hidden-accent-shown-by-timeline', doc, None, timeline, 1
+
+    d = _Doc('mixed-stroke-order').free('A', -2, 0).free('B', 1, 0).free('C', -1, 0).free('D', 2, 0)
+    d.segment('a', 'A', 'B').segment('b', 'C', 'D').segment('c', 'A', 'D')
+    d.overrides('a', stroke='#663399').overrides('b', stroke='#008055').overrides('c', stroke='#cc5544')
+    d.doc['elements']['b']['paintOrder'] = 3
+    d.doc['elements']['c']['paintOrder'] = 2
+    for eid in 'ABCD':
+        d.look(eid, visible=False)
+    yield 'partial-overlap-with-unranked-segment', d, None
+
+
 THEMES = (('paint_ticks', _ticks), ('paint_angles', _angles), ('paint_points', _points),
           ('paint_dashes', _dashes), ('paint_labels', _labels), ('paint_values', _values),
           ('paint_layers', _layers), ('paint_text', _texts), ('paint_base', _base),
           ('paint_timeline', _timeline), ('paint_curves', _curves), ('paint_angle_fit', _angle_fit),
-          ('paint_marks', _marks), ('paint_regions', _regions), ('paint_fill_order', _fill_order_scenes))
+          ('paint_marks', _marks), ('paint_regions', _regions), ('paint_fill_order', _fill_order_scenes),
+          ('paint_ggb_stroke_order', _ggb_stroke_order))
 
 
 def _expect(document, style, timeline, t, inputs=None, export_layout=None) -> dict:

@@ -133,7 +133,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 2
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -142,7 +143,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 3
       },
       "59a7766c-e0bb-5d47-a2bf-e8ca08fa9882": {
         "id": "59a7766c-e0bb-5d47-a2bf-e8ca08fa9882",
@@ -151,7 +153,8 @@
           "operationId": "3e32c16f-c8fc-5a97-9c0e-199d37afc97e",
           "slot": "point"
         },
-        "displayName": "C"
+        "displayName": "C",
+        "paintOrder": 4
       },
       "ad958bda-23b7-5bca-a975-a12535038a18": {
         "id": "ad958bda-23b7-5bca-a975-a12535038a18",
@@ -160,7 +163,8 @@
           "operationId": "16776152-92ab-51a2-9143-dc6d2a939449",
           "slot": "circle"
         },
-        "displayName": "c"
+        "displayName": "c",
+        "paintOrder": 0
       },
       "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
         "id": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1",
@@ -169,7 +173,8 @@
           "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
           "slot": "center"
         },
-        "displayName": "O"
+        "displayName": "O",
+        "paintOrder": 5
       },
       "dd71a4a4-9e17-57b9-a97f-df26e330e72a": {
         "id": "dd71a4a4-9e17-57b9-a97f-df26e330e72a",
@@ -178,7 +183,8 @@
           "operationId": "e9fba105-df77-53b8-97f5-40d89980b343",
           "slot": "point"
         },
-        "displayName": "P"
+        "displayName": "P",
+        "paintOrder": 6
       },
       "06a17f48-500f-58b8-8cda-395c93ed8b20": {
         "id": "06a17f48-500f-58b8-8cda-395c93ed8b20",
@@ -187,7 +193,8 @@
           "operationId": "80a2c862-e465-51f8-ae72-fd439625606c",
           "slot": "segment"
         },
-        "displayName": "s"
+        "displayName": "s",
+        "paintOrder": 1
       }
     },
     "inputs": {

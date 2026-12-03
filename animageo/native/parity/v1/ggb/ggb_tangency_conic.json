@@ -121,7 +121,8 @@
           "operationId": "e9fba105-df77-53b8-97f5-40d89980b343",
           "slot": "point"
         },
-        "displayName": "P"
+        "displayName": "P",
+        "paintOrder": 3
       },
       "7dd23c39-d910-5294-89eb-c434449ddced": {
         "id": "7dd23c39-d910-5294-89eb-c434449ddced",
@@ -130,7 +131,8 @@
           "operationId": "03c64d68-6804-5156-91d5-284cbc41480a",
           "slot": "conic"
         },
-        "displayName": "K"
+        "displayName": "K",
+        "paintOrder": 0
       },
       "1fce143e-8552-51da-8f18-851823204c1f": {
         "id": "1fce143e-8552-51da-8f18-851823204c1f",
@@ -139,7 +141,8 @@
           "operationId": "aa4f6b6f-a6ce-523d-af49-091a45f68323",
           "slot": "tangent.2"
         },
-        "displayName": "lower"
+        "displayName": "lower",
+        "paintOrder": 1
       },
       "351aab13-5851-56ac-9859-37a1b7af3e9b": {
         "id": "351aab13-5851-56ac-9859-37a1b7af3e9b",
@@ -148,7 +151,8 @@
           "operationId": "aa4f6b6f-a6ce-523d-af49-091a45f68323",
           "slot": "tangent.1"
         },
-        "displayName": "upper"
+        "displayName": "upper",
+        "paintOrder": 2
       }
     },
     "inputs": {

@@ -317,7 +317,8 @@
           "operationId": "29d8b6cd-1bb8-5a1b-abf3-8f70cc5a39f3",
           "slot": "number"
         },
-        "displayName": "r"
+        "displayName": "r",
+        "paintOrder": 3
       },
       "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
         "id": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1",
@@ -326,7 +327,8 @@
           "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
           "slot": "point"
         },
-        "displayName": "O"
+        "displayName": "O",
+        "paintOrder": 4
       },
       "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
         "id": "4c92d719-9afb-5248-9ad1-f5008e4e5184",
@@ -335,7 +337,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 5
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -344,7 +347,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 6
       },
       "44da8d70-d764-5e62-88a2-9bb031882ec8": {
         "id": "44da8d70-d764-5e62-88a2-9bb031882ec8",
@@ -353,7 +357,8 @@
           "operationId": "00e6264a-d5a1-5f26-a9a8-3f178dff4491",
           "slot": "point"
         },
-        "displayName": "D"
+        "displayName": "D",
+        "paintOrder": 7
       },
       "c7b18bfa-fb79-522a-ac3f-f8dea023bfdd": {
         "id": "c7b18bfa-fb79-522a-ac3f-f8dea023bfdd",
@@ -362,7 +367,8 @@
           "operationId": "0bbe7a24-e522-512e-bda0-6d8bd3d1de68",
           "slot": "point"
         },
-        "displayName": "E"
+        "displayName": "E",
+        "paintOrder": 8
       },
       "02c2bd34-461a-5f55-9c08-02a08e1f070a": {
         "id": "02c2bd34-461a-5f55-9c08-02a08e1f070a",
@@ -371,7 +377,8 @@
           "operationId": "0f9731fe-3aac-5d4d-a3bf-a492cc876fc4",
           "slot": "point"
         },
-        "displayName": "H"
+        "displayName": "H",
+        "paintOrder": 9
       },
       "ad958bda-23b7-5bca-a975-a12535038a18": {
         "id": "ad958bda-23b7-5bca-a975-a12535038a18",
@@ -380,7 +387,8 @@
           "operationId": "16776152-92ab-51a2-9143-dc6d2a939449",
           "slot": "circle"
         },
-        "displayName": "c"
+        "displayName": "c",
+        "paintOrder": 0
       },
       "06a17f48-500f-58b8-8cda-395c93ed8b20": {
         "id": "06a17f48-500f-58b8-8cda-395c93ed8b20",
@@ -389,7 +397,8 @@
           "operationId": "80a2c862-e465-51f8-ae72-fd439625606c",
           "slot": "conic"
         },
-        "displayName": "s"
+        "displayName": "s",
+        "paintOrder": 1
       },
       "b4b8feb4-a6ab-5659-8b80-0163d123be6a": {
         "id": "b4b8feb4-a6ab-5659-8b80-0163d123be6a",
@@ -398,7 +407,8 @@
           "operationId": "19e19009-53f2-562c-87d5-c73325dbb310",
           "slot": "conic"
         },
-        "displayName": "e"
+        "displayName": "e",
+        "paintOrder": 2
       },
       "8e20f88b-cf77-51b3-ac32-0267c431f4d0": {
         "id": "8e20f88b-cf77-51b3-ac32-0267c431f4d0",
@@ -407,7 +417,8 @@
           "operationId": "3dc7e695-980a-54d2-8b17-72af2c90ab0e",
           "slot": "center"
         },
-        "displayName": "Cc"
+        "displayName": "Cc",
+        "paintOrder": 10
       },
       "0b825fde-ed8a-5431-b2f8-ffe651e61589": {
         "id": "0b825fde-ed8a-5431-b2f8-ffe651e61589",
@@ -416,7 +427,8 @@
           "operationId": "530e1188-4ed2-5c5c-b59e-b7efb25b0e31",
           "slot": "center"
         },
-        "displayName": "Cs"
+        "displayName": "Cs",
+        "paintOrder": 11
       },
       "1cc2e827-1641-5f53-b275-592edc8a15fa": {
         "id": "1cc2e827-1641-5f53-b275-592edc8a15fa",
@@ -425,7 +437,8 @@
           "operationId": "ca3d91d1-1713-56ca-9846-368fe2c825be",
           "slot": "center"
         },
-        "displayName": "Q"
+        "displayName": "Q",
+        "paintOrder": 12
       }
     },
     "inputs": {

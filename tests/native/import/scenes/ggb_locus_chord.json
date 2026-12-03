@@ -157,7 +157,8 @@
      "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
      "slot": "point"
     },
-    "displayName": "A"
+    "displayName": "A",
+    "paintOrder": 2
    },
    "0d178f00-10cc-5e64-b3a7-004058ad2948": {
     "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -166,7 +167,8 @@
      "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
      "slot": "point"
     },
-    "displayName": "B"
+    "displayName": "B",
+    "paintOrder": 3
    },
    "ad958bda-23b7-5bca-a975-a12535038a18": {
     "id": "ad958bda-23b7-5bca-a975-a12535038a18",
@@ -175,7 +177,8 @@
      "operationId": "16776152-92ab-51a2-9143-dc6d2a939449",
      "slot": "circle"
     },
-    "displayName": "c"
+    "displayName": "c",
+    "paintOrder": 0
    },
    "dd71a4a4-9e17-57b9-a97f-df26e330e72a": {
     "id": "dd71a4a4-9e17-57b9-a97f-df26e330e72a",
@@ -184,7 +187,8 @@
      "operationId": "e9fba105-df77-53b8-97f5-40d89980b343",
      "slot": "point"
     },
-    "displayName": "P"
+    "displayName": "P",
+    "paintOrder": 4
    },
    "b0793190-4d40-5b9e-9533-366aaede1eeb": {
     "id": "b0793190-4d40-5b9e-9533-366aaede1eeb",
@@ -193,7 +197,8 @@
      "operationId": "0979b979-5d7e-53a6-993f-89311acc2c5e",
      "slot": "point"
     },
-    "displayName": "T"
+    "displayName": "T",
+    "paintOrder": 5
    },
    "4178d272-1a5c-503e-b99e-2e3e8769d34a": {
     "id": "4178d272-1a5c-503e-b99e-2e3e8769d34a",
@@ -202,7 +207,8 @@
      "operationId": "f71f5410-8856-5a69-bc57-14db027b3995",
      "slot": "locus"
     },
-    "displayName": "g"
+    "displayName": "g",
+    "paintOrder": 1
    },
    "1cc2e827-1641-5f53-b275-592edc8a15fa": {
     "id": "1cc2e827-1641-5f53-b275-592edc8a15fa",
@@ -211,7 +217,8 @@
      "operationId": "ca3d91d1-1713-56ca-9846-368fe2c825be",
      "slot": "point"
     },
-    "displayName": "Q"
+    "displayName": "Q",
+    "paintOrder": 6
    },
    "81e1ea17-898a-56fd-b9da-06c114c9d581": {
     "id": "81e1ea17-898a-56fd-b9da-06c114c9d581",
@@ -220,7 +227,8 @@
      "operationId": "48ddeaef-da4e-572a-a47b-8c35f68099bd",
      "slot": "point"
     },
-    "displayName": "Z"
+    "displayName": "Z",
+    "paintOrder": 7
    }
   },
   "inputs": {

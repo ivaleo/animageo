@@ -73,7 +73,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 1
       },
       "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
         "id": "666a9962-5c3d-53e1-95f0-e0ac9523916d",
@@ -82,7 +83,8 @@
           "operationId": "3ae041bc-1cc2-540b-81e6-23f35867ea31",
           "slot": "number"
         },
-        "displayName": "n"
+        "displayName": "n",
+        "paintOrder": 0
       },
       "58c35f0a-5076-5742-a395-3c25ac6a87f0": {
         "id": "58c35f0a-5076-5742-a395-3c25ac6a87f0",
@@ -91,7 +93,8 @@
         "producer": {
           "operationId": "4b13cac1-f4da-5ad0-81c0-cc8fc0ee4913",
           "slot": "text"
-        }
+        },
+        "paintOrder": 2
       }
     },
     "inputs": {

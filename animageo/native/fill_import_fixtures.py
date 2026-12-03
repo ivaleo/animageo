@@ -158,10 +158,13 @@ def _hatch_clip():
 def build_fixture(namespace=_ID_NAMESPACE):
     """Build and assert paint parity before writing the cross-language fixture."""
     from .. import AnimaGeoScene, __version__
+    from ..fill_order import paint_index
     from . import from_ggb, resolve_paint
     from .convert import compile_ggb_appearance_style, resolve_ggb_appearance
     from .kernel.bridge import build_construction
     from .paint import _Z_ORDER_EPSILON, style_type_of
+    from .rendering import apply_paint_order
+    from .document import as_document
 
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / 'fills.ggb'
@@ -170,7 +173,8 @@ def build_fixture(namespace=_ID_NAMESPACE):
         with ZipFile(path) as archive:
             xml = archive.read('geogebra.xml').decode('utf-8')
         graph, names = build_construction(doc)
-        positions = {e.name: i * _Z_ORDER_EPSILON for i, e in enumerate(graph.elements)}
+        apply_paint_order(graph, names, as_document(doc))
+        positions = {e.name: paint_index(graph, e) * _Z_ORDER_EPSILON for e in graph.elements}
         records = {row['ggb_name']: {'id': row['native_ids'][0], 'record': row['ggb_style_input'],
                                   'type': style_type_of(doc, row['native_ids'][0])}
                    for row in report['elements'] if len(row['native_ids']) == 1

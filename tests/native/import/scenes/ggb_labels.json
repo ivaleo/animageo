@@ -135,7 +135,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 4
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -144,7 +145,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 5
       },
       "02c2bd34-461a-5f55-9c08-02a08e1f070a": {
         "id": "02c2bd34-461a-5f55-9c08-02a08e1f070a",
@@ -153,7 +155,8 @@
           "operationId": "0f9731fe-3aac-5d4d-a3bf-a492cc876fc4",
           "slot": "point"
         },
-        "displayName": "H"
+        "displayName": "H",
+        "paintOrder": 6
       },
       "210395cf-dfff-5830-b586-f6876dd28a0b": {
         "id": "210395cf-dfff-5830-b586-f6876dd28a0b",
@@ -162,7 +165,8 @@
           "operationId": "91fc2c2e-8227-56bb-a375-65408a01962e",
           "slot": "segment"
         },
-        "displayName": "s0"
+        "displayName": "s0",
+        "paintOrder": 0
       },
       "76cd7853-c1ec-5d03-b56d-274f54d97138": {
         "id": "76cd7853-c1ec-5d03-b56d-274f54d97138",
@@ -171,7 +175,8 @@
           "operationId": "a944cd9e-ad62-5251-a623-685a257310a5",
           "slot": "segment"
         },
-        "displayName": "s1"
+        "displayName": "s1",
+        "paintOrder": 1
       },
       "18329413-078e-5d85-8c30-87304097f613": {
         "id": "18329413-078e-5d85-8c30-87304097f613",
@@ -180,7 +185,8 @@
           "operationId": "95e72c96-1900-59b8-909f-39ceef1ff7b8",
           "slot": "segment"
         },
-        "displayName": "s2"
+        "displayName": "s2",
+        "paintOrder": 2
       },
       "33d9171c-fd6b-5e0b-8b9d-d8a529013db3": {
         "id": "33d9171c-fd6b-5e0b-8b9d-d8a529013db3",
@@ -189,7 +195,8 @@
           "operationId": "b11911c8-0501-539b-8348-d5938a43e8c6",
           "slot": "segment"
         },
-        "displayName": "s3"
+        "displayName": "s3",
+        "paintOrder": 3
       }
     },
     "inputs": {

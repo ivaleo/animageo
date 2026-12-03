@@ -130,7 +130,8 @@
           "operationId": "a768ac95-7422-591e-871e-7ed780013ba1",
           "slot": "number"
         },
-        "displayName": "a"
+        "displayName": "a",
+        "paintOrder": 3
       },
       "7dd23c39-d910-5294-89eb-c434449ddced": {
         "id": "7dd23c39-d910-5294-89eb-c434449ddced",
@@ -139,7 +140,8 @@
           "operationId": "03c64d68-6804-5156-91d5-284cbc41480a",
           "slot": "conic"
         },
-        "displayName": "K"
+        "displayName": "K",
+        "paintOrder": 0
       },
       "06a17f48-500f-58b8-8cda-395c93ed8b20": {
         "id": "06a17f48-500f-58b8-8cda-395c93ed8b20",
@@ -148,7 +150,8 @@
           "operationId": "80a2c862-e465-51f8-ae72-fd439625606c",
           "slot": "asymptote.1"
         },
-        "displayName": "s"
+        "displayName": "s",
+        "paintOrder": 1
       },
       "58c35f0a-5076-5742-a395-3c25ac6a87f0": {
         "id": "58c35f0a-5076-5742-a395-3c25ac6a87f0",
@@ -157,7 +160,8 @@
           "operationId": "80a2c862-e465-51f8-ae72-fd439625606c",
           "slot": "asymptote.2"
         },
-        "displayName": "t"
+        "displayName": "t",
+        "paintOrder": 2
       }
     },
     "inputs": {

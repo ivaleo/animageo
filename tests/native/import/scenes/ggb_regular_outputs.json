@@ -97,7 +97,8 @@
           "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
           "slot": "point"
         },
-        "displayName": "A"
+        "displayName": "A",
+        "paintOrder": 2
       },
       "0d178f00-10cc-5e64-b3a7-004058ad2948": {
         "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
@@ -106,7 +107,8 @@
           "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
           "slot": "point"
         },
-        "displayName": "B"
+        "displayName": "B",
+        "paintOrder": 3
       },
       "eab8d370-5bdc-5240-859d-addbb3a65f7b": {
         "id": "eab8d370-5bdc-5240-859d-addbb3a65f7b",
@@ -115,7 +117,8 @@
           "operationId": "4e819440-ca16-563d-a5d1-82bca00d0d83",
           "slot": "polygon"
         },
-        "displayName": "p"
+        "displayName": "p",
+        "paintOrder": 0
       },
       "33d9171c-fd6b-5e0b-8b9d-d8a529013db3": {
         "id": "33d9171c-fd6b-5e0b-8b9d-d8a529013db3",
@@ -124,7 +127,8 @@
           "operationId": "4e819440-ca16-563d-a5d1-82bca00d0d83",
           "slot": "side.3"
         },
-        "displayName": "s3"
+        "displayName": "s3",
+        "paintOrder": 1
       },
       "82054ad8-2dd8-58ac-966b-ce21eb606d9e": {
         "id": "82054ad8-2dd8-58ac-966b-ce21eb606d9e",
@@ -137,7 +141,8 @@
         "origin": {
           "kind": "auto",
           "source": "56a8479b-dc0d-58b9-bfd7-5fec5aab8e3b"
-        }
+        },
+        "paintOrder": 5
       },
       "d849ce25-b5ee-5e65-afd4-36593055ee99": {
         "id": "d849ce25-b5ee-5e65-afd4-36593055ee99",
@@ -150,7 +155,8 @@
         "origin": {
           "kind": "auto",
           "source": "56a8479b-dc0d-58b9-bfd7-5fec5aab8e3b"
-        }
+        },
+        "paintOrder": 6
       },
       "e20eed7d-9c12-51dc-a7c0-9d9d09206c1d": {
         "id": "e20eed7d-9c12-51dc-a7c0-9d9d09206c1d",
@@ -159,7 +165,8 @@
           "operationId": "56a8479b-dc0d-58b9-bfd7-5fec5aab8e3b",
           "slot": "point"
         },
-        "displayName": "M"
+        "displayName": "M",
+        "paintOrder": 4
       }
     },
     "inputs": {

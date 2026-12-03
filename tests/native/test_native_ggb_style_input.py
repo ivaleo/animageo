@@ -43,7 +43,7 @@ def _report_bytes(report):
     return (json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + '\n').encode()
 
 
-def _assert_release_report_with_native_fixes(report):
+def _assert_release_report_with_native_fixes(doc, report):
     baseline = json.loads(_BASELINE.read_bytes())
     del baseline['library']
     # Preserve the release's wire contract except for deliberate
@@ -62,7 +62,12 @@ def _assert_release_report_with_native_fixes(report):
     baseline['warnings'] = [w for w in baseline['warnings'] if not (
         w['code'] == 'label_mode_unsupported' and w['ggb_name'] in labels)]
     baseline['document_hash'] = 'sha256:47170b5f2c7ce2d3411a2873e56c05564a4407e6c6c7e05f197c93b18bc37b41'
-    assert _report_bytes({k: v for k, v in report.items() if k != 'library'}) == _report_bytes(baseline)
+    assert report['document_hash'] == native.content_hash(doc)
+    legacy = {**doc, 'elements': {eid: {k: v for k, v in elem.items() if k != 'paintOrder'}
+                                  for eid, elem in doc['elements'].items()}}
+    comparable = {k: v for k, v in report.items() if k != 'library'}
+    comparable['document_hash'] = native.content_hash(legacy)
+    assert _report_bytes(comparable) == _report_bytes(baseline)
 
 
 def _import(data, **options):
@@ -81,9 +86,9 @@ def test_default_report_retains_release_wire_contract(tmp_path, monkeypatch, lib
 
     monkeypatch.setattr(animageo, '__version__', library)
     data = _matrix_bytes(tmp_path)
-    _, default = _import(data)
+    doc, default = _import(data)
     assert default['library'] == library
-    _assert_release_report_with_native_fixes(default)
+    _assert_release_report_with_native_fixes(doc, default)
     _, disabled = _import(data, style_input=False)
     assert _report_bytes(disabled) == _report_bytes(default)
 
@@ -131,7 +136,7 @@ def test_opt_in_records_replay_the_import_matrix(tmp_path, monkeypatch):
             assert result['sources'] == case['expect'][name]['sources'], (case['id'], name)
     for item in report['elements']:
         item.pop('ggb_style_input')
-    _assert_release_report_with_native_fixes(report)
+    _assert_release_report_with_native_fixes(doc, report)
 
 
 def test_wire_records_omit_nonfinite_and_oversized_raw_fields(tmp_path):

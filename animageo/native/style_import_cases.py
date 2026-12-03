@@ -1,6 +1,51 @@
 """Synthetic GeoGebra inputs for the style import parity fixtures."""
+from io import BytesIO
 from xml.etree.ElementTree import Element, SubElement, tostring
 from zipfile import ZipFile
+
+
+def coincident_strokes_ggb(*, accent_last, hide_accent=False):
+    root = Element('geogebra', format='5.0', app='geometry')
+    view = SubElement(root, 'euclidianView')
+    SubElement(view, 'size', width='400', height='320')
+    SubElement(view, 'coordSystem', xZero='200', yZero='160', scale='50', yscale='50')
+    construction = SubElement(root, 'construction')
+
+    def obj(kind, label, visible):
+        elem = SubElement(construction, 'element', type=kind, label=label)
+        SubElement(elem, 'show', object='true' if visible else 'false', label='false')
+        SubElement(elem, 'layer', val='0')
+        return elem
+
+    def command(name, args, outputs):
+        node = SubElement(construction, 'command', name=name)
+        for tag, labels in (('input', args), ('output', outputs)):
+            SubElement(node, tag, {f'a{i}': label for i, label in enumerate(labels)})
+
+    def stroke(kind, label, rgb, thickness, visible=True):
+        elem = obj(kind, label, visible)
+        SubElement(elem, 'objColor', dict(zip('rgb', map(str, rgb))), alpha='0')
+        SubElement(elem, 'lineStyle', thickness=str(thickness), type='0', opacity='255')
+
+    def polygon():
+        command('Polygon', ('A', 'B', 'C'), ('triangle', 'edge', 'right', 'left'))
+        stroke('polygon', 'triangle', (0, 0, 0), 0)
+        stroke('segment', 'edge', (45, 75, 150), 8)
+        stroke('segment', 'right', (0, 0, 0), 0, False)
+        stroke('segment', 'left', (0, 0, 0), 0, False)
+
+    def accent():
+        command('Segment', ('B', 'A'), ('accent',))
+        stroke('segment', 'accent', (196, 67, 40), 8, not hide_accent)
+
+    for label, x, y in (('A', -2, 0), ('B', 2, 0), ('C', 0, 2)):
+        SubElement(obj('point', label, False), 'coords', x=str(x), y=str(y), z='1')
+    for make in ((polygon, accent) if accent_last else (accent, polygon)):
+        make()
+    buf = BytesIO()
+    with ZipFile(buf, 'w') as archive:
+        archive.writestr('geogebra.xml', tostring(root, encoding='utf-8'))
+    return buf.getvalue()
 
 
 STYLES = {

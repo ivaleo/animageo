@@ -93,7 +93,8 @@
           "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
           "slot": "point"
         },
-        "displayName": "O"
+        "displayName": "O",
+        "paintOrder": 2
       },
       "60c59c7e-b6ea-501f-960a-04e29c20500b": {
         "id": "60c59c7e-b6ea-501f-960a-04e29c20500b",
@@ -102,7 +103,8 @@
           "operationId": "1bf118fb-cf56-5d80-99bb-649534b64008",
           "slot": "point"
         },
-        "displayName": "V"
+        "displayName": "V",
+        "paintOrder": 3
       },
       "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca": {
         "id": "85a4ea55-a3b8-55a1-bdd9-8b6e4097abca",
@@ -111,7 +113,8 @@
           "operationId": "2353dfa9-daff-575e-9a94-620283604290",
           "slot": "vector"
         },
-        "displayName": "v"
+        "displayName": "v",
+        "paintOrder": 1
       },
       "7381003a-c131-598f-a9bb-43c860a099c4": {
         "id": "7381003a-c131-598f-a9bb-43c860a099c4",
@@ -120,7 +123,8 @@
           "operationId": "127523fc-d655-585b-8b1a-d397fbc7352b",
           "slot": "function"
         },
-        "displayName": "f"
+        "displayName": "f",
+        "paintOrder": 0
       }
     },
     "inputs": {
