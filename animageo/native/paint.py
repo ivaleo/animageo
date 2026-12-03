@@ -848,7 +848,8 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
 
     An entry: ``type``, ``styleType`` (of :func:`style_keys`), ``style``
     (the classic style type), ``drawn``; for a drawn element ``z`` (its
-    layer, construction order breaking ties) and, by type, ``stroke``
+    layer, breaking ties by source paint rank then topological order) and,
+    by type, ``stroke``
     ``{color, opacity, widthPx, cap, dash}``, ``fill`` ``{color, opacity,
     isBackground, z, hatch}`` (the opacity drawn: an angle filled with the
     background colour has none), ``point`` ``{sizePx, shape, display}``,
@@ -884,7 +885,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     from .kernel.bridge import build_construction
     from .kernel.evaluate import check_inputs, evaluate
     from .labels.layout import _drawing_bounds, _load_style, _measure_metrics_ink, frame_bounds, measure_metrics
-    from .rendering import _check_layout, appearance_plan, apply_appearance, document_at, source_view, \
+    from .rendering import _check_layout, appearance_plan, apply_appearance, apply_paint_order, document_at, source_view, \
         timeline_extras
 
     layout = _check_layout(export_layout)
@@ -910,6 +911,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     view = source_view(doc)
     view['ptUnit_ggb'] = view['ptUnit']
     construction, names = build_construction(doc, inputs=inputs)
+    apply_paint_order(construction, names, doc)
     construction.rebuild(full=True)
     plan, diagnostics = appearance_plan(doc, view['ptUnit'], inputs=inputs, evaluated=ev,
                                         roles=cfg.source.get('roles'))
@@ -953,7 +955,8 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     unit = float(_style_ptUnit(final.style))
     background = cfg.presets.get('color', {}).get('background', '#ffffff')
     strong = cfg.presets.get('color', {}).get('strong', '#000000')
-    from ..fill_order import PaintPart, fill_layer, make_fill_part, order_fills, order_paint_parts, resolve_mode, stable_index
+    from ..fill_order import (PaintPart, fill_layer, make_fill_part, order_fills, order_paint_parts,
+                              paint_index, resolve_mode, stable_index)
     mode = resolve_mode(final, default='area')
     elements, layers, fills, parts = {}, [], [], []
     for el_id in sorted(doc.elements):
@@ -980,7 +983,7 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
         z = value('z_index', None)
         if z is None:
             z = _Z_AUTO_BY_CLASS.get(type(data).__name__, _Z_FILL)
-        tie = construction.elements.index(elem) * _Z_ORDER_EPSILON
+        tie = paint_index(construction, elem) * _Z_ORDER_EPSILON
         entry['z'] = _r(_num(z) + tie)
         default_label_z = _Z_FILL_LABEL if _num(z) == _Z_FILL else _Z_LABEL
         label_layer = _num(value('z_index_label', None), default_label_z) + tie

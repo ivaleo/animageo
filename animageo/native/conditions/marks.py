@@ -598,7 +598,10 @@ def add_auto_marks(doc, sources, *, ev=None, id_factory=None, segment_of=None) -
     ``None`` returned — no such segment (a hidden helper is made, and a
     ``visible_segment`` request is skipped). It is passed down explicitly (no
     global state). Default: the ``segment.by_points`` rule of the contract."""
+    doc = as_document(doc)
     data, builder, warnings = _build(doc, list(sources), ev, id_factory, segment_of)
+    from ..paint_order import append_paint_order
+    append_paint_order(data, doc.data)
     raise_registry_version(data)       # marks of a later registry raise the version (kernel.md §2)
     return AutoMarks(NativeDocument(data), copy.deepcopy(builder.new_ops), list(builder.new_elements),
                      sorted(set(warnings)))

@@ -229,7 +229,7 @@ def scan(root) -> dict:
     if constr is None:
         raise ImportRefused('import_not_ggb', 'нет <construction>')
     elements = []
-    producer: dict = {}         # label → (command name, inputs, positioned text)
+    producer: dict = {}         # label → (command name, inputs, positioned text, paint position)
     dropped: dict = {}
     seen_labels = set()
     duplicates: list = []
@@ -254,18 +254,21 @@ def scan(root) -> dict:
             inputs = command_arguments(inp)
             positioned_text = (name == 'Text' and inputs is not None and len(inputs) == 2
                                and out is not None and set(out.attrib) == {'a0'})
-            for label in (out.attrib.values() if out is not None else ()):
+            for attr, label in (out.attrib.items() if out is not None else ()):
                 if label:
                     # a label defined twice (a damaged file): the first definition stands, as in the translator
                     if label in producer:
                         duplicate(label)
-                    producer.setdefault(label, (name, inputs, positioned_text))
+                    slot = attr[1:] if attr.startswith('a') and attr[1:].isascii() and attr[1:].isdigit() else ''
+                    # Length then lexical order compares decimal ordinals without an integer size limit.
+                    slot = slot.lstrip('0')
+                    producer.setdefault(label, (name, inputs, positioned_text, (pos, len(slot), slot)))
         elif tag == 'expression':
             label = node.attrib.get('label')
             if label:
                 if label in producer:
                     duplicate(label)
-                producer.setdefault(label, ('Expression', [node.attrib.get('exp', '')], False))
+                producer.setdefault(label, ('Expression', [node.attrib.get('exp', '')], False, (pos, 0, '')))
         elif tag == 'cascell':
             drop('cas')
         elif tag == 'element':
@@ -276,7 +279,7 @@ def scan(root) -> dict:
                 continue
             seen_labels.add(label)
             type_ = node.attrib.get('type', '')
-            info = {'label': label, 'type': type_, 'order': pos}
+            info = {'label': label, 'type': type_, 'order': pos, 'paint_position': (pos, 0, '')}
             if type_ in ('arc', 'conicpart', 'ray'):
                 outlying = node.find('outlyingIntersections')
                 if outlying is not None:
@@ -285,6 +288,7 @@ def scan(root) -> dict:
             if prod is not None:
                 info['command'] = prod[0]
                 info['inputs'] = prod[1] or []
+                info['paint_position'] = prod[3]
                 if prod[1] is None:
                     info['invalid_inputs'] = True
                 if prod[2]:

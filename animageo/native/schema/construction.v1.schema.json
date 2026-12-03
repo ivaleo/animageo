@@ -562,6 +562,11 @@
         },
         "origin": {
           "type": "object"
+        },
+        "paintOrder": {
+          "description": "Drawing order in the source; lower values are painted first within a layer.",
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false

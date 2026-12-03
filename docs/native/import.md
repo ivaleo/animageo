@@ -1144,6 +1144,14 @@ between consecutive GeoGebra layers. This places every fill, outline and
 label above the previous layer. Invalid layers and layers of untranslated
 objects remain `dropped: layers`; translated layers do not.
 
+GeoGebra import also records a dense `paintOrder` on native elements,
+including hidden ones and objects in layer zero. It records the source's
+draw order: GeoGebra layer, the XML object's GeoClass drawing priority,
+its construction position and then its numeric command output slot. An
+unknown class keeps its construction position in the source layer.
+Hidden import helpers are ranked next to their owner when one is known.
+The Notes-specific XML `<ordering>` is not replayed.
+
 Geometry labels are imported independently of color and other style choices.
 Missing `<show>` or `label="false"` leaves the imported label off. This does
 not change the name-label default for points authored directly in native.

@@ -380,7 +380,7 @@ class _Structure:
         if not self.object(el, path, 'an element'):
             return
         self.keys(el, path, 'an element', ('id', 'type', 'producer', 'displayName'),
-                  ('id', 'type', 'producer', 'displayName', 'origin'), elementId=key)
+                  ('id', 'type', 'producer', 'displayName', 'origin', 'paintOrder'), elementId=key)
         if 'id' in el:
             self.string(el['id'], path + '/id', 'id', ID_RE)
         if 'type' in el:
@@ -389,6 +389,8 @@ class _Structure:
             self.string(el['displayName'], path + '/displayName', 'displayName')
         if 'origin' in el:
             self.object(el['origin'], path + '/origin', 'origin')
+        if 'paintOrder' in el and (type(el['paintOrder']) is not int or el['paintOrder'] < 0):
+            self.add(path + '/paintOrder', 'paintOrder must be a nonnegative integer', elementId=key)
         prod = el.get('producer')
         if 'producer' in el and self.object(prod, path + '/producer', 'producer'):
             ppath = path + '/producer'

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Native GeoGebra import records its source drawing order in the optional
+  `elements[id].paintOrder` field. It breaks ties within a paint layer
+  without relying on operation IDs.
+- Earlier library releases reject documents containing `paintOrder` during
+  schema validation. This includes GeoGebra imports written by this release.
+  The construction format and operation registry versions are unchanged.
+
 ## [1.33.0] - 2026-12-03
 
 ### Fixed

@@ -476,6 +476,16 @@ def _arc_count(plan, el_id, style_type, given, mark_counts):
     return 1 if count is None else count
 
 
+def apply_paint_order(construction, names, doc) -> None:
+    """Attach paint-only ranks without reordering the evaluated construction."""
+    given = {names.by_id[eid]: el['paintOrder'] for eid, el in doc.elements.items() if 'paintOrder' in el}
+    if not given:
+        return
+    ordered = sorted(construction.elements, key=lambda elem: given.get(elem.name, math.inf))
+    for rank, elem in enumerate(ordered):   # stable sort retains the topological tie
+        elem._native_paint_index = rank
+
+
 def apply_appearance(construction, names, plan) -> None:
     """Write an :func:`appearance_plan` into the classic elements of the
     bridge (``AnimaGeoScene.loadDocument`` and ``layout_labels``).

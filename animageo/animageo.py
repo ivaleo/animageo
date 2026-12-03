@@ -1271,7 +1271,7 @@ class AnimaGeoScene(MovingCameraScene):
         """
         from .native.document import as_document
         from .native.kernel.bridge import build_construction
-        from .native.rendering import _appearance_plan, apply_appearance, source_view
+        from .native.rendering import _appearance_plan, apply_appearance, apply_paint_order, source_view
 
         doc = as_document(doc)
         from .native.text_block import check_render_budget
@@ -1286,6 +1286,7 @@ class AnimaGeoScene(MovingCameraScene):
         self.style.export = dict(view)
         self.style.export['ptUnit_ggb'] = view['ptUnit']
         construction, names = build_construction(doc, inputs=inputs)
+        apply_paint_order(construction, names, doc)
         self.geo = construction
         self.native_names = names
         self._construction_source = {'kind': 'native', 'documentId': doc.document_id}
@@ -3713,11 +3714,8 @@ class AnimaGeoScene(MovingCameraScene):
         if zz is None:
             zz = Z_FILL
 
-        try:
-            elem_order = self.geo.elements.index(elem)
-        except ValueError:
-            elem_order = 0
-        z_tie = elem_order * _Z_ORDER_EPSILON
+        from .fill_order import fill_layer, make_fill_part, paint_index
+        z_tie = paint_index(self.geo, elem) * _Z_ORDER_EPSILON
 
         def _ordered_z(value):
             try:
@@ -3728,7 +3726,6 @@ class AnimaGeoScene(MovingCameraScene):
         zz_label = _resolve_style(self, elem, 'z_index_label', default=None)
         if zz_label is None:
             zz_label = Z_FILL_LABEL if zz == Z_FILL else Z_LABEL
-        from .fill_order import fill_layer, make_fill_part
         fill_mode = self._fill_order_mode()
         display_parts = self._fill_display_enabled()
         fill_part = (make_fill_part(self, elem, id=elem.name, base_z=zz, tie=z_tie, mode=fill_mode)

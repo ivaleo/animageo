@@ -250,6 +250,8 @@ def _place_ops(doc, recipe, binds, cid, ids, ev):
         for out in outputs:
             appearance[out['elementId']] = {'visible': False, 'role': 'aux'}
         op_ids.append(op_id)
+    from ..paint_order import append_paint_order
+    append_paint_order(data, doc.data)
     return data, made, op_ids
 
 

@@ -52,7 +52,7 @@ Argument  = {"kind": "ref", "elementId": ID}
           | {"kind": "expr", "ast": Expr}                    1.4 (a5), expr.md
           | {"kind": "template", "value": string ≤ 1000}     1.4 (a5), ops/text.free.md
 Element   = {"id": ID, "type": type, "producer": {"operationId": ID, "slot": slot},
-             "displayName": string, "origin"?: object}
+             "displayName": string, "origin"?: object, "paintOrder"?: integer}
 Input     = {"kind": "point", "value": [x, y]}                         point.free
           | {"kind": "pathParameter", "value": t, "branch"?: -1 | 1,
              "pathKind"?: "ellipse" | "hyperbola" | "parabola"}        point.on_path (pathKind 1.9)
@@ -1039,6 +1039,19 @@ this rectangle.
   broken operations come last in ID order and stay undefined.
 
 ### 9.3 Appearance
+
+An element's optional `paintOrder` records its drawing order in the
+source. It is a nonnegative integer, with smaller values painted first
+within the same native z tier. Explicit ranks come before unranked
+elements, and equal or missing ranks use the topological order. The
+same tie-break applies to the element's labels and other paint parts.
+It does not replace a style's z tier, the selected fill-order policy
+or operation evaluation.
+
+Edits that add elements to a ranked document allocate consecutive ranks
+above the previous maximum. A group of new elements keeps its relative
+order. A plain document stays unranked, deletion does not renumber,
+and copying a whole document keeps the original ranks.
 
 `appearance` is `{elementId: {visible?, label?: {mode?, text?,
 offsetWorld?, ggbPlacement?}, overrides?}}`. Each element gets:

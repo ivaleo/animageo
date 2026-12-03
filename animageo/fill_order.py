@@ -281,14 +281,21 @@ def fill_layer(scene, elem, base_z, tie, *, mode):
     return (base_z if legacy or kind == 'Conic' else Z_FILL) + tie, True
 
 
+def paint_index(construction, elem):
+    """Native paint rank, or the unchanged construction index for other elements."""
+    rank = getattr(elem, '_native_paint_index', None)
+    if rank is not None:
+        return rank
+    try:
+        return construction.elements.index(elem)
+    except ValueError:
+        return 0  # CreateMObject also accepts an unregistered standalone element.
+
+
 def stable_index(construction, elem, local=0):
     from .geo.construction import DRAW_ORDER
     group = next((i for i, types in enumerate(DRAW_ORDER) if type(elem.data) in types), len(DRAW_ORDER))
-    try:
-        index = construction.elements.index(elem)
-    except ValueError:
-        index = 0  # CreateMObject also accepts an unregistered standalone element.
-    return (group, index, local)
+    return (group, paint_index(construction, elem), local)
 
 
 

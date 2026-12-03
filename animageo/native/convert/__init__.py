@@ -592,6 +592,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     _prune(doc, keep | {helper for nid in keep for helper in helpers.get(nid, ())})
     from .ggb_inline import own_helpers
     own_helpers(doc, entries, helpers)
+    from .ggb_paint_order import apply_ggb_paint_order
+    apply_ggb_paint_order(doc, entries)
     if any(info.get('layer') for info in infos):
         for e in entries:
             if e['category'] in ('editable', 'differs'):

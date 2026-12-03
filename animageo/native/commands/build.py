@@ -1190,6 +1190,8 @@ class _Builder:
         lines = sorted(lines + [e for e in self.condition_lines
                                 if any(isinstance(c, dict) and c.get('id') == e['conditionId']
                                        for c in self.W.get('conditions') or ())], key=lambda e: e['line'])
+        from ..paint_order import append_paint_order
+        append_paint_order(self.W, self.base)
         return ParseResult(NativeDocument(self.W), self._diff(), lines,
                            sorted(self.issues, key=lambda i: (i.line, i.column)), self.requests, self.queries)
 
