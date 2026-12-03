@@ -50757,7 +50757,7 @@
   }
  ],
  "format": "animageo-recipes/v1",
- "generatedBy": "animageo 1.34.0",
+ "generatedBy": "animageo 1.34.1",
  "id": "recipes",
  "registry": "1.12"
 }
