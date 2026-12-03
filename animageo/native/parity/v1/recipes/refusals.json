@@ -3966,7 +3966,7 @@
   }
  ],
  "format": "animageo-recipes/v1",
- "generatedBy": "animageo 1.34.1",
+ "generatedBy": "animageo 1.35.0",
  "id": "refusals",
  "registry": "1.12"
 }

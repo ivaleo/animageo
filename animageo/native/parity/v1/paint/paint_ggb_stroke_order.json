@@ -2,7 +2,7 @@
  "format": "animageo-paint-parity/v1",
  "id": "paint_ggb_stroke_order",
  "registry": "1.12",
- "generatedBy": "animageo 1.34.1",
+ "generatedBy": "animageo 1.35.0",
  "cases": [
   {
    "name": "side-last-1",
