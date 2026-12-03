@@ -7,14 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-03
+
 ### Fixed
 
 - Native GeoGebra import can verify a line traced by an affine triangle
   centroid and a closed circle traced by a rotating equilateral triangle
-  center. Both keep the locus ID and source appearance. Gliders outside
-  the proved chord envelope and zero-radius descendants remain diagnosed.
-- Native GeoGebra import rechecks locus dependants on the final document
-  and traces undefined zero-radius circles across verified loci.
+  center. Both keep the locus ID and source appearance, and every
+  dependant is checked again against the final document. Gliders outside
+  the proved chord envelope stay diagnosed; an undefined zero-radius
+  circle names its cause along the whole dependent chain and is never
+  replaced by a substitute circle.
 
 ## [1.32.1] - 2026-12-03
 
@@ -4346,7 +4349,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.32.1...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.33.0...HEAD
+[1.33.0]: https://github.com/ivaleo/animageo/compare/v1.32.1...v1.33.0
 [1.32.1]: https://github.com/ivaleo/animageo/compare/v1.32.0...v1.32.1
 [1.32.0]: https://github.com/ivaleo/animageo/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/ivaleo/animageo/compare/v1.30.0...v1.31.0
