@@ -154,3 +154,84 @@ def test_simple_inline_ink_matches_native_label_math(source):
               max(b[2] for b in boxes), max(b[3] for b in boxes))
     x0, y0, x1, y1 = ink_box('$' + source + '$')
     assert actual == pytest.approx((x0 / 10, -y1 / 10, x1 / 10, -y0 / 10))
+
+
+@pytest.mark.parametrize('source', (r'\angle АБВ=90^{\circ}', r'\frac{А}{Ё}',
+                                    r'Р_{а}',
+                                    r'\mathit{Ответ}+\mathbf{Решение}', r'К^{ё}_{я}',
+                                    r'\left (x\right )', r'\left<x\right>', '{{x}}',
+                                    r"\left(x'_{1}\right)^{2}", "x'_1^2", "x^2'^3"))
+def test_new_web_profile_accepts_cyrillic_and_valid_pairs(source):
+    assert validate_text_formula(source) == source
+    assert typeset_math(source)[3]
+
+
+@pytest.mark.parametrize('source, index', [
+    ('А\u00a0+ Б', 1), ('x\u202f+y', 1), ('x\vy', 1), ('x\ufeffy', 1),
+    ('x_я', 2), (r'\sqrtё', 5), (r'\fracАВ', 5), (r'x^А', 2),
+    ('https://example.com', 0), ('2 + www.foo', 4), ('Бwww.a', 1),
+    ('x {{y}}', 2), ('a\t{{b}}', 2), ('x\n{{y}}', 2),
+    (r'\left(x\right )', 7), (r'\left (x\right)', 0),
+    (r'\left<x\right)', 0), (r'\left(x\right>', 7), ("x'^2^3", 4), ('<aя>', 0),
+])
+def test_new_web_profile_rejects_links_and_manipulated_delimiters(source, index):
+    with pytest.raises(FormulaError) as exc:
+        validate_text_formula(source)
+    assert exc.value.index == index
+
+
+def test_cyrillic_glyphs_use_native_text_faces_at_each_script_size():
+    from animageo.native.labels.block_fonts import glyph_slot
+
+    _, _, _, glyphs = typeset_math(r'А_{ё^{Б}}+\mathbf{Я}+\mathit{Ю}')
+    fonts_and_slots = [glyph_slot(item['code']) for item in glyphs]
+    assert fonts_and_slots == [
+        ('larm1000', 0xC0), ('larm0700', 0xBC), ('larm0500', 0xC1), ('cmr10', 0x2B),
+        ('labx1000', 0xDF), ('cmr10', 0x2B), ('lati1000', 0xDE),
+    ]
+    first, index, nested = glyphs[:3]
+    assert first['y'] == 0 < index['y']
+    assert nested['y'] < index['y']
+
+
+@pytest.mark.parametrize('prefix', [r'\!', r'\!\!\!\!\!', r'\!\!\!\!\!\!\!\!\!'])
+def test_rules_have_positive_geometry_with_explicit_negative_kerns(prefix):
+    from animageo.native.labels.block_fonts import RULE
+
+    source = r'\overline{' + prefix + r'\frac{\sqrt{' + prefix + r'x}}{' + prefix + 'x}}'
+    width, ascent, descent, glyphs = typeset_math(source)
+    assert width > 0 and ascent > 0 and descent > 0
+    bars = [g for g in glyphs if g['code'] == RULE]
+    assert len(bars) == 3
+    for bar in bars:
+        x0, y0, x1, y1 = bar['ink']
+        assert bar['scaleX'] == pytest.approx(x1 - x0)
+        assert bar['scaleX'] > 0
+        assert bar['scaleY'] == pytest.approx(y1 - y0)
+        assert bar['scaleY'] > 0
+
+
+def test_tall_parentheses_and_radical_use_unstretched_caps():
+    from animageo.native.labels.block_fonts import RULE, glyph_slot
+
+    # Delimiters outside this nest exceed the last single-glyph size at 10pt.
+    body = 'x'
+    for _ in range(14):
+        body = r'\frac{1}{' + body + '}'
+    for lhs, rhs, expected in [
+        (r'\left(', r'\right)', {0x30, 0x40, 0x31, 0x41}),
+        (r'\left[', r'\right]', {0x32, 0x34, 0x33, 0x35}),
+        (r'\left\{', r'\right\}', {0x38, 0x3C, 0x3A, 0x39, 0x3D, 0x3B}),
+        (r'\sqrt{', '}', {0x76, 0x74}),
+    ]:
+        _, ascent, descent, glyphs = typeset_math(lhs + body + rhs, True)
+        caps = {}
+        for g in glyphs:
+            if g['code'] == RULE:
+                continue
+            font, slot = glyph_slot(g['code'])
+            if font == 'cmex10' and slot in expected:
+                caps[slot] = g
+        assert ascent + descent > 3
+        assert set(caps) == expected
+        assert all(v['scaleX'] == v['scaleY'] == 1 for v in caps.values())

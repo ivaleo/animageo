@@ -6,12 +6,14 @@ meaning as in the native label measurer.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from itertools import groupby
 
 from .block_fonts import font_metrics, glyph, rule, shifted
+from .block_math import _Atom, _CYRILLIC
 from .tex import (BIN, CLOSE, FAMILIES, INNER, MATH_CHARS, MATH_SPACES, MATH_SYMBOLS,
                   OPEN, OP, ORD, PUNCT, REL, SCRIPT_STYLE, SIZE_INDEX, SPACING, TEXT_STYLE,
-                  THICK_MU, THIN_MU, MED_MU, lig_kern, metrics)
+                  TEXT_CODES, THICK_MU, THIN_MU, MED_MU, lig_kern, metrics)
 
 _FAMILIES = {**FAMILIES, 'bold': ('cmbx10', 'cmbx7', 'cmbx5'), 'italic': ('cmti10',) * 3}
 _ALPHABETS = {'mathrm': 'rm', 'mathit': 'italic', 'mathbf': 'bold', 'mathcal': 'sy', 'mathbb': 'bm'}
@@ -27,8 +29,8 @@ _LITERAL = {**MATH_CHARS, "'": (ORD, 'sy', 0x30, False)}
 _FENCES = {
     '(': (OPEN, 'rm', 0x28, (0x00, 0x10, 0x12, 0x20)),
     ')': (CLOSE, 'rm', 0x29, (0x01, 0x11, 0x13, 0x21)),
-    '[': (OPEN, 'rm', 0x5B, (0x02, 0x68, 0x16, 0x22)),
-    ']': (CLOSE, 'rm', 0x5D, (0x03, 0x69, 0x17, 0x23)),
+    '[': (OPEN, 'rm', 0x5B, (0x02, 0x68, 0x14, 0x22)),
+    ']': (CLOSE, 'rm', 0x5D, (0x03, 0x69, 0x15, 0x23)),
     r'\{': (OPEN, 'sy', 0x66, (0x08, 0x6E, 0x1A, 0x28)),
     r'\}': (CLOSE, 'sy', 0x67, (0x09, 0x6F, 0x1B, 0x29)),
     r'\langle': (OPEN, 'sy', 0x68, (0x0A, 0x44, 0x1C, 0x2A)),
@@ -44,6 +46,16 @@ for _name, _base, _cls in [
     (r'\lVert', r'\Vert', OPEN), (r'\rVert', r'\Vert', CLOSE),
 ]:
     _FENCES[_name] = (_cls, *_FENCES[_base][1:])
+
+# TFM extensible recipes: top, repeat, bottom, optional middle. The repeat
+# pieces have straight sides, so one stretched piece has the same weight as
+# a stack of repeats. Curved caps and the corners keep their design size.
+_EXTENSIBLE = {
+    0x20: (0x30, 0x42, 0x40), 0x21: (0x31, 0x43, 0x41),
+    0x22: (0x32, 0x36, 0x34), 0x23: (0x33, 0x37, 0x35),
+    0x28: (0x38, 0x3E, 0x3A, 0x3C), 0x29: (0x39, 0x3E, 0x3B, 0x3D),
+    0x73: (0x76, 0x75, 0x74),
+}
 
 _FUNCTIONS = frozenset('sin cos tan cot arcsin arccos arctan sec csc sinh cosh tanh exp ln log lim min max deg'.split())
 _LARGE_OPS = {'sum': (0x50, 0x58), 'prod': (0x51, 0x59), 'oint': (0x48, 0x49),
@@ -82,6 +94,11 @@ def _char(font, code, scale=1.0):
 
 def _family(font, code, style):
     i = SIZE_INDEX[style]
+    if font == 'cyrillic_tx':
+        return _char(FAMILIES['tx'][i], code)
+    if font in ('cyrillic_bold', 'cyrillic_italic'):
+        face = 'labx1000' if font == 'cyrillic_bold' else 'lati1000'
+        return _char(face, code, _EM_SCALE[i])
     if font == 'text':
         return _char('larm1000', code, _EM_SCALE[i])
     return _char(_FAMILIES[font][i], code, _EM_SCALE[i] if font == 'italic' else 1.0)
@@ -133,7 +150,7 @@ def _atom_class(atom):
     if atom.kind == 'fence':
         return _FENCES[atom.token][0]
     if atom.kind == 'literal':
-        return _LITERAL[atom.token][0]
+        return ORD if atom.token in _CYRILLIC else _LITERAL[atom.token][0]
     if atom.kind == 'sized':
         return INNER
     if atom.kind == 'function' and atom.token in _FRACTIONS:
@@ -150,7 +167,34 @@ def _atom_class(atom):
     return ORD
 
 
+def _place_primes(atoms):
+    # The editor treats an apostrophe as an atom. Fold runs of primes into
+    # the preceding atom's scripts when all their scripts can be preserved.
+    def is_prime(atom):
+        return atom.kind == 'literal' and atom.token == "'"
+
+    result = []
+    for primes, group in groupby(atoms, key=is_prime):
+        if not primes:
+            result.extend(group)
+            continue
+        run = tuple(group)
+        base = result[-1] if result else None
+        subs = [atom.sub for atom in run if atom.sub]
+        if base is None or base.kind == 'space' or len(subs) + bool(base.sub) > 1:
+            result.extend(run)
+            continue
+        sup = [*base.sup]
+        for atom in run:
+            sup.append(_Atom('command', 'prime'))
+            sup.extend(atom.sup)
+        result[-1] = replace(base, sup=tuple(sup), sub=subs[0] if subs else base.sub)
+    return result
+
+
 def _math_list(atoms, style, alphabet):
+    if any(atom.kind == 'literal' and atom.token == "'" for atom in atoms):
+        atoms = _place_primes(atoms)
     classes = _classes(atoms)
     dimension = _sy(style, 6) / 18
     pen, previous, parts = 0.0, None, []
@@ -179,6 +223,9 @@ def _math_list(atoms, style, alphabet):
 
 def _char_spec(atom, alphabet):
     if atom.kind == 'literal':
+        if atom.token in _CYRILLIC:
+            family = alphabet if alphabet in ('bold', 'italic') else 'tx'
+            return 'cyrillic_' + family, TEXT_CODES[atom.token]
         _, family, code, letter = _LITERAL[atom.token]
         if ((letter or atom.token.isdigit()) and alphabet in ('rm', 'bold', 'italic')) or (
                 letter and alphabet in ('sy', 'bm') and atom.token.isupper()):
@@ -196,7 +243,7 @@ def _math_kern(atom, cls, nxt, style, alphabet):
     if None in pair or pair[0][0] != pair[1][0]:
         return 0.0
     family, left = pair[0]
-    if family in ('bold', 'italic', 'text'):
+    if family in ('bold', 'italic', 'text') or family.startswith('cyrillic_'):
         return 0.0
     match = lig_kern(FAMILIES[family][SIZE_INDEX[style]], left, pair[1][1])
     return match[1] / 10 if match and match[0] == 'k' else 0.0
@@ -294,8 +341,27 @@ def _extent(box):
     return result
 
 
+def _extensible_glyph(recipe, size, target):
+    top, repeat, bottom, *mid = (_char('cmex10', code, size) for code in recipe)
+    fixed = sum(piece.height + piece.depth for piece in (top, bottom, *mid))
+    fill = max(0.0, target - fixed) / (1 + len(mid))
+    if fill > 1e-9:
+        stretch = fill / (repeat.height + repeat.depth)
+        stem = _Box(repeat.width, repeat.height * stretch, repeat.depth * stretch,
+                    [_stretch(g, scale_y=stretch) for g in repeat.glyphs])
+        pieces = (top, stem, *mid, stem, bottom) if mid else (top, stem, bottom)
+    else:
+        pieces = (top, *mid, bottom)
+    y, parts = 0.0, []
+    width = max(piece.width for piece in pieces)
+    for piece in pieces:
+        parts.append((piece, (width - piece.width) / 2, y + piece.height))
+        y += piece.height + piece.depth
+    return _compose(width, parts)
+
+
 def _sized_glyph(base, extended, style, target):
-    """Use natural sizes first, then stretch the longest variant vertically."""
+    """Choose a natural size, an extensible recipe or a scaled delimiter."""
     scale = _EM_SCALE[SIZE_INDEX[style]]
     _, top, _, bottom = _ink(base)
     # Font ink bounds are rounded to the outlines' control points.
@@ -307,6 +373,9 @@ def _sized_glyph(base, extended, style, target):
         _, top, _, bottom = _ink(base)
         if bottom - top >= target - tolerance:
             return base
+    recipe = _EXTENSIBLE.get(extended[-1]) if extended else None
+    if recipe is not None:
+        return _extensible_glyph(recipe, scale, target)
     factor = target / (bottom - top)
     return _Box(base.width, base.height * factor, base.depth * factor,
                 [_stretch(g, scale_y=factor) for g in base.glyphs])
@@ -373,7 +442,8 @@ def _fraction(args, name, style, alphabet):
     if is_binomial:
         return _fenced(_compose(width, parts), '(', ')', style)
     fraction = _compose(width + 0.24, [(box, x + 0.12, y) for box, x, y in parts])
-    fraction.glyphs.insert(len(num.glyphs), rule(0.12, -axis - theta / 2, width, theta))
+    if width > 0:
+        fraction.glyphs.insert(len(num.glyphs), rule(0.12, -axis - theta / 2, width, theta))
     return fraction
 
 
@@ -397,13 +467,16 @@ def _radical(args, style, alphabet):
         shift = 0.0
     result = _compose(width, parts)
     start = shift + min(radical.width, end_ink) - roof / 2
-    result.glyphs.append(rule(start, top, width - start, roof))
+    if width > start:
+        result.glyphs.append(rule(start, top, width - start, roof))
     return result
 
 
 def _accent(name, body, style):
     theta = _theta(style)
     if name in ('overline', 'underline'):
+        if body.width <= 0:
+            return body
         top = -body.height - 4 * theta if name == 'overline' else body.depth + 3 * theta
         ink = rule(0, top, body.width, theta)
         return _compose(body.width, [(body, 0, 0), (_Box(glyphs=[ink]), 0, 0)])

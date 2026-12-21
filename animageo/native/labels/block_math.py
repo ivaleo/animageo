@@ -27,10 +27,14 @@ def _commands() -> dict:
 
 _TOKEN = re.compile(r'\\(?:[A-Za-z]+|[^\r\n])|.', re.DOTALL)
 _HTML = re.compile(r'<[!?]|</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>')
-_WHITESPACE = frozenset('\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005'
-                        '\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff')
+_URL = re.compile(r'\b(?:[A-Za-z][A-Za-z0-9+.-]*://|www\.[A-Za-z0-9])', re.IGNORECASE | re.ASCII)
+_MANIM_DELIMITER = re.compile(r'\\(left|right)(?=[()\[\]{}|.\\])')
+_DELIMITER_WORD = re.compile(r'\\(?:left|right)(?![A-Za-z])')
+_MANIM_GROUP = re.compile(r'[ \t\r\n]\{\{')
+_WHITESPACE = frozenset(' \t\r\n')
 _ARGUMENT = frozenset('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-.,')
-_LITERAL = _ARGUMENT | frozenset("*/=<>:;!?|'")
+_CYRILLIC = frozenset('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя')
+_LITERAL = _ARGUMENT | _CYRILLIC | frozenset("*/=<>:;!?|'")
 _GROUPS = {'{': ('}',), '(': (')', ']'), '[': (']', ')'), r'\{': (r'\}',)}
 _CLOSERS = frozenset({'}', ')', ']', r'\}', r'\right'})
 _SIZED_DELIMITERS = frozenset('()[]|.<>')
@@ -93,17 +97,6 @@ class _Parser:
                 if last is None or getattr(last, name):
                     raise FormulaError('A base can have only one superscript and one subscript.', index)
                 setattr(last, name, self.argument(depth))
-            elif token == "'" and last is not None and not last.sup:
-                # TeX's prime shorthand, possibly followed by an explicit power.
-                prime = _Atom('command', 'prime')
-                primes = [prime]
-                while self.peek()[0] == "'":
-                    self.take()
-                    primes.append(prime)
-                if self.peek()[0] == '^':
-                    self.take()
-                    primes.extend(self.argument(depth))
-                last.sup = tuple(primes)
             elif token in _GROUPS:
                 parts, closer = self.expression(depth + 1, _GROUPS[token])
                 if token == '{':
@@ -167,13 +160,31 @@ def _parse(latex):
         raise FormulaError('Formula source must be a string.', 0)
     if len(latex) > MAX_FORMULA_LENGTH:
         raise FormulaError(f'Formula is limited to {MAX_FORMULA_LENGTH} characters.', MAX_FORMULA_LENGTH)
+    dollar = latex.find('$')
+    if dollar != -1:
+        raise FormulaError('Formula source must omit dollar delimiters.', dollar)
     markup = _HTML.search(latex)
     if markup:
         raise FormulaError('HTML markup is outside the formula profile.', markup.start())
     doubled = latex.find('^^')
     if doubled != -1:
         raise FormulaError('Invalid superscript marker.', doubled)
-    return _Parser(latex).expression()[0]
+    items = _Parser(latex).expression()[0]
+    # Keep the same input profile as free-text math, whose Manim path
+    # interprets some pairs and double groups specially before TeX.
+    double_group = _MANIM_GROUP.search(latex)
+    if double_group:
+        raise FormulaError('A double group cannot follow whitespace.', double_group.start() + 1)
+    delimiters = list(_MANIM_DELIMITER.finditer(latex))
+    lefts = sum(m.group(1) == 'left' for m in delimiters)
+    if lefts * 2 != len(delimiters):
+        matched = {m.start() for m in delimiters}
+        first = next(m for m in _DELIMITER_WORD.finditer(latex) if m.start() not in matched)
+        raise FormulaError(r'Asymmetric \left / \right spelling in formula.', first.start())
+    url = _URL.search(latex)
+    if url:
+        raise FormulaError('Link addresses are outside the formula profile.', url.start())
+    return items
 
 
 def validate_text_formula(latex: str) -> str:
