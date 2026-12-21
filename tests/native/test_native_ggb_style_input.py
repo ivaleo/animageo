@@ -63,10 +63,12 @@ def _assert_release_report_with_native_fixes(doc, report):
         w['code'] == 'label_mode_unsupported' and w['ggb_name'] in labels)]
     baseline['document_hash'] = 'sha256:47170b5f2c7ce2d3411a2873e56c05564a4407e6c6c7e05f197c93b18bc37b41'
     assert report['document_hash'] == native.content_hash(doc)
+    assert report['registry'] == native.__registry_version__
     legacy = {**doc, 'elements': {eid: {k: v for k, v in elem.items() if k != 'paintOrder'}
                                   for eid, elem in doc['elements'].items()}}
     comparable = {k: v for k, v in report.items() if k != 'library'}
     comparable['document_hash'] = native.content_hash(legacy)
+    comparable['registry'] = baseline['registry']
     assert _report_bytes(comparable) == _report_bytes(baseline)
 
 

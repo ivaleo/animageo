@@ -1,7 +1,7 @@
 {
  "format": "animageo-dsl-map/v1",
  "mapVersion": 11,
- "registry": "1.15",
+ "registry": "1.16",
  "commands": {
   "abs_i": {
    "factory": "Abs",

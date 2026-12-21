@@ -45,6 +45,9 @@ def source_file(tmp_path, settings=SETTINGS, *, extra='', body=BODY, coords=COOR
 def test_default_wire_unchanged_except_for_saved_arc_size(tmp_path):
     path = source_file(tmp_path)
     doc, report = native.from_ggb(path, id_namespace=NS)
+    assert report['document_hash'] == native.content_hash(doc)
+    assert report['registry'] == native.__registry_version__
+    report['registry'] = '1.15'  # Registry recorded by BASELINE.
     for element in doc['elements'].values():
         element.pop('paintOrder')
     report['document_hash'] = native.content_hash(doc)

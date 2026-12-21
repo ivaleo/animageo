@@ -146,6 +146,9 @@ def classic(data, font, layout, path, *, svg=None):
 
 def test_default_wire_bytes():
     doc, report = import_scene(source())
+    assert report['document_hash'] == native.content_hash(doc)
+    assert report['registry'] == native.__registry_version__
+    report['registry'] = '1.15'  # Registry recorded by LEGACY.
     # The optional paint rank belongs to the source-drawing contract, not
     # the legacy world-label wire shape checked by this snapshot.
     for element in doc['elements'].values():
