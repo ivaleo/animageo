@@ -5,13 +5,14 @@ from copy import deepcopy
 import subprocess
 import tempfile
 from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 from xml.etree import ElementTree
 
 from .constants import GGB_FONT_SCALE
 from .geo.lib_elements import resolve_text_position
 from .native.labels.tex import metrics
-from .native.text_block import (ACCENT_OUTLINE_POINTS, BASE_OUTLINE_POINTS, EM_PT, FONT, FONT_SIZES, GLYPH_FONTS, _ACCENTS,
+from .native.text_block import (ACCENT_OUTLINE_POINTS, BASE_OUTLINE_POINTS, EM_PT, FONT, GLYPH_FONTS, _ACCENTS,
                                 block_font_size, drawing_glyphs, layout_ink, layout_text_block, line_tex)
 from .style.resolver import resolve
 
@@ -227,30 +228,61 @@ def render_block(scene, elem, ctx):
     return group
 
 
+# All spans start and end at the same point. In PDF mode we can use a
+# single transform without graphicx building a stack of boxes per span.
+# This also fits 20,000 individually sized runs in default pdfTeX memory.
+_BLOCK_SCALE_TEX = (
+    r'\def\agtbscale#1#2#3{\scalebox{#1}[#2]{#3}}'
+    r'\ifdefined\pdfsetmatrix\ifnum\pdfoutput>0\relax'
+    r'\def\agtbscale#1#2#3{\pdfsave\pdfsetmatrix{#1 0 0 #2}#3\pdfrestore}'
+    r'\fi\fi'
+)
+
+
 def _structured_line_tex(line):
-    """Position only verified font slots and rules, never source strings."""
+    """Place glyphs in zero-width boxes, sharing each consecutive scale."""
     from .native.labels.block_fonts import FONTS, RULE, glyph_slot
 
-    loads, pieces = {}, []
-    cursor = 0
-    for g in drawing_glyphs(line):
-        sx, sy = g['scaleX'], g['scaleY']
-        x, y = round(g['x'] * 65536), round(-g['y'] * 65536)
-        if g['code'] == RULE:
-            body = rf'\vrule width{round(sx * 65536)}sp height0sp depth{round(sy * 65536)}sp'
-        else:
-            font, slot = glyph_slot(g['code'])
-            name = 'tbfont' + chr(ord('a') + FONTS.index(font))
-            if font not in loads:
-                scale = FONT_SIZES.get(font, 7 if font.endswith('7') else 5 if font.endswith('5') else 10)
-                loads[font] = rf'\font\{name}={font} at {scale / EM_PT:g}pt'
-            body = rf'{{\{name}\char{slot}\relax}}'
-            if sx != 1 or sy != 1:
-                body = rf'\scalebox{{{sx:.9f}}}[{sy:.9f}]{{{body}}}'
-        pieces.append(rf'\kern{x - cursor}sp\rlap{{\raise{y}sp\hbox{{{body}}}}}')
-        cursor = x
-    pieces.append(rf'\kern{-cursor}sp')
-    return '{' + ''.join(loads.values()) + r'\hbox{' + '%\n'.join(pieces) + '}}'
+    def design_size(font):
+        if font.endswith(('7', '0700')):
+            return 7
+        if font.endswith(('5', '0500')):
+            return 5
+        return 10
+
+    def scale(g):
+        if g['code'] == RULE:  # Rules already carry absolute width and height.
+            return 1, 1
+        return g['scaleX'], g['scaleY']
+
+    loads, spans = {}, []
+    for (sx, sy), group in groupby(drawing_glyphs(line), scale):
+        # One graphicx transform per glyph exhausts pdfTeX's main memory
+        # on long blocks. Each span starts and ends at the line origin.
+        pieces = []
+        cursor = 0
+        for g in group:
+            x, y = round(g['x'] / sx * 65536), round(-g['y'] / sy * 65536)
+            if g['code'] == RULE:
+                w, h = round(g['scaleX'] * 65536), round(g['scaleY'] * 65536)
+                body = rf'\vrule width{w}sp height0sp depth{h}sp\kern-{w}sp'
+            else:
+                font, slot = glyph_slot(g['code'])
+                name = 'tbfont' + chr(ord('a') + FONTS.index(font))
+                if font not in loads:
+                    loads[font] = rf'\font\{name}={font} at {design_size(font) / EM_PT:g}pt'
+                # Cancel the actual TeX width, including its sp rounding.
+                body = rf'{{\{name}\char{slot}\relax\kern-\fontcharwd\{name}{slot}\relax}}'
+            if y:
+                body = rf'\raise{y}sp\hbox{{{body}}}'
+            pieces.append(rf'\kern{x - cursor}sp{body}')
+            cursor = x
+        pieces.append(rf'\kern{-cursor}sp')
+        body = '%\n'.join(pieces)
+        if (sx, sy) != (1, 1):
+            body = rf'\agtbscale{{{sx:.9f}}}{{{sy:.9f}}}{{{body}}}'
+        spans.append(body)
+    return '{' + '%\n'.join(loads.values()) + '%\n' + r'\hbox{' + '%\n'.join(spans) + '}}'
 
 
 def emit_block(ctx, elem, labels):
@@ -267,6 +299,8 @@ def emit_block(ctx, elem, labels):
     structured = layout['format'] == 'animageo-text-block-layout/v2'
     set_line = _structured_line_tex if structured else line_tex
     with ctx.part('body'):
+        if structured:
+            ctx.doc.line(_BLOCK_SCALE_TEX)
         for i, line in enumerate(layout['lines']):
             # Keep the complete reading-order artifact, including clipped rows.
             if structured:

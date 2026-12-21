@@ -113,3 +113,29 @@ def test_structured_blocks_do_not_enter_the_free_text_tex_queue():
         # Batch TeX callers inspect every Text in the bridge. V2 has a
         # complete visual representation in the glyph atlas.
         assert text_to_display_latex(construction, obj, 2) == ('' if structured else 'plain')
+
+
+@pytest.mark.parametrize('individual', [False, True])
+def test_maximum_scaled_block_uses_bounded_tex_memory(tmp_path, individual):
+    """A transform box per character exhausted default pdfTeX memory."""
+    pytest.importorskip('manim')
+    doc = rich_doc()
+    args = doc['operations']['op_t']['args']
+    args['widthEm']['value'] = 120
+    if individual:
+        runs = [text('x', size=0.5 + i / 20000) for i in range(20000)]
+    else:
+        runs = [text('x' * 20000, bold=True, size=0.6)]
+    args['content']['value'] = block(*runs)
+    doc['appearance']['t'] = {'overrides': {'font_size_px': 0.5}}
+    native.render(doc, fmt='tex', out=tmp_path / 'full.tex', report=False)
+    body = (tmp_path / 'full.tex').read_text()
+    assert body.count(r'\char120') == 20000
+    if not individual:
+        assert body.count(r'\agtbscale{') <= body.count(r'\node[')
+    assert max(map(len, body.splitlines())) < 1000
+    if shutil.which('pdflatex'):
+        result = subprocess.run(['pdflatex', '-no-shell-escape', '-interaction=nonstopmode',
+                                 '-halt-on-error', 'full.tex'],
+                                cwd=tmp_path, capture_output=True, timeout=45)
+        assert result.returncode == 0, result.stdout[-2000:].decode(errors='replace')
