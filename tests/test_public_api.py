@@ -168,31 +168,40 @@ def _diff(expected: dict, actual: dict) -> list:
 class TestNative:
     def test_names(self, snapshot):
         assert native_api()['all'] == sorted(snapshot['native']['all'] +
-            ['UnsupportedGlyphError', 'layout_text_block', 'normalize_text_block', 'text_block_plain_text'])
+            ['UnsupportedGlyphError', 'layout_text_block', 'normalize_text_block', 'text_block_plain_text',
+             'TextBlockError', 'validate_text_block', 'validate_text_formula', 'text_block_glyph_codes',
+             'text_block_glyph_paths'])
 
     def test_signatures(self, snapshot):
         current = native_api()['names']
         # A capability is additive; retain the previous API snapshot as the
         # compatibility baseline and pin this extension explicitly.
-        assert current['FEATURES']['value'] == snapshot['native']['names']['FEATURES']['value'] + ['fill_order', 'tangency', 'conic_elements', 'text.block']
+        assert current['FEATURES']['value'] == snapshot['native']['names']['FEATURES']['value'] + ['fill_order', 'tangency', 'conic_elements', 'text.block', 'text.block.v2']
         for name, expected in {
             'layout_text_block': "(content, widthEm=30, size=1, align='left', *, text_style=None)",
             'normalize_text_block': '(text)',
             'text_block_plain_text': '(content)',
+            'text_block_glyph_codes': '()',
+            'text_block_glyph_paths': '(codes)',
+            'validate_text_block': '(content)',
+            'validate_text_formula': '(latex)',
         }.items():
             assert current.pop(name) == {'kind': 'function', 'signature': expected}
+        assert current.pop('TextBlockError') == {
+            'kind': 'exception', 'members': {'to_dict': '(self)'},
+            'signature': "(message, *, code='invalid_text_block', paragraph_index=None, run_index=None, field=None, index=None)"}
         assert current.pop('UnsupportedGlyphError') == {
             'kind': 'exception', 'signature': '(char, index)', 'members': {'code': 'attribute', 'to_dict': '(self)'}}
-        assert current['__registry_version__']['value'] == '1.15'
+        assert current['__registry_version__']['value'] == '1.16'
         current['__registry_version__'] = snapshot['native']['names']['__registry_version__']
-        assert current['Evaluated']['signature'] == snapshot['native']['names']['Evaluated']['signature'].replace("registry='1.13'", "registry='1.15'")
+        assert current['Evaluated']['signature'] == snapshot['native']['names']['Evaluated']['signature'].replace("registry='1.13'", "registry='1.16'")
         current['Evaluated']['signature'] = snapshot['native']['names']['Evaluated']['signature']
         current['FEATURES'] = snapshot['native']['names']['FEATURES']
         assert _diff(snapshot['native']['names'], current) == []
 
     def test_names_the_web_imports_outside_all(self, snapshot):
         current = native_api()['outside_all']
-        assert current['REGISTRY_VERSION']['value'] == '1.15'
+        assert current['REGISTRY_VERSION']['value'] == '1.16'
         current['REGISTRY_VERSION'] = snapshot['native']['outside_all']['REGISTRY_VERSION']
         assert _diff(snapshot['native']['outside_all'], current) == []
 

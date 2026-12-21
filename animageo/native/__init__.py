@@ -71,7 +71,7 @@ from .registry import REGISTRY_VERSION, Registry, registry, signature_hash
 from .labels import layout_labels
 from .text_block import (
     TextBlockError, UnsupportedGlyphError, layout_text_block, normalize_text_block, text_block_plain_text,
-    validate_text_block, validate_text_formula,
+    text_block_glyph_codes, text_block_glyph_paths, validate_text_block, validate_text_formula,
 )
 from .commands import parse_commands, print_commands
 from .rendering import RenderResult, render, source_view
@@ -97,7 +97,8 @@ FEATURES = ('triangle', 'locus', 'steps', 'describe', 'render.eps', 'render.tikz
             'import_report.text_template', 'import_report.text_literals', 'convert.command_synonyms',
             'convert.ggb_expressions', 'style_keys', 'resolve_paint', 'label.halo', 'label.parts',
             'timeline.effects', 'render.t.effects', 'view_axes_grid', 'functions', 'conics', 'drag', 'regions',
-            'typed_expressions', 'line_equation', 'function_analysis', 'fill_order', 'tangency', 'conic_elements', 'text.block')
+            'typed_expressions', 'line_equation', 'function_analysis', 'fill_order', 'tangency', 'conic_elements', 'text.block',
+            'text.block.v2')
 
 # Experimental features (``has`` answers them): outside ``FEATURES`` and the
 # public API snapshot, they may change or go without deprecation.
@@ -159,7 +160,9 @@ def has(feature: str) -> bool:
     ``typed_expressions`` — typed expression slots (``result``), the family
     ``operand``, ``point.expression`` and ``vector.expression``
     (``docs/native/expr.md`` §6); ``line_equation`` — ``line.equation``
-    (``docs/native/ops/line.equation.md``). Experimental, one of
+    (``docs/native/ops/line.equation.md``); ``text.block`` (registry 1.14):
+    literal text blocks; ``text.block.v2`` (registry 1.16): styled runs and
+    bounded inline and display math. Experimental, one of
     :data:`EXPERIMENTAL_FEATURES`: ``space`` — :mod:`animageo.native.space`,
     the space registry 1.0 (``docs/native/space.md``)."""
     return feature in FEATURES or feature in EXPERIMENTAL_FEATURES
@@ -201,6 +204,8 @@ __all__ = [
     'layout_text_block',
     'normalize_text_block',
     'text_block_plain_text',
+    'text_block_glyph_codes',
+    'text_block_glyph_paths',
     'validate_text_block',
     'validate_text_formula',
     'load',

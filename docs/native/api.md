@@ -52,8 +52,8 @@ Read, check and write `animageo-construction/v1` (kernel.md §1–§2).
 
 The operation registry `ops/v1` (kernel.md §4) and what this library can do.
 
-- `REGISTRY_VERSION = '1.15'`
-- `__registry_version__ = '1.15'`
+- `REGISTRY_VERSION = '1.16'`
+- `__registry_version__ = '1.16'`
 - `class Registry(version, ops, groups, types, families, policies, reasons, numeric, index=<factory>, paths=<factory>, number_units=<factory>, mark_kinds=<factory>, family_since=<factory>, number_literal_since=<factory>)` — The loaded registry: records by op, service catalogs and the index.
 - `registry()` — The registry shipped with this library (cached).
 - `signature_hash(record)` — `"sha256:<hex>"` of the canonical JSON of `signature()`.
@@ -62,12 +62,18 @@ The operation registry `ops/v1` (kernel.md §4) and what this library can do.
 
 ## Text blocks
 
-Literal `text.block` content and layout (registry 1.14, capability `text.block`).
+Text block content and layout. Literal blocks require registry 1.14 and
+`text.block`. Structured blocks require registry 1.16 and `text.block.v2`.
 See [text.block](ops/text.block.md) for the content, style and resource limits.
 
 - `normalize_text_block(text)` — Convert plain Unicode text to canonical `text-block/v1` paragraphs and runs.
-- `text_block_plain_text(content)` — Reconstruct plain text from canonical content, preserving line breaks and spaces.
-- `layout_text_block(content, widthEm=30, size=1, align='left', *, text_style=None)` — Lay out literal text in em and return the positioned lines, font metrics version and content hash without starting a renderer.
+- `text_block_plain_text(content)` — Read text and bare formula sources in order, preserving explicit breaks and spaces.
+- `layout_text_block(content, widthEm=30, size=1, align='left', *, text_style=None)` — Lay out text and math in em and return positioned lines, the font metrics version and the artifact hash without starting a renderer.
+- `validate_text_block(content)` — Check v1 or v2 content and return an independent copy.
+- `validate_text_formula(latex)` — Check a formula against the structured block profile and return its original spelling.
+- `text_block_glyph_codes()` — Return the set of drawable atlas codes without loading the renderer.
+- `text_block_glyph_paths(codes)` — Return cubic outline data keyed by decimal code for the requested glyphs.
+- `exception TextBlockError(message, *, code='invalid_text_block', paragraph_index=None, run_index=None, field=None, index=None)` — A version, run or formula error with a JSON pointer. Use `to_dict()` to obtain the failing source location.
 - `exception UnsupportedGlyphError(char, index)` — A character of the content without a glyph: `code` (`unsupported_glyph`), `char` and `index`, the code-point offset of its grapheme in `text_block_plain_text`; `to_dict()` adds `codepoint`.
 
 ## Evaluation and checks
@@ -75,7 +81,7 @@ See [text.block](ops/text.block.md) for the content, style and resource limits.
 Values, states and reasons (kernel.md §5–§7); checks and the general case (checks.md).
 
 - `EVALUATED_FORMAT = 'animageo-evaluated/v1'`
-- `class Evaluated(document_id, scale, elements, diagnostics, tolerances, library='', registry='1.15', computed=<factory>, t=None, visible=None)` — The result of `evaluate()`; `to_dict()` is `animageo-evaluated/v1`.
+- `class Evaluated(document_id, scale, elements, diagnostics, tolerances, library='', registry='1.16', computed=<factory>, t=None, visible=None)` — The result of `evaluate()`; `to_dict()` is `animageo-evaluated/v1`.
 - `evaluate(doc, *, inputs=None, t=None, timeline=None)` — Values, states and reasons of every element of `doc`.
 - `project(doc, element_id, xy, *, inputs=None)` — The path parameter of the point of a path nearest to `xy`.
 - `project_input(doc, element_id, xy, *, inputs=None)` — The input of a `point.on_path` point at the point of a path nearest to `xy`: `{"kind": "pathParameter", "value"}`, on a conic with `pathKind` and on a hyperbola with the nearest `branch` (1.14.0, kernel.md §16).

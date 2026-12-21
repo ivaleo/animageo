@@ -376,20 +376,27 @@ def check_render_budget(doc, block_ops):
         codepoints += len(plain)
         if codepoints > MAX_SCENE_CODEPOINTS:
             raise ValueError(f'text.block: scene render limit is {MAX_SCENE_CODEPOINTS} Unicode code points')
-        for match in _GRAPHEMES.finditer(plain):
-            raw = match.group()
-            if raw not in (' ', '\u00a0', '\n'):
-                for char in _glyph_chars(raw):
-                    count = len(symbols[char][2]) if char in symbols else 1
-                    glyphs += count
-                    outline_points += count * (ACCENT_OUTLINE_POINTS if char in _ACCENTS else BASE_OUTLINE_POINTS)
-                if glyphs > MAX_SCENE_GLYPHS:
-                    raise ValueError(f'text.block: scene render limit is {MAX_SCENE_GLYPHS} glyphs')
-                if outline_points > MAX_SCENE_OUTLINE_POINTS:
-                    raise ValueError(f'text.block: scene render limit is {MAX_SCENE_OUTLINE_POINTS} outline points')
+        if content['version'] == 'text-block/v2':
+            from .text_block_layout import render_cost
+            count, points = render_cost(content)
+            glyphs += count
+            outline_points += points
+        else:
+            for match in _GRAPHEMES.finditer(plain):
+                raw = match.group()
+                if raw not in (' ', '\u00a0', '\n'):
+                    for char in _glyph_chars(raw):
+                        count = len(symbols[char][2]) if char in symbols else 1
+                        glyphs += count
+                        limit = ACCENT_OUTLINE_POINTS if char in _ACCENTS else BASE_OUTLINE_POINTS
+                        outline_points += count * limit
+        if glyphs > MAX_SCENE_GLYPHS:
+            raise ValueError(f'text.block: scene render limit is {MAX_SCENE_GLYPHS} glyphs')
+        if outline_points > MAX_SCENE_OUTLINE_POINTS:
+            raise ValueError(f'text.block: scene render limit is {MAX_SCENE_OUTLINE_POINTS} outline points')
 
 
-def _cluster(text, font, symbols, index):
+def _cluster(text, font, symbols, index, make_glyph=_glyph):
     chars = font['chars']
     if text in (' ', '\u00a0'):
         return font['params'][1] / EM_PT, []
@@ -401,12 +408,12 @@ def _cluster(text, font, symbols, index):
             accent = chars[code]
             x = base_x + (base_width - accent[0] / EM_PT) / 2
             y = -(base_height - font['params'][4] / EM_PT)
-            glyphs.append(_glyph(code, x, y))
+            glyphs.append(make_glyph(code, x, y))
             continue
         if ch in symbols:
             advance, height, parts = symbols[ch]
             base_x, base_width, base_height = width, advance / EM_PT, height / EM_PT
-            glyphs.extend(_glyph(gid, width + dx / EM_PT, dy / EM_PT) for gid, dx, dy in parts)
+            glyphs.extend(make_glyph(gid, width + dx / EM_PT, dy / EM_PT) for gid, dx, dy in parts)
             width += base_width
             continue
         code = TEXT_CODES.get(ch, ord(ch) if 0x21 <= ord(ch) <= 0x7e else None)
@@ -414,7 +421,7 @@ def _cluster(text, font, symbols, index):
             raise UnsupportedGlyphError(ch, index)
         info = chars[code]
         base_x, base_width, base_height = width, info[0] / EM_PT, info[1] / EM_PT
-        glyphs.append(_glyph(code, width, 0.0))
+        glyphs.append(make_glyph(code, width, 0.0))
         width += base_width
     return width, glyphs
 
@@ -474,6 +481,9 @@ def layout_text_block(content, widthEm=30, size=1, align='left', *, text_style=N
     if not isinstance(style, dict) or set(style) - {'font_size_px'}:
         raise ValueError('text_style: only font_size_px is supported')
     font_size = block_font_size(style.get('font_size_px', 16))
+    if content['version'] == 'text-block/v2':
+        from .text_block_layout import layout_v2
+        return layout_v2(content, width, size, align, font_size)
     font, version, ascent, descent, symbols = _profile()
     lines = []
     start = 0
@@ -506,10 +516,34 @@ def drawing_glyphs(line):
     """Yield unique positioned outlines. Identical overprinted accents draw once."""
     seen = set()
     for glyph in line['glyphs']:
-        key = glyph['code'], glyph['x'], glyph['y']
+        key = glyph['code'], glyph['x'], glyph['y'], glyph.get('scaleX', 1), glyph.get('scaleY', 1)
         if glyph['ink'] is not None and key not in seen:
             seen.add(key)
             yield glyph
+
+
+@lru_cache(maxsize=1)
+def text_block_glyph_codes():
+    """Drawable integer codes for either version. No TeX or Manim is needed."""
+    from .labels.block_fonts import FONTS, RULE, font_metrics, glyph_code
+
+    return frozenset(glyph_code(face, slot) for face in FONTS
+                     for slot, record in font_metrics(face)['chars'].items()
+                     if len(record) == 8).union(GLYPH_FONTS, (RULE,))
+
+
+def text_block_glyph_paths(codes):
+    """Absolute M/C path data keyed by decimal code, in em with y down."""
+    allowed = text_block_glyph_codes()
+    selected = set()
+    for code in codes:
+        if type(code) is not int or code not in allowed:
+            raise ValueError('text.block: invalid glyph code')
+        selected.add(code)
+    if not selected:
+        return {}
+    from ..text_block_render import glyph_path
+    return {str(code): glyph_path(code) for code in sorted(selected)}
 
 
 def line_tex(line):
