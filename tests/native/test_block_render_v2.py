@@ -98,3 +98,18 @@ def test_layout_cache_detects_in_place_edits():
     changed = _layout(scene, elem, 16)
     assert changed['hash'] != first['hash']
     assert _layout(scene, elem, 32)['hash'] != changed['hash']
+
+
+def test_structured_blocks_do_not_enter_the_free_text_tex_queue():
+    from animageo.geo.lib_elements import resolve_text_string, text_to_display_latex
+    from animageo.native.kernel.bridge import build_construction
+
+    for doc, structured in ((rich_doc(), True), (block_doc('plain'), False)):
+        construction, names = build_construction(native.load(doc))
+        construction.rebuild(full=True)
+        obj = construction.element(names.by_id['t']).data
+        source = resolve_text_string(construction, obj, 2)
+        assert source == native.evaluate(doc).elements['t']['value']['text']
+        # Batch TeX callers inspect every Text in the bridge. V2 has a
+        # complete visual representation in the glyph atlas.
+        assert text_to_display_latex(construction, obj, 2) == ('' if structured else 'plain')

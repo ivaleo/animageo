@@ -883,7 +883,11 @@ def text_to_display_latex(construction, text, decimals):
     already-delimited or mixed LaTeX and Python-created texts pass through.
     Native texts keep only paired inline ``$…$`` math; their prose is escaped.
     Non-breaking spaces collapse to regular spaces.
-    Returns ``''`` for empty/blank content."""
+    Returns ``''`` for blank content and structured blocks. Their glyph layout
+    is already complete, so free-text precompilers must skip them."""
+    block = getattr(text, '_native_text_block', None)
+    if block and block['content']['version'] == 'text-block/v2':
+        return ''
     content = resolve_text_string(construction, text, decimals).replace('\xa0', ' ')
     if not content.strip():
         return ''
