@@ -90,6 +90,9 @@ class TestTextFree:
 
     @pytest.mark.parametrize('content, expected', [
         ('Дано: AB = 5', 'Дано: AB = 5'),
+        ('90° и $45°$', r'90° и $45\ensuremath{{}^{\circ}}$'),
+        (r'\$90°\$ / $$60°$$ / $30°', r'\textbackslash{}\$90°\textbackslash{}\$ / \$\$60°\$\$ / \$30°'),
+        (r'$90^{\circ}$', r'$90^{\circ}$'),
         (r'Цена $5; {x} [y] \frac (a_b) & 50%',
          r'Цена \$5; \{x\} [y] \textbackslash{}frac (a\_b) \& 50\%'),
         (r'50% & S_1 = $\frac{x^{2}}{y}$ # {ok}',
@@ -115,6 +118,23 @@ class TestTextFree:
         assert resolve_text_string(None, text, 2) == content
         assert from_classic('text', text) == value
         assert text_to_display_latex(None, text, 2) == expected
+
+    def test_angle_insert_keeps_unicode_across_rebuilds(self):
+        from animageo.geo.lib_elements import Point, resolve_text_string, text_to_display_latex
+        from animageo.native.kernel.bridge import build_construction, from_classic
+
+        doc = text_doc(r'Угол {0}: $\angle ABC={0}$', 'm', anchor='V').doc
+        geo, names = build_construction(doc)
+        geo.rebuild(full=True)
+        for x, degrees in [(0, '90'), (2, '45')]:
+            geo.update(names.by_id['A'], Point([x, 2]))
+            geo.rebuild()
+            text = geo.objectByName(names.by_id['t']).data
+            value = native.evaluate(doc, inputs={'A': point_input(x, 2)}).elements['t']['value']
+            assert from_classic('text', text) == value
+            expected = 'Угол ' + degrees + r'°: $\angle ABC=' + degrees
+            assert resolve_text_string(geo, text, 2) == value['text'] == expected + '°$'
+            assert text_to_display_latex(geo, text, 2) == expected + r'\ensuremath{{}^{\circ}}$'
 
     def test_math_and_template_refs_follow_incremental_rebuild(self):
         from animageo.geo.lib_elements import Point, resolve_text_string, text_to_display_latex

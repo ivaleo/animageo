@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Inline math in `text.free` keeps degree signs visible in rendered images
+  and TikZ/TeX exports, including values from live `measure.angle` references.
+
 ## [1.36.0] - 2026-12-21
 
 ### Added

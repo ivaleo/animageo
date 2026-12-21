@@ -46,6 +46,10 @@ itself, for example in `BigInt`: `v = m · 2^e` with integers `m`, `e`, then
 
 Native SVG/PNG and TikZ/TeX rendering recognises paired, non-empty single
 `$…$` spans in the filled string as inline LaTeX math.
+Within these spans, a degree sign (`°`) renders as a superscript circle,
+including when a live angle supplies the value. The evaluated string
+and its reference parts retain the Unicode degree sign.
+
 Text outside those spans is escaped as literal prose, including Cyrillic,
 braces, backslashes and LaTeX-special characters (`%`, `&`, `_`, etc.).
 Bare TeX commands and `\(…\)` do not enable math. An unmatched dollar,

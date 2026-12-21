@@ -868,7 +868,9 @@ def _inline_math_to_latex(content):
         else:
             if content[opening + 1:i].strip():
                 parts.append(latex_escape_text(content[plain_start:opening]))
-                parts.append(content[opening:i + 1])
+                # T2A's text degree disappears in math. Give the circle its
+                # own base after a superscript, and support nested \text{…}.
+                parts.append(content[opening:i + 1].replace('°', r'\ensuremath{{}^{\circ}}'))
                 plain_start = i + 1
             opening = None
         i += 1

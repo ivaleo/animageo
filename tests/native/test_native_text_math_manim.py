@@ -73,6 +73,8 @@ def test_fraction_has_numerator_superscript_bar_and_denominator():
 @pytest.mark.parametrize('content, display', [
     (r'$\frac{x^{2}}{y}$', r'$\frac{x^{2}}{y}$'),
     ('Дано: AB = 5', 'Дано: AB = 5'),
+    (r'$x^2°$ и $\text{90°}$',
+     r'$x^2\ensuremath{{}^{\circ}}$ и $\text{90\ensuremath{{}^{\circ}}}$'),
     (r'Площадь 50% & $\frac{x^{2}}{y_{1}}$', r'Площадь 50\% \& $\frac{x^{2}}{y_{1}}$'),
     (r'Цена $5; {x} [y] \frac (a_b)', r'Цена \$5; \{x\} [y] \textbackslash{}frac (a\_b)'),
     (r'Боковая $S_{бок}=x^2$', r'Боковая $S_{бок}=x^2$'),
@@ -164,6 +166,32 @@ def test_escaped_newline_preserves_cyrillic_glyphs_and_contours(
     assert len(expected.family_members_with_points()) == glyph_count
     expected.move_to(actual.get_center())
     np.testing.assert_allclose(points(actual), points(expected), atol=1e-9)
+
+
+@pytest.mark.parametrize('x, degrees', [(0, '90'), (2, '45')])
+def test_live_angle_degree_matches_explicit_math_in_png_svg_and_tex(tmp_path, x, degrees):
+    doc = text_doc(r'$\angle ABC={0}$', 'm', anchor='V').doc
+    doc['appearance'] = {e: {'visible': e == 't', 'label': {'mode': 'none'}} for e in doc['elements']}
+    inputs = {'A': {'kind': 'point', 'value': [x, 2]}}
+    control = text_doc(r'$\angle ABC=' + degrees + r'^{{\circ}}$', anchor='V').doc
+    control['appearance'] = doc['appearance']
+    for fmt in ('png', 'svg'):
+        native.render(doc, inputs=inputs, fmt=fmt, out=tmp_path / ('live.' + fmt))
+        native.render(control, inputs=inputs, fmt=fmt, out=tmp_path / ('control.' + fmt))
+    assert svg_paths(tmp_path / 'live.svg') == svg_paths(tmp_path / 'control.svg')
+    with Image.open(tmp_path / 'live.png') as actual, Image.open(tmp_path / 'control.png') as reference:
+        np.testing.assert_array_equal(np.asarray(actual), np.asarray(reference))
+
+    native.render(doc, inputs=inputs, fmt='tex', out=tmp_path / 'angle.tex')
+    tex = (tmp_path / 'angle.tex').read_text()
+    assert degrees in tex and r'^{\circ}' in tex and '°' not in tex
+    proc = subprocess.run(
+        ['pdflatex', '-no-shell-escape', '-interaction=batchmode', '-halt-on-error', 'angle.tex'],
+        cwd=tmp_path, capture_output=True, text=True, timeout=60,
+    )
+    assert proc.returncode == 0, proc.stdout[-2000:] + proc.stderr[-2000:]
+    log = (tmp_path / 'angle.log').read_bytes()
+    assert rb'\textdegree invalid in math mode' not in log and b'Missing character:' not in log
 
 
 def test_dynamic_formula_exports_the_current_refs(tmp_path):
