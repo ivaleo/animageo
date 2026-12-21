@@ -1,0 +1,156 @@
+"""The math profile used by formatted native text blocks."""
+import json
+from math import isfinite
+from pathlib import Path
+
+import pytest
+
+from animageo.native.labels.block_math import FormulaError, typeset_math, validate_text_formula
+
+
+# Cases shared with the editor's formula profile and the text-block handoff.
+ACCEPTED = (
+    r'\frac{1}{2}+\sqrt{9}', r'\angle ABC=90^{\circ}', r'S=\frac{ah}{2}',
+    r'a_{1}^{2}+b_{2}^{2}=c^{2}', r'\frac{1+\sqrt{x}}{1-\frac{1}{y}}',
+    r'x\in[0;1]', r'\alpha+\beta=\pi', r'\triangle ABC', r'\sqrt[3]{a^{2}+b^{2}}',
+    r'\left(\frac{a}{b}\right)^{2}', r'AB\parallel CD', r'AM\perp BC',
+    r'\sin^{2}x+\cos^{2}x=1', r'\vec{a}\cdot\vec{b}', r'\left|x-1\right|\leq 3',
+    r'\overline{AB}=4', r'A_{1}B_{1}=2\sqrt{3}', r'\sum_{k=1}^{n}k=\frac{n(n+1)}{2}',
+    r'x_{1,2}=\frac{-b\pm\sqrt{D}}{2a}', r'\angle C=45^{\circ}+\alpha',
+    r'\frac12+\sqrt9', '-x+1', r'\frac{1}{\frac{2}{3}}', r'\left[0,1\right)',
+    r'\frac12 + \sqrt9 + x_1^2 \,\in\left[-1;3\right)', r'x^{2}_1',
+    r'\left.\sqrt{a+b}\right\rvert', r"f''(x)+f'(x)", r"f'_1",
+)
+REJECTED = (
+    (r'\unknown{x}', 0), ('x^{}', 3), (r'\frac{1}{2', 10), (r'\frac{a}{}', 9),
+    (r'\frac{a}', 8), (r'\input{file}', 0), (r'\begin{array}a\end{array}', 0),
+    ('<b>x</b>', 0), ('$a$', 0), (r'\placeholder{}', 0), (r'\sqrt{}', 6),
+    ('x^^2', 1), ('a_1_2', 3), (r'\left(x', 7), (r'\write18{a}', 0),
+    (r'\def\x{a}', 0), (r'\text{X}', 0), ('x^', 2), ('x%', 1),
+    (r'\href{x}{y}', 0), (r'\sqrt[]{x}', 6), ('x\u2212y', 1), ('x😀', 1),
+    ('x\\', 1), ('a\u0000', 1), (r'\frac{\!}{2}', 8), ('x{y]', 3),
+    (r'\left(x\right x', 14), ('^1', 0), (r'x^{\enspace}', 11),
+)
+
+
+@pytest.mark.parametrize('source', ACCEPTED)
+def test_shared_accepted_cases(source):
+    assert validate_text_formula(source) == source
+
+
+@pytest.mark.parametrize('source, index', REJECTED)
+def test_shared_rejections_with_code_point_offsets(source, index):
+    with pytest.raises(FormulaError) as exc:
+        validate_text_formula(source)
+    assert exc.value.index == index
+
+
+def test_validation_input_limits_and_untouched_whitespace():
+    assert validate_text_formula(' \nx + y\t') == ' \nx + y\t'
+    assert validate_text_formula('x' * 1000) == 'x' * 1000
+    assert validate_text_formula('{' * 24 + 'x' + '}' * 24)
+    with pytest.raises(FormulaError, match='1000'):
+        validate_text_formula('x' * 1001)
+    with pytest.raises(FormulaError, match='nested'):
+        validate_text_formula('{' * 25 + 'x' + '}' * 25)
+    for source in (None, 1, [], '\t', r'\quad\!'):
+        with pytest.raises(FormulaError):
+            validate_text_formula(source)
+
+
+@pytest.mark.parametrize('display', [False, True])
+@pytest.mark.parametrize('source', ACCEPTED)
+def test_reference_geometry_is_finite_and_deterministic(source, display):
+    result = typeset_math(source, display)
+    assert result == typeset_math(source, display)
+    width, ascent, descent, glyphs = result
+    assert width > 0 and ascent > 0 and descent >= 0
+    assert all(map(isfinite, (width, ascent, descent)))
+    assert glyphs
+    for glyph in glyphs:
+        assert glyph['scaleX'] > 0 and glyph['scaleY'] > 0
+        x0, y0, x1, y1 = glyph['ink']
+        assert x0 <= x1 and -ascent <= y0 <= y1 <= descent
+
+
+def _profile_samples():
+    profile = json.loads((Path(__file__).parents[2] / 'animageo/native/labels/block_commands.json').read_text())
+    for name in profile['symbols']:
+        yield '\\' + name
+    for name in profile['unary']:
+        yield rf'\{name}{{ABC+f}}'
+    for name in profile['binary']:
+        yield rf'\{name}{{x+1}}{{3}}'
+    for name in profile['radical']:
+        yield rf'\{name}[3]{{x}}'
+    for name in profile['delimiters']:
+        yield rf'\left\{name}\frac{{1}}{{2}}\right.'
+    for name in profile['spacing']:
+        yield rf'a\{name} b'
+
+
+@pytest.mark.parametrize('source', tuple(_profile_samples()))
+def test_each_allowed_command_can_be_drawn(source):
+    assert validate_text_formula(source) == source
+    assert typeset_math(source)[3]
+    assert typeset_math(r'x^{' + source + '}')[3]
+
+
+def test_fraction_separates_centred_numerator_and_denominator():
+    inline = typeset_math(r'\frac{ab}{c}')
+    display = typeset_math(r'\frac{ab}{c}', True)
+    assert display[0] > inline[0] and display[1] > inline[1] and display[2] > inline[2]
+    first, second, rule, third = display[3]
+    assert first['ink'][3] < rule['ink'][1] < rule['ink'][3] < third['ink'][1]
+    assert first['x'] < third['x'] < second['x'] + 0.5
+    assert typeset_math(r'\frac12') == typeset_math(r'\frac{1}{2}')
+
+
+def test_scripts_radical_and_plain_glyphs_have_independent_baselines():
+    base, sub, sup = typeset_math('x_1^2')[3]
+    assert sup['ink'][3] < base['y'] < sub['ink'][3]
+    assert sub['x'] >= base['x'] and sup['x'] >= base['x']
+    width, _, _, glyphs = typeset_math(r'\sqrt[3]{\frac{a}{b}}')
+    assert len(glyphs) >= 6
+    assert any(g['ink'][2] == pytest.approx(width) for g in glyphs)
+
+
+def test_display_sum_limits_are_centered_on_larger_operator():
+    inline = typeset_math(r'\sum_1^2')
+    display = typeset_math(r'\sum_1^2', True)
+    operation, lower, upper = display[3]
+    assert lower['x'] > operation['x'] and upper['x'] > operation['x']
+    assert upper['ink'][3] < operation['ink'][1]
+    assert lower['ink'][1] > operation['ink'][3]
+    inline_operation = inline[3][0]
+    assert operation['ink'][2] - operation['ink'][0] > inline_operation['ink'][2] - inline_operation['ink'][0]
+
+
+def test_delimiters_scale_to_their_body_and_can_be_invisible():
+    body = r'\frac{1}{\frac{2}{\frac{3}{4}}}'
+    _, _, _, glyphs = typeset_math(r'\left(' + body + r'\right)')
+    left, *contents, right = glyphs
+    for delimiter in (left, right):
+        assert delimiter['ink'][1] <= min(g['ink'][1] for g in contents) + 0.04
+        assert delimiter['ink'][3] >= max(g['ink'][3] for g in contents) - 0.04
+    invisible = typeset_math(r'\left.' + body + r'\right.')
+    assert len(invisible[3]) == len(glyphs) - 2
+
+
+def test_math_alphabets_use_different_glyphs():
+    sources = ('A', r'\mathrm A', r'\mathbf A', r'\mathbb A', r'\mathcal A')
+    codes = {typeset_math(source)[3][0]['code'] for source in sources}
+    assert len(codes) == len(sources)
+
+
+@pytest.mark.parametrize('source', ('x', 'a+b', '2x^2', 'a_{1}^{2}+b_{2}^{2}=c^{2}',
+                                    r'\alpha+\beta=\pi', r'AB\parallel CD', r'AM\perp BC'))
+def test_simple_inline_ink_matches_native_label_math(source):
+    from animageo.native.labels.tex import ink_box
+
+    _, _, _, glyphs = typeset_math(source)
+    boxes = [g['ink'] for g in glyphs]
+    actual = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+              max(b[2] for b in boxes), max(b[3] for b in boxes))
+    x0, y0, x1, y1 = ink_box('$' + source + '$')
+    assert actual == pytest.approx((x0 / 10, -y1 / 10, x1 / 10, -y0 / 10))
