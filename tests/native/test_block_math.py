@@ -235,3 +235,17 @@ def test_tall_parentheses_and_radical_use_unstretched_caps():
         assert ascent + descent > 3
         assert set(caps) == expected
         assert all(v['scaleX'] == v['scaleY'] == 1 for v in caps.values())
+
+
+def test_negative_leading_kern_does_not_lengthen_rules_or_fragment():
+    """Normalize ink to the fragment origin after respecting signed math advance."""
+    negative = r'\!' * 450
+    for expression in (r'\overline{%sx}', r'\sqrt{%sx}', r'\frac{%sx}{1}'):
+        ref_width, a, d, ref = typeset_math(expression % '')
+        width, ascent, descent, glyphs = typeset_math(expression % negative)
+        # The leading sidebearing may be trimmed with the negative kern.
+        assert width == pytest.approx(ref_width, abs=0.04)
+        assert (ascent, descent) == pytest.approx((a, d))
+        assert [g['code'] for g in glyphs] == [g['code'] for g in ref]
+        for positioned, expected in zip(glyphs, ref):
+            assert positioned['ink'] == pytest.approx(expected['ink'], abs=0.04)

@@ -218,7 +218,10 @@ def _math_list(atoms, style, alphabet):
         parts.append((box, pen, 0))
         pen += box.width + kern
         previous = cls
-    return _compose(max(0.0, pen), parts)
+    # Keep signed TeX advance until the box is positioned against its ink.
+    # Clamping here would turn a leading negative kern into trailing blank
+    # width and create an artificially long accent, root or fraction rule.
+    return _compose(pen, parts)
 
 
 def _char_spec(atom, alphabet):
