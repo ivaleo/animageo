@@ -1,0 +1,29 @@
+{
+  "unary": [
+    "bar", "dot", "ddot", "hat", "widehat", "tilde", "widetilde", "vec",
+    "overline", "underline", "overrightarrow", "overleftarrow",
+    "mathrm", "mathit", "mathbf", "mathbb", "mathcal"
+  ],
+  "binary": ["frac", "dfrac", "tfrac", "binom", "dbinom", "tbinom"],
+  "radical": ["sqrt"],
+  "pairs": {"left": "right"},
+  "delimiters": ["langle", "rangle", "lvert", "rvert", "lVert", "rVert", "vert", "Vert", "lbrace", "rbrace", "{", "}", "|"],
+  "spacing": ["quad", "qquad", "enspace", "thinspace", "!", ",", ":", ";", " "],
+  "symbols": [
+    "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta",
+    "theta", "vartheta", "iota", "kappa", "lambda", "mu", "nu", "xi",
+    "pi", "varpi", "rho", "varrho", "sigma", "varsigma", "tau", "upsilon",
+    "phi", "varphi", "chi", "psi", "omega",
+    "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega",
+    "sin", "cos", "tan", "cot", "arcsin", "arccos", "arctan",
+    "sec", "csc", "sinh", "cosh", "tanh", "exp", "ln", "log", "lim", "min", "max", "deg",
+    "sum", "prod", "int", "iint", "iiint", "oint", "infty", "partial", "nabla",
+    "angle", "measuredangle", "triangle", "square", "parallel", "perp", "circ", "prime",
+    "cdot", "times", "div", "pm", "mp", "ast", "star", "bullet",
+    "sim", "simeq", "cong", "approx", "equiv", "propto", "ne", "neq", "le", "leq", "ge", "geq",
+    "ll", "gg", "prec", "succ", "in", "notin", "ni", "subset", "supset", "subseteq", "supseteq",
+    "cap", "cup", "setminus", "emptyset", "varnothing", "forall", "exists", "neg", "land", "lor",
+    "to", "mapsto", "leftarrow", "rightarrow", "leftrightarrow", "Leftarrow", "Rightarrow", "Leftrightarrow",
+    "uparrow", "downarrow", "ldots", "cdots", "vdots", "ddots", "%", "_"
+  ]
+}
