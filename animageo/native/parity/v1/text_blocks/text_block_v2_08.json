@@ -1,0 +1,327 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "text_block_v2_08",
+  "registry": "1.16",
+  "generatedBy": "animageo 1.35.0",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "text_block_v2_08",
+    "operationRegistryVersion": "1.16",
+    "operations": {
+      "op_A": {
+        "id": "op_A",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "A"
+          }
+        ]
+      },
+      "op_t": {
+        "id": "op_t",
+        "op": "text.block",
+        "args": {
+          "anchor": {
+            "kind": "ref",
+            "elementId": "A"
+          },
+          "content": {
+            "kind": "text-block",
+            "value": {
+              "version": "text-block/v2",
+              "paragraphs": [
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Условие",
+                      "bold": true,
+                      "size": 1.15
+                    },
+                    {
+                      "kind": "break"
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Дано "
+                    },
+                    {
+                      "kind": "inline_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.1
+                    },
+                    {
+                      "kind": "text",
+                      "text": " на рисунке.",
+                      "italic": true
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Проверка",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "kind": "display_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.25
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Знак минуса − рядом с текстом.",
+                      "size": 0.85
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "widthEm": {
+            "kind": "number",
+            "value": 19
+          },
+          "size": {
+            "kind": "number",
+            "value": 1.1
+          },
+          "align": {
+            "kind": "string",
+            "value": "right"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "text",
+            "elementId": "t"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "A": {
+        "id": "A",
+        "type": "point",
+        "displayName": "A",
+        "producer": {
+          "operationId": "op_A",
+          "slot": "point"
+        }
+      },
+      "t": {
+        "id": "t",
+        "type": "text",
+        "displayName": "t",
+        "producer": {
+          "operationId": "op_t",
+          "slot": "text"
+        }
+      }
+    },
+    "inputs": {
+      "A": {
+        "kind": "point",
+        "value": [
+          -7.5,
+          5
+        ]
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -9,
+        -6,
+        9,
+        6
+      ]
+    },
+    "appearance": {
+      "A": {
+        "visible": false
+      },
+      "t": {
+        "overrides": {
+          "font_size_px": 18
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "initial",
+      "scale": 18.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -7.5,
+            "y": 5.0
+          }
+        },
+        "t": {
+          "state": "defined",
+          "type": "text",
+          "value": {
+            "anchor": [
+              -7.5,
+              5.0
+            ],
+            "content": {
+              "version": "text-block/v2",
+              "paragraphs": [
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Условие",
+                      "bold": true,
+                      "size": 1.15
+                    },
+                    {
+                      "kind": "break"
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Дано "
+                    },
+                    {
+                      "kind": "inline_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.1
+                    },
+                    {
+                      "kind": "text",
+                      "text": " на рисунке.",
+                      "italic": true
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Проверка",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "kind": "display_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.25
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Знак минуса − рядом с текстом.",
+                      "size": 0.85
+                    }
+                  ]
+                }
+              ]
+            },
+            "widthEm": 19.0,
+            "size": 1.1,
+            "align": "right",
+            "text": "Условие\nДано \\triangle ABC на рисунке.\n\nПроверка\\triangle ABCЗнак минуса − рядом с текстом."
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "move",
+      "inputs": {
+        "A": {
+          "kind": "point",
+          "value": [
+            -5,
+            3
+          ]
+        }
+      },
+      "scale": 18.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -5.0,
+            "y": 3.0
+          }
+        },
+        "t": {
+          "state": "defined",
+          "type": "text",
+          "value": {
+            "anchor": [
+              -5.0,
+              3.0
+            ],
+            "content": {
+              "version": "text-block/v2",
+              "paragraphs": [
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Условие",
+                      "bold": true,
+                      "size": 1.15
+                    },
+                    {
+                      "kind": "break"
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Дано "
+                    },
+                    {
+                      "kind": "inline_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.1
+                    },
+                    {
+                      "kind": "text",
+                      "text": " на рисунке.",
+                      "italic": true
+                    }
+                  ]
+                },
+                {
+                  "runs": [
+                    {
+                      "kind": "text",
+                      "text": "Проверка",
+                      "bold": true,
+                      "italic": true
+                    },
+                    {
+                      "kind": "display_math",
+                      "latex": "\\triangle ABC",
+                      "size": 1.25
+                    },
+                    {
+                      "kind": "text",
+                      "text": "Знак минуса − рядом с текстом.",
+                      "size": 0.85
+                    }
+                  ]
+                }
+              ]
+            },
+            "widthEm": 19.0,
+            "size": 1.1,
+            "align": "right",
+            "text": "Условие\nДано \\triangle ABC на рисунке.\n\nПроверка\\triangle ABCЗнак минуса − рядом с текстом."
+          }
+        }
+      },
+      "checks": {}
+    }
+  ]
+}

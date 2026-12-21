@@ -311,7 +311,8 @@ def test_video_preflight_is_linear_in_keyframe_count(monkeypatch):
 def test_new_parity_fixtures_replay_without_changing_old_fixtures():
     from animageo.native.parity import generate_scene, verify_fixture
     paths = sorted(Path('animageo/native/parity/v1/text_blocks').glob('*.json'))
-    assert [path.name for path in paths] == ['text_block.json', 'text_block_invalid.json']
+    assert [path.name for path in paths] == [
+        'text_block.json', 'text_block_invalid.json', *(f'text_block_v2_{i:02d}.json' for i in range(1, 22))]
     for path in paths:
         fixture = json.loads(path.read_text())
         assert verify_fixture(fixture, str(path)) == []
