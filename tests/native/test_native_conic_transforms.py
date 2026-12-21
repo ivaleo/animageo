@@ -49,7 +49,7 @@ def build_doc():
 
 def test_registry_gate_freezes_all_114_operations():
     reg = native.registry()
-    assert reg.version == '1.15'
+    assert reg.version == '1.16'
     assert reg.family_since['transformable'] == {'conic': '1.15'}
     frozen = {k: v for k, v in reg.ops.items() if tuple(map(int, v['since'].split('.'))) <= (1, 14)}
     hashes = {k: signature_hash(v) for k, v in frozen.items()}

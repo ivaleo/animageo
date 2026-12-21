@@ -858,7 +858,14 @@
           "const": "text-block"
         },
         "value": {
-          "$ref": "#/$defs/textBlockContent"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/textBlockContent"
+            },
+            {
+              "$ref": "#/$defs/textBlockContentV2"
+            }
+          ]
         }
       }
     },
@@ -930,6 +937,119 @@
           }
         }
       }
+    },
+    "textBlockRunSize": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4
+    },
+    "textBlockRunV2": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000,
+              "not": {
+                "pattern": "[\\u0000\\r\\n\\t\\uD800-\\uDFFF]"
+              }
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "size": {
+              "$ref": "#/$defs/textBlockRunSize"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "break"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "latex"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "inline_math",
+                "display_math"
+              ]
+            },
+            "latex": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "not": {
+                "pattern": "[\\u0000\\uD800-\\uDFFF]"
+              }
+            },
+            "size": {
+              "$ref": "#/$defs/textBlockRunSize"
+            }
+          }
+        }
+      ]
+    },
+    "textBlockContentV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "paragraphs"
+      ],
+      "properties": {
+        "version": {
+          "const": "text-block/v2"
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "runs"
+            ],
+            "properties": {
+              "runs": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "$ref": "#/$defs/textBlockRunV2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Formatted text and restricted math; the library checks the formula profile, aggregate run/code point limits, and the minimum operation registry."
     }
   }
 }

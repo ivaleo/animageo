@@ -48,6 +48,8 @@ OP_RE = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$')
 TYPE_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 VERSION_RE = re.compile(r'^[0-9]+\.[0-9]+$')
 
+_TEXT_BLOCK_REGISTRIES = {'text-block/v1': '1.14', 'text-block/v2': '1.16'}
+
 _REQUIRED = ('format', 'documentId', 'operationRegistryVersion', 'operations', 'elements')
 STEP_KINDS = ('given', 'group', 'condition')     # explicit steps of a document (1.9.0a1)
 ROLES = ('given', 'aux', 'sought')               # appearance.<id>.role (1.9.0a1)
@@ -323,7 +325,9 @@ class _Structure:
             try:
                 validate_text_block(arg.get('value'))
             except ValueError as exc:
-                self.add(path + '/value', str(exc), operationId=op_id)
+                self.issues.append(Issue(getattr(exc, 'code', 'schema'),
+                                         path + '/value' + getattr(exc, 'path', ''),
+                                         str(exc), operationId=op_id))
         elif kind == 'expr':           # registry 1.4 (a5): the tree itself is checked by validate (formula)
             self.keys(arg, path, 'an expr argument', ('kind', 'ast'), ('kind', 'ast'), operationId=op_id)
             if 'ast' in arg:
@@ -719,7 +723,7 @@ class _Structure:
 
 
 def structure_issues(data) -> list:
-    """Structural issues (code ``schema``) of a parsed document."""
+    """Structural issues of a parsed document, including text.block validation."""
     if not isinstance(data, dict):
         return [Issue('schema', '', 'the document must be a JSON object')]
     issues: list = []
@@ -920,14 +924,25 @@ def _version_tuple(text):
         return None
 
 
+def _text_block_registry(args) -> str:
+    """The minimum registry for a text.block operation with these arguments."""
+    argument = args.get('content') if isinstance(args, dict) else None
+    content = argument.get('value') if isinstance(argument, dict) and argument.get('kind') == 'text-block' else None
+    version = content.get('version') if isinstance(content, dict) else None
+    return _TEXT_BLOCK_REGISTRIES.get(version, '1.14') if isinstance(version, str) else '1.14'
+
+
 def _needs(reg, record, args, elements):
     """``[(version, slot, elementId | None)]`` newer than ``1.0`` that one
-    operation needs: its ``since`` (``elementId`` ``None``), then each
-    reference argument whose type fits its family slot only since a later
-    registry (``familySince``), in the order of the record's inputs."""
+    operation needs: its ``since`` or its text.block content's minimum version
+    (``elementId`` ``None``), then each reference whose type fits its family
+    slot only since a later registry (``familySince``), in the order of the record's inputs."""
     out = []
     since = record.get('since')
-    if _version_tuple(since) is not None and _version_tuple(since) > (1, 0):
+    content_since = _text_block_registry(args) if record['op'] == 'text.block' else since
+    if content_since != since:
+        out.append((content_since, 'content', None))
+    elif _version_tuple(since) is not None and _version_tuple(since) > (1, 0):
         out.append((since, None, None))
     for item in record.get('inputs', []):
         for el_id in iter_refs((args or {}).get(item['slot'])):
@@ -942,8 +957,9 @@ def _needs(reg, record, args, elements):
 
 def min_registry_version(doc) -> str:
     """The oldest operation registry a document fits (registry 1.8): the newest
-    ``since`` of its operations and of the family members its arguments use
-    (``_types.json → familySince``); ``"1.0"`` for a document without them.
+    ``since`` of its operations, of the family members its arguments use
+    (``_types.json → familySince``), and of its text.block content versions.
+    Returns ``"1.0"`` for a document without them.
     Operations this registry does not know are left out. Library writers
     (``convert``, ``parse_commands``, the edits) declare this version, an
     edit only ever raising it (docs/native/kernel.md §2)."""
@@ -1017,7 +1033,8 @@ def validate(doc) -> list:
     ``needs_newer_registry``, ``region_chain`` (errors) and ``unknown_op``, ``newer_registry``,
     ``seq_duplicate``, ``role_unknown``, ``drag_singular`` (warnings). The
     ``drag`` hints of ``appearance`` (1.12.0) also give ``dangling_ref`` and
-    ``type_mismatch`` (``docs/native/kernel.md`` §8.1).
+    ``type_mismatch`` (``docs/native/kernel.md`` §8.1). A structured text block can
+    also report ``invalid_text_block`` or ``invalid_formula``.
     """
     if not isinstance(doc, NativeDocument):
         doc = load(doc, strict=False)
@@ -1056,8 +1073,10 @@ def validate(doc) -> list:
                 if _version_tuple(version) <= declared_version:
                     continue
                 if el_id is None:
-                    issues.append(Issue('needs_newer_registry', path + '/op',
-                                        f"{op['op']} needs registry {version}, the document declares "
+                    issue_path = path + ('/args/content/value/version' if slot == 'content' else '/op')
+                    subject = args['content']['value']['version'] if slot == 'content' else op['op']
+                    issues.append(Issue('needs_newer_registry', issue_path,
+                                        f"{subject} needs registry {version}, the document declares "
                                         f"{doc.registry_version}", operationId=op_id))
                 else:
                     issues.append(Issue('needs_newer_registry', path + '/args' + _pointer(slot),

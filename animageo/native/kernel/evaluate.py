@@ -41,6 +41,8 @@ from dataclasses import dataclass, field
 
 from ..document import (
     NativeDocument,
+    _text_block_registry,
+    _version_tuple,
     as_document,
     bound_producer,
     cyclic_operations,
@@ -434,9 +436,11 @@ def _argument_status(op, record, doc, reg):
     registry 1.10: in a typed slot (``result``) the rules include the types
     of the elements of ``refs`` (docs/native/expr.md §6).
     """
-    if op['op'] == 'text.block' and tuple(map(int, doc.registry_version.split('.'))) < (1, 14):
-        return ('error', 'newer_registry')
     args = op['args']
+    if op['op'] == 'text.block':
+        required = _version_tuple(_text_block_registry(args))
+        if _version_tuple(doc.registry_version) < required:
+            return ('error', 'newer_registry')
     declared = {item['slot'] for item in record['inputs']} | {item['slot'] for item in record['params']}
     for slot in args:
         if slot not in declared:

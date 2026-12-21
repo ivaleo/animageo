@@ -89,7 +89,7 @@
     "text-block": {
       "value": {},
       "argument": true,
-      "text": "Literal text-block/v1 content argument {kind: text-block, value: content}; docs/native/ops/text.block.md (registry 1.14)."
+      "text": "Content argument {kind: text-block, value: content}. Literal text-block/v1 requires registry 1.14. Formatted text and math in text-block/v2 require registry 1.16 and the text.block.v2 capability. See docs/native/ops/text.block.md."
     },
     "expr": {
       "value": {},
