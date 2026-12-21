@@ -69,7 +69,9 @@ def _structured_outline(code):
 
     if code == RULE:
         import numpy as np
-        corners = np.array([[0, 0, 0], [1, 0, 0], [1, -1, 0], [0, -1, 0], [0, 0, 0]])
+        # Match the outer winding of the font outlines. Opposite winding
+        # would punch holes at joints such as a radical and its vinculum.
+        corners = np.array([[0, 0, 0], [0, -1, 0], [1, -1, 0], [1, 0, 0], [0, 0, 0]])
         return np.concatenate([np.linspace(a, b, 4, dtype='float32')
                                for a, b in zip(corners, corners[1:])])
     path = _structured_sources().get(code)
@@ -285,6 +287,46 @@ def _structured_line_tex(line):
     return '{' + '%\n'.join(loads.values()) + '%\n' + r'\hbox{' + '%\n'.join(spans) + '}}'
 
 
+def _emit_block_halo(ctx, elem, projection):
+    """Stroke the projected atlas under the whole block, including math rules."""
+    from .exporters.tikz.document import fmt_num
+    from .labels import resolve_label_halo
+
+    halo = resolve_label_halo(ctx.scene, elem)
+    if not halo or halo['widthPx'] <= 0 or halo['opacity'] <= 0:
+        return
+    color = ctx.doc.color(halo['color'])
+    width = fmt_num(ctx.size_pt(halo['widthPx']), 8)
+    ctx.doc.line(r'\begin{scope}')
+    ctx.doc.line(rf'\pgfsetstrokecolor{{{color}}}\pgfsetstrokeopacity{{{fmt_num(halo["opacity"], 6)}}}'
+                 rf'\pgfsetlinewidth{{{width}pt}}\pgfsetroundjoin\pgfsetroundcap')
+    unit = ctx.cm_per_mu * 72.27 / 2.54
+    x, y = projection['origin']
+    em = projection['emToWorld']
+    pad = halo['widthPx'] / ctx.ptUnit_style / 2
+    left, bottom, right, top = ctx.frame()
+
+    def point(p):
+        return rf'\pgfpoint{{{p[0] * unit:.6f}pt}}{{{p[1] * unit:.6f}pt}}'
+
+    # Keep the same batches as the renderer for partially transparent strokes.
+    for batch in _line_vectors(projection['layout']):
+        paths = batch[:, :2].astype(float) * em + (x, y)
+        if ctx.opt.clip:
+            xmin, ymin = paths.min(axis=0)
+            xmax, ymax = paths.max(axis=0)
+            if xmax < left - pad or xmin > right + pad or ymax < bottom - pad or ymin > top + pad:
+                continue
+        prev = None
+        for start, a, b, end in paths.reshape(-1, 4, 2):
+            if tuple(start) != prev:
+                ctx.doc.line(rf'\pgfpathmoveto{{{point(start)}}}')
+            ctx.doc.line(rf'\pgfpathcurveto{{{point(a)}}}{{{point(b)}}}{{{point(end)}}}')
+            prev = tuple(end)
+        ctx.doc.line(r'\pgfusepath{stroke}')
+    ctx.doc.line(r'\end{scope}')
+
+
 def emit_block(ctx, elem, labels):
     """Explicit baseline nodes, independent of TikZ's font/reflow settings."""
     from .exporters.tikz.document import fmt_num
@@ -300,6 +342,7 @@ def emit_block(ctx, elem, labels):
     set_line = _structured_line_tex if structured else line_tex
     with ctx.part('body'):
         if structured:
+            _emit_block_halo(ctx, elem, projection)
             ctx.doc.line(_BLOCK_SCALE_TEX)
         for i, line in enumerate(layout['lines']):
             # Keep the complete reading-order artifact, including clipped rows.

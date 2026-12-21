@@ -60,7 +60,7 @@ The renderer counts all blocks in the scene, including hidden blocks, before
 allocating geometry. It accepts at most 200 blocks, 32,000 code points and
 60,000 glyphs in total. One code point can produce several glyphs. The scene
 also has a budget of 8,500,000 Bézier control points, estimated conservatively
-at 312 per base glyph and 56 per accent. A scene can reach that budget before
+at 312 per base glyph and 56 per accent for v1. A scene can reach that budget before
 reaching either text limit. Raster previews and video frames allow up to
 16,777,216 pixels and 8,192 pixels per side. Exceeding any render budget raises
 `ValueError`.
@@ -244,7 +244,9 @@ Coordinates use block em from the top left, with y increasing downward.
 
 SVG, PNG, PDF, EPS, TikZ, TeX and video frames consume the same positioned glyphs.
 No exporter repeats paragraph wrapping. TikZ/TeX emit positioned nodes directly
-from the layout without building Manim objects for blocks. Fully clipped lines
+from the layout. A structured block with a visible label halo also needs
+the fixed outline atlas. Its TikZ output strokes the projected contours
+behind the block with the resolved color, width and opacity. Fully clipped lines
 remain in the layout and comments. Vector and video renderers build a fixed
 RusTex glyph atlas (the block font and the symbol glyphs) once per process. During anchor motion, each scene reuses the
 line contours and changes their world transform. PNG previews draw those paths
