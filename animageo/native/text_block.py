@@ -222,11 +222,16 @@ def text_block_plain_text(content):
 
 def validate_text_block(content):
     """Validate literal or structured content and return a detached copy."""
-    _record(content, ('version', 'paragraphs'), 'content')
-    if content['version'] == 'text-block/v2':
+    version = content.get('version') if isinstance(content, dict) else None
+    if version == 'text-block/v2':
+        if content.keys() != {'version', 'paragraphs'}:
+            raise TextBlockError('expected fields version, paragraphs')
         return _validate_v2(content['paragraphs'])
-    if content['version'] != 'text-block/v1':
+    if isinstance(version, str) and version != 'text-block/v1':
         raise TextBlockError('expected text-block/v1 or text-block/v2', code='needs_newer_registry', field='version')
+    _record(content, ('version', 'paragraphs'), 'content')
+    if version != 'text-block/v1':
+        raise TextBlockError('expected a version string', field='version')
     paragraphs = content['paragraphs']
     if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= MAX_PARAGRAPHS:
         raise ValueError('content.paragraphs: 1 to 200 required')
@@ -363,6 +368,13 @@ def _glyph_chars(text):
                     else unicodedata.normalize('NFD', ch))
 
 
+def _check_outline_budget(glyphs, points):
+    if glyphs > MAX_SCENE_GLYPHS:
+        raise ValueError(f'text.block: scene render limit is {MAX_SCENE_GLYPHS} glyphs')
+    if points > MAX_SCENE_OUTLINE_POINTS:
+        raise ValueError(f'text.block: scene render limit is {MAX_SCENE_OUTLINE_POINTS} outline points')
+
+
 def check_render_budget(doc, block_ops):
     """Bound aggregate block work before constructing a scene or opening output."""
     if len(block_ops) > MAX_SCENE_BLOCKS:
@@ -381,6 +393,7 @@ def check_render_budget(doc, block_ops):
             count, points = render_cost(content)
             glyphs += count
             outline_points += points
+            _check_outline_budget(glyphs, outline_points)
         else:
             for match in _GRAPHEMES.finditer(plain):
                 raw = match.group()
@@ -390,10 +403,7 @@ def check_render_budget(doc, block_ops):
                         glyphs += count
                         limit = ACCENT_OUTLINE_POINTS if char in _ACCENTS else BASE_OUTLINE_POINTS
                         outline_points += count * limit
-        if glyphs > MAX_SCENE_GLYPHS:
-            raise ValueError(f'text.block: scene render limit is {MAX_SCENE_GLYPHS} glyphs')
-        if outline_points > MAX_SCENE_OUTLINE_POINTS:
-            raise ValueError(f'text.block: scene render limit is {MAX_SCENE_OUTLINE_POINTS} outline points')
+                    _check_outline_budget(glyphs, outline_points)
 
 
 def _cluster(text, font, symbols, index, make_glyph=_glyph):

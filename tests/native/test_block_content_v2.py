@@ -80,3 +80,16 @@ def test_v2_limits_and_closed_content():
     with pytest.raises(native.TextBlockError) as exc:
         native.validate_text_block(dict(plain, version='text-block/v900'))
     assert (exc.value.code, exc.value.path) == ('needs_newer_registry', '/version')
+
+
+def test_top_level_v2_refusals_also_have_structured_diagnostics():
+    content = block({'kind': 'text', 'text': 'x'})
+    for value in (dict(content, raw='unused'), {'version': 'text-block/v2'}):
+        with pytest.raises(native.TextBlockError) as error:
+            native.validate_text_block(value)
+        assert error.value.to_dict()['code'] == 'invalid_text_block'
+    # The future shape might have different fields. Never report a
+    # malformed v1 document for an unrecognized content version.
+    with pytest.raises(native.TextBlockError) as error:
+        native.validate_text_block({'version': 'text-block/v3', 'body': []})
+    assert (error.value.code, error.value.path) == ('needs_newer_registry', '/version')

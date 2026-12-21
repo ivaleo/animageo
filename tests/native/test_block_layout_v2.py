@@ -158,3 +158,13 @@ def test_actual_formula_work_counts_towards_scene_limit_even_when_hidden(monkeyp
     monkeypatch.setattr(tb, 'MAX_SCENE_OUTLINE_POINTS', 1)
     with pytest.raises(ValueError, match='outline points'):
         tb.check_render_budget(loaded, {'op_t'})
+
+
+def test_legacy_budget_still_reports_the_first_limit_crossed(monkeypatch):
+    from animageo.native import text_block
+    from tests.native.test_native_text_block import block_doc
+
+    monkeypatch.setattr(text_block, 'MAX_SCENE_GLYPHS', 2)
+    monkeypatch.setattr(text_block, 'MAX_SCENE_OUTLINE_POINTS', 10)
+    with pytest.raises(ValueError, match='outline points'):
+        text_block.check_render_budget(native.load(block_doc('abc')), {'op_t'})
