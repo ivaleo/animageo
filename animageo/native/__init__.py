@@ -33,7 +33,7 @@ step. See ``docs/native/kernel.md`` and ``docs/native/ops/``.
 
 No module of this package imports manim, ``animageo.animageo`` or
 ``animageo.geo`` at import time; the bridge (``kernel/bridge.py``),
-:func:`render` and :func:`layout_labels` load the classic code inside their
+:func:`render`, :func:`text_block_glyph_paths` and :func:`layout_labels` load the classic code inside their
 functions (:func:`layout_labels` never manim with ``backend="metrics"``).
 """
 from __future__ import annotations
@@ -71,10 +71,10 @@ from .registry import REGISTRY_VERSION, Registry, registry, signature_hash
 from .labels import layout_labels
 from .text_block import (
     TextBlockError, UnsupportedGlyphError, layout_text_block, normalize_text_block, text_block_plain_text,
-    text_block_glyph_codes, text_block_glyph_paths, validate_text_block, validate_text_formula,
+    text_block_glyph_codes, validate_text_block, validate_text_formula,
 )
 from .commands import parse_commands, print_commands
-from .rendering import RenderResult, render, source_view
+from .rendering import RenderResult, render, source_view, text_block_glyph_paths
 from .steps import Step, StepError, assign_seq, steps, steps_merge, steps_split
 from .describe import describe
 from .conditions import measure_statement, relation, statement_checks, statement_problems

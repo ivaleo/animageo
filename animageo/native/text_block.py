@@ -542,20 +542,6 @@ def text_block_glyph_codes():
                      if len(record) == 8).union(GLYPH_FONTS, (RULE,))
 
 
-def text_block_glyph_paths(codes):
-    """Absolute M/C path data keyed by decimal code, in em with y down."""
-    allowed = text_block_glyph_codes()
-    selected = set()
-    for code in codes:
-        if type(code) is not int or code not in allowed:
-            raise ValueError('text.block: invalid glyph code')
-        selected.add(code)
-    if not selected:
-        return {}
-    from ..text_block_render import glyph_path
-    return {str(code): glyph_path(code) for code in sorted(selected)}
-
-
 def line_tex(line):
     """A zero-width line at 1 TeX point per em, with explicit glyph positions."""
     # A kern separates every pair of glyphs, preventing TeX ligatures. Using

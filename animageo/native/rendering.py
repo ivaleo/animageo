@@ -72,6 +72,7 @@ __all__ = [
     'mark_targets',
     'render',
     'source_view',
+    'text_block_glyph_paths',
 ]
 
 REPORT_FORMAT = 'animageo-render-report/v1'
@@ -126,6 +127,22 @@ APPEARANCE_STYLE_KEYS = frozenset({
     # layers
     'z_index', 'z_index_fill',
 })
+
+
+def text_block_glyph_paths(codes):
+    """Absolute M/C path data keyed by decimal code, in em with y down."""
+    from .text_block import text_block_glyph_codes
+
+    allowed = text_block_glyph_codes()
+    selected = set()
+    for code in codes:
+        if type(code) is not int or code not in allowed:
+            raise ValueError('text.block: invalid glyph code')
+        selected.add(code)
+    if not selected:
+        return {}
+    from ..text_block_render import glyph_path
+    return {str(code): glyph_path(code) for code in sorted(selected)}
 
 
 def source_view(doc) -> dict:

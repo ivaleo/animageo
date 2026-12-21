@@ -41,6 +41,13 @@ from animageo.native import cli, parity
 from animageo.native.kernel import checks, evaluate
 with open('animageo/native/parity/v1/scenes/basic_points.json', encoding='utf-8') as fh:
     native.evaluate(json.load(fh)['document'])
+with open('animageo/native/parity/v1/text_blocks/text_block_v2_05.json', encoding='utf-8') as fh:
+    doc = json.load(fh)['document']
+block = native.evaluate(doc).elements['t']['value']['content']
+assert native.layout_text_block(block)['lines']
+assert 511 in native.text_block_glyph_codes()
+assert not native.text_block_glyph_paths([])
+assert 'animageo.text_block_render' not in sys.modules
 loaded = sorted(m for m in sys.modules
                 if m == {BLOCKED!r} or m.startswith({BLOCKED!r} + '.')
                 or m == {GEO!r} or m.startswith({GEO!r} + '.') or m == {CLASSIC!r})
@@ -151,10 +158,11 @@ def _resolved_imports(path):
 LAZY_ALLOWED = {
     # registry 1.6: a native function is a classic Function with its own style proxy
     'animageo/native/kernel/bridge.py': (GEO, 'numpy', 'animageo.style.proxy'),
+    # The public text block atlas is requested lazily, like the renderer itself.
     # 1.9.0a4: video — manim (tempconfig) and render_config inside _render_video;
     # 1.9.0a5: styles and @camera at t — the classic KeyframeSequence inside _apply_extras
     'animageo/native/rendering.py': (CLASSIC, GEO, 'animageo.labels', 'cairosvg', BLOCKED, 'animageo.render_config',
-                                     'animageo.keyframes'),
+                                     'animageo.keyframes', 'animageo.text_block_render'),
     # backend='tex' loads animageo.ui (manim) on purpose, inside a function
     'animageo/native/labels/layout.py': (GEO, 'animageo.labels', 'animageo.label_placement', 'animageo.style',
                                          'animageo.export_layout', 'animageo.ui', 'numpy'),
