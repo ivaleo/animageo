@@ -185,7 +185,7 @@ per-font outline limits.
 ### Formula input
 
 `native.validate_text_formula(latex)` validates a bare MathLive expression
-and returns its unchanged source. The [command list](../../../animageo/native/labels/block_commands.json)
+and returns its unchanged source. The [command list](https://github.com/ivaleo/animageo/blob/v1.36.0/animageo/native/labels/block_commands.json)
 is also installed as `animageo/native/labels/block_commands.json`. It defines
 symbols, spacing, delimiters, paired commands, radicals and commands taking
 one or two arguments. The parser accepts ordinary arithmetic, Latin and

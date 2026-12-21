@@ -12905,7 +12905,7 @@
   }
  ],
  "format": "animageo-general/v1",
- "generatedBy": "animageo 1.35.0",
+ "generatedBy": "animageo 1.36.0",
  "id": "general",
  "registry": "1.12"
 }
