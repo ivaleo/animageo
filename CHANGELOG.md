@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- [Structured text blocks](docs/native/ops/text.block.md) support styled
+  paragraphs, relative font sizes and editable inline and display math.
+  Check `native.has("text.block.v2")` and registry 1.16 before saving.
+  Existing literal blocks and live `text.free` references keep their format.
+- Native formula validation reports the failing run and source offset.
+  Selection boxes, glyph paths, metrics and overflow warnings share the
+  same layout used by SVG, PNG, PDF, EPS, TikZ and video frames.
+
 ## [1.35.0] - 2026-12-03
 
 ### Fixed

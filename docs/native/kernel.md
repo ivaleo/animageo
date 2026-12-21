@@ -2542,6 +2542,15 @@ serialization and deterministic font-metric layout without manim. Every native
 export and video frame draws the resulting positioned lines; no TeX reflow.
 Existing `text.free` and label semantics are unchanged.
 
+## Structured text blocks (registry 1.16)
+
+The same [`text.block`](ops/text.block.md) operation accepts
+`text-block/v2` for styled prose, explicit breaks and inline or display
+formulas. A document using this argument requires registry 1.16. Check
+`native.has('text.block.v2')` before writing it. The evaluated value retains
+the authored content and a linear text representation. Existing v1 blocks
+and `text.free` references retain their format.
+
 ## Conic similarities (registry 1.15)
 
 The existing `transform.translate`, `transform.rotate`,
