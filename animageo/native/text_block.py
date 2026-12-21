@@ -20,6 +20,7 @@ from .labels.tex import TEXT_CODES as _LABEL_CODES, metrics
 
 MAX_CODEPOINTS = 20_000
 MAX_PARAGRAPHS = 200
+MAX_FORMULAS = 100
 MAX_SCENE_CODEPOINTS = 32_000
 MAX_SCENE_GLYPHS = 60_000
 MAX_SCENE_BLOCKS = 200
@@ -111,17 +112,121 @@ def _record(value, keys, field):
         raise ValueError(f'{field}: expected fields {", ".join(keys)}')
 
 
+class TextBlockError(ValueError):
+    """A structured block refusal with a JSON pointer and optional source offset."""
+
+    def __init__(self, message, *, code='invalid_text_block', paragraph_index=None, run_index=None,
+                 field=None, index=None):
+        self.code, self.index = code, index
+        self.paragraph_index, self.run_index = paragraph_index, run_index
+        self.path = '' if paragraph_index is None else f'/paragraphs/{paragraph_index}'
+        if run_index is not None:
+            self.path += f'/runs/{run_index}'
+        if field is not None:
+            self.path += '/' + field
+        location = '' if index is None else f' at index {index}'
+        super().__init__(f'content{self.path}{location}: {message}')
+
+    def to_dict(self):
+        result = {'code': self.code, 'path': self.path, 'message': str(self)}
+        for key, value in (('paragraphIndex', self.paragraph_index), ('runIndex', self.run_index),
+                           ('index', self.index)):
+            if value is not None:
+                result[key] = value
+        return result
+
+
+def _formula(latex, paragraph_index=None, run_index=None):
+    from .labels.block_math import FormulaError, validate_text_formula as validate
+    try:
+        return validate(latex)
+    except FormulaError as exc:
+        raise TextBlockError(str(exc), code='invalid_formula', field='latex', index=exc.index,
+                             paragraph_index=paragraph_index, run_index=run_index) from exc
+
+
+def validate_text_formula(latex):
+    """Return unchanged source in the block math profile, or raise TextBlockError."""
+    return _formula(latex)
+
+
+def _validate_run(run, pi, ri):
+    def invalid(message, field=None):
+        raise TextBlockError(message, paragraph_index=pi, run_index=ri, field=field)
+
+    if not isinstance(run, dict):
+        invalid('expected a run object')
+    kind = run.get('kind')
+    if kind == 'break':
+        if len(run) != 1:
+            invalid('a break accepts only kind')
+        return 1
+    if kind == 'text':
+        if run.keys() - {'kind', 'text', 'bold', 'italic', 'size'}:
+            invalid('expected kind, text and optional bold, italic, size')
+        text = run.get('text')
+        if not isinstance(text, str) or not text or len(text) > MAX_CODEPOINTS or _NON_LITERAL.search(text):
+            invalid('expected 1 to 20000 characters without NUL, CR, LF, tabs or surrogates', 'text')
+        for key in ('bold', 'italic'):
+            if key in run and not isinstance(run[key], bool):
+                invalid('expected a boolean', key)
+    elif kind in ('inline_math', 'display_math'):
+        if run.keys() - {'kind', 'latex', 'size'}:
+            invalid('expected kind, latex and optional size')
+        text = _formula(run.get('latex'), pi, ri)
+    else:
+        invalid('expected text, break, inline_math or display_math', 'kind')
+    if 'size' in run:
+        try:
+            _dimension(run['size'], 0.5, 4, 'size')
+        except ValueError as exc:
+            invalid(str(exc), 'size')
+    return len(text)
+
+
+def _validate_v2(paragraphs):
+    """Keep authored run boundaries, optional defaults and source spelling intact."""
+    if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= MAX_PARAGRAPHS:
+        raise TextBlockError('expected 1 to 200 paragraphs', field='paragraphs')
+    count = 2 * (len(paragraphs) - 1)
+    runs_count = formulas = 0
+    result = []
+    for pi, paragraph in enumerate(paragraphs):
+        if not isinstance(paragraph, dict) or paragraph.keys() != {'runs'} or not isinstance(paragraph['runs'], list):
+            raise TextBlockError('expected an object with a runs array', paragraph_index=pi)
+        runs = paragraph['runs']
+        runs_count += len(runs)
+        if runs_count > MAX_CODEPOINTS:
+            raise TextBlockError('at most 20000 runs', paragraph_index=pi, field='runs')
+        for ri, run in enumerate(runs):
+            count += _validate_run(run, pi, ri)
+            if count > MAX_CODEPOINTS:
+                raise TextBlockError('at most 20000 Unicode code points', paragraph_index=pi, run_index=ri)
+            if run['kind'] in ('inline_math', 'display_math'):
+                formulas += 1
+                if formulas > MAX_FORMULAS:
+                    raise TextBlockError('at most 100 formulas', paragraph_index=pi, run_index=ri)
+        result.append({'runs': [dict(run) for run in runs]})
+    return {'version': 'text-block/v2', 'paragraphs': result}
+
+
 def text_block_plain_text(content):
-    """Serialize validated ``text-block/v1`` content, preserving every space/LF."""
-    return '\n\n'.join(''.join(r['text'] if r['kind'] == 'text' else '\n'
-                               for r in p['runs']) for p in content['paragraphs'])
+    """Read validated content in source order. Math contributes its bare source."""
+    def plain(run):
+        if run['kind'] == 'break':
+            return '\n'
+        return run['text'] if run['kind'] == 'text' else run['latex']
+
+    return '\n\n'.join(''.join(plain(r) for r in p['runs']) for p in content['paragraphs'])
 
 
 def validate_text_block(content):
-    """Validate canonical plain content, returning a detached canonical copy."""
+    """Validate literal or structured content and return a detached copy."""
     _record(content, ('version', 'paragraphs'), 'content')
+    if content['version'] == 'text-block/v2':
+        return _validate_v2(content['paragraphs'])
     if content['version'] != 'text-block/v1':
-        raise ValueError('content.version: text-block/v1 required')
+        raise TextBlockError('expected text-block/v1 or text-block/v2', code='needs_newer_registry', field='version')
     paragraphs = content['paragraphs']
     if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= MAX_PARAGRAPHS:
         raise ValueError('content.paragraphs: 1 to 200 required')
