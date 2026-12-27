@@ -105,6 +105,7 @@ class Context:
     locus_segment_ends: dict = field(default_factory=dict)  # source mover path → saved segment endpoints
     locus_points: dict = field(default_factory=dict)     # source point → (locus name, explicit parameter)
     equations: dict = field(default_factory=dict)     # formula name → conic or line, variables x and y
+    gated_roots: dict = field(default_factory=dict)  # named point ID → importer-owned ungated intersection
     output_positions: dict = field(default_factory=dict)  # unindexed GGB output label → original slot index
     # classic output name → (AST v1, classic names of its refs) or ('error', reason, detail): the angle
     # argument of a GGB Rotate read from its text (:func:`.ggb_inline.read_angle_arguments`)
@@ -992,7 +993,7 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
     from .ggb_intersection import bind_shared, shared_bindings, warn_branch
     if not builder.by_value and not builder.on_path:
         return {}
-    gated_roots = {}  # named point → generated helper before its distinctness gate
+    gated_roots = builder.ctx.gated_roots
     paths = {builder.records[name].op_id: (name, eid) for name, eid in builder.on_path
              if eid in builder.doc['elements']}
     for op_id in _order(list(builder.doc['operations']), op_dependencies(doc), set()):

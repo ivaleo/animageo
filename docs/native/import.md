@@ -826,7 +826,7 @@ Unproved cases, including arc movers and branch-selecting intersections,
 remain `differs/value_unchecked` when translated. A locus from
 `from_construction` remains unchecked as well.
 
-Two additional definitions admit analytic proofs:
+Three additional definitions admit analytic proofs.
 
 - A point moving on `Line(A,B)` can drive the centroid of an equilateral
   triangle on its side with a unique line–line intersection. The importer
@@ -864,26 +864,45 @@ Two additional definitions admit analytic proofs:
   `Point(locus)` is undefined with `degenerate_locus`. If the driving
   circle itself becomes undefined, the locus is undefined upstream.
 
-Both lowerings keep the source locus ID, visibility, color and layer.
-They change neither the registry nor kernel evaluation.
+- A chain of circles with diameters `AB`, `BC` and `CD` admits a
+  single-turn trace. Let `X` move on the first circle. Line `XB`
+  meets the second circle again at `Y`, and line `YC` meets the third
+  again at `Z`. Let `W` be the intersection of `ZD` and `XA`.
+  The importer verifies both indexed commands and the known root
+  excluded in each intersection. If `M,N` bisect `AC,BD` and `u` is
+  a unit vector along `AX`, the midpoint of `YW` is
+  `M + u (u · (N − M))`. The direction of `u` turns through half the
+  mover angle. The original graph remains live. The analytic trace
+  must agree at every sample and all samples must be defined.
 
-For `Point(locus)` on a verified circular trace, a saved coordinate that
-fails the ordinary tolerance can still pass if it projects to the interior
-of a chord and lies in the local circular cap between that chord and its
-minor arc. The saved point must be on the arc side of the chord and inside
-the analytic disk. Endpoint projections and unproved traces get only
-the ordinary tolerance, as does `Point(locus, t)`. Sampling density,
-saved input parameters, drag and kernel geometry do not change.
-When the point is outside this envelope, its saved coordinate remains
-available in `ggb_value` and the candidate retains the projected
-parameter, but the point remains `differs/value_mismatch`. The file has
-no chord samples or original path parameter to recover the exact saved
-location from. A downstream circle saved with radius zero at three
-coincident gliders, and objects depending on that undefined circle, are
-diagnosed through the entire undefined dependency chain, even when the
-gliders belong to different proved loci. The circle is not replaced with
-a drawable approximation. After a trace replacement, all transitive
-dependants are checked again against their saved values on the final
+These proofs keep the source locus ID, visibility, color and layer.
+
+#### Saved path parameters
+
+For the one- and two-turn profiles above, the importer reconstructs
+[adaptive chords](ops/point.on_ggb_locus.md) from the saved view.
+A single-argument `Point(locus)` lying on a chord receives the fractional
+vertex index of its nearest projection. A saved point on the analytic
+circle between chord endpoints is projected onto the sampled path, with
+a `locus_parameter_reprojected` warning and both positions in the report.
+The saved coordinates, the analytic trace and the sampled path are
+checked separately.
+
+The importer recognizes a [singleton circle](ops/circle.three_points_ggb.md)
+only for three distinct, coincident gliders verified on chords of the same
+locus, with the same saved centre and a saved radius of zero. The three
+inputs stay independently editable. Other zero-radius circumcircles
+retain the ordinary undefined result and diagnostics through the
+dependency chain, including gliders from different loci.
+
+For ordinary `Point(locus)` on a verified circular trace, a saved
+coordinate outside the import tolerance can pass if it projects to the
+interior of a chord and lies in the local circular cap between the chord
+and its minor arc. Endpoint projections, unproved traces and
+`Point(locus, t)` get only the ordinary tolerance. When the point is
+outside this envelope, its coordinate remains in `ggb_value` with
+`differs/value_mismatch`. After a trace replacement all transitive
+dependants are rechecked against their saved values on the final
 document and its scale, including any added text anchors.
 
 ## 5. The report `import_report.v1`

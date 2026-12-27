@@ -1,4 +1,4 @@
-"""Checked analytic lowerings for two branch-free GeoGebra locus profiles."""
+"""Checked analytic lowerings for verified GeoGebra locus profiles."""
 
 from __future__ import annotations
 
@@ -60,6 +60,7 @@ class _Source:
         self.tol = tr.scale * TOL_IMPORT
         self.helpers = {}
         self.witnesses = {}
+        self.reprojected = {}
         self.midpoint_loci = midpoint_loci
         self._users = None
 
@@ -472,21 +473,88 @@ def _circular(source, lowering, trace, mover, path, sampled):
     a, b, c = map(_ref, vertices)
     mid = lowering.emit('center/midpoint', 'point.midpoint', {'a': a, 'b': b}, 'point')
     trace_ref = lowering.emit('center/mean', 'point.divide', {'a': mid, 'b': c, 'm': _num(1), 'n': _num(2)}, 'point')
+    return _circle_trial(lowering, trace_ref, mover, center_at, (mean, radius), turns=2)
+
+
+def _circle_trial(lowering, trace_ref, mover, trace_at, circle, *, turns):
     ev = lowering.trial('locus.of_point', {'trace': trace_ref, 'mover': _ref(mover)}, 'locus')
     state = ev.elements[lowering.eid]
     _need(state['state'] == 'defined')
     value = state['value']
-    lowering.circle = mean, radius
-    lowering.verify = partial(_verify_circle, center_at)
+    lowering.turns = turns
+    lowering.circle = circle
+    lowering.verify = partial(_verify_circle, trace_at)
     f = lowering.verify(value, ev.tolerances.scale)
     lowering.check_dependants(ev)
-    _check_gliders(source, lowering.eid, lowering.rechecked, f, lowering.circle, trial=True)
+    _check_gliders(lowering.source, lowering.eid, lowering.rechecked, f, lowering.circle, trial=True)
     return value
+
+
+def _diameter(source, circle):
+    center, through = source.match(circle, 'circle.center_point', 'Circle', 'center', 'through')
+    a, b = source.match(center, 'point.midpoint', 'Midpoint', 'a', 'b')
+    _need(a != b and through in (a, b))
+    return a, b
+
+
+def _second_intersection(source, point, start, known):
+    """Verify the original indexed command and its importer-owned root."""
+    rec = source.by_id.get(point)
+    _need(rec is not None and rec.status == 'translated' and rec.value_check == 'passed')
+    info = source.infos.get(rec.name, {})
+    raw = info.get('inputs', ())
+    _need(info.get('command') == 'Intersect' and len(raw) == 3 and raw[2].strip() == '2')
+    saved = source.ctx.expected.get(rec.name)
+    _need(saved is not None and saved.get('value') is not None and rec.native_value is not None)
+    root = source.ctx.gated_roots.get(point)
+    _need(root in source.doc['elements'])
+    producer = source.doc['elements'][root]['producer']
+    op = source.doc['operations'][producer['operationId']]
+    _need(op['op'] == 'intersect.other_than' and op['args']['known'] == _ref(known))
+    line, circle = (op['args'][k]['elementId'] for k in ('first', 'second'))
+    _need({source.eid(source.norm.get(token)) for token in raw[:2]} == {line, circle})
+    _need(source.match(line, 'line.by_points', 'Line', 'a', 'b') == [start, known])
+    a, b = _diameter(source, circle)
+    _need(a == known)
+    return b
+
+
+def _diameter_chain(source, lowering, trace, mover, path, sampled):
+    """Trace the midpoint of two projections onto parallel diameter chords."""
+    a, b = _diameter(source, path)
+    y, w = source.match(trace, 'point.midpoint', 'Midpoint', 'a', 'b')
+    c = _second_intersection(source, y, mover, b)
+    line, other = source.match(w, 'intersect.line_line', 'Intersect', 'first', 'second')
+    z, d = source.match(line, 'line.by_points', 'Line', 'a', 'b')
+    _need(source.match(other, 'line.by_points', 'Line', 'a', 'b') == [mover, a])
+    _need(_second_intersection(source, z, y, c) == d and len({a, b, c, d}) == 4)
+    a, b, c, d = map(source.free, (a, b, c, d))
+    _need(min(math.dist(a, b), math.dist(b, c), math.dist(c, d)) > source.tol)
+
+    # X moves on the circle with diameter AB. By Thales' theorem AX and
+    # CY are parallel, and BX and DZ are perpendicular to them. Let M and
+    # N bisect AC and BD, and let u run along AX. The trace is then
+    # M + u (u · (N-M)). The angle of u is half (t + arg(B-A)) modulo π.
+    m, n = _lerp(a, c, .5), _lerp(b, d, .5)
+    center = _lerp(m, n, .5)
+    radius = math.dist(m, n)/2
+    _need(radius > source.tol)
+    dx, dy = _sub(n, m)
+    angle = math.atan2(b[1]-a[1], b[0]-a[0])
+
+    def trace_at(t):
+        x, y = _rotate((dx/2, -dy/2), t+angle)
+        return center[0]+x, center[1]+y
+
+    _agree(sampled, trace_at, [0., math.tau], True, source.tol)
+    # Keep the original construction live. A new gap or an edited
+    # incidence invalidates the sampled frame at evaluation time.
+    return _circle_trial(lowering, _ref(trace), mover, trace_at, (center, radius), turns=1)
 
 
 def _saved_glider(source, op, rec):
     info = source.infos.get(rec.name, {})
-    if op['op'] == 'point.on_path' and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1:
+    if op['op'] in ('point.on_path', 'point.on_ggb_locus') and info.get('command') == 'Point' and len(info.get('inputs', ())) == 1:
         return source.ctx.free_points.get(rec.name)
     return None
 
@@ -496,6 +564,19 @@ def _check_gliders(source, locus_id, records, f, circle, *, trial=False):
     from .ggb_locus import _inside_circular_cap
 
     for op in source.children(locus_id):
+        if op['op'] == 'point.on_ggb_locus' and not trial:
+            eid = op['outputs'][0]['elementId']
+            rec = source.by_id.get(eid)
+            if rec is not None and eid in source.reprojected and rec.name in records:
+                checked = records[rec.name]
+                actual = (checked.native_value or {}).get('value')
+                if actual and math.dist(actual, source.reprojected[eid]) <= source.tol:
+                    checked.value_check = 'passed'
+                    source.tr.warnings.append({
+                        'code': 'locus_parameter_reprojected', 'name': rec.name,
+                        'detail': 'The saved point on the true circle was projected onto the sampled trace.',
+                    })
+            continue
         if op['op'] not in ('point.on_path', 'point.on_locus'):
             _need(not trial)
             continue
@@ -519,12 +600,12 @@ def _check_gliders(source, locus_id, records, f, circle, *, trial=False):
 
 
 def _zero_radius_diagnostics(source, records, states, proved_paths):
-    # Keep the existing undefined operations and explain the saved zero-radius
-    # case rather than synthesizing a replacement circle or its dependents.
+    # Preserve diagnostics for unverified or mixed paths, where the
+    # conventional circumcircle and its dependants remain undefined.
     projected = {}
     for locus_id in sorted(proved_paths):
         for op in source.children(locus_id):
-            if op['op'] == 'point.on_path' and op['args'].get('path') == _ref(locus_id):
+            if op['op'] in ('point.on_path', 'point.on_ggb_locus') and op['args'].get('path') == _ref(locus_id):
                 eid, = (out['elementId'] for out in op['outputs'])
                 rec = source.by_id.get(eid)
                 xy = _saved_glider(source, op, rec) if rec is not None else None
@@ -555,8 +636,10 @@ def _zero_radius_diagnostics(source, records, states, proved_paths):
     return diagnostics
 
 
-def prove_loci(tr, ctx, infos, norm, constr, midpoint_loci):
+def prove_loci(tr, ctx, infos, norm, constr, midpoint_loci, *, view=None):
     """Lower proved profiles. Other loci keep their previous import status."""
+    from .ggb_locus_grid import adopt_grid
+
     if not ctx.locus_definitions:
         return None
     source = _Source(tr, ctx, infos, norm, constr, midpoint_loci)
@@ -570,8 +653,11 @@ def prove_loci(tr, ctx, infos, norm, constr, midpoint_loci):
             path, = source.match(mover, 'point.on_path', 'Point', 'path')
             profile = {'line': _affine, 'circle': _circular}.get(source.by_id[path].type)
             _need(profile is not None)
+            if profile is _circular and source.infos.get(source.by_id[trace].name, {}).get('command') == 'Midpoint':
+                profile = _diameter_chain
             value = profile(source, lowering, trace, mover, path, definition.sampled)
         except _Unproved:
             continue
         lowering.apply(value)
+        adopt_grid(source, lowering, value, view)
     return source if source.witnesses or midpoint_loci else None
