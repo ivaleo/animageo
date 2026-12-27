@@ -343,7 +343,7 @@ def _affine(source, lowering, trace, mover, path, sampled):
     _need(not source.children(lowering.eid))  # replacing a locus by a line changes path parameters
     a, b = source.match(path, 'line.by_points', 'Line', 'a', 'b')
     poly, = source.match(trace, 'polygon.centroid', 'Centroid', 'polygon')
-    x, z, _ = source.match(poly, 'polygon.regular', 'Polygon', 'a', 'b', 'n')
+    x, z, _ = source.match(poly, 'polygon.regular_ggb', 'Polygon', 'a', 'b', 'n')
     _need(x == mover)
     first, second = source.match(z, 'intersect.line_line', 'Intersect', 'first', 'second')
     if source.by_id[first].command == 'Rotate':

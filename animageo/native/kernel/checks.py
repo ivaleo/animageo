@@ -484,6 +484,7 @@ def _regular_error(result, center, radius):
 
 
 @register_check('polygon.regular', 'regular')
+@register_check('polygon.regular_ggb', 'regular')
 def _regular_regular(args, result, tol):
     pts = result['polygon']['vertices']
     n = len(pts)

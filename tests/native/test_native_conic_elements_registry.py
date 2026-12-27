@@ -13,8 +13,8 @@ NAMES = {'conic.from_circle', 'conic.directrices', 'conic.asymptotes',
 
 def test_catalog_and_import_capability_are_complete():
     reg = registry()
-    assert reg.version == native.__registry_version__ == '1.16'
-    assert len(reg.ops) == 133
+    assert reg.version == native.__registry_version__ == '1.17'
+    assert len([r for r in reg.ops.values() if tuple(map(int, r['since'].split('.'))) <= (1, 16)]) == 133
     assert native.has('conic_elements')
     assert set(reg.groups['conic_elements']) == NAMES
     assert {k for k, v in _MODULE_GROUPS.items() if v == 'conic_elements'} == NAMES

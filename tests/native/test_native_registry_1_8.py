@@ -11,9 +11,9 @@ OPS_DIR = NATIVE_DIR / 'ops' / 'v1'
 
 
 def test_version():
-    assert native.__registry_version__ == '1.16'
-    assert registry().version == '1.16'
-    assert json.loads((OPS_DIR / 'INDEX.json').read_text())['registryVersion'] == '1.16'
+    assert native.__registry_version__ == '1.17'
+    assert registry().version == '1.17'
+    assert json.loads((OPS_DIR / 'INDEX.json').read_text())['registryVersion'] == '1.17'
     assert registry_problems() == []
 
 

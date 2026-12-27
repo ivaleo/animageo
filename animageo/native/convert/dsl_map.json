@@ -1,7 +1,7 @@
 {
  "format": "animageo-dsl-map/v1",
- "mapVersion": 11,
- "registry": "1.16",
+ "mapVersion": 12,
+ "registry": "1.17",
  "commands": {
   "abs_i": {
    "factory": "Abs",
@@ -5641,6 +5641,7 @@
   }
  },
  "opsWithoutClassic": {
+  "polygon.regular_ggb": "imported regular polygons retain a collapsed side",
   "line.tangent_conic_at": "strict membership tangent at the input point; classic Tangent(Point,Conic) searches through the point instead",
   "angle.between_lines": "no classic Angle(line, line) dispatch key",
   "angle.between_vectors": "no classic Angle(vector, vector) dispatch key",

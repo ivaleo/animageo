@@ -370,5 +370,71 @@
     },
     "math": "docs/native/ops/polyline.by_points.md",
     "signatureHash": "sha256:8ee4d2f1dc0a83f5ff59a8736f126a236fa76bdc0865298933b6ba565be878f8"
+  },
+  {
+    "op": "polygon.regular_ggb",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "a",
+        "type": "point"
+      },
+      {
+        "slot": "b",
+        "type": "point"
+      }
+    ],
+    "params": [
+      {
+        "slot": "n",
+        "type": "number",
+        "unit": "count",
+        "text": "number of vertices, a whole number 3..100 (invalid_parameter otherwise)"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "polygon",
+        "type": "polygon"
+      },
+      {
+        "slot": "side",
+        "type": "segment",
+        "repeat": "n"
+      },
+      {
+        "slot": "vertex",
+        "type": "point",
+        "repeat": "n"
+      }
+    ],
+    "branch": {
+      "policy": "vertex_index",
+      "slots": [
+        "polygon",
+        "side",
+        "vertex"
+      ],
+      "text": "vertex.1 = a, vertex.2 = b, then counterclockwise. All vertices equal a at coincidence."
+    },
+    "undefined": [
+      "invalid_parameter",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "regular",
+        "text": "all sides equal |b - a| and all vertices equidistant from the centre: the largest deviation"
+      }
+    ],
+    "orientation": "ccw",
+    "pathParam": null,
+    "stepKind": "regular_polygon",
+    "phrases": {
+      "ru": "{polygon} — правильный многоугольник со стороной {a}{b}"
+    },
+    "math": "docs/native/ops/polygon.regular_ggb.md",
+    "signatureHash": "sha256:a6c5f1133522f99423b273865c171896e1fb1ef7eafeeb5e7993efe510b780f7"
   }
 ]

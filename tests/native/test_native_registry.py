@@ -75,7 +75,8 @@ TANGENCY_OPS = {'line.tangent_function_at', 'line.slope', 'line.tangent_conic_at
                 'line.tangents_from_point_conic', 'line.tangents_parallel_conic'}
 CONIC_ELEMENTS_OPS = {'conic.from_circle', 'conic.directrices', 'conic.asymptotes',
                       'line.polar_conic', 'line.conjugate_diameter'}
-ALL_OPS = CONIC_ELEMENTS_OPS | TANGENCY_OPS | FUNCTION_ANALYSIS_OPS | LOCUS_OPS | EXPRESSION_OPS | REGION_OPS | MEET_OPS | MARK_18_OPS | SCHOOL_B_OPS | L0_OPS | L1_OPS | L2A1_OPS | L2A2_OPS | L2A4_OPS | L2A5_OPS | L3A1_OPS | G2_OPS
+GGB_OPS = {'polygon.regular_ggb'}
+ALL_OPS = GGB_OPS | CONIC_ELEMENTS_OPS | TANGENCY_OPS | FUNCTION_ANALYSIS_OPS | LOCUS_OPS | EXPRESSION_OPS | REGION_OPS | MEET_OPS | MARK_18_OPS | SCHOOL_B_OPS | L0_OPS | L1_OPS | L2A1_OPS | L2A2_OPS | L2A4_OPS | L2A5_OPS | L3A1_OPS | G2_OPS
 # Registries 1.1–1.7 extend 1.0: earlier operations keep their signatures.
 # Registry 1.6 is frozen since 1.11.0rc5; new school operations go to 1.7.
 L0_HASHES = {
@@ -201,13 +202,14 @@ RECORD_FIELDS = {
 
 
 def test_version():
-    assert native.__registry_version__ == '1.16'
-    assert registry().version == '1.16'
-    assert json.loads((OPS_DIR / 'INDEX.json').read_text())['registryVersion'] == '1.16'
+    assert native.__registry_version__ == '1.17'
+    assert registry().version == '1.17'
+    assert json.loads((OPS_DIR / 'INDEX.json').read_text())['registryVersion'] == '1.17'
 
 
 def test_ops_and_files():
     reg = registry()
+    assert {k for k, v in reg.ops.items() if v['since'] == '1.17'} == GGB_OPS
     assert set(reg.ops) == ALL_OPS | {'text.block'}
     assert set(reg.groups) == {'point', 'line', 'circle', 'intersect', 'polygon', 'number', 'angle', 'mark',
                                'arc', 'measure', 'transform', 'text', 'triangle', 'locus', 'function', 'conic',
@@ -259,10 +261,10 @@ def test_record_fields(op):
     record = registry().get(op)
     assert RECORD_FIELDS <= set(record) <= RECORD_FIELDS | {'free', 'inputSets', 'moduleGroup', 'helper'}
     assert record['status'] == ('beta' if op in ('ray.by_vector', 'angle.between_vectors', 'intersect.nearest')
-                                or op in G2_OPS or op in MEET_OPS or op in MARK_18_OPS or op in REGION_OPS
+                                or op in GGB_OPS or op in G2_OPS or op in MEET_OPS or op in MARK_18_OPS or op in REGION_OPS
                                 or op in EXPRESSION_OPS or op in LOCUS_OPS or op in FUNCTION_ANALYSIS_OPS or op in TANGENCY_OPS or op in CONIC_ELEMENTS_OPS else 'stable')
     if op not in ('point.projection', 'number.free', 'mark.equal_segments', 'mark.equal_angles',
-                  'polygon.vertex', 'polygon.regular', 'polygon.regular_center', 'number.angle',
+                  'polygon.vertex', 'polygon.regular', 'polygon.regular_ggb', 'polygon.regular_center', 'number.angle',
                   'text.free', 'function.expr', 'function.root', 'function.extremum',
                   'intersect.function_function', 'intersect.function_line', 'line.common_tangents', 'triangle.cevian',
                   'intersect.function_conic', 'mark.parallel', 'function.area_between',
@@ -558,13 +560,13 @@ def test_registry_problems_catch_bad_catalogs(tmp_path):
     del types['paths']['ray']
     (copy_dir / '_types.json').write_text(json.dumps(types))
     line = json.loads((copy_dir / 'line.json').read_text())
-    next(r for r in line if r['op'] == 'ray.by_points')['since'] = '1.17'
+    next(r for r in line if r['op'] == 'ray.by_points')['since'] = '1.18'
     (copy_dir / 'line.json').write_text(json.dumps(line))
     from animageo.native.registry import _load
     problems = registry_problems(_load(copy_dir))
     assert "family 'path': unknown type 'spiral'" in problems
     assert "path type 'ray' has no entry in _types.json paths" in problems
-    assert any(p.startswith("ray.by_points: since '1.17'") for p in problems)
+    assert any(p.startswith("ray.by_points: since '1.18'") for p in problems)
 
 
 def test_implementations_both_ways():
@@ -664,11 +666,11 @@ def test_registry_problems_catch_bad_number_literal_families(tmp_path):
     copy_dir = tmp_path / 'v1'
     shutil.copytree(OPS_DIR, copy_dir)
     types = json.loads((copy_dir / '_types.json').read_text())
-    types['numberLiteralSince'] = {'limit': '1.17', 'curve': '1.9', 'spiral': '1.9'}
+    types['numberLiteralSince'] = {'limit': '1.18', 'curve': '1.9', 'spiral': '1.9'}
     (copy_dir / '_types.json').write_text(json.dumps(types))
     from animageo.native.registry import _load
     problems = registry_problems(_load(copy_dir))
-    assert "numberLiteralSince 'limit': since '1.17' is not a registry version" in problems
+    assert "numberLiteralSince 'limit': since '1.18' is not a registry version" in problems
     assert "numberLiteralSince 'curve': the family has no member 'number'" in problems
     assert "numberLiteralSince 'spiral': the family has no member 'number'" in problems
 

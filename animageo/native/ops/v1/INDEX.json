@@ -1,5 +1,5 @@
 {
-  "registryVersion": "1.16",
+  "registryVersion": "1.17",
   "ops": {
     "angle.between_lines": "sha256:49c323bdc7ada36c6509d2670557366148fe31536756072c4183dce14c57b477",
     "angle.between_vectors": "sha256:7d8ff7320a48bbbe7f67a7fc0d8bb0db452df0e13ca934c52ae8aeaef9ab49b0",
@@ -102,6 +102,7 @@
     "polygon.parallelogram": "sha256:9ee1be1cad9009c5c2a8da20e14cff2e71efc5a0f3b60c301ed7fba44943542b",
     "polygon.regular": "sha256:2c9af541f175d1738c7162459a2941a4ca096647a7b342fc4d585bf4a4b11f8b",
     "polygon.regular_center": "sha256:39c88056bb4d27c7a26f54b680288d1c06f826b6058bbeee6366a67987556435",
+    "polygon.regular_ggb": "sha256:a6c5f1133522f99423b273865c171896e1fb1ef7eafeeb5e7993efe510b780f7",
     "polygon.vertex": "sha256:5d74370516697dfbd62126e6659523a248fe88b874896186cf89ce5f8c48f220",
     "polyline.by_points": "sha256:8ee4d2f1dc0a83f5ff59a8736f126a236fa76bdc0865298933b6ba565be878f8",
     "ray.at_angle": "sha256:64d4eb3af97414f105e7e5c8f175879e8ee29f402854167dcc46590883132b97",

@@ -103,6 +103,15 @@ def _with_vertices(pts) -> dict:
 
 @op('polygon.regular')
 def regular(args, ctx):
+    return _regular_on_side(args, ctx, collapse=False)
+
+
+@op('polygon.regular_ggb')
+def regular_ggb(args, ctx):
+    return _regular_on_side(args, ctx, collapse=True)
+
+
+def _regular_on_side(args, ctx, *, collapse):
     n = _valid_n(args['n'], ctx)
     if n is None:
         return _regular_slots(args['n'], 'invalid_parameter')
@@ -115,6 +124,8 @@ def regular(args, ctx):
     tol = ctx.tol.decide_length
     ctx.decide('coincident_points', length, tol)
     if length <= tol:
+        if collapse:
+            return _with_vertices([(ax, ay)] * n)
         return _regular_slots(args['n'], 'coincident_points')
     h = length / (2 * math.tan(math.pi / n))
     ox = (ax + bx) / 2 + h * (-vy / length)

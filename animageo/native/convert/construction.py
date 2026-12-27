@@ -510,7 +510,7 @@ class _Builder:
             items = op['args']['vertices']['items']
             k = int(slot.split('.')[1])
             return items[k - 1], items[k % len(items)]
-        if op['op'] == 'polygon.regular' and slot.startswith('side.'):
+        if op['op'] in ('polygon.regular', 'polygon.regular_ggb') and slot.startswith('side.'):
             n = int(op['args']['n']['value'])
             k = int(slot.split('.')[1])
 
@@ -710,6 +710,8 @@ class _Builder:
             self.free_point(outs[0], recs[0], xy)
             return
         op_name = row['op']
+        if self.ctx.prefix == 'ggb' and op_name == 'polygon.regular':
+            op_name = 'polygon.regular_ggb'
         if op_name.startswith('transform.') and sig.rpartition('_')[2].startswith('K'):
             eid = self.element_of.get(inputs[0])
             if eid is not None and self.doc['elements'][eid]['type'] != 'conic':

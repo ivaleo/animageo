@@ -58,6 +58,8 @@ Fixed point slots preserve circle-focus multiplicity; repeated lines remain
 distinct. Public axis aliases share the same selected native slots.
 ``mapVersion`` 11 (registry 1.15): the existing similarities accept conics.
 ``originCenter: true`` supplies a fixed origin for the two-argument forms.
+``mapVersion`` 12 (registry 1.17): source-specific GeoGebra operations
+share the original classic dispatch keys and keep the DSL semantics.
 """
 from __future__ import annotations
 

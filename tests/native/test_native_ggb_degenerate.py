@@ -219,13 +219,30 @@ def collapsed_polygon_body():
             + point('C', -8., 0.) + point('D', -8., 0.))
 
 
-def test_collapsed_polygon_retains_legacy_diagnostics_and_live_branches():
+def test_saved_regular_polygon_keeps_its_coincident_points_rule():
+    doc, items = imported(collapsed_polygon_body())
+    producer(doc, items, 'p')['op'] = 'polygon.regular'
+    doc['operationRegistryVersion'] = native.min_registry_version(doc)
+    assert doc['operationRegistryVersion'] == '1.4'
+    saved = evaluate(native.load(native.dumps(doc)), items)
+    for name in ('p', 's1', 's2', 's3', 's4', 'C', 'D'):
+        assert saved.elements[eid(items, name)]['reason'] == 'coincident_points'
+
+
+def test_imported_regular_polygon_retains_zero_sides_and_reopens_after_motion():
     doc, items = imported(collapsed_polygon_body())
     sides = ('s1', 's2', 's3', 's4')
-    assert all(items[n]['reason'] == 'value_mismatch' for n in ('p', 's1', 's2', 'C', 'D'))
-    checked(items, 's3', 's4')
+    checked(items, 'p', *sides, 'C', 'D')
+    assert producer(doc, items, 'p')['op'] == 'polygon.regular_ggb'
+    assert doc['operationRegistryVersion'] == native.min_registry_version(doc) == '1.17'
+    doc = native.load(native.dumps(doc))
     saved = evaluate(doc, items)
-    assert all(saved.elements[eid(items, n)]['reason'] == 'coincident_points' for n in ('p', *sides, 'C', 'D'))
+    xy = [-8., 0.]
+    assert saved.elements[eid(items, 'p')]['value'] == {'vertices': [xy] * 4, 'area': 0.}
+    for name in ('C', 'D'):
+        assert saved.elements[eid(items, name)]['value'] == {'x': -8., 'y': 0.}
+    for name in sides:
+        assert saved.elements[eid(items, name)]['value'] == {'a': xy, 'b': xy, 'length': 0.}
     moved = native.evaluate(doc, inputs={eid(items, 'B'): {'kind': 'pathParameter', 'value': 1.}})
     vertices = ((-8., 0.), (-8., 2.), (-10., 2.), (-10., 0.))
     for k, n in enumerate(sides):
@@ -233,6 +250,18 @@ def test_collapsed_polygon_retains_legacy_diagnostics_and_live_branches():
         assert value['a'] == pytest.approx(vertices[k])
         assert value['b'] == pytest.approx(vertices[(k+1) % 4])
         assert value['length'] == pytest.approx(2.)
+
+    closed = native.evaluate(doc, inputs={eid(items, 'B'): {'kind': 'pathParameter', 'value': 0.}})
+    assert closed.elements == saved.elements
+
+
+def test_collapsed_side_still_checks_saved_endpoints_and_carrier():
+    body = collapsed_polygon_body()
+    stale = body.replace(point('D', -8., 0.), point('D', 2., 0.))
+    _, items = imported(stale)
+    assert all(items[n]['reason'] == 'value_mismatch' for n in ('D', 's3', 's4'))
+    wrong_line = body.replace(coords('segment', 's1', 1e-16, 0, 8e-16), coords('segment', 's1', 1, 0, 0))
+    assert imported(wrong_line)[1]['s1']['reason'] == 'value_mismatch'
 
 
 PARITY_CASES = {

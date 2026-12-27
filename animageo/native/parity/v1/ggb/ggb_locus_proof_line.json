@@ -1,12 +1,12 @@
 {
   "format": "animageo-parity/v1",
   "id": "ggb_locus_proof_line",
-  "registry": "1.12",
+  "registry": "1.17",
   "generatedBy": "animageo 1.36.1",
   "document": {
     "format": "animageo-construction/v1",
     "documentId": "ggb_locus_proof_line",
-    "operationRegistryVersion": "1.4",
+    "operationRegistryVersion": "1.17",
     "operations": {
       "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf": {
         "id": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
@@ -172,7 +172,7 @@
       },
       "d4fd044c-9eec-545e-b7c5-2d2b0b79e0be": {
         "id": "d4fd044c-9eec-545e-b7c5-2d2b0b79e0be",
-        "op": "polygon.regular",
+        "op": "polygon.regular_ggb",
         "args": {
           "a": {
             "kind": "ref",
@@ -295,7 +295,7 @@
       },
       "181af6da-9509-5b5e-8778-d805365ad566": {
         "id": "181af6da-9509-5b5e-8778-d805365ad566",
-        "op": "polygon.regular",
+        "op": "polygon.regular_ggb",
         "args": {
           "a": {
             "kind": "ref",
@@ -379,7 +379,7 @@
       },
       "184327c0-d537-547a-9725-e6f8bf71a902": {
         "id": "184327c0-d537-547a-9725-e6f8bf71a902",
-        "op": "polygon.regular",
+        "op": "polygon.regular_ggb",
         "args": {
           "a": {
             "kind": "ref",

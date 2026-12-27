@@ -148,6 +148,47 @@ def _indexed_arc_ray_refusal(args, by_label, kinds):
     return 'номер допустимой ветви пересечения зависит от истории построения'
 
 
+def _regular_evidence(group, by_label, norm, ctx, point_of):
+    """Recover XML witnesses for sides whose carrier vanished at collapse.
+
+    GeoGebra stores the raw cross product of the endpoints. When a side
+    is at machine precision, normalizing that product amplifies the
+    cancellation in its constant term. Use the two stored points instead.
+    """
+    a, b, raw = group[0]['inputs']
+    n = _decimal(raw, by_label)
+    if n is None or not 3 <= n <= 100 or n != int(n):
+        return
+    n = int(n)
+    vertices = [point_of(a), point_of(b)] + [None] * (n - 2)
+    positions = [ctx.output_positions.get(norm[i['label']]) for i in group]
+    if None in positions or len(set(positions)) != len(group):
+        return
+    for info, k in zip(group, positions):
+        if n < k <= 2*n-2 and info['type'] == 'point':
+            vertices[k - n + 1] = point_of(info['label'])
+    for info, k in zip(group, positions):
+        name = norm[info['label']]
+        if k == 0 and info['type'] == 'polygon' and None not in vertices:
+            ctx.expected[name] = {'kind': 'polygon', 'value': vertices}
+        if info['type'] != 'segment' or not 1 <= k <= n:
+            continue
+        ends = [vertices[k-1], vertices[k % n]]
+        if None in ends:
+            continue
+        saved = {'kind': 'segment', 'value': ends}
+        if ctx.expected.get(name) is None:
+            ctx.expected[name] = saved
+            continue
+        xyz = [(info.get('coords') or {}).get(key) for key in ('x', 'y', 'z')]
+        if None in xyz:
+            continue
+        scale = max(1., *(abs(c) for p in ends for c in p))
+        error = 8 * math.ulp(scale)
+        if max(abs(xyz[0]), abs(xyz[1]), abs(xyz[2]) / scale) <= error:
+            ctx.zero_segment_ends[name] = saved
+
+
 def read_polygon_sides(infos, norm, ctx, point_of):
     """Split named sides when an independent vertex could be undefined.
 
@@ -166,6 +207,8 @@ def read_polygon_sides(infos, norm, ctx, point_of):
         vertices = group[0]['inputs']
         count = len(vertices)
         if count < 3 or any(by_label.get(v, {}).get('type') != 'point' for v in vertices):
+            if count == 3:
+                _regular_evidence(group, by_label, norm, ctx, point_of)
             continue
         positions = [ctx.output_positions.get(norm[i['label']]) for i in group]
         if (any(k is None or k > count for k in positions) or len(set(positions)) != len(group)
