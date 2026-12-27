@@ -4,17 +4,6 @@ Covers: interpolators, angular interpolation, KeyframeSequence parsing,
 validation, Construction.update_tparam(), Construction.get_independents(),
 interval building.
 """
-import sys
-import types
-import importlib
-
-# Prevent animageo.__init__ from importing animageo.animageo (which needs manim).
-# We only need the geo subpackage and keyframes module for these tests.
-_pkg = types.ModuleType('animageo')
-_pkg.__path__ = [__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'animageo')]
-_pkg.__package__ = 'animageo'
-sys.modules.setdefault('animageo', _pkg)
-
 import numpy as np
 import pytest
 
