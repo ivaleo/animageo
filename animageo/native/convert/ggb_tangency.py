@@ -306,6 +306,24 @@ def resolve_common_slots(builder, info, scale):
     for (name, _), i in zip(outputs, selected):
         builder.doc['operations'][builder.records[name].op_id]['args'] = _common_args(info['args'], i)
 
+    # A saved duplicate is evidence about the line at contact, not
+    # about the presence of both branches. Keep the second independent
+    # so that it can become visible again when the circles separate.
+    for first, second in ((0, 1), (2, 3)):
+        if first not in selected or second not in selected:
+            continue
+        a, b = selected.index(first), selected.index(second)
+        if (ev.elements[ids[first]].get('detail', {}).get('multiplicity') == 2
+                and ev.elements[ids[second]].get('reason') == 'branch_absent'
+                and comparisons[a][first][0] == comparisons[b][first][0] == 'passed'
+                and comparisons[b][second][0] == 'failed'
+                and compare(expected[a], expected[b], scale)[0] == 'passed'):
+            builder.warnings.append({
+                'code': 'tangent_duplicate_at_contact', 'name': outputs[b][0],
+                'detail': 'Two saved lines match one common tangent of multiplicity two. '
+                          'The second branch is absent at contact and can return after motion.',
+            })
+
 
 def build_tangency(builder, plan, outs, recs):
     from .construction import _Untranslated

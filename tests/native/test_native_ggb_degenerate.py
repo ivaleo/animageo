@@ -63,6 +63,64 @@ def test_common_tangents_report_the_absent_branch_and_recover_after_motion():
     assert coefficients(overlapping, items, 'top') == pytest.approx([0, 1, -1])
 
 
+def contact_report(body):
+    from tests.native.ggb_synth import ggb_bytes
+    from tests.native.test_native_l5_ggb import NS, _check
+
+    doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
+    _check(doc, report)
+    warnings = [w for w in report['warnings'] if w['code'] == 'tangent_duplicate_at_contact']
+    return native.load(native.dumps(doc)), {e['ggb_name']: e for e in report['elements']}, warnings
+
+
+def test_duplicate_tangent_witness_is_reported_only_for_the_missing_slot():
+    doc, rows, warnings = contact_report(tangent_body())
+    assert [w['ggb_name'] for w in warnings] == ['i1']
+    assert 'multiplicity' in warnings[0]['detail']
+    row = rows['i1']
+    assert row['category'] == 'differs' and row['reason'] == 'value_mismatch'
+    assert row['value_check'] == 'failed' and row['ggb_value']['value'] == [1., 0., -1.]
+    first, second = eid(rows, 'i2'), eid(rows, 'i1')
+    saved = native.evaluate(doc)
+    assert saved.elements[first]['detail']['multiplicity'] == 2
+    assert saved.elements[second]['reason'] == 'branch_absent'
+    moved = evaluate(doc, rows, B=(4, 0))
+    assert coefficients(moved, rows, 'i2') != coefficients(moved, rows, 'i1')
+    assert native.evaluate(doc).elements[second]['reason'] == 'branch_absent'
+
+
+@pytest.mark.parametrize('replacement', [
+    coords('line', 'i1', 1, 0, -2),
+    coords('line', 'i1', 'NaN', 'NaN', 'NaN'),
+    element('line', 'i1'),
+])
+def test_unverified_tangent_copy_cannot_explain_a_mismatch(replacement):
+    _, _, warnings = contact_report(tangent_body().replace(coords('line', 'i1', 1, 0, -1), replacement))
+    assert not warnings
+
+
+def test_two_saved_copies_without_a_double_root_do_not_qualify():
+    body = tangent_body().replace(point('B', 2., 0.), point('B', 4., 0.))
+    body = body.replace(circle('d', 2, 0, 1), circle('d', 4, 0, 1))
+    for label, original in [('i1', (1, 0, -1)), ('i2', (-2, 0, 2))]:
+        body = body.replace(coords('line', label, *original), coords('line', label, 1, math.sqrt(3), -2))
+    _, _, warnings = contact_report(body)
+    assert not warnings
+
+
+def test_nested_circles_can_save_the_external_tangent_twice():
+    body = (point('A', 0., 0.) + point('B', 1., 0.)
+            + command('Circle', ['A', '2'], ['c']) + circle('c', 0, 0, 2)
+            + command('Circle', ['B', '1'], ['d']) + circle('d', 1, 0, 1)
+            + command('Tangent', ['c', 'd'], ['a', 'b'])
+            + coords('line', 'a', 1, 0, -2) + coords('line', 'b', -3, 0, 6))
+    doc, rows, warnings = contact_report(body)
+    assert [w['ggb_name'] for w in warnings] == ['b']
+    assert producer(doc.data, rows, 'b')['args']['kind']['value'] == 'external'
+    moved = evaluate(doc, rows, B=(2., 0.))
+    assert coefficients(moved, rows, 'a') != coefficients(moved, rows, 'b')
+
+
 @pytest.mark.parametrize('top_x', [0., -1e-14])
 def test_common_tangent_match_minimizes_residual_before_using_ordinal(top_x):
     d = 1e7

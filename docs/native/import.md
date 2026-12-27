@@ -350,9 +350,10 @@ from `value_check`, which compares the saved position alone.
 If a plain segment with an all-zero carrier evaluates to a segment, the
 comparison uses the saved endpoints and their length, when available. If
 an undefined dependency prevents rebuilding it, the saved carrier still
-supplies its undefined state. Coincident inputs to `Circle(A, B, C)` or
-`Polygon(A, B, n)` still give undefined native results under the existing
-kernel contract.
+supplies its undefined state. Coincident inputs to `Circle(A, B, C)`
+give an undefined native circle. For `Polygon(A, B, n)`, the imported
+[`polygon.regular_ggb`](ops/polygon.regular_ggb.md) retains the collapsed
+vertices at the shared endpoint.
 
 ### Tangents, normals and slopes (registry 1.12, mapVersion 9)
 
@@ -388,7 +389,11 @@ matching. Each named line keeps its own branch. Among assignments with
 equally many verified matches, the importer minimizes the residual of the
 normalized equations up to sign, using the source ordinals only to break
 ties. At contact, the absent branch is `differs/value_mismatch` if GeoGebra
-saved a duplicate line. It can become defined when the circles move. Labels,
+saved a duplicate line. The report gives the second name a
+`tangent_duplicate_at_contact` warning only when both saved equations
+verify against the same tangent of multiplicity two and the second
+branch is absent. Both names keep their own live operations and saved
+equations. Moving the circles apart can restore the second line. Labels,
 IDs and visibility are retained. An empty `aN=""` creates no element and
 never shifts a later output.
 
