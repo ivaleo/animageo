@@ -4,7 +4,8 @@ A ``.ggb`` is untrusted input (plan §7): the limits are checked before any
 parsing (zip entries ≤ 50, unpacked ≤ 50 MB, ``geogebra.xml`` ≤ 10 MB and
 read no further than that, objects ≤ 3000, XML depth ≤ 64), a ``<!DOCTYPE``
 or ``<!ENTITY`` refuses the file (``ggb_invalid``, decision 10), nothing is
-extracted to disk and GGB scripts (JavaScript, GGBScript) are only counted.
+extracted to disk and scripts are never run. The opt-in button reader
+can extract a numeric action from a single supported GGBScript command.
 A refusal is :class:`ImportRefused` ``(code, detail)``.
 
 The XML is scanned once: every ``<element>`` gives its label, type, the
@@ -219,7 +220,7 @@ def _bool(v):
     return None if v is None else v == 'true'
 
 
-def scan(root) -> dict:
+def scan(root, *, live_controls=False) -> dict:
     """``{elements: [info], dropped: {kind: [labels]}, view, app, version,
     decimals, font_size_px, outputs: [labels], duplicates: [labels]}`` of the GGB XML root
     (``outputs`` — the labels commands and expressions define, with an
@@ -402,6 +403,9 @@ def scan(root) -> dict:
             scripts = [s for s in node if s.tag in ('javascript', 'ggbscript')]
             if scripts:
                 info['script'] = True
+                if live_controls and type_ == 'button':
+                    from .ggb_buttons import read_action
+                    info['button_action'] = read_action(scripts)
                 drop('script', label)
             condition = node.find('condition')
             if condition is not None:

@@ -850,15 +850,16 @@ draft plus additions). Every `<element>` of the XML is exactly one entry:
   native geometry (`depends_on_unsupported`); a dependent of a picture is a
   picture or `unsupported` with `depends_on_unsupported`;
 - `interactive` — an independent checkbox or button whose omission does not
-  leave an untransferred dependency in the saved picture. The widget itself is
-  not imported. Computed Booleans and controls still needed by unresolved
-  conditions or untransferred geometry remain unsupported;
+  leave an untransferred dependency in the saved picture. With live controls,
+  an imported checkbox becomes editable. A transferred button keeps this
+  report category and names its target in `control`. Computed Booleans
+  remain unsupported;
 - `ink` — a saved pen stroke carried separately in the report. An ink
   element has no native IDs and cannot supply live native geometry.
 
 The last two categories have their own `summary` counters and are not lost
 objects. They still prevent strict `full` and strict import.
-Reports that use the new fields require the schema from AnimaGeo 1.24.0 or later.
+Use the current report schema for the optional button payload.
 
 Reasons: `no_registry_op`, `random_point`, `formula_unsupported` (an argument
 is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
@@ -867,12 +868,10 @@ is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
 `value_mismatch`, `slot_ambiguous`, `value_unchecked`, `ink_budget_exceeded`,
 `ink_style_invalid`. Object handlers do not
 prevent the import of otherwise supported geometry, appearance, or live
-dependents. GGBScript and JavaScript handlers are never run or transferred
-and remain reported as `dropped: script`. An otherwise independent
-scripted button is `interactive`, not a native object. An object the classic
-froze (a command it
-cannot run, an expression it cannot parse) is not editable unless a direct
-source lowering can rebuild and verify it.
+dependents. The importer never runs or copies GGBScript or JavaScript
+handlers. Unmapped actions stay in `dropped: script`. Buttons have no
+native geometry. An object frozen by the classic parser becomes editable
+only when a direct source lowering can rebuild and verify it.
 
 Each entry also carries `command`, `signature`, `detail` (Russian), `ggb_value`,
 `native_value`, `delta`, `label {visible, mode, caption?}`, `ggb_style` (keys
@@ -1122,6 +1121,37 @@ accounts for the rule. Evaluation, timeline sampling, paint and exports
 apply the rule to the current geometry. The report still records the
 initial visibility. A rule outside this grammar or the tree budget
 keeps its saved flag and the loss diagnostic.
+
+With the same option the importer recognizes a visible button with one
+`ggbscript` click handler in the `val` attribute. The entire action has to
+match one `SetValue` call. The target must be an independent numeric input
+without a script. The second argument can be a finite literal or that same
+number plus or minus a nonnegative literal, optionally capped by a single
+`Min` or `Max` with a constant. For example, `SetValue(n, Min(n + 1, 5))`
+becomes the following metadata on the target number.
+
+```json
+{
+  "control": {
+    "kind": "buttons",
+    "buttons": [
+      {"name": "next", "label": "Next", "action": {"kind": "add", "value": 1, "max": 5}}
+    ]
+  }
+}
+```
+
+A host can apply `set` or `add` to the current evaluated number, clamp to
+the action's optional `min` and `max`, then apply the number's own bounds
+in the same edit. The target can be hidden. Its buttons keep their source
+order. Use plain text for names and labels, escaping them in any markup.
+Groups are limited to 64 distinct button names per input. Each name and
+label holds 1–200 characters without controls. A missing caption uses
+the name. The report carries `control: {kind: "button", target: id}` on
+each transferred button, with empty `native_ids`. Hidden or conditional
+buttons, dynamic captions, additional handlers and other script forms
+remain untransferred. Changing a target to an incompatible operation
+removes the control and records its ID in `effects.removed.control`.
 
 Every conditioned entry has `visibility_condition`. Its `expression` is the
 original GGB text, `refs` lists known references in source order as
@@ -1380,8 +1410,7 @@ A `.ggb` is data. `from_ggb` refuses before parsing (`native.ImportRefused`,
 headers and by a bounded read — a zip bomb with lying sizes too, XML 10 MB),
 `import_not_ggb` (not a zip, no `geogebra.xml`), `import_too_many_objects`
 (3000), `ggb_invalid` (a `DOCTYPE` or `ENTITY`, XML deeper than 64, broken
-XML). The archive is read in memory, nothing is extracted. GGB scripts are
-counted, never run. The classic parser turns GGB expressions into Python for
+XML). The archive stays in memory. The importer never executes scripts. The classic parser turns GGB expressions into Python for
 `dsl.run`; `ggb_parser._check_ggb_code` now refuses there anything but one
 assignment of an expression — no `__dunder__` name, no private attribute, no
 lambda, comprehension or definition (before 1.10.0a1 a `.ggb` expression

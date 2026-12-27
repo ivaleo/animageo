@@ -244,8 +244,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     ``view_defaults=True`` also carries the representable classic axes and grid
     and the source background. View and omitted-part diagnostics are opt-in.
 
-    With ``live_controls=True`` preserve independent checkboxes and supported
-    show conditions as validated metadata. The default keeps a saved frame.
+    With ``live_controls=True`` preserve supported visibility rules, checkboxes
+    and numeric button actions. The default keeps a saved frame.
     """
     from .. import content_hash
     from ... import __version__
@@ -258,6 +258,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .style import appearance, ggb_style, layer_overrides, property_warnings
     if mode not in ('strict', 'partial'):
         raise ValueError('mode must be strict or partial')
+    if not isinstance(live_controls, bool):
+        raise ValueError('live_controls must be a boolean')
     if label_placement not in ('world', 'ggb'):
         raise ValueError("label_placement must be 'world' or 'ggb'")
     ns = namespace_of(id_namespace)
@@ -266,7 +268,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     f = read_ggb(path_or_bytes, name=name, limits=lim)
     root = parse_xml(f.xml, depth=lim['depth'])
     canonical_commands(root)
-    sc = scan(root)
+    sc = scan(root, live_controls=live_controls)
     infos = sc['elements']
     if len(infos) > lim['objects']:
         raise ImportRefused('import_too_many_objects', f'объектов {len(infos)} > {lim["objects"]}')
@@ -619,8 +621,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .ggb_inline import own_helpers
     own_helpers(doc, entries, helpers)
     if live_controls:
+        from .ggb_buttons import bind_buttons
         from .ggb_visibility import bind_conditions
         bind_conditions(doc, entries, sc['dropped'])
+        properties.extend(bind_buttons(doc, entries, sc))
     from .ggb_paint_order import apply_ggb_paint_order
     apply_ggb_paint_order(doc, entries)
     if any(info.get('layer') for info in infos):
@@ -700,7 +704,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             item['ggb_value'] = e['ggb_value']
         elif 'boolean_value' in info:
             item['ggb_value'] = {'kind': 'boolean', 'value': info['boolean_value']}
-        for key in ('visibility_condition', 'ink'):
+        for key in ('visibility_condition', 'ink', 'control'):
             if key in e:
                 item[key] = e[key]
         if rec is not None and e['category'] in ('editable', 'differs'):

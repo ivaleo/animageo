@@ -63,10 +63,7 @@
           "drag": {
             "$ref": "#/$defs/dragHint"
           },
-          "control": {
-            "type": "object", "required": ["kind"], "additionalProperties": false,
-            "properties": {"kind": {"const": "checkbox"}}
-          },
+          "control": {"$ref": "#/$defs/inputControl"},
           "showIf": {"$ref": "#/$defs/visibilityRule"},
           "polygonSide": {
             "description": "An imported segment representing a separate polygon side (registry 1.17).",
@@ -214,6 +211,42 @@
     }
   },
   "$defs": {
+    "inputControl": {
+      "description": "Registry 1.17, for a free native number.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["kind"], "additionalProperties": false,
+          "properties": {"kind": {"const": "checkbox"}}
+        },
+        {
+          "required": ["kind", "buttons"], "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "buttons"},
+            "buttons": {
+              "type": "array", "minItems": 1, "maxItems": 64,
+              "items": {"$ref": "#/$defs/button"}
+            }
+          }
+        }
+      ]
+    },
+    "button": {
+      "type": "object", "required": ["name", "label", "action"], "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "action": {
+          "type": "object", "required": ["kind", "value"], "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["add", "set"]},
+            "value": {"type": "number"},
+            "min": {"type": "number"},
+            "max": {"type": "number"}
+          }
+        }
+      }
+    },
     "visibilityRule": {
       "description": "Registry 1.17. Up to 32 levels and 256 nodes. Every reference names a compatible element.",
       "type": "object",

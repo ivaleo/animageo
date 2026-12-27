@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- GeoGebra import can retain conditional visibility and checkboxes with
+- GeoGebra import can retain conditional visibility, checkboxes and a
+  restricted set of numeric button actions with
   `native.from_ggb(..., live_controls=True)` or `--live-controls`. Rules use
   typed element references and apply after geometry in timeline frames,
   drawings and exports. The default keeps the saved visibility.

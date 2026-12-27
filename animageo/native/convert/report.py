@@ -249,6 +249,8 @@ def report_problems(report: dict, document: dict | None = None) -> list:
             out.append(f'{e["ggb_name"]}: report-only object cannot have native geometry')
         if (e['category'] == 'ink') != ('ink' in e):
             out.append(f'{e["ggb_name"]}: ink category/payload mismatch')
+    from .ggb_buttons import button_problems
+    out.extend(button_problems(elements, document))
     from .ggb_report import boolean_dependents_of, interactivity_of
     if 'boolean_dependents' in report and report['boolean_dependents'] != boolean_dependents_of(elements):
         out.append('boolean_dependents does not match the visibility references')

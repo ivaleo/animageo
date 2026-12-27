@@ -19,7 +19,7 @@ def classify_controls(entries):
 
 def interactivity_of(elements, dropped, document=None):
     """Return the lost kinds of interactivity in stable order."""
-    kinds = {e['ggb_type'] for e in elements if e['category'] == 'interactive'}
+    kinds = {e['ggb_type'] for e in elements if e['category'] == 'interactive' and 'control' not in e}
     appearance = (document or {}).get('appearance', {})
     lost_conditions = (e for e in elements if e.get('visibility_condition', {}).get('value') is not None
                        and not any('showIf' in appearance.get(eid, {}) for eid in e['native_ids']))
