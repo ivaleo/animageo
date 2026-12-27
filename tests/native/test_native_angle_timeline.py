@@ -106,3 +106,18 @@ def test_seeking_half_a_turn_changes_the_rendered_point(tmp_path):
         report = native.render(doc, fmt='svg', out=tmp_path / f'frame{i}.svg', timeline=angle_track(), t=i).report
         boxes.append(report['elements']['P']['box'])
     assert boxes[0] == boxes[2] and boxes[1][2] < boxes[0][0]
+
+
+def test_bounded_number_with_two_literals_clamps_the_interpolated_raw_value():
+    b = DocBuilder(registry_version='1.17')
+    b.op('op_k', 'number.bounded', {'min': num(-2.), 'max': num(5.)}, [('number', 'k', 'number')])
+    b.doc['inputs']['k'] = num(2.)
+    assert native.validate(b.doc) == []
+    tm = {'version': 2, 'defaults': {'easing': 'linear'},
+          'keyframes': [{'t': 0., 'values': {'k': -3.2}}, {'t': 1., 'values': {'k': 3.2}}]}
+    bridge = native.timeline_to_bridge(b.doc, tm)
+    assert bridge['keyframes'][0]['values'] == {'input_e_k': -3.2}
+    for t, value in [(0., -2.), (.125, -2.), (.25, -1.6), (.5, 0.), (1., 3.2)]:
+        classic, names = _classic_at(b.doc, bridge, t)
+        assert classic.objectByName(names.by_id['k']).data == pytest.approx(value)
+        assert native.evaluate(b.doc, timeline=tm, t=t).elements['k']['value']['value'] == pytest.approx(value)
