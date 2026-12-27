@@ -538,6 +538,8 @@ def _redefine(doc, op_id: str, new_op: dict, *, slot_map=None, inputs=None, _tak
         if el['type'] != new_type or el['producer'].get('slot') != slot:
             el['type'] = new_type
             entry = data.get('appearance', {}).get(el_id)
+            if new_type != 'image' and isinstance(entry, dict) and entry.pop('png', None):
+                effects['removed'].setdefault('png', []).append(el_id)
             if new_type != 'segment' and isinstance(entry, dict) and entry.pop('polygonSide', None):
                 effects['removed'].setdefault('polygonSide', []).append(el_id)
             el['producer'] = {'operationId': op_id, 'slot': slot}

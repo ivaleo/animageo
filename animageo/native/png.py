@@ -144,3 +144,65 @@ def decode(text, *, remaining_bytes=MAX_BYTES, remaining_pixels=TOTAL_PIXELS):
     if base64.b64encode(data).decode('ascii') != text:
         raise PngError('non-canonical PNG base64')
     return read(data, remaining_bytes=remaining_bytes, remaining_pixels=remaining_pixels)
+
+
+def _dimensions(record):
+    args = record.get('args')
+    if record.get('op') != 'image.by_corners' or not isinstance(args, dict):
+        raise PngError('expected an image.by_corners operation')
+    size = []
+    for key in ('widthPx', 'heightPx'):
+        item = args.get(key)
+        if not isinstance(item, dict) or item.get('kind') != 'number':
+            raise PngError('expected literal pixel dimensions')
+        size.append(item.get('value'))
+    if not valid_size(*size):
+        raise PngError('invalid image dimensions')
+    return tuple(size)
+
+
+def document_images(document):
+    """Verify all embedded assets together and return them by element ID.
+
+    Structural validation and the renderer share this check. It also
+    protects rendering after a caller mutates an already loaded document.
+    """
+    elements = document.get('elements')
+    if not isinstance(elements, dict):
+        return {}
+    operations = document.get('operations')
+    appearance = document.get('appearance')
+    appearance = appearance if isinstance(appearance, dict) else {}
+    images = {}
+    remaining_bytes, remaining_pixels = MAX_BYTES, TOTAL_PIXELS
+    for key, entry in appearance.items():
+        if isinstance(entry, dict) and 'png' in entry:
+            el = elements.get(key)
+            if not isinstance(el, dict) or el.get('type') != 'image':
+                raise DocumentImageError(key, 'png requires an image element')
+    for key, el in elements.items():
+        if not isinstance(el, dict) or el.get('type') != 'image':
+            continue
+        entry = appearance.get(key)
+        producer = el.get('producer')
+        operation_id = producer.get('operationId') if isinstance(producer, dict) else None
+        op = operations.get(operation_id) if isinstance(operations, dict) and isinstance(operation_id, str) else None
+        if not isinstance(op, dict) or not isinstance(entry, dict) or 'png' not in entry:
+            raise DocumentImageError(key, 'an image needs a producer and an embedded PNG')
+        try:
+            size = _dimensions(op)
+            image = decode(entry['png'], remaining_bytes=remaining_bytes, remaining_pixels=remaining_pixels)
+        except PngError as error:
+            raise DocumentImageError(key, str(error)) from None
+        if (image.width, image.height) != size:
+            raise DocumentImageError(key, 'PNG dimensions disagree with the image operation')
+        remaining_bytes -= len(image.data)
+        remaining_pixels -= image.pixels
+        images[key] = image
+    return images
+
+
+class DocumentImageError(ValueError):
+    def __init__(self, key, message):
+        super().__init__(message)
+        self.key = key

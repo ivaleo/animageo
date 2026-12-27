@@ -65,6 +65,13 @@
           },
           "control": {"$ref": "#/$defs/inputControl"},
           "showIf": {"$ref": "#/$defs/visibilityRule"},
+          "png": {
+            "type": "string",
+            "minLength": 80,
+            "maxLength": 1048576,
+            "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+            "description": "One checked RGBA8 PNG as canonical base64, required only on an image.by_corners output (registry 1.17)."
+          },
           "polygonSide": {
             "description": "An imported segment representing a separate polygon side (registry 1.17).",
             "const": true

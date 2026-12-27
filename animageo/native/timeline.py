@@ -86,7 +86,7 @@ TWO_PI = 2 * math.pi
 
 # Entrance effects by element type (the table of ``reveal_construction``).
 STEP_EFFECTS = {
-    'point': 'fade',
+    'point': 'fade', 'image': 'fade',
     'segment': 'create', 'line': 'create', 'ray': 'create', 'vector': 'create', 'circle': 'create',
     'arc': 'create', 'polyline': 'create', 'locus': 'create',
     'polygon': 'fade', 'sector': 'fade', 'circlesegment': 'fade', 'region': 'fade', 'angle': 'fade', 'mark': 'fade',

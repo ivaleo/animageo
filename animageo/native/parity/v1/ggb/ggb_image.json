@@ -1,0 +1,352 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_image",
+  "registry": "1.17",
+  "generatedBy": "animageo 1.36.1",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_image",
+    "operationRegistryVersion": "1.17",
+    "operations": {
+      "op_A": {
+        "id": "op_A",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "A"
+          }
+        ]
+      },
+      "op_B": {
+        "id": "op_B",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "B"
+          }
+        ]
+      },
+      "op_I": {
+        "id": "op_I",
+        "op": "image.by_corners",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "A"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "B"
+          },
+          "widthPx": {
+            "kind": "number",
+            "value": 4
+          },
+          "heightPx": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        "outputs": [
+          {
+            "slot": "image",
+            "elementId": "I"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "A": {
+        "id": "A",
+        "type": "point",
+        "displayName": "A",
+        "producer": {
+          "operationId": "op_A",
+          "slot": "point"
+        }
+      },
+      "B": {
+        "id": "B",
+        "type": "point",
+        "displayName": "B",
+        "producer": {
+          "operationId": "op_B",
+          "slot": "point"
+        }
+      },
+      "I": {
+        "id": "I",
+        "type": "image",
+        "displayName": "I",
+        "producer": {
+          "operationId": "op_I",
+          "slot": "image"
+        }
+      }
+    },
+    "inputs": {
+      "A": {
+        "kind": "point",
+        "value": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "B": {
+        "kind": "point",
+        "value": [
+          1.0,
+          -1.0
+        ]
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -2.0,
+        -2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "appearance": {
+      "A": {
+        "visible": false
+      },
+      "B": {
+        "visible": false
+      },
+      "I": {
+        "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAEklEQVR4nGP4z8DwHxkzoAsAAA8hD/EEN8afAAAAAElFTkSuQmCC",
+        "label": {
+          "mode": "none"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 4.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": -1.0
+          }
+        },
+        "I": {
+          "state": "defined",
+          "type": "image",
+          "value": {
+            "a": [
+              -1.0,
+              -1.0
+            ],
+            "b": [
+              1.0,
+              -1.0
+            ],
+            "widthPx": 4,
+            "heightPx": 2
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "vertical",
+      "inputs": {
+        "B": {
+          "kind": "point",
+          "value": [
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "scale": 4.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": 1.0
+          }
+        },
+        "I": {
+          "state": "defined",
+          "type": "image",
+          "value": {
+            "a": [
+              -1.0,
+              -1.0
+            ],
+            "b": [
+              -1.0,
+              1.0
+            ],
+            "widthPx": 4,
+            "heightPx": 2
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "oblique",
+      "inputs": {
+        "B": {
+          "kind": "point",
+          "value": [
+            0.3,
+            1.0
+          ]
+        }
+      },
+      "scale": 4.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.3,
+            "y": 1.0
+          }
+        },
+        "I": {
+          "state": "defined",
+          "type": "image",
+          "value": {
+            "a": [
+              -1.0,
+              -1.0
+            ],
+            "b": [
+              0.3,
+              1.0
+            ],
+            "widthPx": 4,
+            "heightPx": 2
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "zero",
+      "inputs": {
+        "B": {
+          "kind": "point",
+          "value": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "scale": 4.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "I": {
+          "state": "undefined",
+          "type": "image",
+          "reason": "zero_length"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "restore",
+      "inputs": {
+        "B": {
+          "kind": "point",
+          "value": [
+            1.0,
+            -1.0
+          ]
+        }
+      },
+      "scale": 4.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": -1.0,
+            "y": -1.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": -1.0
+          }
+        },
+        "I": {
+          "state": "defined",
+          "type": "image",
+          "value": {
+            "a": [
+              -1.0,
+              -1.0
+            ],
+            "b": [
+              1.0,
+              -1.0
+            ],
+            "widthPx": 4,
+            "heightPx": 2
+          }
+        }
+      },
+      "checks": {}
+    }
+  ]
+}

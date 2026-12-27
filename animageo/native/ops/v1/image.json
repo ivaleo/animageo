@@ -1,0 +1,52 @@
+[
+  {
+    "op": "image.by_corners",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "a",
+        "type": "point"
+      },
+      {
+        "slot": "b",
+        "type": "point"
+      }
+    ],
+    "params": [
+      {
+        "slot": "widthPx",
+        "type": "number",
+        "unit": null,
+        "text": "PNG width in pixels"
+      },
+      {
+        "slot": "heightPx",
+        "type": "number",
+        "unit": null,
+        "text": "PNG height in pixels"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "image",
+        "type": "image"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "invalid_parameter",
+      "zero_length",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "image",
+    "phrases": {
+      "ru": "{image} — изображение с нижними углами {a} и {b}"
+    },
+    "math": "docs/native/ops/image.by_corners.md",
+    "signatureHash": "sha256:d692345e3fd1e1af88c080faa78cb2ae3f8d46b5e638a891d32a1db852b6094a"
+  }
+]

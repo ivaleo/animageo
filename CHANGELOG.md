@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [`image.by_corners`](docs/native/ops/image.by_corners.md) anchors an
+  embedded PNG to two moving points. Registry 1.17 keeps its geometry
+  separate from the checked pixel data in the document.
+
 - Timeline keys for `number.angle` and `number.bounded_angle` are signed
   radians. Sampling, static frames and video preserve complete turns.
   Detect support with `native.has("timeline.angle")`.

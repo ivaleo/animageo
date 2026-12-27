@@ -48,7 +48,7 @@ OP_RE = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$')
 TYPE_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 VERSION_RE = re.compile(r'^[0-9]+\.[0-9]+$')
 
-_GGB_APPEARANCE_FIELDS = ('polygonSide', 'showIf', 'control')
+_GGB_APPEARANCE_FIELDS = ('png', 'polygonSide', 'showIf', 'control')
 _TEXT_BLOCK_REGISTRIES = {'text-block/v1': '1.14', 'text-block/v2': '1.16'}
 
 _REQUIRED = ('format', 'documentId', 'operationRegistryVersion', 'operations', 'elements')
@@ -708,6 +708,11 @@ class _Structure:
                 if isinstance(label, dict) and 'ggbPlacement' in label:
                     self.ggb_placement(label['ggbPlacement'], '/appearance' + _pointer(key) + '/label/ggbPlacement')
                 self.mark_appearance(doc, key, entry)
+        from .png import DocumentImageError, document_images
+        try:
+            document_images(doc)
+        except DocumentImageError as error:
+            self.add('/appearance' + _pointer(error.key) + '/png', str(error))
         if 'steps' in doc:
             self.steps(doc['steps'], '/steps')
         if 'conditions' in doc:

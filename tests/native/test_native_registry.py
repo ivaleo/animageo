@@ -75,7 +75,7 @@ TANGENCY_OPS = {'line.tangent_function_at', 'line.slope', 'line.tangent_conic_at
                 'line.tangents_from_point_conic', 'line.tangents_parallel_conic'}
 CONIC_ELEMENTS_OPS = {'conic.from_circle', 'conic.directrices', 'conic.asymptotes',
                       'line.polar_conic', 'line.conjugate_diameter'}
-GGB_OPS = {'circle.three_points_ggb', 'function.from_graph', 'point.on_ggb_locus', 'point.on_ggb_conic', 'intersect.ggb_ray_arc', 'polygon.regular_ggb', 'point.on_ggb_line', 'point.at_parameter', 'number.bounded', 'number.bounded_angle'}
+GGB_OPS = {'image.by_corners', 'circle.three_points_ggb', 'function.from_graph', 'point.on_ggb_locus', 'point.on_ggb_conic', 'intersect.ggb_ray_arc', 'polygon.regular_ggb', 'point.on_ggb_line', 'point.at_parameter', 'number.bounded', 'number.bounded_angle'}
 ALL_OPS = GGB_OPS | CONIC_ELEMENTS_OPS | TANGENCY_OPS | FUNCTION_ANALYSIS_OPS | LOCUS_OPS | EXPRESSION_OPS | REGION_OPS | MEET_OPS | MARK_18_OPS | SCHOOL_B_OPS | L0_OPS | L1_OPS | L2A1_OPS | L2A2_OPS | L2A4_OPS | L2A5_OPS | L3A1_OPS | G2_OPS
 # Registries 1.1–1.7 extend 1.0: earlier operations keep their signatures.
 # Registry 1.6 is frozen since 1.11.0rc5; new school operations go to 1.7.
@@ -211,7 +211,7 @@ def test_ops_and_files():
     reg = registry()
     assert {k for k, v in reg.ops.items() if v['since'] == '1.17'} == GGB_OPS
     assert set(reg.ops) == ALL_OPS | {'text.block'}
-    assert set(reg.groups) == {'point', 'line', 'circle', 'intersect', 'polygon', 'number', 'angle', 'mark',
+    assert set(reg.groups) == {'image', 'point', 'line', 'circle', 'intersect', 'polygon', 'number', 'angle', 'mark',
                                'arc', 'measure', 'transform', 'text', 'triangle', 'locus', 'function', 'conic',
                                'region', 'function_analysis', 'tangency', 'conic_elements'}
     for name in ('_types', '_policies', '_reasons', '_numeric', 'INDEX'):
@@ -263,7 +263,7 @@ def test_record_fields(op):
     assert record['status'] == ('beta' if op in ('ray.by_vector', 'angle.between_vectors', 'intersect.nearest')
                                 or op in GGB_OPS or op in G2_OPS or op in MEET_OPS or op in MARK_18_OPS or op in REGION_OPS
                                 or op in EXPRESSION_OPS or op in LOCUS_OPS or op in FUNCTION_ANALYSIS_OPS or op in TANGENCY_OPS or op in CONIC_ELEMENTS_OPS else 'stable')
-    if op not in ('function.from_graph', 'point.on_ggb_locus', 'point.on_ggb_conic', 'point.projection', 'number.free', 'mark.equal_segments', 'mark.equal_angles',
+    if op not in ('image.by_corners', 'function.from_graph', 'point.on_ggb_locus', 'point.on_ggb_conic', 'point.projection', 'number.free', 'mark.equal_segments', 'mark.equal_angles',
                   'polygon.vertex', 'polygon.regular', 'polygon.regular_ggb', 'polygon.regular_center', 'number.angle',
                   'number.bounded', 'number.bounded_angle', 'text.free', 'function.expr', 'function.root', 'function.extremum',
                   'intersect.function_function', 'intersect.function_line', 'line.common_tangents', 'triangle.cevian',

@@ -3,6 +3,7 @@
 | type      | value                                          |
 |-----------|------------------------------------------------|
 | point     | ``{x, y}``                                     |
+| image     | ``{a: [x, y], b: [x, y], widthPx, heightPx}``       |
 | segment   | ``{a: [x, y], b: [x, y], length}``             |
 | ray       | ``{origin: [x, y], dir: [x, y]}`` (``dir`` unit) |
 | line      | ``{p: [x, y], dir: [x, y]}`` (``dir`` unit)    |

@@ -1,5 +1,9 @@
 {
   "types": {
+    "image": {
+      "value": {"a": "length", "b": "length"},
+      "text": "image {a: [x, y], b: [x, y], widthPx, heightPx} with two lower corners and exact pixel dimensions"
+    },
     "point": {
       "value": {"x": "length", "y": "length"},
       "text": "point {x, y}"

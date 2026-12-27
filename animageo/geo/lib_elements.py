@@ -525,6 +525,18 @@ class CircleSector(Circle):
                 return True
         return False
 
+class RasterImage:
+    """Native geometry of a two-corner image. Pixels stay in the document."""
+
+    def __init__(self, value):
+        self.native_value = value
+        self.style = StyleProxy()
+        self.style['z_index'] = Z_FILL
+
+    def __repr__(self):
+        return f"RasterImage({self.native_value['widthPx']}x{self.native_value['heightPx']})"
+
+
 class Region:
     """A region of a native document (registry 1.9; ``native/kernel/region.py``):
     closed rings of line, arc and graph pieces, outer rings counterclockwise

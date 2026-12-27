@@ -42,6 +42,7 @@
     "function.roots_interval": "sha256:3e4737bd58cddf99b59cc7aca49a8058be376a9c67da5001a44290b7d58d42c8",
     "function.roots_polynomial": "sha256:51b363aea45052442ddf3bd860289b177d2101a45cbaff45313793f4bdde1dc2",
     "function.value": "sha256:bccba90ed68fd210201146cac35d1e6fe98b7bfe4c88c687f10fc63561b77b92",
+    "image.by_corners": "sha256:d692345e3fd1e1af88c080faa78cb2ae3f8d46b5e638a891d32a1db852b6094a",
     "intersect.circle_circle": "sha256:aaf9cd94fe4397efd5334ab77080571b7bec01cd314cc8ee25ff781cbdbfb657",
     "intersect.conic_conic": "sha256:17dccaf5001c5a0a9aa2153b58136d276b2fa00451084ba4dca148d3a6c1118a",
     "intersect.function_conic": "sha256:3acee86cf9b0af82a54149197688ab46425415433a28801f20a934c9863a1787",

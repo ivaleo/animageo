@@ -67,7 +67,7 @@ INPUT = '$input'
 # warning, as an expression (commands.md §8). Registry 1.9: regions too.
 DEFERRED_PREFIXES = ('function.', 'conic.', 'intersect.function_', 'intersect.line_conic', 'intersect.conic_conic',
                      'line.equation', 'point.on_function', 'region.', 'point.expression', 'vector.expression')
-GGB_IMPORT_OPS = frozenset({'circle.three_points_ggb', 'function.from_graph', 'intersect.ggb_ray_arc', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus', 'point.at_parameter', 'polygon.regular_ggb',
+GGB_IMPORT_OPS = frozenset({'image.by_corners', 'circle.three_points_ggb', 'function.from_graph', 'intersect.ggb_ray_arc', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus', 'point.at_parameter', 'polygon.regular_ggb',
                             'number.bounded', 'number.bounded_angle'})
 DEFERRED_OPS = GGB_IMPORT_OPS | frozenset({'line.tangent_function_at', 'line.tangent_conic_at',
                         'line.tangents_from_point_conic', 'line.tangents_parallel_conic', 'line.slope',
