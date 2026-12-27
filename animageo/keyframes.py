@@ -909,6 +909,11 @@ def _mark_var_outputs_dirty(construction, name):
         construction.state[out]['built'] = False
 
 
+def _hold_until_key(t):
+    """Native checkbox values change only at the next key, before easing."""
+    return 1.0 if t >= 1.0 else 0.0
+
+
 def _build_intervals(keyframes, element_info, construction=None):
     """Build KeyframeInterval list from parsed keyframes."""
     intervals = []
@@ -923,6 +928,7 @@ def _build_intervals(keyframes, element_info, construction=None):
         current_values[name] = _parse_value(name, raw_value, info, construction)
 
     running_camera = dict(keyframes[0].camera)
+    switches = getattr(construction, '_native_checkbox_names', ())
 
     for i in range(1, len(keyframes)):
         kf_prev = keyframes[i - 1]
@@ -966,7 +972,7 @@ def _build_intervals(keyframes, element_info, construction=None):
                 kind=kind,
                 start=start_val,
                 end=end_val,
-                easing=easing_fn,
+                easing=_hold_until_key if name in switches else easing_fn,
                 angle_direction=direction or 'short',
             )
             interpolators.append(interp)

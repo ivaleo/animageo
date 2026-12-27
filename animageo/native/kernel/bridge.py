@@ -662,6 +662,9 @@ def build_construction(doc, *, inputs=None, seed=None):
 
     Construction = _construction_class(doc, names)
     construction = Construction() if seed is None else Construction(seed=seed)
+    from ..controls import checkbox_ids
+    if switches := checkbox_ids(doc):
+        construction._native_checkbox_names = {names.by_id[e] for e in switches}
     NativeCommand = _native_command_class()
 
     bound: dict = {}

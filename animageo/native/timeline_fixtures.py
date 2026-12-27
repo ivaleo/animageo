@@ -110,6 +110,18 @@ def _kf(t, **kw):
     return out
 
 
+def _checkbox_document():
+    doc = _Doc('timeline_checkbox').free('P', 1., 2.).number('gate', 1., 0., 1.).number('n', 1., 0., 1.).doc
+    doc['operationRegistryVersion'] = '1.17'
+    for name in ('op_gate', 'op_n'):
+        doc['operations'][name]['args']['step'] = {'kind': 'number', 'value': 1.}
+    doc['appearance'] = {
+        'gate': {'control': {'kind': 'checkbox'}},
+        'P': {'showIf': {'version': 1, 'refs': ['gate'], 'ast': {
+            'cmp': '=', 'args': [{'ref': 0, 'field': 'value'}, {'num': 1.}]}}}}
+    return doc
+
+
 def _cases() -> list:
     """``[(document builder, [(name, timeline, samples)])]``."""
     grid = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
@@ -151,7 +163,11 @@ def _cases() -> list:
         _kf(1, values={'@camera': {'width': 8}, 'A': [0.5, 0.5]}, styles={'c': {'stroke': '#ff0000'}},
             events=[{'effect': 'indicate', 'targets': ['A', 'k'], 'at': 0.1}])]}, [0.0, 0.5, 1.0]))
     triangle = [('steps_timeline', None, [0.0, 0.5, 1.1, 1.5, 2.2, 3.0, 4.0])]
-    return [(paths_document, paths), (triangle_document, triangle)]
+    switches = [('switch_at_key', {'version': 2, 'keyframes': [
+        _kf(0, values={'n': 1.}), _kf(1, values={'gate': 0., 'n': 0.}, easing='smooth'),
+        _kf(2, values={'n': 1.}), _kf(3, values={'gate': 1.}, easing='out')]},
+        [0., .5, .999, 1., 1.5, 2., 2.999, 3.])]
+    return [(paths_document, paths), (triangle_document, triangle), (_checkbox_document, switches)]
 
 
 def _expect(document, timeline, samples) -> dict:
@@ -175,7 +191,7 @@ def build_fixtures() -> dict:
             rows.append({'name': name, 'timeline': timeline, 'samples': samples,
                          'expect': _expect(document, timeline, samples)})
         out[document['documentId'] + '.json'] = {
-            'format': TIMELINE_FORMAT, 'id': document['documentId'], 'registry': FIXTURE_REGISTRY_VERSION,
+            'format': TIMELINE_FORMAT, 'id': document['documentId'], 'registry': document['operationRegistryVersion'],
             'generatedBy': f'animageo {__version__}', 'document': document, 'steps': steps, 'cases': rows}
     return out
 

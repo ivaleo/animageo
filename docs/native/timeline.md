@@ -72,14 +72,19 @@ No classic code, no evaluation except the vertex count of a polygon path.
    on a wrapping path), `a`, `b` its values at `k` and `k+1`; any other
    animated `id` keeps its value at `k`. A sampled path parameter keeps the
    `branch` and the `pathKind` of the document's input (registry 1.9: a
-   point stays on its branch of a hyperbola).
+   point stays on its branch of a hyperbola). A number carrying
+   `appearance[id].control.kind = "checkbox"` holds its previous value
+   until the exact time of the next key. Easing has no effect on this
+   switch. A regular number with step 1 still interpolates normally.
 4. **Visibility carries forward** — the formula of the web's
    `tests/fixtures/keyframe_visibility_parity.json` (a copy is
    `tests/native/snapshots/keyframe_visibility_parity.json`): for every
    element, the value of the last keyframe with `t_k ≤ t` that mentions it
    (inside one keyframe: `show`, then `hide`, then `visible`), else
    `appearance.<id>.visible` (default `true`). Entrance and exit effects do
-   not change it: an element is visible from its keyframe on.
+   not change this base flag. An optional
+   [`showIf` rule](kernel.md#conditional-visibility-registry-117) then
+   restricts visibility using the geometry of the sampled frame.
 5. Result: `{"t": t (clamped), "inputs": {id: {"kind", "value"}},
    "visible": {id: bool}}` — `inputs` only for the animated elements, in the
    format of `evaluate(doc, inputs=…)`; `visible` for every element of the

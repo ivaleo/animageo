@@ -17,3 +17,8 @@ def control_problem(data, eid, control):
         return 'a checkbox needs a free number'
     if op.get('args') != {k: {'kind': 'number', 'value': v} for k, v in (('min', 0), ('max', 1), ('step', 1))}:
         return 'a checkbox needs min 0, max 1 and step 1'
+
+
+def checkbox_ids(doc):
+    return {eid for eid, entry in (doc.data.get('appearance') or {}).items()
+            if isinstance(entry, dict) and entry.get('control') == {'kind': 'checkbox'}}

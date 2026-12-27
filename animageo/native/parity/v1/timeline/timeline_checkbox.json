@@ -1,0 +1,418 @@
+{
+ "format": "animageo-timeline/v1",
+ "id": "timeline_checkbox",
+ "registry": "1.17",
+ "generatedBy": "animageo 1.36.1",
+ "document": {
+  "format": "animageo-construction/v1",
+  "documentId": "timeline_checkbox",
+  "operationRegistryVersion": "1.17",
+  "operations": {
+   "op_P": {
+    "id": "op_P",
+    "op": "point.free",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "point",
+      "elementId": "P"
+     }
+    ]
+   },
+   "op_gate": {
+    "id": "op_gate",
+    "op": "number.free",
+    "args": {
+     "min": {
+      "kind": "number",
+      "value": 0.0
+     },
+     "max": {
+      "kind": "number",
+      "value": 1.0
+     },
+     "step": {
+      "kind": "number",
+      "value": 1.0
+     }
+    },
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "gate"
+     }
+    ]
+   },
+   "op_n": {
+    "id": "op_n",
+    "op": "number.free",
+    "args": {
+     "min": {
+      "kind": "number",
+      "value": 0.0
+     },
+     "max": {
+      "kind": "number",
+      "value": 1.0
+     },
+     "step": {
+      "kind": "number",
+      "value": 1.0
+     }
+    },
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "n"
+     }
+    ]
+   }
+  },
+  "elements": {
+   "P": {
+    "id": "P",
+    "type": "point",
+    "displayName": "P",
+    "producer": {
+     "operationId": "op_P",
+     "slot": "point"
+    }
+   },
+   "gate": {
+    "id": "gate",
+    "type": "number",
+    "displayName": "gate",
+    "producer": {
+     "operationId": "op_gate",
+     "slot": "number"
+    }
+   },
+   "n": {
+    "id": "n",
+    "type": "number",
+    "displayName": "n",
+    "producer": {
+     "operationId": "op_n",
+     "slot": "number"
+    }
+   }
+  },
+  "inputs": {
+   "P": {
+    "kind": "point",
+    "value": [
+     1.0,
+     2.0
+    ]
+   },
+   "gate": {
+    "kind": "number",
+    "value": 1.0
+   },
+   "n": {
+    "kind": "number",
+    "value": 1.0
+   }
+  },
+  "viewDefaults": {
+   "bounds": [
+    -6,
+    -4,
+    6,
+    4
+   ]
+  },
+  "appearance": {
+   "gate": {
+    "control": {
+     "kind": "checkbox"
+    }
+   },
+   "P": {
+    "showIf": {
+     "version": 1,
+     "refs": [
+      "gate"
+     ],
+     "ast": {
+      "cmp": "=",
+      "args": [
+       {
+        "ref": 0,
+        "field": "value"
+       },
+       {
+        "num": 1.0
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "steps": {
+  "keyframes": {
+   "version": 2,
+   "keyframes": [
+    {
+     "t": 0.0,
+     "visible": {
+      "P": false
+     }
+    },
+    {
+     "t": 0.5,
+     "visible": {
+      "P": true
+     },
+     "enter": {
+      "P": {
+       "effect": "fade",
+       "duration": 0.5,
+       "at": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "stepId": "given",
+    "start": 0.0,
+    "end": 0.5,
+    "elementIds": [
+     "P"
+    ],
+    "text": null
+   }
+  ],
+  "duration": 0.5
+ },
+ "cases": [
+  {
+   "name": "switch_at_key",
+   "timeline": {
+    "version": 2,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "n": 1.0
+      }
+     },
+     {
+      "t": 1,
+      "values": {
+       "gate": 0.0,
+       "n": 0.0
+      },
+      "easing": "smooth"
+     },
+     {
+      "t": 2,
+      "values": {
+       "n": 1.0
+      }
+     },
+     {
+      "t": 3,
+      "values": {
+       "gate": 1.0
+      },
+      "easing": "out"
+     }
+    ]
+   },
+   "samples": [
+    0.0,
+    0.5,
+    0.999,
+    1.0,
+    1.5,
+    2.0,
+    2.999,
+    3.0
+   ],
+   "expect": {
+    "samples": [
+     {
+      "t": 0.0,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 1.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 1.0
+       }
+      },
+      "visible": {
+       "P": true,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 0.5,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 1.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 0.5
+       }
+      },
+      "visible": {
+       "P": true,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 0.999,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 1.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 2.997999999809764e-06
+       }
+      },
+      "visible": {
+       "P": true,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 1.0,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 0.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 0.0
+       }
+      },
+      "visible": {
+       "P": false,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 1.5,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 0.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 0.5
+       }
+      },
+      "visible": {
+       "P": false,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 2.0,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 0.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 1.0
+       }
+      },
+      "visible": {
+       "P": false,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 2.999,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 0.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 1.0
+       }
+      },
+      "visible": {
+       "P": false,
+       "gate": true,
+       "n": true
+      }
+     },
+     {
+      "t": 3.0,
+      "inputs": {
+       "gate": {
+        "kind": "number",
+        "value": 1.0
+       },
+       "n": {
+        "kind": "number",
+        "value": 1.0
+       }
+      },
+      "visible": {
+       "P": true,
+       "gate": true,
+       "n": true
+      }
+     }
+    ],
+    "bridge": {
+     "version": 2,
+     "keyframes": [
+      {
+       "t": 0.0,
+       "values": {
+        "e_n": 1.0
+       }
+      },
+      {
+       "t": 1.0,
+       "values": {
+        "e_gate": 0.0,
+        "e_n": 0.0
+       },
+       "easing": "smooth"
+      },
+      {
+       "t": 2.0,
+       "values": {
+        "e_n": 1.0
+       }
+      },
+      {
+       "t": 3.0,
+       "values": {
+        "e_gate": 1.0
+       },
+       "easing": "out"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

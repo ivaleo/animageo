@@ -37,12 +37,14 @@ skipped everywhere (a deleted element); ``@camera`` passes through.
    The value at keyframe ``k+1`` is then ``s + d`` (unwrapped). An ellipse
    (a conic of registry 1.9 that is an ellipse in the document) wraps with
    ``2π``; a sampled path parameter keeps ``branch`` and ``pathKind`` of
-   the document's input.
+   the document's input. A checkbox holds the previous value until
+   the next key, independent of easing.
 3. Visibility carries forward (the formula of the web's
    ``keyframe_visibility_parity.json``): ``visible.<id>`` is the value of
    the last keyframe with ``t_k ≤ t`` that mentions ``id`` (``show``, then
    ``hide``, then ``visible`` of one keyframe), else
-   ``appearance.<id>.visible`` (default ``true``).
+   ``appearance.<id>.visible`` (default ``true``). A ``showIf`` rule can
+   then hide the element based on its frame's geometry.
 
 The result: ``{"t": t, "inputs": {id: {"kind", "value"}}, "visible": {id:
 bool}}`` — ``inputs`` for the animated elements only, in the format of
@@ -318,13 +320,17 @@ def _sample(doc, timeline, t):
     t = _number(t, 't')
     t = max(keyframes[0]['t'], min(t, keyframes[-1]['t']))
     k, p = _interval(keyframes, t)
+    from .controls import checkbox_ids
+    switches = checkbox_ids(doc)
     inputs = {}
     for el_id, (kind, period, at) in _tracks(doc, norm).items():
         start = at[k]
         if len(keyframes) > 1 and el_id in keyframes[k + 1]['values']:
             end = at[k + 1]
             e = EASING_FUNCTIONS[keyframes[k + 1]['easing']](p)
-            if kind == 'point':
+            if el_id in switches:
+                value = end if t >= keyframes[k + 1]['t'] else start
+            elif kind == 'point':
                 value = [(1 - e) * start[0] + e * end[0], (1 - e) * start[1] + e * end[1]]
             elif kind == 'pathParameter' and period is not None:
                 value = start + e * (end - start)
