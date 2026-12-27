@@ -519,7 +519,7 @@ class AnimaGeoScene(MovingCameraScene):
         for mark, _targets in self._mark_decor:
             elem = self.geo.element(mark)
             if (elem is not None and getattr(elem, 'visible', True) and isinstance(elem.data, NativeMark)
-                    and mark not in self._marks_absent):
+                    and getattr(elem, '_native_show_if', True) and mark not in self._marks_absent):
                 present.add(mark)
         desired, owner, parallel = _mark_style([(mark, targets, None) for mark, targets in self._mark_decor],
                                                present)

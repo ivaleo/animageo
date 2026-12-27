@@ -399,6 +399,12 @@ def _appearance_plan(doc, unit, *, inputs=None, evaluated=None, roles=None) -> t
                 else:
                     diagnostics.append({'code': 'unknown_style_key', 'elementId': el_id, 'key': key})
         plan[el_id] = {'visible': visible if isinstance(visible, bool) else True, 'style': style}
+        if 'showIf' in entry:
+            if evaluated is None:
+                from .kernel.evaluate import evaluate
+                evaluated = evaluate(doc, inputs=inputs)
+            plan[el_id]['baseVisible'] = plan[el_id]['visible']
+            plan[el_id]['visible'] = evaluated.elements[el_id]['visible']
         if 'ggbPlacement' in label and not world_edit:
             plan[el_id]['ggbPlacement'] = label['ggbPlacement']
     marks = sorted(el_id for el_id, el in doc.elements.items() if el.get('type') == 'mark')
@@ -516,7 +522,9 @@ def apply_appearance(construction, names, plan) -> None:
     for el_id, entry in plan.items():
         elem = construction.objectByName(names.by_id[el_id])
         if isinstance(elem, geo.Element):
-            elem.visible = entry['visible']
+            # The bridge recomputes the condition after every frame. Leave
+            # the underlying appearance flag available to timeline tracks.
+            elem.visible = entry.get('baseVisible', entry['visible'])
         for key, value in entry['style'].items():
             elem.style[key] = value
         if 'ggbPlacement' in entry or hasattr(elem, '_native_ggb_label_placement'):
@@ -715,8 +723,8 @@ def _render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
     if t is not None or timeline is not None:
         if t is None or timeline is None:
             raise ValueError('native.render: t and timeline go together')
-        from .timeline import sample_timeline
-        sample = sample_timeline(doc, timeline, t)
+        from .timeline import _sample_with_conditions
+        sample = _sample_with_conditions(doc, timeline, t, inputs)
     if block_ops:
         resolved_inputs = dict(sample['inputs'], **(inputs or {})) if sample is not None else inputs
         _check_block_states(doc, resolved_inputs, block_ops)
@@ -936,7 +944,7 @@ def _render_video(doc, style_config, layout, fmt, out, inputs, timeline, report,
     """The video of ``timeline`` (``render`` with a video ``fmt``)."""
     import glob
     import shutil
-    from .timeline import normalize_timeline, sample_timeline
+    from .timeline import _sample_with_conditions, normalize_timeline
     keyframes = normalize_timeline(doc, timeline)['keyframes']
     if len(keyframes) > 1 and video['duration'] is not None:
         raise ValueError('video.duration applies to a timeline of one keyframe only '
@@ -976,9 +984,7 @@ def _render_video(doc, style_config, layout, fmt, out, inputs, timeline, report,
         shutil.move(max(found, key=os.path.getmtime), out)
     body = None
     if report:
-        sample = sample_timeline(doc, timeline, end)
-        merged = dict(sample['inputs'])
-        merged.update(inputs or {})
+        sample = _sample_with_conditions(doc, timeline, end, inputs)
         from .. import __version__
         from .registry import REGISTRY_VERSION
         body = {'format': REPORT_FORMAT, 'documentId': doc.document_id,
@@ -1163,7 +1169,8 @@ def build_report(scene, doc, *, fmt: str, inputs=None) -> dict:
     for mark_id, targets in mark_targets(doc).items():
         record = elements[mark_id]
         elem = scene.geo.element(names.by_id[mark_id])
-        shown = record['state'] == 'defined' and elem is not None and bool(getattr(elem, 'visible', True))
+        shown = (record['state'] == 'defined' and elem is not None and bool(getattr(elem, 'visible', True))
+                 and getattr(elem, '_native_show_if', True))
         boxes = [elements[t]['box'] for t in targets if shown and elements[t]['box'] is not None]
         record['visible'] = bool(boxes)
         record['box'] = [min(b[0] for b in boxes), min(b[1] for b in boxes),

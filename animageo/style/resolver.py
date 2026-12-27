@@ -268,6 +268,8 @@ def _has_construction_visible(elem) -> bool:
 
 
 def _resolve_visible(scene, elem, default: Any = None) -> bool:
+    if getattr(elem, '_native_show_if', True) is False:
+        return False
     if _has_explicit_style(elem, 'visible'):
         return bool(_expand_ref(scene, elem.style['visible']))
 
@@ -302,6 +304,8 @@ def _resolve_visible(scene, elem, default: Any = None) -> bool:
 
 
 def _trace_visible(scene, elem) -> tuple[str, Any]:
+    if getattr(elem, '_native_show_if', True) is False:
+        return 'appearance.showIf', False
     if _has_explicit_style(elem, 'visible'):
         return 'elem.style', bool(_expand_ref(scene, elem.style['visible']))
     if _has_explicit_visible(elem):

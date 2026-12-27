@@ -603,12 +603,41 @@ def _classic_sides(op_name, type_, args):
     return (v['x'], v['y']), side1, side2
 
 
+def _construction_class(doc, names):
+    """Refresh conditional visibility after a rebuild, including during playback.
+
+    Rules may read their own targets or form cycles. They cannot participate in
+    the command graph. Keep the gate separate from the player's show/hide flag.
+    """
+    from ...geo.construction import Construction
+    from ..visibility import matches, rules_of
+    rules = rules_of(doc)
+    if not rules:
+        return Construction
+    sources = {e: (names.by_id[e], doc.elements[e]['type']) for rule in rules.values() for e in rule['refs']}
+    targets = {names.by_id[e]: rule for e, rule in rules.items()}
+
+    class ConditionalConstruction(Construction):
+        def rebuild(self, debug=False, full=False):
+            changes = super().rebuild(debug=debug, full=full)
+            values = {e: from_classic(kind, self.objectByName(name).data)
+                      for e, (name, kind) in sources.items()}
+            for name, rule in targets.items():
+                elem = self.objectByName(name)
+                allowed = matches(rule, values)
+                if allowed != getattr(elem, '_native_show_if', None):
+                    elem._native_show_if = allowed
+                    changes[name] = True
+            return changes
+
+    return ConditionalConstruction
+
+
 def build_construction(doc, *, inputs=None, seed=None):
     """``(Construction, Names)`` for ``doc`` with ``inputs`` overriding free inputs.
 
     ``seed`` is passed to ``Construction`` (default: its own default).
     """
-    from ...geo.construction import Construction
     from ...geo.lib_elements import Element, Point
     from ...geo.lib_vars import Var
     from ..document import as_document, bound_producer, cyclic_operations, iter_refs, op_dependencies
@@ -631,6 +660,7 @@ def build_construction(doc, *, inputs=None, seed=None):
             free_points.append(tuple(values_in[el_id]['value']))
     tol = tolerances(scene_scale(doc.bounds, free_points))
 
+    Construction = _construction_class(doc, names)
     construction = Construction() if seed is None else Construction(seed=seed)
     NativeCommand = _native_command_class()
 

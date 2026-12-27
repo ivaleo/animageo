@@ -895,8 +895,8 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
     if t is not None or timeline is not None:
         if t is None or timeline is None:
             raise ValueError('native.resolve_paint: t and timeline go together')
-        from .timeline import sample_timeline, timeline_effects
-        sample = sample_timeline(doc, timeline, t)
+        from .timeline import _sample, timeline_effects
+        sample = _sample(doc, timeline, t)
         merged = dict(sample['inputs'])
         merged.update(inputs or {})
         inputs = merged
