@@ -275,10 +275,11 @@ def evaluate(doc, *, inputs=None, t=None, timeline=None) -> Evaluated:
     if t is None or timeline is None:
         raise ValueError('evaluate: t and timeline go together')
     doc = as_document(doc)
-    sample = sample_timeline(doc, timeline, t)
+    from .timeline import _sample
+    sample = _sample(doc, timeline, t)
     merged = dict(sample['inputs'])
     merged.update(inputs or {})
-    ev = _evaluate(doc, inputs=merged)
+    ev = _evaluate(doc, inputs=merged, _visible=sample['visible'])
     ev.t = sample['t']
     ev.visible = sample['visible']
     return ev

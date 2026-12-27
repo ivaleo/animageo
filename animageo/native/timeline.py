@@ -297,6 +297,21 @@ def _interval(keyframes, t) -> tuple:
 
 def sample_timeline(doc, timeline, t) -> dict:
     """``{t, inputs, visible}`` of ``timeline`` at time ``t`` (module docstring)."""
+    return _sample_with_conditions(doc, timeline, t)
+
+
+def _sample_with_conditions(doc, timeline, t, inputs=None):
+    from .visibility import rules_of
+    doc = as_document(doc)
+    sample = _sample(doc, timeline, t)
+    if rules_of(doc):
+        from .kernel.evaluate import evaluate
+        evaluate(doc, inputs={**sample['inputs'], **(inputs or {})}, _visible=sample['visible'])
+    return sample
+
+
+def _sample(doc, timeline, t):
+    """Sample the tracks before applying visibility conditions to geometry."""
     doc = as_document(doc)
     norm = normalize_timeline(doc, timeline)
     keyframes = norm['keyframes']

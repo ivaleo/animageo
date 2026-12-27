@@ -63,6 +63,7 @@
           "drag": {
             "$ref": "#/$defs/dragHint"
           },
+          "showIf": {"$ref": "#/$defs/visibilityRule"},
           "polygonSide": {
             "description": "An imported segment representing a separate polygon side (registry 1.17).",
             "const": true
@@ -209,6 +210,51 @@
     }
   },
   "$defs": {
+    "visibilityRule": {
+      "description": "Registry 1.17. Up to 32 levels and 256 nodes. Every reference names a compatible element.",
+      "type": "object",
+      "required": ["version", "ast", "refs"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {"const": 1},
+        "ast": {"$ref": "#/$defs/visibilityTest"},
+        "refs": {
+          "type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true, "maxItems": 256
+        }
+      }
+    },
+    "visibilityTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        {"required": ["bool"], "maxProperties": 1},
+        {"required": ["cmp", "args"], "maxProperties": 2},
+        {"required": ["and"], "maxProperties": 1},
+        {"required": ["or"], "maxProperties": 1},
+        {"required": ["not"], "maxProperties": 1}
+      ],
+      "properties": {
+        "bool": {"type": "boolean"},
+        "cmp": {"enum": ["<", "<=", ">", ">=", "=", "!="]},
+        "args": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/visibilityValue"}},
+        "and": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/visibilityTest"}},
+        "or": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/visibilityTest"}},
+        "not": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/visibilityTest"}}
+      }
+    },
+    "visibilityValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        {"required": ["num"], "maxProperties": 1},
+        {"required": ["ref", "field"], "maxProperties": 2}
+      ],
+      "properties": {
+        "num": {"type": "number"},
+        "ref": {"type": "integer", "minimum": 0, "maximum": 255},
+        "field": {"enum": ["x", "y", "value", "length", "area", "size"]}
+      }
+    },
     "ggbLabelPlacement": {
       "description": "Original GeoGebra label placement. A manual offsetWorld takes precedence.",
       "type": "object",

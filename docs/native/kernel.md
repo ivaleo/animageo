@@ -1135,6 +1135,39 @@ offsetWorld?, ggbPlacement?}, overrides?}}`. Each element gets:
   own style: it wins over the style's `overlay` and draws the pattern on
   this element only, in SVG, PNG, PDF, EPS and TikZ alike.
 
+#### Conditional visibility (registry 1.17)
+
+An element can carry `appearance[id].showIf`. For example, the following
+rule shows its target only when the x-coordinate of point P is positive.
+
+```json
+{
+  "version": 1,
+  "refs": ["P"],
+  "ast": {"cmp": ">", "args": [{"ref": 0, "field": "x"}, {"num": 0}]}
+}
+```
+
+The root is a Boolean constant `{"bool": true}` or `{"bool": false}`, a
+comparison as above, or a logical combination `{"not": [test]}`,
+`{"and": [test, test]}` or `{"or": [test, test]}`. Comparison operators are
+`<`, `<=`, `>`, `>=`, `=` and `!=`. They compare the two numbers directly.
+An operand is a finite numeric literal or a zero-based index into `refs`
+with a field. Point fields are `x` and `y`. A number has `value`, a
+segment `length`, a polygon `area` and an angle `size` in radians.
+
+All IDs in `refs` must exist, be distinct and be used. Rules are limited
+to 256 references, 256 nodes including operands and 32 levels including
+the root. Loading checks the entire tree. No text is executed.
+
+Geometry is evaluated first. Missing values anywhere in the rule hide
+the target. A true rule permits the current visibility from appearance
+or the timeline. A false rule hides the element. Its state record then
+carries the effective Boolean `visible` in both cases. Hiding the target
+leaves its value and dependents intact. A rule may read the target
+itself. Deleting or changing the type of a referenced element removes
+incompatible rules and lists their targets in `effects.removed.showIf`.
+
 Marks (registry 1.3, `native.appearance_plan`):
 
 - a visible, defined equality mark (`mark.equal_segments`,

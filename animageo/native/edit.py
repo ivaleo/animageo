@@ -202,6 +202,15 @@ def free_inputs(doc, ids) -> list:
 # ── delete ───────────────────────────────────────────────────────────────
 
 
+def _drop_stale_rules(data, effects):
+    from .visibility import rule_problem
+    for el_id, entry in (data.get('appearance') or {}).items():
+        if (isinstance(entry, dict) and 'showIf' in entry
+                and rule_problem(entry['showIf'], data['elements'])):
+            del entry['showIf']
+            effects['removed'].setdefault('showIf', []).append(el_id)
+
+
 def _remove_elements(data: dict, gone: set, effects: dict) -> None:
     """Drop ``gone`` elements with their inputs, appearance and legacy names;
     strip them from operation outputs; drop operations left without outputs
@@ -223,6 +232,7 @@ def _remove_elements(data: dict, gone: set, effects: dict) -> None:
         for el_id in [e for e in appearance if e in gone]:
             del appearance[el_id]
             effects['removed']['appearance'].append(el_id)
+        _drop_stale_rules(data, effects)
     bindings = data.get('bindings')
     legacy = bindings.get('legacyNames') if isinstance(bindings, dict) else None
     if isinstance(legacy, dict):
@@ -549,6 +559,8 @@ def _redefine(doc, op_id: str, new_op: dict, *, slot_map=None, inputs=None, _tak
                 elementId=el_id, operationId=op_id, severity='warning').to_dict())
         effects['modified']['operations'] = [o for o in effects['modified']['operations'] if o in data['operations']]
 
+    else:
+        _drop_stale_rules(data, effects)
     raise_registry_version(data)       # an edit only raises the version (kernel.md §2)
     if _take:      # the rest of a handed-over document is well formed
         schema = structure_issues_of(data, operations=[op_id], elements=[p[0] for p in pairs],

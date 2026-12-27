@@ -48,7 +48,7 @@ OP_RE = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$')
 TYPE_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 VERSION_RE = re.compile(r'^[0-9]+\.[0-9]+$')
 
-_GGB_APPEARANCE_FIELDS = ('polygonSide',)
+_GGB_APPEARANCE_FIELDS = ('polygonSide', 'showIf')
 _TEXT_BLOCK_REGISTRIES = {'text-block/v1': '1.14', 'text-block/v2': '1.16'}
 
 _REQUIRED = ('format', 'documentId', 'operationRegistryVersion', 'operations', 'elements')
@@ -687,6 +687,14 @@ class _Structure:
                     self.add('/appearance' + _pointer(key) + '/role', 'role must be a string')
                 if isinstance(entry, dict) and 'drag' in entry:
                     self.drag(entry['drag'], '/appearance' + _pointer(key) + '/drag')
+                if isinstance(entry, dict) and 'showIf' in entry:
+                    from .visibility import rule_problem
+                    elements = doc.get('elements')
+                    path = '/appearance' + _pointer(key) + '/showIf'
+                    if not isinstance(elements, dict) or not isinstance(elements.get(key), dict):
+                        self.add(path, 'showIf needs an existing target element')
+                    elif problem := rule_problem(entry['showIf'], elements):
+                        self.add(path, problem)
                 if isinstance(entry, dict) and 'polygonSide' in entry:
                     target = doc['elements'].get(key) if isinstance(doc.get('elements'), dict) else None
                     if entry['polygonSide'] is not True or not isinstance(target, dict) or target.get('type') != 'segment':
@@ -768,13 +776,16 @@ def load(source, *, strict: bool = True) -> NativeDocument:
     ``doc.schema_issues`` and reported by :func:`validate`. The document is
     copied, so later changes to ``source`` do not reach it.
     """
-    data = _read_source(source)
-    if not isinstance(data, dict):
-        raise LoadError([Issue('schema', '', 'the document must be a JSON object')])
-    issues = structure_issues(data)
-    if strict and issues:
-        raise LoadError(issues)
-    return NativeDocument(copy.deepcopy(data), issues)
+    try:
+        data = _read_source(source)
+        if not isinstance(data, dict):
+            raise LoadError([Issue('schema', '', 'the document must be a JSON object')])
+        issues = structure_issues(data)
+        if strict and issues:
+            raise LoadError(issues)
+        return NativeDocument(copy.deepcopy(data), issues)
+    except RecursionError:
+        raise LoadError([Issue('schema', '', 'document nesting is too deep')]) from None
 
 
 def as_document(source) -> NativeDocument:

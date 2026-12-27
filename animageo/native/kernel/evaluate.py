@@ -542,7 +542,7 @@ def number_literal(value: float) -> Input:
     return Input('number', {'value': value, 'unit': 'scalar'})
 
 
-def evaluate(doc, *, inputs=None, _decisions=None) -> Evaluated:
+def evaluate(doc, *, inputs=None, _decisions=None, _visible=None) -> Evaluated:
     """Evaluate ``doc``; ``inputs`` overrides input values of free elements.
 
     ``doc`` may be a :class:`NativeDocument` or anything :func:`load` reads.
@@ -688,6 +688,8 @@ def evaluate(doc, *, inputs=None, _decisions=None) -> Evaluated:
                 continue
             computed.pop(op_id, None)
 
+    from ..visibility import apply_rules
+    apply_rules(doc, states, _visible)
     return Evaluated(
         document_id=doc.document_id,
         scale=scale,
