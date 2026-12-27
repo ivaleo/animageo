@@ -153,7 +153,7 @@ def appearance(info: dict, native_type: str | None, *, view=None,
 def layer_overrides(info, native_type):
     """Separate GGB layers by 100 native z units, including fills and labels."""
     base = 100 * info.get('layer', 0)
-    z = {'point': 50, 'angle': 3, 'polygon': .01, 'sector': .01, 'circlesegment': .01,
+    z = {'image': 0, 'point': 50, 'angle': 3, 'polygon': .01, 'sector': .01, 'circlesegment': .01,
          'segment': 5, 'circle': 5, 'arc': 5, 'text': 50}.get(native_type, 4)
     out = {'z_index': base + z}
     if native_type in ('circle', 'arc', 'sector', 'circlesegment', 'conic'):

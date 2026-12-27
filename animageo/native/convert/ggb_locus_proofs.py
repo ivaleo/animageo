@@ -218,7 +218,7 @@ class _Source:
 
         for eid in sorted((downstream - roots) | zero_radius.keys()):
             entry = carried.get(eid)
-            if entry is not None and entry['rec'].type == 'text':
+            if entry is not None and entry.get('rec') is not None and entry['rec'].type == 'text':
                 rec = _check_text(entry, states[eid], scale)
                 checked[rec.name] = rec
 

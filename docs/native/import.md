@@ -1451,6 +1451,37 @@ cycle, the import keeps the geometry, omits the conflicting explicit groups
 and reports `protocol_steps_dropped`. `native.steps` then orders individual
 operations by their dependencies (1.11.0rc13).
 
+### Embedded PNGs
+
+Pass `embed_images=True` to `native.from_ggb` or use the CLI option
+`--embed-images`. Check for support with
+`native.has("from_ggb.embed_images")`. The default still reports images
+as dropped.
+
+The importer accepts one local PNG member per image, with two
+`startPoint` entries numbered 0 and 1 (the lower corners). A named point
+must resolve to a verified native point. A finite homogeneous coordinate
+becomes a hidden, locked point owned by the image. Both anchors update
+the [image](ops/image.by_corners.md) when the construction moves.
+Source visibility, foreground layer and fixed state are preserved.
+Screen-fixed positions, background images, cropping, centring and an
+extra opacity multiplier are outside this profile. Per-pixel alpha is
+preserved.
+
+Only the referenced archive member is read. It must be unique,
+unencrypted and stored or deflated. No network request or filesystem
+extraction is involved. Metadata is discarded, and all consecutive
+pixel chunks are combined after verification. See the
+[PNG limits](ops/image.by_corners.md#embedded-asset) for dimensions,
+checksums and shared budgets. Multiple uses of a member count separately.
+The document carries the data only in `appearance[id].png`. The report
+contains neither the payload nor the archive path.
+
+A missing or corrupt file gives `image_invalid`. An unsupported
+placement or pixel format gives `image_unsupported`. Size limits give
+`image_budget_exceeded`. Each refusal keeps the `image` reason in the
+report. Partial import continues with the remaining geometry and images.
+
 ### Saved pen strokes
 
 A readable `PenStroke` is `ink` with a separate `ink` payload, not a document

@@ -167,10 +167,12 @@ Rendering needs manim; label layout does not (kernel.md §9).
 
 From a `.ggb` and from the classic graph (import.md).
 
-- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False, label_placement='world', view_defaults=False, live_controls=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`. Pass `label_placement='ggb'` to retain the source label position.
+- `from_ggb(path_or_bytes, *, id_namespace, mode='partial', limits=None, name=None, empty_document=False, style_input=False, label_placement='world', view_defaults=False, live_controls=False, embed_images=False)` — A `.ggb` (path or bytes) as `(document | None, import_report.v1)`. Pass `label_placement='ggb'` to retain the source label position.
   With `style_input=True`, include optional v1 raw style records under `elements[].ggb_style_input` and omit non-finite report values. The construction and valid legacy `ggb_style` values are unchanged.
   With `view_defaults=True` (CLI `--view-defaults`), carry the representable
   axes, grid and source background, and diagnose omissions in the report.
+  With `embed_images=True` (CLI `--embed-images`), include checked two-corner
+  PNGs. See [image import](import.md#embedded-pngs).
   With `live_controls=True` (CLI `--live-controls`), retain supported
   conditional visibility and controls. Test availability with
   `native.has('from_ggb.live_controls')`.

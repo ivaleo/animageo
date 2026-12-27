@@ -83,6 +83,7 @@ class GgbFile:
     macro_xml: bytes | None = None
     javascript: bytes | None = None
     entries: list = field(default_factory=list)
+    archive: bytes | None = field(default=None, repr=False)
 
 
 def _limits(limits):
@@ -99,7 +100,7 @@ def _bounded_read(zf, info, cap: int) -> bytes:
     return data
 
 
-def read_ggb(path_or_bytes, *, name: str | None = None, limits=None) -> GgbFile:
+def read_ggb(path_or_bytes, *, name: str | None = None, limits=None, retain_archive=False) -> GgbFile:
     """The parts of a ``.ggb`` the import reads, within the limits."""
     lim = _limits(limits)
     if isinstance(path_or_bytes, (bytes, bytearray, memoryview)):
@@ -144,7 +145,7 @@ def read_ggb(path_or_bytes, *, name: str | None = None, limits=None) -> GgbFile:
     except _ZIP_ERRORS as exc:
         raise ImportRefused('import_not_ggb', f'архив повреждён: {exc}') from None
     return GgbFile(name=name, size=len(raw), sha256=sha, xml=xml, macro_xml=macro_xml, javascript=javascript,
-                   entries=[i.filename for i in infos])
+                   entries=[i.filename for i in infos], archive=raw if retain_archive else None)
 
 
 _DTD = re.compile(rb'<!\s*(DOCTYPE|ENTITY)', re.IGNORECASE)

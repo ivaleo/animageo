@@ -225,7 +225,8 @@ def _text_of(expr: str) -> str:
 
 def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None, name: str | None = None,
              empty_document: bool = False, style_input: bool = False,
-             label_placement: str = 'world', view_defaults: bool = False, live_controls: bool = False):
+             label_placement: str = 'world', view_defaults: bool = False, live_controls: bool = False,
+             embed_images: bool = False):
     """A ``.ggb`` (path or bytes) as ``(document | None, import_report.v1)``.
 
     Limits refuse the file before parsing (:class:`ImportRefused`); each
@@ -246,6 +247,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
 
     With ``live_controls=True`` preserve supported visibility rules, checkboxes
     and numeric button actions. The default keeps a saved frame.
+
+    With ``embed_images=True`` embed verified two-corner PNGs in appearance.
     """
     from .. import content_hash
     from ... import __version__
@@ -258,6 +261,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .style import appearance, ggb_style, layer_overrides, property_warnings
     if mode not in ('strict', 'partial'):
         raise ValueError('mode must be strict or partial')
+    if not isinstance(embed_images, bool):
+        raise ValueError('embed_images must be a boolean')
     if not isinstance(live_controls, bool):
         raise ValueError('live_controls must be a boolean')
     if label_placement not in ('world', 'ggb'):
@@ -265,7 +270,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     ns = namespace_of(id_namespace)
     lim = dict(LIMITS)
     lim.update(limits or {})
-    f = read_ggb(path_or_bytes, name=name, limits=lim)
+    f = read_ggb(path_or_bytes, name=name, limits=lim, retain_archive=embed_images)
     root = parse_xml(f.xml, depth=lim['depth'])
     canonical_commands(root)
     sc = scan(root, live_controls=live_controls)
@@ -584,6 +589,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     helpers = inline_arguments(doc, entries, tr.records, direct_refs)
     if locus_proofs is not None:
         helpers.update(locus_proofs.helpers)
+    if embed_images:
+        from .ggb_image import promote_images
+        properties.extend(promote_images(doc, entries, ns, root, f.archive, helpers))
 
     def refs_of(nid):
         # Report closure is expressed in source objects, through hidden helpers.
@@ -727,6 +735,13 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             _sanitize_report_element(item, wire_warnings)
         elements.append(item)
     dropped = dict(sc['dropped'])
+    if embed_images and 'image' in dropped:
+        skipped = [e['name'] for e in entries if e['info']['type'] == 'image'
+                   and e['category'] not in ('editable', 'differs')]
+        if skipped:
+            dropped['image'] = skipped
+        else:
+            del dropped['image']
     if f.javascript and not DEFAULT_JS.match(f.javascript):
         dropped.setdefault('script', []).append(None)
     drop_list = []
