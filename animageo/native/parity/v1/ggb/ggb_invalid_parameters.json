@@ -1,0 +1,332 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_invalid_parameters",
+  "registry": "1.17",
+  "generatedBy": "animageo 1.36.1",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_invalid_parameters",
+    "operationRegistryVersion": "1.17",
+    "operations": {
+      "op_A": {
+        "id": "op_A",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "A"
+          }
+        ]
+      },
+      "op_B": {
+        "id": "op_B",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "B"
+          }
+        ]
+      },
+      "op_f": {
+        "id": "op_f",
+        "op": "line.by_points",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "A"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "B"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "line",
+            "elementId": "f"
+          }
+        ]
+      },
+      "op_P": {
+        "id": "op_P",
+        "op": "point.on_ggb_line",
+        "args": {
+          "path": {
+            "kind": "ref",
+            "elementId": "f"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "P"
+          }
+        ]
+      },
+      "op_Q": {
+        "id": "op_Q",
+        "op": "point.at_parameter",
+        "args": {
+          "path": {
+            "kind": "ref",
+            "elementId": "f"
+          },
+          "parameter": {
+            "kind": "number",
+            "value": 0.5
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "Q"
+          }
+        ]
+      },
+      "op_S": {
+        "id": "op_S",
+        "op": "polygon.regular_ggb",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "A"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "B"
+          },
+          "n": {
+            "kind": "number",
+            "value": 2
+          }
+        },
+        "outputs": [
+          {
+            "slot": "polygon",
+            "elementId": "S"
+          }
+        ]
+      },
+      "op_number": {
+        "id": "op_number",
+        "op": "number.bounded",
+        "args": {
+          "min": {
+            "kind": "number",
+            "value": 2.0
+          },
+          "max": {
+            "kind": "number",
+            "value": 1.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "number"
+          }
+        ]
+      },
+      "op_angle": {
+        "id": "op_angle",
+        "op": "number.bounded_angle",
+        "args": {
+          "min": {
+            "kind": "number",
+            "value": 2.0
+          },
+          "max": {
+            "kind": "number",
+            "value": 1.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "angle"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "A": {
+        "id": "A",
+        "type": "point",
+        "displayName": "A",
+        "producer": {
+          "operationId": "op_A",
+          "slot": "point"
+        }
+      },
+      "B": {
+        "id": "B",
+        "type": "point",
+        "displayName": "B",
+        "producer": {
+          "operationId": "op_B",
+          "slot": "point"
+        }
+      },
+      "f": {
+        "id": "f",
+        "type": "line",
+        "displayName": "f",
+        "producer": {
+          "operationId": "op_f",
+          "slot": "line"
+        }
+      },
+      "P": {
+        "id": "P",
+        "type": "point",
+        "displayName": "P",
+        "producer": {
+          "operationId": "op_P",
+          "slot": "point"
+        }
+      },
+      "Q": {
+        "id": "Q",
+        "type": "point",
+        "displayName": "Q",
+        "producer": {
+          "operationId": "op_Q",
+          "slot": "point"
+        }
+      },
+      "S": {
+        "id": "S",
+        "type": "polygon",
+        "displayName": "S",
+        "producer": {
+          "operationId": "op_S",
+          "slot": "polygon"
+        }
+      },
+      "number": {
+        "id": "number",
+        "type": "number",
+        "displayName": "number",
+        "producer": {
+          "operationId": "op_number",
+          "slot": "number"
+        }
+      },
+      "angle": {
+        "id": "angle",
+        "type": "number",
+        "displayName": "angle",
+        "producer": {
+          "operationId": "op_angle",
+          "slot": "number"
+        }
+      }
+    },
+    "inputs": {
+      "A": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "B": {
+        "kind": "point",
+        "value": [
+          2.0,
+          0.0
+        ]
+      },
+      "P": {
+        "kind": "pathParameter",
+        "value": 0.25
+      },
+      "number": {
+        "kind": "number",
+        "value": 1.0
+      },
+      "angle": {
+        "kind": "angle",
+        "value": 1.0
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -10,
+        -10,
+        10,
+        10
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "invalid",
+      "scale": 20.0,
+      "expect": {
+        "A": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "B": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 2.0,
+            "y": 0.0
+          }
+        },
+        "P": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "invalid_parameter"
+        },
+        "Q": {
+          "state": "unsupported",
+          "type": "point",
+          "reason": "unsupported_signature"
+        },
+        "S": {
+          "state": "undefined",
+          "type": "polygon",
+          "reason": "invalid_parameter"
+        },
+        "angle": {
+          "state": "undefined",
+          "type": "number",
+          "reason": "invalid_parameter"
+        },
+        "f": {
+          "state": "defined",
+          "type": "line",
+          "value": {
+            "p": [
+              0.0,
+              0.0
+            ],
+            "dir": [
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "number": {
+          "state": "undefined",
+          "type": "number",
+          "reason": "invalid_parameter"
+        }
+      },
+      "checks": {
+        "op_f:through_a": "passed",
+        "op_f:through_b": "passed"
+      }
+    }
+  ]
+}

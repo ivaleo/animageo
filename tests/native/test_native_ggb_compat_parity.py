@@ -5,7 +5,7 @@ import pytest
 
 from animageo.native import parity
 from animageo.native._fixture_compare import same_fixture
-from tests.native.conftest import NATIVE_DIR
+from tests.native.conftest import NATIVE_DIR, DocBuilder, num, ref
 from tests.native.ggb_synth import command, point
 from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
@@ -73,7 +73,25 @@ CASES = {
 }
 
 
+def invalid_parameters():
+    """Hand-authored operations must reject unsupported paths and bounds."""
+    name = 'ggb_invalid_parameters'
+    b = DocBuilder(name, registry_version='1.17')
+    b.free('A', 0., 0.).free('B', 2., 0.).line('f', 'A', 'B')
+    b.op('op_P', 'point.on_ggb_line', {'path': ref('f')}, [('point', 'P', 'point')])
+    b.doc['inputs']['P'] = {'kind': 'pathParameter', 'value': .25}
+    b.op('op_Q', 'point.at_parameter', {'path': ref('f'), 'parameter': num(.5)}, [('point', 'Q', 'point')])
+    b.op('op_S', 'polygon.regular_ggb', {'a': ref('A'), 'b': ref('B'), 'n': num(2)},
+         [('polygon', 'S', 'polygon')])
+    for op, kind in [('number.bounded', 'number'), ('number.bounded_angle', 'angle')]:
+        b.op('op_' + kind, op, {'min': num(2.), 'max': num(1.)}, [('number', kind, 'number')])
+        b.doc['inputs'][kind] = {'kind': kind, 'value': 1.}
+    return {'format': 'animageo-parity/v1', 'id': name, 'document': b.doc, 'cases': [{'name': 'invalid'}]}
+
+
 def scene(name):
+    if name == 'ggb_invalid_parameters':
+        return invalid_parameters()
     body, changes = CASES[name]
     if body is live_body:
         doc, _, items = live(body())
@@ -88,7 +106,7 @@ def scene(name):
     return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': cases}
 
 
-@pytest.mark.parametrize('name', CASES)
+@pytest.mark.parametrize('name', [*CASES, 'ggb_invalid_parameters'])
 def test_registry_extension_fixture(name):
     path = NATIVE_DIR / 'parity/v1/ggb' / (name + '.json')
     fixture = json.loads(path.read_text(encoding='utf-8'))
@@ -112,3 +130,10 @@ def test_import_only_operations_cannot_be_parsed_as_native_commands():
         unsupported = [i for i in printed.issues if i.code == 'unprintable_operation']
         assert unsupported and all('GeoGebra' in i.message for i in unsupported)
         assert native.describe(doc, values=True)
+
+
+def test_parity_verification_compares_visibility_as_well_as_geometry():
+    fixture = parity.generate_scene(scene('ggb_live_visibility'))
+    state = next(record for record in fixture['cases'][0]['expect'].values() if 'visible' in record)
+    state['visible'] = not state['visible']
+    assert any('.visible:' in message for message in parity.verify_fixture(fixture))

@@ -258,7 +258,7 @@ def _compare_record(el_id, expected, actual, type_info, tol, label) -> list:
     out = []
     if not isinstance(expected, dict):
         return [f'{label} {el_id}: expectation is not an object']
-    for key in ('state', 'type', 'reason', 'cause', 'detail'):
+    for key in ('state', 'type', 'reason', 'cause', 'detail', 'visible'):
         if expected.get(key) != actual.get(key):
             out.append(f'{label} {el_id}.{key}: expected {expected.get(key)!r}, got {actual.get(key)!r}')
     if out:
