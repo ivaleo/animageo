@@ -5641,6 +5641,7 @@
   }
  },
  "opsWithoutClassic": {
+  "point.on_ggb_line": "the imported carrier defines the affine frame",
   "polygon.regular_ggb": "imported regular polygons retain a collapsed side",
   "line.tangent_conic_at": "strict membership tangent at the input point; classic Tangent(Point,Conic) searches through the point instead",
   "angle.between_lines": "no classic Angle(line, line) dispatch key",

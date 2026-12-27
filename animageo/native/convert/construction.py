@@ -804,6 +804,18 @@ class _Builder:
                 match['distinct_second'] = supports(self, op_name, args)
             self.by_value[op_id] = match
         if row.get('input') == 'pathParameter':
+            if (self.ctx.prefix == 'ggb' and op_name == 'point.on_path'
+                    and args['path'].get('kind') == 'ref'):
+                from ..kernel import ggb_line
+                path = args['path']['elementId']
+                elements, ops = graph['elements'], graph['operations']
+                source = ops[elements[path]['producer']['operationId']]
+                if source['op'] in ggb_line.DERIVED:
+                    if ggb_line.frame_refs(path, elements, ops):
+                        op['op'] = 'point.on_ggb_line'
+                    else:
+                        self.warnings.append({'name': outs[0], 'code': 'line_parameter_fallback',
+                                              'detail': 'Unknown line scale. Using the native path frame.'})
             eid = op['outputs'][0]['elementId']
             self.doc['inputs'][eid] = {'kind': 'pathParameter', 'value': 0.0}
             self.on_path.append((outs[0], eid))

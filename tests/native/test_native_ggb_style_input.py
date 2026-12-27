@@ -68,6 +68,8 @@ def _assert_release_report_with_native_fixes(doc, report):
                                   for eid, elem in doc['elements'].items()}}
     comparable = {k: v for k, v in report.items() if k != 'library'}
     comparable['document_hash'] = native.content_hash(legacy)
+    assert comparable['mapVersion'] == 12
+    comparable['mapVersion'] = baseline['mapVersion']
     comparable['registry'] = baseline['registry']
     assert _report_bytes(comparable) == _report_bytes(baseline)
 

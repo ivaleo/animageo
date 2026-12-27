@@ -6,7 +6,7 @@ conic its kind, on a hyperbola the nearest branch; a graph stops at the
 ends of its domain); a point on a graph (``point.on_function``) takes the x
 of the target within the domain. A dependent point moves only through the hint
 ``appearance.<id>.drag.via`` — free inputs (``point.free``,
-``point.on_path``, ``point.on_function``) upstream of it: a Gauss–Newton
+``point.on_path``, ``point.on_ggb_line``, ``point.on_function``) upstream of it: a Gauss–Newton
 solve over the joined vector of their values moves them so that the point
 reaches the target, or the nearest point it can reach when a single path
 parameter or x drives it. A redefine drops a hint it leaves invalid
@@ -53,7 +53,7 @@ from dataclasses import dataclass
 
 from .document import Issue, NativeDocument, _pointer, as_document, bound_producer
 from .kernel import paths as _paths
-from .kernel.evaluate import check_inputs, evaluate, producer_values, valid_input
+from .kernel.evaluate import check_inputs, evaluate, path_frame, valid_input
 from .registry import free_slot, registry
 
 __all__ = ['ACCEPT_SLACK', 'CURVATURE_FLOOR', 'DRAG_STATUSES', 'MAX_HALVINGS', 'MAX_ITERATIONS', 'RANK_EPSILON', 'STEP_FRACTION',
@@ -67,8 +67,8 @@ STEP_FRACTION = 1e-5
 RANK_EPSILON = 1e-6
 CURVATURE_FLOOR = 1e-2
 ACCEPT_SLACK = 1e-3
-VIA_OPS = ('point.free', 'point.on_path', 'point.on_function')
-_KINDS = {'point.free': 'point', 'point.on_path': 'pathParameter', 'point.on_function': 'pathParameter'}
+VIA_OPS = ('point.free', 'point.on_path', 'point.on_ggb_line', 'point.on_function')
+_KINDS = {op: 'point' if op == 'point.free' else 'pathParameter' for op in VIA_OPS}
 
 
 @dataclass(frozen=True)
@@ -99,7 +99,7 @@ class _Var:
 
 def _via_kind(doc: NativeDocument, el_id: str):
     """``"point"`` / ``"pathParameter"`` for the element of ``point.free`` /
-    ``point.on_path`` or ``point.on_function`` holding the input, else
+    ``point.on_path``, ``point.on_ggb_line`` or ``point.on_function`` holding the input, else
     ``None``."""
     producer = bound_producer(doc, el_id)
     if producer is None:
@@ -140,7 +140,7 @@ def _via_problems(doc: NativeDocument, el_id: str, via: list, ancestors=None) ->
             out.append((i, 'dangling_ref', f'element {via_id!r} does not exist'))
         elif _via_kind(doc, via_id) is None:
             out.append((i, 'drag_via_not_free',
-                        f'{via_id!r} is not a free input (point.free, point.on_path, point.on_function)'))
+                        f'{via_id!r} is not a free input (point.free, point.on_path, point.on_ggb_line, point.on_function)'))
         else:
             if ancestors is None:
                 ancestors = _ancestors(doc, el_id)
@@ -156,7 +156,8 @@ def _path_range(doc: NativeDocument, states: dict, via_id: str, scale=1.0):
     """``(frame, lo, hi, outside)`` of the path of the ``point.on_path`` input
     ``via_id`` at rest (``outside`` of the frame: a conic by its kind, a
     graph by its domain), ``None`` when the path is not defined."""
-    arg = doc.operations[bound_producer(doc, via_id)]['args'].get('path') or {}
+    op = doc.operations[bound_producer(doc, via_id)]
+    arg = op['args'].get('path') or {}
     path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
     rec = states.get(path_id)
     if rec is None or rec['state'] != 'defined':
@@ -164,8 +165,9 @@ def _path_range(doc: NativeDocument, states: dict, via_id: str, scale=1.0):
     type_ = doc.elements[path_id]['type']
     if type_ not in registry().paths:
         return None
-    producer_op, values = producer_values(path_id, doc.elements, doc.operations, states)
-    frame = _paths.frame(type_, rec['value'], producer_op, values, scale=scale)
+    frame = path_frame(path_id, doc.elements, doc.operations, states, scale, operation=op['op'])
+    if frame is None:
+        return None
     lo, hi = _paths.parameter_range(frame)
     return frame, lo, hi, _paths.outside(frame)
 

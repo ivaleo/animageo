@@ -227,7 +227,14 @@ def producer_values(ref, elements, ops, states) -> tuple:
     return producer['op'], values
 
 
-def _path_frame(ref, elements, ops, states, scale=1.0):
+def path_frame(ref, elements, ops, states, scale=1.0, *, operation=None):
+    """Frame for a path, respecting the path coordinate of the consuming operation."""
+    if operation == 'point.on_ggb_line':
+        from . import ggb_line
+        refs = ggb_line.frame_refs(ref, elements, ops)
+        if not refs or any(states.get(eid, {}).get('state') != 'defined' for eid in refs.values()):
+            return None
+        return ggb_line.frame(states[ref]['value'], {k: states[eid]['value'] for k, eid in refs.items()})
     producer_op, values = producer_values(ref, elements, ops, states)
     return paths.frame(elements[ref]['type'], states[ref]['value'], producer_op, values, scale=scale)
 
@@ -282,11 +289,14 @@ def build_args(record, resolved, elements, ops, states, scale=1.0) -> dict:
         args[slot] = Input('template', text)
     args.update({slot: Input('text-block', content) for slot, content in resolved.blocks.items()})
     path_slots = {item['slot'] for item in record['inputs'] if item['type'] == 'path'}
+    if record['op'] == 'point.on_ggb_line':
+        path_slots.add('path')
     end_slots = {item['slot'] for item in record['inputs'] if item.get('ends')}
     for slot, is_list, ids in resolved.refs:
         if slot in path_slots:
             items = [Input(elements[ref]['type'], states[ref]['value'],
-                           _path_frame(ref, elements, ops, states, scale), ref) for ref in ids]
+                           path_frame(ref, elements, ops, states, scale, operation=record['op']), ref)
+                     for ref in ids]
         elif slot in end_slots:
             items = [Input(elements[ref]['type'], states[ref]['value'],
                            _side_ends(ref, elements, ops, states), ref) for ref in ids]

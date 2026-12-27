@@ -111,7 +111,7 @@ def sample_parameters(t0: float, t1: float, closed: bool, n: int = SAMPLES) -> l
 
 def _path_range(scope, mover_op, ctx):
     """``(t0, t1, closed)`` of a ``point.on_path`` mover, or :class:`Undefined`."""
-    from ..evaluate import _path_frame
+    from ..evaluate import path_frame
     from ..numeric import default_bounds
     doc = scope.doc
     path_id = _ref_id(mover_op['args'].get('path'))
@@ -130,7 +130,9 @@ def _path_range(scope, mover_op, ctx):
     if type_ == 'circlesegment':
         return 0.0, 2.0, True
     if type_ in ('line', 'ray'):
-        f = _path_frame(path_id, doc.elements, doc.operations, scope.states)
+        f = path_frame(path_id, doc.elements, doc.operations, scope.states, operation=mover_op['op'])
+        if f is None:
+            return Undefined('unsupported_signature')
         box = window(doc.bounds or default_bounds())
         clipped = clip_affine(f.origin, f.vector, box, 0.0 if type_ == 'ray' else None)
         size = math.hypot(f.vector[0], f.vector[1])
@@ -242,7 +244,7 @@ def mover_signature(doc, mover_id: str):
     el = doc.elements[mover_id]
     op_id = el['producer']['operationId']
     name = doc.operations[op_id]['op']
-    if el['type'] == 'point' and name == 'point.on_path':
+    if el['type'] == 'point' and name in ('point.on_path', 'point.on_ggb_line'):
         return op_id, 'pathParameter'
     if el['type'] == 'number' and name == 'number.free':
         return op_id, 'number'

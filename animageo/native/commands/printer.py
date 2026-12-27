@@ -24,7 +24,7 @@ from ..kernel.evaluate import _order
 from ..registry import FREE_INPUT_DEFAULTS, registry
 from .build import HELPER_OPS, helper_key, is_helper, pair_op
 from .issues import CommandIssue, LineError, ambiguous_name
-from .lexicon import ANGLE3, INPUT, NOT, NUM, PAIR, STR, Lexicon, as_lexicon, deferred_op
+from .lexicon import ANGLE3, GGB_IMPORT_OPS, INPUT, NOT, NUM, PAIR, STR, Lexicon, as_lexicon, deferred_op
 from .naming import TakenKeys, next_name, pair_readings, polygon_side_names
 from .numbers import format_number
 from .resolve import resolve
@@ -583,6 +583,8 @@ class _Printer:
             elif op['op'] in ('point.expression', 'vector.expression'):
                 # registry 1.10: not the formula itself — «(2, 3)» would read back as a free point
                 message = 'выражения в «Командах» будут позже'
+            elif op['op'] in GGB_IMPORT_OPS:
+                message = 'Операция импорта GeoGebra не поддерживается в «Командах»'
             elif deferred_op(op['op']):
                 message = 'функции и коники в «Командах» будут позже'
             else:

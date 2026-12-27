@@ -192,16 +192,16 @@ class TestNative:
             'signature': "(message, *, code='invalid_text_block', paragraph_index=None, run_index=None, field=None, index=None)"}
         assert current.pop('UnsupportedGlyphError') == {
             'kind': 'exception', 'signature': '(char, index)', 'members': {'code': 'attribute', 'to_dict': '(self)'}}
-        assert current['__registry_version__']['value'] == '1.16'
+        assert current['__registry_version__']['value'] == '1.17'
         current['__registry_version__'] = snapshot['native']['names']['__registry_version__']
-        assert current['Evaluated']['signature'] == snapshot['native']['names']['Evaluated']['signature'].replace("registry='1.13'", "registry='1.16'")
+        assert current['Evaluated']['signature'] == snapshot['native']['names']['Evaluated']['signature'].replace("registry='1.13'", "registry='1.17'")
         current['Evaluated']['signature'] = snapshot['native']['names']['Evaluated']['signature']
         current['FEATURES'] = snapshot['native']['names']['FEATURES']
         assert _diff(snapshot['native']['names'], current) == []
 
     def test_names_the_web_imports_outside_all(self, snapshot):
         current = native_api()['outside_all']
-        assert current['REGISTRY_VERSION']['value'] == '1.16'
+        assert current['REGISTRY_VERSION']['value'] == '1.17'
         current['REGISTRY_VERSION'] = snapshot['native']['outside_all']['REGISTRY_VERSION']
         assert _diff(snapshot['native']['outside_all'], current) == []
 

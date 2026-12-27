@@ -1,0 +1,77 @@
+"""Cross-kernel fixtures for the GeoGebra-specific registry extensions."""
+import json
+
+import pytest
+
+from animageo.native import parity
+from animageo.native._fixture_compare import same_fixture
+from tests.native.conftest import NATIVE_DIR
+from tests.native.ggb_synth import command, point
+from tests.native.test_native_ggb_degenerate import coords
+from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
+
+
+def nested_body():
+    return (point('A', 0., 0.) + point('B', 4., 0.) + point('Q', 1., 2.)
+            + command('Segment', ['A', 'B'], ['s']) + coords('segment', 's', 0., 4., 0.)
+            + command('OrthogonalLine', ['Q', 's'], ['f']) + coords('line', 'f', -4., 0., 4.)
+            + command('Line', ['Q', 'f'], ['g']) + coords('line', 'g', -4., 0., 4.)
+            + on_line(x=1., y=4.))
+
+
+CASES = {
+    'ggb_bisector_parameter': (bisector_body, {
+        'stretch': {'B': ('point', [8., 0.])},
+        'tilt': {'B': ('point', [4., 2.])},
+        'coincident': {'B': ('point', [0., 0.])},
+        'reverse': {'B': ('point', [-4., 0.])},
+        'drag': {'P': ('pathParameter', -1.5)},
+    }),
+    'ggb_parallel_parameter': (nested_body, {
+        'rotate': {'B': ('point', [0., 8.]), 'Q': ('point', [-2., 3.])},
+        'coincident': {'B': ('point', [0., 0.])},
+    }),
+    'ggb_tangent_parameter': (tangent_body, {
+        'move': {'r': ('number', 3.), 'A': ('point', [2., 1.]), 'B': ('point', [2., 11.])},
+        'zero': {'r': ('number', 0.)},
+    }),
+}
+
+
+def scene(name):
+    body, changes = CASES[name]
+    doc, items = imported(body())
+    assert all(row['category'] == 'editable' for row in items.values())
+    doc['documentId'] = name
+    cases = [{'name': 'saved'}] + [
+        {'name': label, 'inputs': {eid(items, key): {'kind': kind, 'value': value}
+                                   for key, (kind, value) in change.items()}}
+        for label, change in changes.items()]
+    return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': cases}
+
+
+@pytest.mark.parametrize('name', CASES)
+def test_registry_extension_fixture(name):
+    path = NATIVE_DIR / 'parity/v1/ggb' / (name + '.json')
+    fixture = json.loads(path.read_text(encoding='utf-8'))
+    assert same_fixture(fixture, parity.generate_scene(scene(name)))
+    assert parity.verify_fixture(fixture) == []
+
+
+def test_import_only_operations_cannot_be_parsed_as_native_commands():
+    from animageo import native
+    from animageo.native.commands.lexicon import Lexicon, deferred_op
+    from tests.native.test_native_ggb_degenerate import collapsed_polygon_body
+
+    lexicon = Lexicon()
+    special = {name for name, op in native.registry().ops.items() if op['since'] == '1.17'}
+    assert special
+    for name in special:
+        assert deferred_op(name) and lexicon.lookup(name) == []
+    for body in (collapsed_polygon_body, bisector_body):
+        doc, _ = imported(body())
+        printed = native.print_commands(doc)
+        unsupported = [i for i in printed.issues if i.code == 'unprintable_operation']
+        assert unsupported and all('GeoGebra' in i.message for i in unsupported)
+        assert native.describe(doc, values=True)

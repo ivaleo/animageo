@@ -71,7 +71,7 @@ import re
 from typing import NamedTuple
 
 from ..registry import FREE_INPUT_DEFAULTS, free_slot, registry
-from . import paths
+from . import ggb_line, paths
 from .evaluate import _argument_status, _order, number_literal, side_end_slots, valid_input
 from .numeric import scene_scale, tolerances
 from .ops import IMPLEMENTATIONS, OpContext
@@ -428,7 +428,7 @@ def _native_command_class():
             super().__init__(op_name, inputs, outputs)
             self.operation_id = operation_id
             self._runner = runner
-            if op_name == 'point.on_path':
+            if op_name in ('point.on_path', 'point.on_ggb_line'):
                 self.tparam_from_coords = runner.project_parameter
 
         def func(self, log_unsupported=True):
@@ -498,7 +498,11 @@ class _Runner:
                     break
                 values[slot] = vals if is_list else vals[0]
             path = args['path']
-            frame = paths.frame(path.type, path.value, producer_op, values, scale=self.tol.scale) if values is not None else None
+            if self.op_name == 'point.on_ggb_line':
+                frame = ggb_line.frame(path.value, values)
+            else:
+                frame = paths.frame(path.type, path.value, producer_op, values, scale=self.tol.scale) \
+                    if values is not None else None
             self._last_path_frame = frame
             args['path'] = Input(path.type, path.value, frame, path.id)
             element = self.construction.element(self.tparam_of)
@@ -691,8 +695,7 @@ def build_construction(doc, *, inputs=None, seed=None):
         tparam_of = None
         free_value = None
         free_input = value if free is not None and free['kind'] == 'angle' else None
-        if free is not None and free['kind'] == 'pathParameter' and \
-                not any(item['type'] == 'path' for item in record['inputs']):
+        if free is not None and free['kind'] == 'pathParameter' and op['op'] == 'point.on_function':
             tparam_of = names.by_id[outs[0]]        # point.on_function: x without a path frame
             free_value = values_in[outs[0]]
             construction.add(Element(tparam_of, Point([0.0, 0.0]), tparam=float(free_value['value'])))
@@ -701,12 +704,18 @@ def build_construction(doc, *, inputs=None, seed=None):
             path_id = resolved.refs[0][2][0]
             path_op = ops[elements[path_id]['producer']['operationId']]
             producer_layout = []
-            for slot, arg in path_op['args'].items():
-                ids = [r for r in iter_refs(arg) if r in elements]
-                if not ids:
-                    continue
-                producer_layout.append((slot, arg.get('kind') == 'list', [elements[r]['type'] for r in ids]))
-                input_names += [names.by_id[r] for r in ids]
+            if op['op'] == 'point.on_ggb_line':
+                refs = ggb_line.frame_refs(path_id, elements, ops)
+                for slot, ref in (refs or {}).items():
+                    producer_layout.append((slot, False, [elements[ref]['type']]))
+                    input_names.append(names.by_id[ref])
+            else:
+                for slot, arg in path_op['args'].items():
+                    ids = [r for r in iter_refs(arg) if r in elements]
+                    if not ids:
+                        continue
+                    producer_layout.append((slot, arg.get('kind') == 'list', [elements[r]['type'] for r in ids]))
+                    input_names += [names.by_id[r] for r in ids]
             path_frame = (path_op['op'], producer_layout)
             tparam_of = names.by_id[outs[0]]
             free_value = values_in[outs[0]]

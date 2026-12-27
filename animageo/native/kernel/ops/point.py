@@ -24,6 +24,13 @@ def midpoint(args, ctx):
     return {'point': {'x': (a['x'] + b['x']) / 2, 'y': (a['y'] + b['y']) / 2}}
 
 
+@op('point.on_ggb_line')
+def on_ggb_line(args, ctx):
+    if args['path'].frame is None:
+        return {'point': Undefined('invalid_parameter')}
+    return _on_path(args['path'], ctx.input, ctx)
+
+
 @op('point.on_path')
 def on_path(args, ctx):
     return _on_path(args['path'], ctx.input, ctx)

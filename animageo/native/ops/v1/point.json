@@ -463,5 +463,45 @@
     "math": "docs/native/ops/point.on_locus.md",
     "signatureHash": "sha256:c68dd8d35949566d4c91ce77143bfa6566c2ec45faa487e860ff47c570897bf8",
     "moduleGroup": "locus"
+  },
+  {
+    "op": "point.on_ggb_line",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "path",
+        "type": "line"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "point",
+        "type": "point"
+      }
+    ],
+    "free": {
+      "kind": "pathParameter"
+    },
+    "branch": null,
+    "undefined": [
+      "invalid_parameter",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "on_path",
+        "text": "distance from the point to the line"
+      }
+    ],
+    "orientation": null,
+    "pathParam": "ggb-line/v1",
+    "stepKind": "point_on_path",
+    "phrases": {
+      "ru": "{point} — точка на {path}"
+    },
+    "math": "docs/native/ops/point.on_ggb_line.md",
+    "signatureHash": "sha256:db364001ad6b6b4031e1ff1c36be0b74339761982381de45e62f835b5944d488"
   }
 ]

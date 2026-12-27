@@ -421,15 +421,16 @@ def _free_specs(doc, base_eval, values_in):
 
 
 def _path_range(doc, op, base_eval) -> dict:
-    from .evaluate import producer_values
+    from .evaluate import path_frame
     arg = op['args'].get('path') or {}
     path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
     if path_id is None or base_eval.elements.get(path_id, {}).get('state') != 'defined':
         return {}
-    type_ = doc.elements[path_id]['type']
     try:
-        _op, values = producer_values(path_id, doc.elements, doc.operations, base_eval.elements)
-        f = paths.frame(type_, base_eval.elements[path_id]['value'], _op, values, scale=base_eval.tolerances.scale)
+        f = path_frame(path_id, doc.elements, doc.operations, base_eval.elements,
+                       base_eval.tolerances.scale, operation=op['op'])
+        if f is None:
+            return {}
     except (KeyError, ValueError, TypeError):
         return {}
     lo, hi = paths.parameter_range(f)

@@ -67,14 +67,15 @@ INPUT = '$input'
 # warning, as an expression (commands.md §8). Registry 1.9: regions too.
 DEFERRED_PREFIXES = ('function.', 'conic.', 'intersect.function_', 'intersect.line_conic', 'intersect.conic_conic',
                      'line.equation', 'point.on_function', 'region.', 'point.expression', 'vector.expression')
-DEFERRED_OPS = frozenset({'line.tangent_function_at', 'line.tangent_conic_at',
+GGB_IMPORT_OPS = frozenset({'point.on_ggb_line', 'polygon.regular_ggb'})
+DEFERRED_OPS = GGB_IMPORT_OPS | frozenset({'line.tangent_function_at', 'line.tangent_conic_at',
                         'line.tangents_from_point_conic', 'line.tangents_parallel_conic', 'line.slope',
                         'line.polar_conic', 'line.conjugate_diameter'})
 
 
 def deferred_op(op: str) -> bool:
     """Whether ``op`` has no command in «Команды» yet (registry 1.6: functions and conics; 1.8: their
-    intersections; 1.9: regions; 1.10: points and vectors by a formula)."""
+    intersections; 1.9: regions; 1.10: points and vectors by a formula; 1.17: imported path and polygon rules)."""
     return op in DEFERRED_OPS or op.startswith(DEFERRED_PREFIXES)
 DEFAULT_PATH = Path(__file__).with_name('lexicon.v1.json')
 
