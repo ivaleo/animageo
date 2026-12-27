@@ -387,7 +387,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             slider = info.get('slider', {})
             if info['label'] in invalid_sliders:
                 slider = {}
-            ctx.free_numbers[n] = {'value': info['value'], 'angle': t == 'angle', **slider}
+            ctx.free_numbers[n] = {'value': info['value'], 'angle': t == 'angle',
+                                   'independent': command is None, **slider}
         reason = None
         if info.get('script') and t in TYPES_UI:
             reason = ('script', 'объект со скриптом GeoGebra (скрипт не переносится)')

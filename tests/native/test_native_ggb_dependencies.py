@@ -67,3 +67,11 @@ def test_self_reference_is_a_cycle_even_if_the_classic_parser_retains_a_snapshot
     _, report = _import(ggb_bytes(number('n', 2, 'n + 1')))
     assert not _by_name(report)['n']['native_ids']
     assert any(w['code'] == 'dependency_cycle' and w['ggb_name'] == 'n' for w in report['warnings'])
+
+
+def test_a_later_free_number_supplies_an_earlier_classic_placeholder():
+    doc, report = _import(ggb_bytes(number('b', 3, 'a + 1') + number('a', 2)))
+    a, b = (_by_name(report)[k]['native_ids'][0] for k in ('a', 'b'))
+    assert doc['inputs'] == {a: {'kind': 'number', 'value': 2.}}
+    ev = native.evaluate(native.load(native.dumps(doc)), inputs={a: {'kind': 'number', 'value': -2.}})
+    assert ev.elements[b]['value']['value'] == -1.

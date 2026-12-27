@@ -320,7 +320,9 @@ class _Builder:
                 rec.status, rec.reason = 'untranslated', 'ui_object'
                 return
             info = self.ctx.free_numbers.get(name, {})
-            value = _literal(data)
+            # A forward reference may leave the classic Var empty even
+            # when the XML supplies an independent, finite input later.
+            value = info.get('value') if data is None and info.get('independent') else _literal(data)
             if value is None or not math.isfinite(value):
                 rec.status, rec.reason = 'untranslated', 'formula_unsupported'
                 return
