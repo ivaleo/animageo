@@ -1306,8 +1306,10 @@ independent of the precision limit for editable GeoText templates.
 Unsupported source expressions, cyclic text references, and TeX get
 `label_caption_unsupported`. Frozen text that would have updated
 (GeoText dependencies, value inserts, or a joined caption and value) gets
-`label_caption_simplified`. If the geometry would otherwise be editable,
-its report entry is `differs` with `value_unchecked`, but it stays live.
+`label_caption_simplified`. The report keeps the snapshot in `label`
+and describes the simplification in `warnings`. The object's `category`
+and `value_check` still describe the geometry. A verified angle can stay
+editable while its caption is fixed, and a value mismatch remains visible.
 Labels are not evaluated when the `label` flag is off or `<show>` is
 absent. An enabled label may still be snapshotted for an object that is
 currently invisible.

@@ -86,7 +86,7 @@ def test_caption_and_value_fallbacks(body, name, mode, expected, warns):
     assert label['mode'] == mode
     assert paint['shown'] and paint['text'] == expected
     assert _codes(warnings, name) == warns
-    assert rows[name]['category'] == ('differs' if warns else 'editable')
+    assert (rows[name]['category'], rows[name]['value_check']) == ('editable', 'passed')
 
 
 @pytest.mark.parametrize(('caption', 'expected', 'warns'), [
@@ -332,3 +332,26 @@ def test_missing_coords_tag_still_allows_snapshot_from_an_existing_vector():
     doc, rows, warnings = _import(body)
     assert _label(doc, rows, 'v')[1]['text'] == '$length = 1.41$'
     assert _codes(warnings, 'v') == ['label_caption_simplified']
+
+
+@pytest.mark.parametrize('saved, category, status', [
+    ('0.7853981633974483', 'editable', 'passed'),
+    ('1.5707963267948966', 'differs', 'failed'),
+])
+def test_angle_value_and_snapshot_caption_are_reported_independently(saved, category, status):
+    body = _radial('angle', 9, 'angle', saved)
+    doc, rows, warnings = _import(body)
+    angle = rows['obj']
+    assert _codes(warnings, 'obj') == ['label_caption_simplified']
+    assert (angle['category'], angle['value_check']) == (category, status)
+    if status == 'failed':
+        assert angle['reason'] == 'value_mismatch'
+    else:
+        assert 'reason' not in angle
+    restored = native.load(native.dumps(doc))
+    value = angle['native_ids'][0]
+    b = rows['B']['native_ids'][0]
+    before = native.evaluate(restored).elements[value]['value']
+    after = native.evaluate(restored, inputs={b: {'kind': 'point', 'value': [1., 0.]}}).elements[value]['value']
+    assert before != after
+    assert restored.data['appearance'][value]['label']['text'] == angle['label']['caption']

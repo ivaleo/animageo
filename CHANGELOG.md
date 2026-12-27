@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Imported points on ellipses and hyperbolas keep a local reference
   direction when the curve's axis reverses. The report flags five-point
   conics where changing the curve kind can interrupt the motion.
+- The GeoGebra report separates frozen captions from geometric value
+  checks. It identifies duplicate saved common tangents at double contact
+  and retains the absent branch for later motion.
 
 ## [1.36.1] - 2026-12-21
 

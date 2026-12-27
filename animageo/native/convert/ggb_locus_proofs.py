@@ -157,7 +157,7 @@ class _Source:
         check_line_orientations(document, checked, self.infos.values(), self.norm, evaluated=evaluated)
         return checked
 
-    def finish(self, document, entries, caption_snapshots):
+    def finish(self, document, entries):
         """Check report values on the returned document, without editing it."""
         from ..kernel.evaluate import evaluate
         from ..kernel.paths import frame, locus_reason
@@ -234,10 +234,6 @@ class _Source:
                 e.update(rec=rec, value_check=rec.value_check, reason=rec.reason, detail=rec.detail)
                 changed.append(e)
         categorize(changed)  # Only retained entries are reclassified; their geometry is unchanged.
-        for e in changed:
-            if e['category'] == 'editable' and e['name'] in caption_snapshots:
-                e.update(category='differs', reason='value_unchecked', value_check='not_checked',
-                         detail=caption_snapshots[e['name']])
 
 
 def _check_text(entry, state, scale):

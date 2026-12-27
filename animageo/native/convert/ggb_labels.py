@@ -321,8 +321,6 @@ def apply_labels(document, entries, classic_of, decimals, *, point_of, split_tex
         if warning is not None and ids:
             code, detail = warning
             warnings.append({'code': code, 'detail': detail[:500], 'ggb_name': e['name']})
-            if code == 'label_caption_simplified' and e['category'] == 'editable':
-                e.update(category='differs', reason='value_unchecked', value_check='not_checked', detail=detail)
         for eid in ids:
             app = document['appearance'].setdefault(eid, {})
             app['label'] = {**label, **app.get('label', {})}

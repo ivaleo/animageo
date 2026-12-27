@@ -100,9 +100,10 @@ def test_dynamic_caption_freezes_hidden_text_and_reports_simplification(latex, s
     _check(doc, report)
     items = {e['ggb_name']: e for e in report['elements']}
     owner = items['A']
-    assert (owner['category'], owner['reason'], owner['value_check']) == (
-        'differs', 'value_unchecked', 'not_checked')
-    assert 'подпись не пересчитывается' in owner['detail']
+    assert (owner['category'], owner['value_check']) == ('editable', 'passed')
+    assert 'reason' not in owner
+    warning = next(w for w in report['warnings'] if w.get('ggb_name') == 'A' and w['code'] == 'label_caption_simplified')
+    assert 'подпись не пересчитывается' in warning['detail']
     assert owner['label'] == {'visible': True, 'mode': 'caption', 'caption': expected}
     assert doc['appearance'][eid(items, 'A')]['label'] == {'mode': 'caption', 'text': expected}
     assert owner['depends_on'] == []
@@ -150,7 +151,7 @@ def test_constant_caption_is_ignored_outside_caption_modes_or_kept_without_a_val
 def test_caption_snapshot_does_not_require_a_placeable_or_live_source_text():
     doc, items = imported(caption_owner() + text('t', '"point = " + A', latex=False, anchor='', show=False))
     assert items['t']['category'] == 'picture'
-    assert items['A']['category'] == 'differs'
+    assert items['A']['category'] == 'editable' and items['A']['value_check'] == 'passed'
     assert doc['appearance'][eid(items, 'A')]['label'] == {'mode': 'caption', 'text': 'point = (1, 2)'}
 
 

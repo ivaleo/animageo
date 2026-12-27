@@ -681,9 +681,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     # pruning must already have contributed to the final scene scale.
     # Only report data may change after this evaluation.
     if document is not None and locus_proofs is not None:
-        caption_snapshots = {w['ggb_name']: w['detail'] for w in label_warnings
-                             if w['code'] == 'label_caption_simplified'}
-        locus_proofs.finish(document, entries, caption_snapshots)
+        locus_proofs.finish(document, entries)
     elements = []
     wire_warnings = []
     for e in entries:
