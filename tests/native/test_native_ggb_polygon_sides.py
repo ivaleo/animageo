@@ -43,3 +43,43 @@ def test_untranslatable_vertex_does_not_remove_an_independent_side():
     assert not rows['C']['native_ids'] and not rows['p']['native_ids']
     assert rows['AB']['category'] == rows['M']['category'] == 'editable'
     assert native.evaluate(doc).elements[eid(rows, 'AB')]['value']['length'] == 4
+
+
+def test_split_sides_keep_the_polygon_boundary_layer_but_other_segments_do_not():
+    body = triangle() + command('Segment', ['A', 'B'], ['copy']) + element('segment', 'copy')
+    doc, rows = imported(body)
+    side = eid(rows, 'AB')
+    copy = eid(rows, 'copy')
+    assert doc['appearance'][side]['polygonSide'] is True
+    assert 'polygonSide' not in doc['appearance'].get(copy, {})
+    assert native.min_registry_version(doc) == doc['operationRegistryVersion'] == '1.17'
+    restored = native.load(native.dumps(doc))
+    style = {'rendering': {'polygon_boundary_layer': 'top'}}
+    paint = native.resolve_paint(restored, style)['elements']
+    assert paint[side]['stroke']['z'] == pytest.approx(10., abs=1e-4)
+    assert paint[copy]['stroke']['z'] < 10.
+    assert native.resolve_paint(restored)['elements'][side]['stroke']['z'] < 10.
+    doc['operationRegistryVersion'] = '1.16'
+    assert any(i.code == 'needs_newer_registry' and i.elementId == side for i in native.validate(doc))
+
+
+@pytest.mark.parametrize('target,flag', [('p', True), ('AB', 1), ('AB', 'yes'), ('AB', False), (None, True)])
+def test_polygon_side_metadata_is_checked_on_load(target, flag):
+    doc, rows = imported(triangle())
+    key = 'absent' if target is None else eid(rows, target)
+    doc.setdefault('appearance', {}).setdefault(key, {})['polygonSide'] = flag
+    with pytest.raises(native.LoadError):
+        native.load(doc)
+
+
+def test_redefining_a_split_side_as_a_line_drops_the_layer_hint():
+    doc, rows = imported(triangle())
+    side = eid(rows, 'CA')
+    op_id = doc['elements'][side]['producer']['operationId']
+    op = doc['operations'][op_id]
+    original = native.load(doc)
+    result = native.redefine(original, op_id, {'op': 'line.by_points', 'args': op['args']},
+                             slot_map={'segment': 'line'})
+    assert original.data['appearance'][side]['polygonSide'] is True
+    assert 'polygonSide' not in result.document.data['appearance'].get(side, {})
+    assert result.document.elements[side]['type'] == 'line'

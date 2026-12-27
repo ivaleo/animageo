@@ -1055,7 +1055,13 @@ on a policy `remap` miss, keep the document's saved or evaluated visibility.
 #### Fills and boundaries
 
 The polygon's own fill and outline are independent of its named side
-segments. Those sides keep their own paint and visibility.
+segments. Those sides keep their own paint and visibility. For a polygon
+with dependent vertices or gaps in the XML output list, each named side
+is a separate `segment.by_points` referencing only its two endpoints.
+It can remain defined when a different vertex disappears. Such segments
+carry `appearance[id].polygonSide = true` (registry 1.17), so the layer
+rule also applies after saving and reloading the document.
+
 `rendering.polygon_boundary_layer: "top"` raises side outputs to layer 10
 without raising the polygon's own outline or unrelated segments. Like
 the classic style application, this setting takes priority over type,

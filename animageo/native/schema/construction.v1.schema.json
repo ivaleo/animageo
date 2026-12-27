@@ -63,6 +63,10 @@
           "drag": {
             "$ref": "#/$defs/dragHint"
           },
+          "polygonSide": {
+            "description": "An imported segment representing a separate polygon side (registry 1.17).",
+            "const": true
+          },
           "label": {
             "properties": {
               "ggbPlacement": {

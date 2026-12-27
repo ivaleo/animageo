@@ -222,6 +222,7 @@ def read_polygon_sides(infos, norm, ctx, point_of):
             if name in ctx.forced and ctx.forced[name][0] in _RECOVERABLE:
                 del ctx.forced[name]
             if k:
+                ctx.appearance.setdefault(name, {})['polygonSide'] = True
                 info['inputs'] = [vertices[k-1], vertices[k % count]]
                 saved = ggb_value(info, point_of)
                 if saved and saved['kind'] == 'segment':

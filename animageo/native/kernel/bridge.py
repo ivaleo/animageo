@@ -739,10 +739,12 @@ def build_construction(doc, *, inputs=None, seed=None):
         for el_id in outs:              # elements in construction order, as a DSL would create them
             if el_id not in created:
                 elem = Element(names.by_id[el_id], None)
-                if (op['op'].startswith('polygon.')
-                        and elements[el_id]['type'] == 'segment'
-                        and elements[el_id]['producer']['slot'].startswith('side.')):
-                    elem._native_polygon_side = True
+                if elements[el_id]['type'] == 'segment':
+                    appearance = doc.data.get('appearance', {}).get(el_id)
+                    separate = isinstance(appearance, dict) and appearance.get('polygonSide') is True
+                    if separate or (op['op'].startswith('polygon.')
+                                    and elements[el_id]['producer']['slot'].startswith('side.')):
+                        elem._native_polygon_side = True
                 construction.add(elem)
                 created.add(el_id)
         runner = _Runner(construction, op['op'], layout,

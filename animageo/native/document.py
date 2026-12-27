@@ -48,6 +48,7 @@ OP_RE = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$')
 TYPE_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 VERSION_RE = re.compile(r'^[0-9]+\.[0-9]+$')
 
+_GGB_APPEARANCE_FIELDS = ('polygonSide',)
 _TEXT_BLOCK_REGISTRIES = {'text-block/v1': '1.14', 'text-block/v2': '1.16'}
 
 _REQUIRED = ('format', 'documentId', 'operationRegistryVersion', 'operations', 'elements')
@@ -686,6 +687,11 @@ class _Structure:
                     self.add('/appearance' + _pointer(key) + '/role', 'role must be a string')
                 if isinstance(entry, dict) and 'drag' in entry:
                     self.drag(entry['drag'], '/appearance' + _pointer(key) + '/drag')
+                if isinstance(entry, dict) and 'polygonSide' in entry:
+                    target = doc['elements'].get(key) if isinstance(doc.get('elements'), dict) else None
+                    if entry['polygonSide'] is not True or not isinstance(target, dict) or target.get('type') != 'segment':
+                        self.add('/appearance' + _pointer(key) + '/polygonSide',
+                                 'polygonSide must be true on an existing segment')
                 label = entry.get('label') if isinstance(entry, dict) else None
                 if isinstance(label, dict) and 'ggbPlacement' in label:
                     self.ggb_placement(label['ggbPlacement'], '/appearance' + _pointer(key) + '/label/ggbPlacement')
@@ -986,6 +992,11 @@ def min_registry_version(doc) -> str:
             version = since['since']
         if _version_tuple(version) > best:
             best, text = _version_tuple(version), version
+    appearance = data.get('appearance')
+    if best < (1, 17) and isinstance(appearance, dict) and any(
+            isinstance(entry, dict) and any(key in entry for key in _GGB_APPEARANCE_FIELDS)
+            for entry in appearance.values()):
+        return '1.17'
     return text
 
 
@@ -1270,6 +1281,12 @@ def validate(doc) -> list:
     if isinstance(appearance, dict):
         for el_id in sorted(appearance):
             entry = appearance[el_id]
+            if isinstance(entry, dict) and declared_version is not None and declared_version < (1, 17):
+                for key in _GGB_APPEARANCE_FIELDS:
+                    if key in entry:
+                        issues.append(Issue('needs_newer_registry', '/appearance' + _pointer(el_id, key),
+                                            f'{key} needs registry 1.17, the document declares {doc.registry_version}',
+                                            elementId=el_id))
             if isinstance(entry, dict) and 'role' in entry and entry['role'] not in ROLES:
                 issues.append(Issue('role_unknown', '/appearance' + _pointer(el_id) + '/role',
                                     f"role {entry['role']!r} is not one of {', '.join(ROLES)}",
