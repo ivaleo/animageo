@@ -48,8 +48,11 @@ def condition_issues(doc) -> list:
                                         elementId=receiver))
                 per_receiver.setdefault(receiver, []).append(i)
     for receiver, indexes in sorted(per_receiver.items()):
-        if len(indexes) > MAX_CONSTRAINTS:
-            for i in indexes[MAX_CONSTRAINTS:]:
+        imported = any((conditions[i].get('receiverOrigin') or {}).get('op') == 'point.on_ggb_line'
+                       for i in indexes)
+        limit = MAX_CONSTRAINTS - int(imported)
+        if len(indexes) > limit:
+            for i in indexes[limit:]:
                 issues.append(Issue('condition_too_many', f'/conditions/{i}/receiver',
                                     f'point {receiver!r} has more than {MAX_CONSTRAINTS} conditions',
                                     elementId=receiver))

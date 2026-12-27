@@ -236,7 +236,7 @@ priority and then by form order.
 
 **Receivers.** The candidates are the receivers of the matches.
 
-- A point is `ok` when its producer is `point.free` or `point.on_path`, or
+- A point is `ok` when its producer is `point.free`, `point.on_path` or `point.on_ggb_line`, or
   when it already has construct conditions.
 - It is `not_free` otherwise. It is `ancestor` when another participant is
   built on it.
@@ -250,7 +250,7 @@ priority and then by form order.
 | `unsupported_condition` | no match (or no match for the given receiver) | `keep_as_check`, `manual` |
 | `receiver_not_free` | — | `make_free` for every participant point that is not `point.free` and not an ancestor of another participant (by descending order key), then `keep_as_check`, `manual` |
 | `receiver_is_ancestor` | — | as for `receiver_not_free` |
-| `too_many_conditions` | the receiver already has 2 constraints (its conditions, plus 1 for a `point.on_path` made by no condition) | `keep_as_check`, `manual` |
+| `too_many_conditions` | the receiver already has 2 constraints (its conditions, plus 1 for its own path, including `point.on_ggb_line`) | `keep_as_check`, `manual` |
 | `no_intersection_now` | the place, or the meeting of two places, is not defined now | `keep_as_check`, `manual` |
 
 **Places.**
@@ -311,6 +311,13 @@ arguments minus the outputs of this condition's places, minus a bound locus
 |---|---|
 | none | `point.free` at its position in `ev`. Without `ev`: the `receiverOrigin` point, with the warning `restored_origin`. If the origin is not `point.free`: the evaluated position |
 | one | `point.on_path` on it, at the projection |
+
+For an imported `point.on_ggb_line`, the original line still counts as one
+constraint while the point is an intersection. Its `receiverOrigin` keeps
+registry 1.17, the source operation, its path ID and the original affine
+parameter. Releasing the condition projects the intersection onto that
+line in the same affine frame. If the intersection or line has disappeared,
+the point recovers its saved parameter with a `restored_origin` warning.
 
 The places, the automatic marks of the condition and its `suppressedMarks`
 entries go. The result has `effects.removed.conditions`.

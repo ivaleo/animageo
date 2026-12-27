@@ -136,3 +136,50 @@ def test_unsupported_base_keeps_the_ordinary_path_with_a_warning():
     p = eid(items, 'P')
     assert native.evaluate(doc).elements[p]['reason'] == 'invalid_parameter'
     assert native.project_input(doc, p, (3., 2.)) is None
+
+
+def constrained_bisector():
+    doc, rows = imported(bisector_body())
+    a, p = eid(rows, 'A'), eid(rows, 'P')
+    statement = {'kind': 'eq', 'left': {'len': {'pair': [a, p]}}, 'right': {'num': 20**.5}}
+    assert any(r['elementId'] == p and r['ok'] for r in native.condition_candidates(doc, statement))
+    result = native.apply_condition(doc, {'statement': statement, 'mode': 'construct'}, receiver=p)
+    assert result.refusal is None
+    assert result.condition['receiverOrigin']['op'] == 'point.on_ggb_line'
+    assert result.condition['receiverOrigin']['input'] == {'pathParameter': .75}
+    assert p not in result.document.inputs
+    assert native.min_registry_version(result.document) == '1.17'
+    older = dict(native.dump(result.document), operationRegistryVersion='1.16')
+    assert any(i.code == 'needs_newer_registry' and i.path.endswith('/receiverOrigin/op')
+               for i in native.validate(older))
+    return native.load(native.dumps(result.document)), result.condition, rows
+
+
+@pytest.mark.parametrize('pass_evaluation', [False, True])
+def test_condition_release_projects_in_the_original_import_frame(pass_evaluation):
+    doc, condition, rows = constrained_bisector()
+    p = eid(rows, 'P')
+    ev = native.evaluate(doc)
+    assert ev.elements[p]['value'] == pytest.approx({'x': 2., 'y': 4.})
+    second = native.apply_condition(doc, {'statement': condition['statement'], 'mode': 'construct'}, receiver=p)
+    assert second.refusal.code == 'too_many_conditions'
+    released = native.release_condition(doc, condition['id'], ev=ev if pass_evaluation else None)
+    assert released.refusal is None
+    restored = released.document
+    assert producer(restored.data, rows, 'P')['op'] == 'point.on_ggb_line'
+    assert restored.inputs[p]['value'] == pytest.approx(1.)
+    moved = native.evaluate(restored, inputs=move(rows, 'B', 8., 0.))
+    assert moved.elements[p]['value'] == pytest.approx({'x': 4., 'y': 8.})
+
+
+def test_releasing_an_undefined_intersection_recovers_the_original_parameter():
+    doc, condition, rows = constrained_bisector()
+    p = eid(rows, 'P')
+    doc.data['inputs'].update(move(rows, 'B', 0., 0.))
+    evaluated = native.evaluate(doc)
+    assert evaluated.elements[p]['state'] == 'undefined'
+    released = native.release_condition(doc, condition['id'], ev=evaluated)
+    assert 'restored_origin' in released.effects['warnings']
+    assert released.document.inputs[p] == {'kind': 'pathParameter', 'value': .75}
+    moved = native.evaluate(released.document, inputs=move(rows, 'B', 8., 0.))
+    assert moved.elements[p]['value'] == pytest.approx({'x': 4., 'y': 6.})

@@ -25,7 +25,8 @@ from .validate import MAX_CONSTRAINTS, condition_issues, condition_list
 __all__ = ['Refusal', 'ConditionResult', 'apply_condition', 'release_condition', 'condition_candidates',
            'shape_conditions', 'SHAPES']
 
-FREE_OPS = ('point.free', 'point.on_path')
+PATH_OPS = ('point.on_path', 'point.on_ggb_line')
+FREE_OPS = ('point.free', *PATH_OPS)
 
 
 
@@ -82,11 +83,13 @@ def _condition_ops(doc) -> set:
 def _constraints(doc, receiver) -> int:
     """Conditions on ``receiver`` plus its own path (a ``point.on_path`` not
     made by a condition)."""
-    n = sum(1 for c in condition_list(doc) if c.get('mode') == 'construct' and c.get('receiver') == receiver)
+    constraints = [c for c in condition_list(doc) if c.get('mode') == 'construct' and c.get('receiver') == receiver]
     op_id, op = _producer_op(doc, receiver)
-    if op is not None and op['op'] == 'point.on_path' and op_id not in _condition_ops(doc):
-        n += 1
-    return n
+    own_path = op is not None and op['op'] in PATH_OPS and op_id not in _condition_ops(doc)
+    # Once the line meets the new place, the producer is the intersection.
+    # The original imported path still occupies one degree of freedom.
+    imported = any((c.get('receiverOrigin') or {}).get('op') == 'point.on_ggb_line' for c in constraints)
+    return len(constraints) + int(own_path or imported)
 
 
 def _choose(doc, receivers, participants):
@@ -271,12 +274,12 @@ def _onto_ray(doc, locus, xy, sev):
     return (ox + d * dx, oy + d * dy)
 
 
-def _project(doc, sev, locus, xy):
+def _project(doc, sev, locus, xy, *, operation=None):
     """:func:`animageo.native.project_input` of ``xy`` onto the place
     ``locus`` with the evaluation ``sev`` of ``doc`` (one evaluation per
     apply): the input of a point on it, ``None`` when it is not defined."""
     from ..kernel import paths as _paths
-    from ..kernel.evaluate import producer_values
+    from ..kernel.evaluate import path_frame
     type_ = doc.elements[locus]['type']
     if type_ not in registry().paths:
         from .. import project_input
@@ -284,8 +287,9 @@ def _project(doc, sev, locus, xy):
     states = sev.elements
     if states.get(locus, {}).get('state') != 'defined':
         return None
-    producer_op, values = producer_values(locus, doc.elements, doc.operations, states)
-    frame = _paths.frame(type_, states[locus]['value'], producer_op, values, scale=sev.tolerances.scale)
+    frame = path_frame(locus, doc.elements, doc.operations, states, sev.tolerances.scale, operation=operation)
+    if frame is None:
+        return None
     return _paths.nearest_input(frame, float(xy[0]), float(xy[1]), sev.tolerances.decide_length, doc.bounds)
 
 
@@ -519,9 +523,26 @@ def release_condition(doc, condition_id, *, ev=None) -> ConditionResult:
             result = redefine(staged, rop_id, {'op': 'point.free', 'args': {}}, slot_map={rop_slot(doc, receiver): 'point'},
                               inputs={receiver: {'kind': 'point', 'value': [xy[0], xy[1]]}})
         else:
-            xy = xy if xy is not None else _xy(evaluate(doc), receiver)
-            entry = project_input(staged, left[0], xy) or {'kind': 'pathParameter', 'value': 0.0}
-            result = redefine(staged, rop_id, {'op': 'point.on_path', 'args': {'path': _ref(left[0])}},
+            path = left[0]
+            origin = cond.get('receiverOrigin') or {}
+            op_name = 'point.on_path'
+            if origin.get('op') == 'point.on_ggb_line' and origin.get('args') == {'path': _ref(path)}:
+                op_name = origin['op']
+                current = ev if ev is not None else evaluate(doc)
+                xy = _xy(current, receiver)
+                entry = _project(staged, current, path, xy, operation=op_name) if xy is not None else None
+                if entry is None:
+                    from ..kernel.evaluate import valid_input
+                    saved = origin.get('input')
+                    t = saved.get('pathParameter') if isinstance(saved, dict) else None
+                    entry = {'kind': 'pathParameter', 'value': t}
+                    if not valid_input('pathParameter', entry):
+                        entry['value'] = 0.
+                    warnings.append('restored_origin')
+            else:
+                xy = xy if xy is not None else _xy(evaluate(doc), receiver)
+                entry = project_input(staged, path, xy) or {'kind': 'pathParameter', 'value': 0.0}
+            result = redefine(staged, rop_id, {'op': op_name, 'args': {'path': _ref(path)}},
                               slot_map={rop_slot(doc, receiver): 'point'}, inputs={receiver: entry})
         staged = result.document
         for group in ('added', 'removed', 'modified'):
