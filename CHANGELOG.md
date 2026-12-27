@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   oriented points on ellipses and hyperbolas, points on the sampled
   chords of verified circular traces,
   normalized points on arcs, circles and segments, collapsed regular
-  polygons, numbered ray and arc intersections and sliders with live
+  polygons, three-point circles that shrink to a point, numbered ray
+  and arc intersections and sliders with live
   bounds. A missing angle opens the corresponding end of the range.
   Use `native.bounded_inputs` to commit additional clamped input values
   with a user edit.

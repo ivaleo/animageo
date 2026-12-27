@@ -17,6 +17,7 @@
     "circle.incircle": "sha256:34708fea4fe868318bd751e18738c0e9281810946593126bfca83f0ab0a47ee6",
     "circle.nine_point": "sha256:f21c03fea87274230b740159127a10cf0147efb13caaf3ada403042a96b219b2",
     "circle.three_points": "sha256:143575451176f3a78d933062a88a75fa09836dab57dfedcc5c4d759a8d4b484b",
+    "circle.three_points_ggb": "sha256:91f7a3fd99940f8d7e7ad5f829928c33478a3665fa0c36b97dbaa971aaef5ac8",
     "conic.asymptotes": "sha256:ebf9278bd780dbace5f8cfa02f9d3159842b4d6dbe28bf9fc99cc2d06fc6f5d6",
     "conic.axes": "sha256:1c96c87965f0ed6de03520a982f968858d30bfbb8bf0e5601704270dbc9cc472",
     "conic.center": "sha256:61b48ccdcf7d742a1c5e58bd14ebb79320e2491d7b80f3c17b13d9d673dbd535",

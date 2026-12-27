@@ -13,6 +13,10 @@ Registry 1.4 · group `line` · see [kernel.md](../kernel.md).
 The tangent to a circle at a point of it, oriented along the counterclockwise
 traversal of the circle.
 
+For a [singleton circle](circle.three_points_ggb.md) in registry 1.17,
+a point within the length tolerance of the centre gives
+`nonpositive_radius`. There is no tangent direction there.
+
 ## Value
 
     w = P − c,  d = hypot(w)

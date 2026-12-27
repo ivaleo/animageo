@@ -389,5 +389,54 @@
         "polygon"
       ]
     ]
+  },
+  {
+    "op": "circle.three_points_ggb",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "a",
+        "type": "point"
+      },
+      {
+        "slot": "b",
+        "type": "point"
+      },
+      {
+        "slot": "c",
+        "type": "point"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "circle",
+        "type": "circle"
+      },
+      {
+        "slot": "center",
+        "type": "point"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "collinear_points",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "through_all",
+        "text": "the circle passes through a, b and c and center is its centre: max of | |P - c| - r | and |center - c|"
+      }
+    ],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "circumcircle",
+    "phrases": {
+      "ru": "{circle} — окружность через {a}, {b}, {c}; {center} — её центр"
+    },
+    "math": "docs/native/ops/circle.three_points_ggb.md",
+    "signatureHash": "sha256:91f7a3fd99940f8d7e7ad5f829928c33478a3665fa0c36b97dbaa971aaef5ac8"
   }
 ]

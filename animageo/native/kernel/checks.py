@@ -334,6 +334,7 @@ def _center_radius_matches(args, result, tol):
 
 
 @register_check('circle.three_points', 'through_all')
+@register_check('circle.three_points_ggb', 'through_all')
 def _three_points_through_all(args, result, tol):
     circle = result['circle']
     cx, cy = circle['c']

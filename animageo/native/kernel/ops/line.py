@@ -295,6 +295,8 @@ def tangents_from_point(args, ctx):
     ctx.decide('point_inside', d - r, tol)
     if d - r < -tol:
         return dict.fromkeys(TANGENT_SLOTS, Undefined('point_inside'))
+    if r == 0 and d <= tol:
+        return dict.fromkeys(TANGENT_SLOTS, Undefined('nonpositive_radius'))
     if abs(d - r) <= tol:
         ux = wx / d
         uy = wy / d
@@ -333,6 +335,8 @@ def tangent_at(args, ctx):
     ctx.decide('not_on_curve', d - circle['r'], tol)
     if abs(d - circle['r']) > tol:
         return {'line': Undefined('not_on_curve')}
+    if circle['r'] == 0:
+        return {'line': Undefined('nonpositive_radius')}
     return {'line': line_through(px, py, -wy / d, wx / d)}
 
 

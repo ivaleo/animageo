@@ -265,6 +265,7 @@ a new registry version. `beta` may become `stable` at any time.
 | `line.perpendicular_bisector` | 1.2 | `a, b: point` → `line` | — |
 | `line.angle_bisector` | 1.2 | `a, vertex, b: point` → `line` | — |
 | `vector.by_points` | 1.2 | `a, b: point` → `vector` | — |
+| [`circle.three_points_ggb`](ops/circle.three_points_ggb.md) | 1.17 | `a, b, c: point` → `circle, center` | includes exact triple coincidence |
 | `circle.center_radius` | 1.2 | `center: point, radius: number` → `circle` | — |
 | `circle.three_points` | 1.2 | `a, b, c: point` → `circle`, `center: point` | — |
 | `number.free` | 1.2 | free `number`; params `min`, `max`, `step` → `number` | — |

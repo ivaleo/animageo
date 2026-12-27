@@ -12,6 +12,7 @@ gives the solutions of a conic or a graph in a ``curve`` slot of
 """
 from __future__ import annotations
 
+from ..conic import residual
 from ..conic_meet import curve_meet, curve_of, measure, order_key
 from ..function import evaluator, find_roots, search_interval
 from ..values import Detailed, Undefined
@@ -39,6 +40,15 @@ def conic_points(first, second, ctx) -> list:
         if isinstance(pair[0], Undefined) and isinstance(pair[1], Undefined):
             return pair + [pair[0], pair[0]]
         return pair + [Undefined('branch_absent'), Undefined('branch_absent')]
+    # A singleton has no non-degenerate conic frame. Intersect its
+    # centre directly, with the same multiplicity as a line contact.
+    for circle, conic in ((first, second), (second, first)):
+        if circle.type == 'circle' and circle.value['r'] == 0:
+            x, y = circle.value['c']
+            if not residual(conic.value, x, y) <= ctx.tol.decide_length:
+                return [Undefined('no_intersection')] * 4
+            return ([Detailed({'x': x, 'y': y}, dict(DOUBLE)) for _ in range(2)]
+                    + [Undefined('branch_absent'), Undefined('branch_absent')])
     a = curve_of(first)
     b = curve_of(second)
     found = curve_meet(a, b, ctx)
@@ -76,8 +86,14 @@ def graph_conic_roots(value, inp, ctx):
     cut = search_interval(x0, x1, _domain(value))
     if cut is None:
         return Undefined('no_intersection'), None
-    curve = curve_of(inp)
     f = evaluator(value)
+    if inp.type == 'circle' and inp.value['r'] == 0:
+        x, y = inp.value['c']
+        height = f(x) if cut[0] <= x <= cut[1] else None
+        if height is None or abs(height - y) > ctx.tol.decide_length:
+            return Undefined('no_intersection'), f
+        return [(x, 2)], f
+    curve = curve_of(inp)
 
     def h(x):
         y = f(x)

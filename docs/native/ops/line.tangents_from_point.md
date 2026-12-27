@@ -18,6 +18,10 @@ A point on the circle fills both slots with the tangent at it
 (`multiplicity: 2`), the directions continuous with the outside case. The
 classic `tangent_pc` returns `[right, left]` (a note for the L5 importer).
 
+For a [singleton circle](circle.three_points_ggb.md) in registry 1.17,
+a point within the length tolerance of the centre gives
+`nonpositive_radius`. There is no tangent direction there.
+
 ## Value
 
     w = P − c,  d² = w·w,  d = √d²

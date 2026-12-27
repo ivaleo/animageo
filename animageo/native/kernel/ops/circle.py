@@ -33,6 +33,15 @@ def center_radius(args, ctx):
     return {'circle': {'c': [c['x'], c['y']], 'r': r}}
 
 
+@op('circle.three_points_ggb')
+def three_points_ggb(args, ctx):
+    a, b, c = (args[k].value for k in 'abc')
+    if a['x'] == b['x'] == c['x'] and a['y'] == b['y'] == c['y']:
+        x, y = a['x'], a['y']
+        return {'circle': {'c': [x, y], 'r': 0.}, 'center': {'x': x, 'y': y}}
+    return three_points(args, ctx)
+
+
 @op('circle.three_points')
 def three_points(args, ctx):
     a = args['a'].value
