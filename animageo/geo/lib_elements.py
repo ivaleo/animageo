@@ -114,7 +114,7 @@ class Element:
         from .lib_function import Function
         from .lib_implicit import ImplicitCurve
         return isinstance(self.data, (Point, Line, Angle, Polygon, Circle, Vector,
-                                      LocusCurve, Conic, Function, ImplicitCurve, Region))
+                                      LocusCurve, Conic, Function, ImplicitCurve, Region, RasterImage))
 
     def has_value(self):
         # Late import to avoid the ``lib_vars``↔``lib_elements`` circular
@@ -531,7 +531,14 @@ class RasterImage:
     def __init__(self, value):
         self.native_value = value
         self.style = StyleProxy()
-        self.style['z_index'] = Z_FILL
+        self.style['z_index'] = 0.
+
+    @property
+    def vertices(self):
+        a, b = (np.array(self.native_value[key], dtype=float) for key in ('a', 'b'))
+        dx, dy = b-a
+        offset = np.array([-dy, dx]) * (self.native_value['heightPx']/self.native_value['widthPx'])
+        return np.array((a, b, b+offset, a+offset))
 
     def __repr__(self):
         return f"RasterImage({self.native_value['widthPx']}x{self.native_value['heightPx']})"

@@ -707,6 +707,15 @@
     }
    }
   },
+  "image": {
+   "style": "rasterimage",
+   "keys": {
+    "z_index": {
+     "unit": "number",
+     "default": null
+    }
+   }
+  },
   "line": {
    "style": "line",
    "keys": {

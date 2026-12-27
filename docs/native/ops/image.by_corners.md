@@ -29,3 +29,17 @@ pixels. All images together may have at most 8,388,608 pixels and
 786,432 bytes of PNG data before base64 encoding. Each use counts
 toward these totals. Invalid or missing data is a document schema error.
 The reference value and the geometry checks contain no image data.
+
+## Rendering
+
+SVG embeds the pixels in the file. PNG, PDF, EPS and video use the same
+four corners. EPS flattens transparency onto the sheet. The layer is
+`z_index` (zero by default), above the grid and axes and below the
+standard fills, strokes and points. The display part is `body`. Visibility
+and the positions of both anchors can change on a timeline. A PNG frame
+or video frame with an image is limited to 8192 pixels per side and
+16,777,216 pixels in total.
+
+These documents require a format that can carry the pixels. TikZ and
+standalone TeX exports raise `ValueError` before writing the file. The
+renderer never reads a companion image or fetches a URL.

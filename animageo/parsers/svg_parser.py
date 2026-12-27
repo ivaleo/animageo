@@ -199,6 +199,11 @@ def _create_svg_from_vmobject_internal(vmobject: VMobject, ctx: cairo.Context, s
     points = vmobject.points
     if len(points) == 0: return
 
+    image = getattr(vmobject, '_animageo_png', None)
+    if image is not None:
+        image.draw(ctx, vmobject.get_vertices(), vmobject.get_fill_opacity())
+        return
+
     if getattr(vmobject, '_animageo_block_path', False):
         # The full layout remains in reports. Avoid tracing off-canvas batches
         # from long blocks and include the reach of a possible halo stroke.

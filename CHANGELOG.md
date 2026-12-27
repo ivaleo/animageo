@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   embedded PNG to two moving points. Registry 1.17 keeps its geometry
   separate from the checked pixel data in the document. Enable PNG
   import with `native.from_ggb(..., embed_images=True)` or `--embed-images`.
+  SVG, PNG, PDF, EPS and timeline videos include the image. An export
+  to TikZ or standalone TeX raises a format error for these documents.
 
 - Timeline keys for `number.angle` and `number.bounded_angle` are signed
   radians. Sampling, static frames and video preserve complete turns.

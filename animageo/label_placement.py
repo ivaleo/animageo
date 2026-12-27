@@ -860,7 +860,7 @@ def _collect_obstacles(scene, *, angle_marker_obstacle=False, sources=None, name
                 for k in range(len(pts) - 1):
                     segments.append((pts[k], pts[k + 1]))
                     seg_dashed.append(dashed)
-        elif isinstance(d, geo.Polygon):
+        elif isinstance(d, (geo.Polygon, geo.RasterImage)):
             pts = d.vertices
             for i in range(len(pts)):
                 segments.append((pts[i][:2].copy(), pts[(i + 1) % len(pts)][:2].copy()))

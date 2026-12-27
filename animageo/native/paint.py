@@ -79,6 +79,7 @@ _PARALLEL = ('parallel_count', 'parallel_size_px', 'parallel_shift_px', 'paralle
 
 # document type (a mark by its operation) → (classic style type, keys read).
 _TYPES = {
+    'image': ('rasterimage', ('z_index',)),
     'point': ('point', ('size_px', 'point_shape', 'point_fill') + _STROKE + _FILL + ('z_index',) + _LABEL),
     'segment': ('segment', _STROKE + ('stroke_linecap',) + _DASH + _TICKS
                 + ('arrow_head', 'arrow_length_px', 'arrow_width_px') + _PARALLEL + ('z_index',) + _LABEL + _VALUE),
@@ -310,8 +311,8 @@ PAINT_FORMAT = 'animageo-paint/v1'
 
 # ``_Z_AUTO_BY_TYPE`` of ``animageo.py`` (by the exact classic class; others
 # lie at ``Z_FILL``), copied here to stay manim-free; a test compares the two.
-_Z_AUTO_BY_CLASS = {'Polygon': 0.01, 'CircleSector': 0.01, 'CircleSegment': 0.01, 'Region': 0.01, 'Angle': 3.0,
-                    'Segment': 5.0, 'Circle': 5.0, 'Arc': 5.0, 'Point': 50.0, 'Text': 50.0}
+_Z_AUTO_BY_CLASS = {'RasterImage': 0., 'Polygon': 0.01, 'CircleSector': 0.01, 'CircleSegment': 0.01, 'Region': 0.01,
+                    'Angle': 3.0, 'Segment': 5.0, 'Circle': 5.0, 'Arc': 5.0, 'Point': 50.0, 'Text': 50.0}
 _Z_FILL = 0.01
 _Z_FILL_LABEL = 0.1
 _Z_STROKE = 5.0
@@ -991,6 +992,9 @@ def resolve_paint(doc, style_config=None, t=None, *, timeline=None, inputs=None,
         label_layer = _num(value('z_index_label', None), default_label_z) + tie
         z_label = _r(label_layer)
         layers.append((_num(z) + tie, el_id))
+        if style_type == 'image':
+            parts.append(PaintPart(el_id, 'body', _num(z) + tie, stable_index(construction, elem, 0)))
+            continue
         point = style_type == 'point'
         stroke_default = strong              # ``_build_render_ctx``: ``style.strong``, a point filled with it
         fill_default = strong if point else background

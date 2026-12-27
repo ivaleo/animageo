@@ -61,6 +61,8 @@ def export_tikz(
     elif kwargs:
         raise TypeError("pass either `options=` or keyword options, not both")
 
+    if any(hasattr(elem, '_native_png') for elem in scene.geo.elements):
+        raise ValueError('image.by_corners requires an embedded-image format')
     doc = TikZDocument(options)
     ctx = TikzContext(scene, options, doc)
     doc.picture_options = _picture_options(ctx)

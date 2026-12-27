@@ -516,7 +516,7 @@ def apply_appearance(construction, names, plan) -> None:
     Visibility (of drawn elements, not of a classic ``Var``) and the style
     keys of each entry. An element the renderer does not draw (no value, an
     equality mark, a number, a free number's ``Var``; ``geo.is_drawn``) or
-    whose renderer draws no labels (a function) gets ``label_visible = False``.
+    whose renderer draws no labels (a function or image) gets ``label_visible = False``.
     """
     from ..geo import construction as geo
     for el_id, entry in plan.items():
@@ -531,7 +531,7 @@ def apply_appearance(construction, names, plan) -> None:
             elem._native_ggb_label_placement = entry.get('ggbPlacement')
         for key, (channel, field) in _CHANNEL_FIELDS.items():
             setattr(elem, _MARK_ATTRIBUTES[key], entry.get(channel, {}).get(field))
-        if not isinstance(elem, geo.Element) or not geo.is_drawn(elem.data) or isinstance(elem.data, geo.Function):
+        if not isinstance(elem, geo.Element) or not geo.is_drawn(elem.data) or isinstance(elem.data, (geo.Function, geo.RasterImage)):
             elem.style['label_visible'] = False
 
 
@@ -600,9 +600,9 @@ def _check_video(video) -> dict:
     return out
 
 
-def _check_block_bitmap(width, height):
+def _check_scene_bitmap(width, height, operation):
     if not (1 <= width <= 8192 and 1 <= height <= 8192 and width * height <= 16_777_216):
-        raise ValueError('text.block: scene raster limit is 16777216 pixels and 8192 pixels per side')
+        raise ValueError(f'{operation}: scene raster limit is 16777216 pixels and 8192 pixels per side')
 
 
 def _check_block_states(doc, inputs, block_ops):
@@ -690,6 +690,9 @@ def _render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
     doc = as_document(doc)
     from .kernel.evaluate import check_inputs
     check_inputs(doc, inputs)
+    has_images = any(el['type'] == 'image' for el in doc.elements.values())
+    if has_images and fmt in ('tex', 'tikz'):
+        raise ValueError('image.by_corners requires an embedded-image format')
     block_ops = {op_id for op_id, operation in doc.operations.items() if operation['op'] == 'text.block'}
     if block_ops:
         from .document import validate
@@ -698,13 +701,15 @@ def _render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
                 raise ValueError(f'text.block: {issue.message}')
         from .text_block import check_render_budget
         check_render_budget(doc, block_ops)
-    if block_ops and (fmt == 'png' or fmt in VIDEO_FORMATS):
-        dimensions = _video_size(doc, layout, _check_video(video)) if video is not None else None
+    bitmap_operation = 'text.block' if block_ops else 'image.by_corners'
+    if (block_ops or has_images) and (fmt == 'png' or fmt in VIDEO_FORMATS):
+        dimensions = (_video_size(doc, layout, _check_video(video))
+                      if video is not None or fmt in VIDEO_FORMATS else None)
         if dimensions is None:
             view = source_view(doc)
             frame = layout.get('export') or {}
             dimensions = (frame.get('ptWidth', view['ptWidth']), frame.get('ptHeight', view['ptHeight']))
-        _check_block_bitmap(*dimensions[:2])
+        _check_scene_bitmap(*dimensions[:2], bitmap_operation)
     if fmt in VIDEO_FORMATS:
         if timeline is None:
             raise ValueError('timeline_required')
@@ -754,10 +759,10 @@ def _render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
         scene.exportEPS(out)
     elif fmt in ('tikz', 'tex'):
         scene.exportTikZ(out, standalone=(fmt == 'tex'))
-    elif block_ops:
-        # Draw the same Cairo paths straight onto an image. Large blocks would
-        # otherwise retain and reparse a many-megabyte intermediate SVG.
-        _check_block_bitmap(scene.style.export['ptWidth'], scene.style.export['ptHeight'])
+    elif block_ops or has_images:
+        # Draw straight onto an image, avoiding a large intermediate SVG
+        # and any need to load image references from a second parser.
+        _check_scene_bitmap(scene.style.export['ptWidth'], scene.style.export['ptHeight'], bitmap_operation)
         scene._export_cairo(out, surface='png', dpi=96.0, label='PNG')
     else:
         try:

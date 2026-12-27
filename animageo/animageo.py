@@ -110,6 +110,7 @@ _Z_AUTO_BY_TYPE = {
     geo.CircleSector: Z_FILL,
     geo.CircleSegment: Z_FILL,
     geo.Region:       Z_FILL,
+    geo.RasterImage:  0.,
     geo.Angle:        Z_ANGLE,
     geo.Segment:      Z_STROKE,
     geo.Circle:       Z_STROKE,
@@ -209,6 +210,14 @@ class DashCamera(MovingCamera):
         family = super().get_mobjects_to_display(mobjects, include_submobjects, excluded_mobjects)
         scene = getattr(self, '_animageo_scene', None)
         return scene._order_display_family(family) if scene is not None else family
+
+    def display_vectorized(self, vmobject, ctx):
+        image = getattr(vmobject, '_animageo_png', None)
+        if image is None:
+            return super().display_vectorized(vmobject, ctx)
+        points = self.transform_points_pre_display(vmobject, vmobject.get_vertices())
+        image.draw(ctx, points, vmobject.get_fill_opacity(), camera=True)
+        return self
 
     def apply_stroke(self, ctx, vmobject, background=False):
         import cairo
@@ -638,7 +647,7 @@ class AnimaGeoScene(MovingCameraScene):
                 set_dash(sub_old, get_dash(sub_new))
                 # the ticks of an equality mark stay its (its effect finds them)
                 sub_old._animageo_mark = getattr(sub_new, '_animageo_mark', None)
-                for key in ('_animageo_owner', '_animageo_part', '_animageo_stable', '_animageo_fill_part'):
+                for key in ('_animageo_owner', '_animageo_part', '_animageo_stable', '_animageo_fill_part', '_animageo_png'):
                     if hasattr(sub_new, key):
                         setattr(sub_old, key, getattr(sub_new, key))
                     elif key in sub_old.__dict__:
@@ -1275,7 +1284,9 @@ class AnimaGeoScene(MovingCameraScene):
         from .native.rendering import _appearance_plan, apply_appearance, apply_paint_order, source_view
 
         doc = as_document(doc)
+        from .native.png import document_images
         from .native.text_block import check_render_budget
+        images = document_images(doc.data)
         blocks = {id_ for id_, op in doc.operations.items() if op['op'] == 'text.block'
                   and (op['args'].get('content') or {}).get('kind') == 'text-block'}
         if blocks:
@@ -1287,6 +1298,10 @@ class AnimaGeoScene(MovingCameraScene):
         self.style.export = dict(view)
         self.style.export['ptUnit_ggb'] = view['ptUnit']
         construction, names = build_construction(doc, inputs=inputs)
+        if images:
+            from .image_render import EmbeddedImage
+            for el_id, png in images.items():
+                construction.objectByName(names.by_id[el_id])._native_png = EmbeddedImage(png)
         bind_label_order(construction, names, doc)
         apply_paint_order(construction, names, doc)
         self.geo = construction
@@ -2505,7 +2520,7 @@ class AnimaGeoScene(MovingCameraScene):
             _geo.Point: 'fade', _geo.Segment: 'create', _geo.Line: 'create',
             _geo.Ray: 'create', _geo.Vector: 'create', _geo.Circle: 'create',
             _geo.Arc: 'create', _geo.Polygon: 'fade', _geo.CircleSector: 'fade',
-            _geo.CircleSegment: 'fade', _geo.Region: 'fade',
+            _geo.CircleSegment: 'fade', _geo.Region: 'fade', _geo.RasterImage: 'fade',
             _geo.Angle: 'fade', _geo.Text: 'write',
             _geo.Conic: 'create', _geo.Function: 'create', _geo.ImplicitCurve: 'create',
         }
@@ -3055,7 +3070,7 @@ class AnimaGeoScene(MovingCameraScene):
                 tag(child, part)
 
         for i, child in enumerate(mobject.submobjects):
-            body = kind in ('Point', 'Text') or (kind == 'Conic' and (
+            body = kind in ('Point', 'Text', 'RasterImage') or (kind == 'Conic' and (
                 elem.data.type == ConicType.POINT or (
                     elem.data.type in (ConicType.CIRCLE, ConicType.ELLIPSE) and not filled)))
             part = 'body' if body else ('fill' if filled and i == 0 else 'stroke')
@@ -4029,6 +4044,14 @@ class AnimaGeoScene(MovingCameraScene):
             return shape.set_fill(opacity=0)
         return vm.set_z_index(shape.z_index)
 
+    def _render_rasterimage(self, elem, ctx):
+        # Keep corners as an ordinary vector path for transforms, bounds
+        # and opacity. Both Cairo entry points paint pixels in its place.
+        frame = Polygon(*[[x, y, 0.] for x, y in elem.data.vertices],
+                        fill_opacity=1., stroke_opacity=0., stroke_width=0.)
+        frame._animageo_png = elem._native_png
+        return VGroup(frame.set_z_index(ctx.zz), name=elem.name)
+
     def _render_polygon(self, elem, ctx):
         pp = [[p[0], p[1], 0] for p in elem.data.vertices]
         fill_layer = self._fill_pattern_layer(
@@ -4992,7 +5015,7 @@ class AnimaGeoScene(MovingCameraScene):
                     self._tag_display_parts(mobject, elem, ctx)
             return mobject
         except Exception as e:
-            if hasattr(getattr(elem, 'data', None), '_native_text_block'):
+            if hasattr(getattr(elem, 'data', None), '_native_text_block') or hasattr(elem, '_native_png'):
                 raise
             hint = ''
             if isinstance(e, RecursionError):
