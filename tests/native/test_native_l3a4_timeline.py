@@ -440,7 +440,7 @@ def test_sample_timeline_within_budget():
 def test_timeline_fixtures_are_fresh_and_replay():
     assert check_fixtures(DEFAULT_DIR) == []
     files, cases, mismatches = verify_fixtures(DEFAULT_DIR)
-    assert (files, mismatches) == (3, []) and cases >= 21
+    assert (files, mismatches) == (4, []) and cases >= 22
     fixture = read_json(DEFAULT_DIR / 'timeline_checkbox.json')
     assert fixture['registry'] == '1.17'
 

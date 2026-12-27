@@ -122,6 +122,19 @@ def _checkbox_document():
     return doc
 
 
+def _angle_document():
+    d = _Doc('timeline_angles')
+    d.doc['operationRegistryVersion'] = '1.17'
+    d.op('number.angle', {}, [('number', 'u', 'number')])
+    d.op('number.angle', {'min': {'kind': 'number', 'value': -1.}, 'max': {'kind': 'number', 'value': 2.}},
+         [('number', 'v', 'number')])
+    d.op('number.bounded_angle', {'min': {'kind': 'number', 'value': -2.}, 'max': _ref('v')},
+         [('number', 'w', 'number')])
+    for key in 'uvw':
+        d.doc['inputs'][key] = {'kind': 'angle', 'value': .5}
+    return d.doc
+
+
 def _cases() -> list:
     """``[(document builder, [(name, timeline, samples)])]``."""
     grid = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
@@ -167,7 +180,13 @@ def _cases() -> list:
         _kf(0, values={'n': 1.}), _kf(1, values={'gate': 0., 'n': 0.}, easing='smooth'),
         _kf(2, values={'n': 1.}), _kf(3, values={'gate': 1.}, easing='out')]},
         [0., .5, .999, 1., 1.5, 2., 2.999, 3.])]
-    return [(paths_document, paths), (triangle_document, triangle), (_checkbox_document, switches)]
+    angles = [('radians_and_bounds', {'version': 2, 'keyframes': [
+        _kf(0, values={'u': -math.tau, 'v': -3.}),
+        _kf(2, values={'u': 2*math.tau, 'v': 3., 'w': 1.5}, easing='linear'),
+        _kf(4, values={'u': 0., 'v': 0.}, easing='in')]},
+        [0., .5, 1., 1.25, 2., 2.5, 3., 4.])]
+    return [(paths_document, paths), (triangle_document, triangle), (_checkbox_document, switches),
+            (_angle_document, angles)]
 
 
 def _expect(document, timeline, samples) -> dict:

@@ -10,7 +10,7 @@ Values (``values.<id>``) by the free input kind of the element:
 - ``point`` — ``[x, y]``;
 - ``pathParameter`` — ``{"tparam": t, "direction": "short" | "long" | "cw" |
   "ccw"}`` in the parameter of ``point.on_path`` (``kernel/paths.py``);
-- ``number`` — ``v``.
+- ``number`` — ``v``; numeric angle sliders take a signed value in radians.
 
 Other inputs (a free ``angle`` of ``segment.from_point_length``, a text
 anchor) are not animatable: ``ValueError``. IDs not in the document are
@@ -129,8 +129,8 @@ def _value(el_id, kind, raw, where):
         if direction not in DIRECTIONS:
             raise ValueError(f'timeline: {where} {el_id!r}: direction must be one of {list(DIRECTIONS)}')
         return 'pathParameter', _number(raw['tparam'], where), direction
-    if kind == 'number':
-        return 'number', _number(raw, where), None
+    if kind in ('number', 'angle'):
+        return kind, _number(raw, where), None
     raise ValueError(f'timeline: {where} {el_id!r}: a free {kind} input is not animatable')
 
 
@@ -164,6 +164,9 @@ def normalize_timeline(doc, timeline) -> dict:
             kind = free.get(el_id)
             if kind is None:
                 raise ValueError(f'timeline: keyframe {i}: {el_id!r} is not a free element')
+            if kind == 'angle' and doc.operations[bound_producer(doc, el_id)]['op'] not in (
+                    'number.angle', 'number.bounded_angle'):
+                raise ValueError(f'timeline: keyframe {i}: {el_id!r}: a free angle input is not animatable')
             values[el_id] = _value(el_id, kind, raw, f'keyframe {i}')
         visible = {}
         for el_id in kf.get('show') or []:
@@ -462,7 +465,7 @@ def timeline_to_bridge(doc, timeline) -> dict:
             _kind, _period, at = tracks[el_id]
             if kind == 'point':
                 values[names[el_id]] = [at[k][0], at[k][1]]
-            elif kind == 'number':
+            elif kind in ('number', 'angle'):
                 name = number_input_name(doc, names, el_id)
                 values[name] = at[k] if name != names[el_id] else _clamp_number(doc, el_id, at[k])
             else:

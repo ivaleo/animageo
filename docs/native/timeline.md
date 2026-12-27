@@ -22,10 +22,16 @@ A timeline is the keyframe JSON v2 of the classic library
 - `values.<id>` by the free input of the element: `point.free` — `[x, y]`;
   `point.on_path` — `{"tparam": t, "direction": "short" | "long" | "cw" |
   "ccw"}` (`direction` defaults to `short`) in the parameter of the path
-  (`kernel/paths.py`, `docs/native/ops/point.on_path.md`); `number.free` —
-  a number `v`. A free `angle` input or anything else is a `ValueError`
-  («not animatable»); a value for an element that is not free is a
-  `ValueError` too. `@camera` passes through to the video.
+  (`kernel/paths.py`, `docs/native/ops/point.on_path.md`).
+  `number.free` and `number.bounded` take a number.
+- With `native.has("timeline.angle")`, `number.angle` and
+  `number.bounded_angle` take a finite number of **radians**. The
+  sampled input has `kind: "angle"`. The numeric interpolation preserves
+  sign and complete turns. With linear easing, the midpoint of a move
+  from 0 to 4π is 2π. The direction input of
+  `segment.from_point_length` remains outside this profile.
+  Unsupported inputs and values on dependent elements raise `ValueError`.
+  `@camera` passes through to the video.
 - `show`, `hide`, `visible`, `enter`, `exit`, `styles`, `events`,
   `easing`, `defaults` — as in v2. `easing` names: `animageo/easing.py`
   (`EASING_FUNCTIONS`, the functions moved there from `keyframes.py` in
@@ -116,7 +122,10 @@ the bridge builds (`kernel/bridge.py`):
   the classic lerps the unwrapped `tparam`; 1.9.0a5 test); the test
   checks segment, ray, line, circle, polygon, arc, sector and polyline at
   and between keyframes.
-- A number is clamped to the `min`/`max` literals of its operation at each
+- The bridge sends numeric angles and `number.bounded` through the raw
+  variable `input_e_<id>`. The operation applies its current bounds
+  after interpolation. A missing geometric bound leaves that end open.
+- A `number.free` value is clamped to the `min`/`max` literals of its operation at each
   keyframe (the kernel clamps, the classic `Var` does not); inside an
   interval the classic lerps the clamped ends, the kernel clamps the lerp —
   the same while both ends are in range.

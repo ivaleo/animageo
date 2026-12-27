@@ -97,13 +97,18 @@ def classic_name(element_id: str) -> str:
     return 'e_' + re.sub(r'[^A-Za-z0-9_]', '_', element_id)
 
 
+# These operations expose a computed result, while classic animation
+# drives a separate scalar variable containing the raw numeric input.
+_RAW_NUMBER_KINDS = {'number.bounded': 'number', 'number.angle': 'angle', 'number.bounded_angle': 'angle'}
+
+
 def number_input_name(doc, names, el_id):
     """Classic variable of a numeric edit, separate from a bounded output."""
     source = doc.elements[el_id]['producer']['operationId']
     op = doc.operations.get(source)
     name = names[el_id]
     # Element names always start with e_, so this prefix cannot collide.
-    return 'input_' + name if op and op['op'] == 'number.bounded' else name
+    return 'input_' + name if op and op['op'] in _RAW_NUMBER_KINDS else name
 
 
 def build_names(element_ids) -> Names:
@@ -500,10 +505,10 @@ class _Runner:
                 items.append(Input(type_, value, None, self.ids[k][j] if self.ids is not None else None))
             args[slot] = items if is_list else items[0]
         input_value = self.free_input
-        if self.op_name == 'number.bounded':
+        if self.op_name in _RAW_NUMBER_KINDS:
             if classic[i] is None:
                 return none
-            input_value = {'kind': 'number', 'value': float(classic[i])}
+            input_value = {'kind': _RAW_NUMBER_KINDS[self.op_name], 'value': float(classic[i])}
             i += 1
         if self.path_frame is not None:
             producer_op, producer_layout = self.path_frame
@@ -575,14 +580,15 @@ class _LocusRunner:
     def _inputs(self):
         inputs = {}
         for el_id, kind in self.free_ids:
-            name = number_input_name(self.doc, self.names.by_id, el_id) if kind == 'number' else self.names.by_id[el_id]
+            name = (number_input_name(self.doc, self.names.by_id, el_id)
+                    if kind in ('number', 'angle') else self.names.by_id[el_id])
             element = self.construction.objectByName(name)
             data = getattr(element, 'data', None)
             if kind == 'point' and data is not None:
                 value = from_classic('point', data)
                 inputs[el_id] = {'kind': 'point', 'value': [value['x'], value['y']]}
-            elif kind == 'number' and isinstance(data, (int, float)) and not isinstance(data, bool):
-                inputs[el_id] = {'kind': 'number', 'value': float(data)}
+            elif kind in ('number', 'angle') and isinstance(data, (int, float)) and not isinstance(data, bool):
+                inputs[el_id] = {'kind': kind, 'value': float(data)}
             elif kind == 'pathParameter' and getattr(element, 'tparam', None) is not None:
                 inputs[el_id] = dict(self.values_in.get(el_id) or {'kind': 'pathParameter'},
                                      value=float(element.tparam))     # branch, pathKind kept
@@ -741,7 +747,7 @@ def build_construction(doc, *, inputs=None, seed=None):
                 continue
         layout = [(slot, is_list, [elements[r]['type'] for r in ids]) for slot, is_list, ids in resolved.refs]
         input_names = [names.by_id[r] for _slot, _is_list, ids in resolved.refs for r in ids]
-        if op['op'] == 'number.bounded':
+        if op['op'] in _RAW_NUMBER_KINDS:
             # Drive the raw input, then recompute the visible value from
             # the current bounds even if only a bound was animated.
             name = number_input_name(doc, names.by_id, outs[0])
@@ -762,7 +768,7 @@ def build_construction(doc, *, inputs=None, seed=None):
         path_frame = None
         tparam_of = None
         free_value = None
-        free_input = value if free is not None and free['kind'] == 'angle' else None
+        free_input = value if free and free['kind'] == 'angle' and op['op'] not in _RAW_NUMBER_KINDS else None
         if free is not None and free['kind'] == 'pathParameter' and op['op'] == 'point.on_function':
             tparam_of = names.by_id[outs[0]]        # point.on_function: x without a path frame
             free_value = values_in[outs[0]]

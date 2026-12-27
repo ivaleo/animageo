@@ -1,0 +1,381 @@
+{
+ "format": "animageo-timeline/v1",
+ "id": "timeline_angles",
+ "registry": "1.17",
+ "generatedBy": "animageo 1.36.1",
+ "document": {
+  "format": "animageo-construction/v1",
+  "documentId": "timeline_angles",
+  "operationRegistryVersion": "1.17",
+  "operations": {
+   "op_u": {
+    "id": "op_u",
+    "op": "number.angle",
+    "args": {},
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "u"
+     }
+    ]
+   },
+   "op_v": {
+    "id": "op_v",
+    "op": "number.angle",
+    "args": {
+     "min": {
+      "kind": "number",
+      "value": -1.0
+     },
+     "max": {
+      "kind": "number",
+      "value": 2.0
+     }
+    },
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "v"
+     }
+    ]
+   },
+   "op_w": {
+    "id": "op_w",
+    "op": "number.bounded_angle",
+    "args": {
+     "min": {
+      "kind": "number",
+      "value": -2.0
+     },
+     "max": {
+      "kind": "ref",
+      "elementId": "v"
+     }
+    },
+    "outputs": [
+     {
+      "slot": "number",
+      "elementId": "w"
+     }
+    ]
+   }
+  },
+  "elements": {
+   "u": {
+    "id": "u",
+    "type": "number",
+    "displayName": "u",
+    "producer": {
+     "operationId": "op_u",
+     "slot": "number"
+    }
+   },
+   "v": {
+    "id": "v",
+    "type": "number",
+    "displayName": "v",
+    "producer": {
+     "operationId": "op_v",
+     "slot": "number"
+    }
+   },
+   "w": {
+    "id": "w",
+    "type": "number",
+    "displayName": "w",
+    "producer": {
+     "operationId": "op_w",
+     "slot": "number"
+    }
+   }
+  },
+  "inputs": {
+   "u": {
+    "kind": "angle",
+    "value": 0.5
+   },
+   "v": {
+    "kind": "angle",
+    "value": 0.5
+   },
+   "w": {
+    "kind": "angle",
+    "value": 0.5
+   }
+  },
+  "viewDefaults": {
+   "bounds": [
+    -6,
+    -4,
+    6,
+    4
+   ]
+  }
+ },
+ "steps": {
+  "keyframes": {
+   "version": 2,
+   "keyframes": [
+    {
+     "t": 0.0,
+     "visible": {}
+    }
+   ]
+  },
+  "steps": [],
+  "duration": 0.0
+ },
+ "cases": [
+  {
+   "name": "radians_and_bounds",
+   "timeline": {
+    "version": 2,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "u": -6.283185307179586,
+       "v": -3.0
+      }
+     },
+     {
+      "t": 2,
+      "values": {
+       "u": 12.566370614359172,
+       "v": 3.0,
+       "w": 1.5
+      },
+      "easing": "linear"
+     },
+     {
+      "t": 4,
+      "values": {
+       "u": 0.0,
+       "v": 0.0
+      },
+      "easing": "in"
+     }
+    ]
+   },
+   "samples": [
+    0.0,
+    0.5,
+    1.0,
+    1.25,
+    2.0,
+    2.5,
+    3.0,
+    4.0
+   ],
+   "expect": {
+    "samples": [
+     {
+      "t": 0.0,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": -6.283185307179586
+       },
+       "v": {
+        "kind": "angle",
+        "value": -3.0
+       },
+       "w": {
+        "kind": "angle",
+        "value": 0.5
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 0.5,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": -1.5707963267948966
+       },
+       "v": {
+        "kind": "angle",
+        "value": -1.5
+       },
+       "w": {
+        "kind": "angle",
+        "value": 0.75
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 1.0,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 3.141592653589793
+       },
+       "v": {
+        "kind": "angle",
+        "value": 0.0
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.0
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 1.25,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 5.497787143782138
+       },
+       "v": {
+        "kind": "angle",
+        "value": 0.75
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.125
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 2.0,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 12.566370614359172
+       },
+       "v": {
+        "kind": "angle",
+        "value": 3.0
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.5
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 2.5,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 11.780972450961723
+       },
+       "v": {
+        "kind": "angle",
+        "value": 2.8125
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.5
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 3.0,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 9.42477796076938
+       },
+       "v": {
+        "kind": "angle",
+        "value": 2.25
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.5
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     },
+     {
+      "t": 4.0,
+      "inputs": {
+       "u": {
+        "kind": "angle",
+        "value": 0.0
+       },
+       "v": {
+        "kind": "angle",
+        "value": 0.0
+       },
+       "w": {
+        "kind": "angle",
+        "value": 1.5
+       }
+      },
+      "visible": {
+       "u": true,
+       "v": true,
+       "w": true
+      }
+     }
+    ],
+    "bridge": {
+     "version": 2,
+     "keyframes": [
+      {
+       "t": 0.0,
+       "values": {
+        "input_e_u": -6.283185307179586,
+        "input_e_v": -3.0
+       }
+      },
+      {
+       "t": 2.0,
+       "values": {
+        "input_e_u": 12.566370614359172,
+        "input_e_v": 3.0,
+        "input_e_w": 1.5
+       },
+       "easing": "linear"
+      },
+      {
+       "t": 4.0,
+       "values": {
+        "input_e_u": 0.0,
+        "input_e_v": 0.0
+       },
+       "easing": "in"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

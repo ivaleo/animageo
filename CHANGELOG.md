@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Timeline keys for `number.angle` and `number.bounded_angle` are signed
+  radians. Sampling, static frames and video preserve complete turns.
+  Detect support with `native.has("timeline.angle")`.
+
 - GeoGebra import can retain conditional visibility, checkboxes and a
   restricted set of numeric button actions with
   `native.from_ggb(..., live_controls=True)` or `--live-controls`. Rules use

@@ -98,7 +98,7 @@ FEATURES = ('triangle', 'locus', 'steps', 'describe', 'render.eps', 'render.tikz
             'convert.ggb_expressions', 'style_keys', 'resolve_paint', 'label.halo', 'label.parts',
             'timeline.effects', 'render.t.effects', 'view_axes_grid', 'functions', 'conics', 'drag', 'regions',
             'typed_expressions', 'line_equation', 'function_analysis', 'fill_order', 'tangency', 'conic_elements', 'text.block',
-            'text.block.v2', 'from_ggb.live_controls')
+            'text.block.v2', 'from_ggb.live_controls', 'timeline.angle')
 
 # Experimental features (``has`` answers them): outside ``FEATURES`` and the
 # public API snapshot, they may change or go without deprecation.
