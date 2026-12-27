@@ -396,7 +396,9 @@ def test_markup_in_captions_and_texts(caption):
     doc, rep = imported(ggb_bytes(body), caption[:20])
     q = _by_name(rep)['Q']
     expanded = {'%v': '(1, 1)', '%n %x %y': 'Q 1 1'}.get(caption)
-    assert q['category'] == ('differs' if expanded is not None else 'editable')
+    assert q['category'] == 'editable' and q['value_check'] == 'passed'
+    if expanded is not None:
+        assert any(w['code'] == 'label_caption_simplified' and w.get('ggb_name') == 'Q' for w in rep['warnings'])
     assert q['label']['caption'] == (expanded if expanded is not None else caption[:500])
     t = _by_name(rep)['T']
     assert t['category'] in ('picture', 'unsupported', 'editable')
