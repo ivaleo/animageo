@@ -148,6 +148,49 @@ def _indexed_arc_ray_refusal(args, by_label, kinds):
     return 'номер допустимой ветви пересечения зависит от истории построения'
 
 
+def read_polygon_sides(infos, norm, ctx, point_of):
+    """Split named sides when an independent vertex could be undefined.
+
+    The XML slot, including gaps in the output list, identifies the endpoints.
+    Keep the single operation for ordinary polygons of free points with a full
+    set of outputs. There is no unrelated upstream failure in that case.
+    """
+    from .ggb import ggb_value
+
+    by_label = {i['label']: i for i in infos}
+    groups = {}
+    for info in infos:
+        if info.get('command') == 'Polygon' and not info.get('invalid_inputs'):
+            groups.setdefault(info['paint_position'][0], []).append(info)
+    for group in groups.values():
+        vertices = group[0]['inputs']
+        count = len(vertices)
+        if count < 3 or any(by_label.get(v, {}).get('type') != 'point' for v in vertices):
+            continue
+        positions = [ctx.output_positions.get(norm[i['label']]) for i in group]
+        if (any(k is None or k > count for k in positions) or len(set(positions)) != len(group)
+                or any(info['type'] != ('segment' if k else 'polygon') for info, k in zip(group, positions))):
+            continue
+        if len(group) == count + 1 and not any(by_label[v].get('command') or norm[v] in ctx.forced
+                                               for v in vertices):
+            continue
+        for info, k in zip(group, positions):
+            name = norm[info['label']]
+            if name in ctx.forced and ctx.forced[name][0] in _RECOVERABLE:
+                del ctx.forced[name]
+            if k:
+                info['inputs'] = [vertices[k-1], vertices[k % count]]
+                saved = ggb_value(info, point_of)
+                if saved and saved['kind'] == 'segment':
+                    if ctx.expected.get(name) is None:
+                        ctx.expected[name] = saved
+                    elif all((info.get('coords') or {}).get(key) == 0 for key in ('x', 'y', 'z')):
+                        ctx.zero_segment_ends[name] = saved
+            ctx.source_commands.append(SimpleNamespace(
+                name='Polygon', inputs=[norm[v] for v in info['inputs']], outputs=[name],
+                source_signature='segment_pp' if k else 'polygon'))
+
+
 def read_commands(nodes, infos, norm, ctx, point_of):
     """Schedule source lowerings alongside classic producers."""
     by_label = {i['label']: i for i in infos}

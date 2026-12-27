@@ -281,7 +281,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     tangency_commands = snapshot_commands(root)
     from .ggb_conic_elements import read_elements, snapshot_commands as snapshot_conic_elements
     conic_commands = snapshot_conic_elements(root)
-    from .ggb_source_commands import read_commands, snapshot_commands as snapshot_source_commands
+    from .ggb_source_commands import read_commands, read_polygon_sides, snapshot_commands as snapshot_source_commands
     source_commands = snapshot_source_commands(root)
     with _quiet():
         constr, parse_errors = _classic_parse(root, macro_root, sc)
@@ -420,6 +420,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                          font_size_px=sc['font_size_px'])
         if app:
             ctx.appearance[n] = app
+    read_polygon_sides(infos, norm, ctx, point_of)
     read_commands(source_commands, infos, norm, ctx, point_of)
     _read_formulas(infos, norm, ctx, built_by_command, parse_number, ExprError)
     from .ggb_conic import read_equations
