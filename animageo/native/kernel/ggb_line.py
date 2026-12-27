@@ -15,6 +15,19 @@ DERIVED = frozenset(('line.parallel', 'line.perpendicular',
                      'line.perpendicular_bisector', 'line.common_tangents'))
 
 
+def _intersection_points(anchor, elements, ops):
+    """Recover the homogeneous weight of two intersecting two-point lines."""
+    def producer(eid):
+        return ops.get(elements[eid]['producer']['operationId'], {})
+
+    point = producer(anchor)
+    if point.get('op') != 'intersect.line_line':
+        return
+    lines = [producer(point['args'][slot]['elementId']) for slot in ('first', 'second')]
+    if all(line.get('op') == 'line.by_points' for line in lines):
+        return [line['args'][s]['elementId'] for line in lines for s in ('a', 'b')]
+
+
 def frame_refs(path_id, elements, ops) -> dict | None:
     """The few references needed for the anchor and the original length.
 
@@ -23,6 +36,7 @@ def frame_refs(path_id, elements, ops) -> dict | None:
     """
     refs = {}
     seen = set()
+    weights = 0
     current = path_id
     while current in elements and current not in seen:
         seen.add(current)
@@ -35,8 +49,13 @@ def frame_refs(path_id, elements, ops) -> dict | None:
         op = producer['op']
         args = producer['args']
         if op in ('line.parallel', 'line.perpendicular'):
+            anchor = args['point']['elementId']
             if current == path_id:
-                refs['anchor'] = args['point']['elementId']
+                refs['anchor'] = anchor
+            points = _intersection_points(anchor, elements, ops)
+            if points:
+                refs.update({f'weight{weights}_{key}': eid for key, eid in zip('abcd', points)})
+                weights += 1
             current = args['base']['elementId']
             continue
         if op == 'line.common_tangents':
@@ -71,6 +90,14 @@ def frame(line: dict, values: dict | None) -> Frame | None:
     else:
         a, b = values['a'], values['b']
         length = math.hypot(b['x'] - a['x'], b['y'] - a['y'])
-    if not 0 < length < math.inf:
+    # A through-point with homogeneous coordinates (x, y, z) scales
+    # the inherited direction by z, including when its sign changes.
+    i = 0
+    while f'weight{i}_a' in values:
+        a, b, c, d = (values[f'weight{i}_{key}'] for key in 'abcd')
+        length *= ((b['x'] - a['x']) * (d['y'] - c['y'])
+                   - (b['y'] - a['y']) * (d['x'] - c['x']))
+        i += 1
+    if not 0 < abs(length) < math.inf:
         return None
     return Frame('affine', origin, (dx * length, dy * length))

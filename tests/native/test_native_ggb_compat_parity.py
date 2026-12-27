@@ -11,6 +11,7 @@ from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_ggb_intersection_frame import intersection_body
 from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
 from tests.native.test_native_ggb_live_visibility import live, live_body
 
@@ -24,6 +25,11 @@ def nested_body():
 
 
 CASES = {
+    'ggb_intersection_parameter': (intersection_body, {
+        'move': {'D': ('point', [3., 3.])},
+        'parallel': {'D': ('point', [3., -1.])},
+        'reverse': {'D': ('point', [1., -3.])},
+    }),
     'ggb_live_visibility': (live_body, {
         'show': {'gate': ('number', 1.)},
         'step': {'gate': ('number', 1.), 'n': ('number', 1.)},

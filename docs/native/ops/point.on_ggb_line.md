@@ -31,6 +31,12 @@ its length, including a polygon side. A line or ray through two points
 uses the distance between them. A bisector or common tangent contributes
 the length from the table.
 
+For a parallel or perpendicular through the intersection of two lines
+`AB` and `CD`, multiply the inherited vector by `det(B − A, D − C)`.
+This is the homogeneous coordinate of the intersection before division.
+It can change sign. Apply the factor at each such step, including a line
+that serves as the base for a later perpendicular.
+
 If the line disappears, its point is undefined and the stored fraction
 survives. An incompatible producer in a hand-built document gives
 `invalid_parameter`. The importer keeps the ordinary path with a
