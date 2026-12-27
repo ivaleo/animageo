@@ -131,7 +131,7 @@ def _path_range(scope, mover_op, ctx):
     if type_ == 'circlesegment':
         return 0.0, 2.0, True
     if type_ in ('line', 'ray'):
-        f = path_frame(path_id, doc.elements, doc.operations, scope.states, operation=mover_op['op'])
+        f = path_frame(path_id, doc.elements, doc.operations, scope.states, operation=mover_op)
         if f is None:
             return Undefined('unsupported_signature')
         box = window(doc.bounds or default_bounds())
@@ -213,7 +213,7 @@ class _Subgraph:
                 for el_id in outs:
                     local[el_id] = state_record('undefined', elements[el_id]['type'], 'upstream')
                 continue
-            args = build_args(record, resolved, elements, doc.operations, states, scope.tol.scale)
+            args = build_args(record, resolved, elements, doc.operations, states, scope.tol.scale, operation=op)
             ctx = OpContext(scope.tol, input=free_input, operation_id=op_id, decisions=scope.decisions,
                             bounds=doc.bounds)
             try:

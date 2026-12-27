@@ -165,6 +165,16 @@ def frame(type_: str, value: dict, producer_op: str | None = None, producer_args
     raise ValueError(f'unknown path kind {kind!r}')
 
 
+def ggb_conic_frame(value, x, y):
+    """Orient the glider's central conic against its saved axis, locally."""
+    if x is None or y is None or (x == 0 and y == 0):
+        return None
+    ux, uy = value['axis']
+    if value['kind'] in ('ellipse', 'hyperbola') and ux*x + uy*y < 0:
+        value = dict(value, axis=[-ux, -uy])
+    return Frame('conic', curve=value)
+
+
 def _clamp(t: float, lo, hi) -> float:
     if lo is not None and t < lo:
         return float(lo)

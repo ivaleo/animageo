@@ -338,7 +338,7 @@ def project(doc, element_id: str, xy, *, inputs=None) -> float | None:
 
     ``element_id`` is a path element (segment, ray, line, circle, polygon,
     arc, sector; registry 1.9: a conic, a graph) or a ``point.on_path``
-    or ``point.on_ggb_line`` point (then its path). The parameter is in the
+    or an imported glider (then its path). The parameter is in the
     consuming operation's frame (``docs/native/ops/point.on_path.md``), so ``{"kind":
     "pathParameter", "value": project(…)}`` puts the point there — on a
     hyperbola with the branch of :func:`project_input`. ``None`` when the
@@ -351,24 +351,29 @@ def project(doc, element_id: str, xy, *, inputs=None) -> float | None:
 
 def project_input(doc, element_id: str, xy, *, inputs=None) -> dict | None:
     """The input of a point on a path nearest to ``xy``. This includes a
-    ``point.on_ggb_line`` point in its own affine frame (registry 1.17).
+    ``point.on_ggb_line`` or ``point.on_ggb_conic`` in its own frame (registry 1.17).
     The result is ``{"kind": "pathParameter", "value": t}`` with
     ``project``'s ``t``; on a conic also ``"pathKind"`` (its kind now) and on
     a hyperbola ``"branch"`` (``±1``, the nearest branch). A graph is
     searched over the window of ``viewDefaults.bounds`` (kernel.md §16).
     ``None`` and ``ValueError`` as :func:`project`.
     """
+    return _project_with_frame(doc, element_id, xy, inputs=inputs)[0]
+
+
+def _project_with_frame(doc, element_id, xy, *, inputs=None):
+    """Expose the same evaluated frame to the importer without a second evaluation."""
     doc = as_document(doc)
     if element_id not in doc.elements:
         raise ValueError(f'unknown element {element_id!r}')
     path_id = element_id
     producer = bound_producer(doc, element_id)
-    operation = doc.operations[producer]['op'] if producer is not None else None
-    if operation in ('point.on_path', 'point.on_ggb_line'):
+    operation = doc.operations[producer] if producer is not None else None
+    if operation and operation['op'] in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic'):
         arg = doc.operations[producer]['args'].get('path') or {}
         path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
         if path_id not in doc.elements:
-            return None
+            return None, None
     type_ = doc.elements[path_id]['type']
     if type_ not in registry().paths:
         raise ValueError(f'element {path_id!r} is a {type_}, not a path')
@@ -376,8 +381,8 @@ def project_input(doc, element_id: str, xy, *, inputs=None) -> dict | None:
     ev = _evaluate(doc, inputs=inputs)
     states = ev.elements
     if states[path_id]['state'] != 'defined':
-        return None
+        return None, None
     frame = _path_frame(path_id, doc.elements, doc.operations, states, ev.tolerances.scale, operation=operation)
     if frame is None:
-        return None
-    return _paths.nearest_input(frame, x, y, ev.tolerances.decide_length, doc.bounds)
+        return None, None
+    return _paths.nearest_input(frame, x, y, ev.tolerances.decide_length, doc.bounds), frame

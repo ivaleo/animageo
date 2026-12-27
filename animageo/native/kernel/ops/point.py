@@ -25,7 +25,8 @@ def midpoint(args, ctx):
 
 
 @op('point.on_ggb_line')
-def on_ggb_line(args, ctx):
+@op('point.on_ggb_conic')
+def on_ggb_path(args, ctx):
     if args['path'].frame is None:
         return {'point': Undefined('invalid_parameter')}
     return _on_path(args['path'], ctx.input, ctx)

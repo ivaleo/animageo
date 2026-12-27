@@ -127,18 +127,25 @@ Branch selection and point projection follow graph order.
 Since registry 1.8 (`mapVersion` 5) `Intersect` of two conics, of a conic
 and a circle or of a conic and an arc (with or without the output number)
 is `intersect.conic_conic`: its four slots are bound by the saved values as
-those of `intersect.circle_circle`. Since registry 1.9 (`mapVersion` 6)
-`Point(<conic>)` is `point.on_path` on the conic: its saved point is
-projected (`native.project_input`), the input keeps `pathKind` (the kind of
-the conic now) and on a hyperbola the `branch` of the saved point; the saved
-coordinates check it. `ClosestPoint(<conic>, P)` and `ClosestPoint(<function>,
+those of `intersect.circle_circle`. The importer projects the saved position of a
+`Point(<conic>)` with `native.project_input` and checks the result against
+the saved coordinates. The input keeps `pathKind` and, on a hyperbola,
+the `branch` of the saved point. Parabolas use `point.on_path`. Starting
+with registry 1.17, ellipses and hyperbolas use
+[`point.on_ggb_conic`](ops/point.on_ggb_conic.md) to keep the initial
+axis orientation local to the imported point as its parent moves.
+Five-point conics can change kind. The report warns about this with
+`conic_branch_ambiguous`. The point is undefined until the original
+kind returns.
+
+`ClosestPoint(<conic>, P)` and `ClosestPoint(<function>,
 P)` are `point.closest` (the nearest branch of a hyperbola; a graph searched
 over the window of the saved view), checked by the saved point; the classic
 gained `closest_point_Kp` and `closest_point_Fp` for them. A function the
 import reads itself is an argument of a command by its element (its XML type
 `function` gives the signature letter `F`). `Point(<conic>, t)` stays
-`unsupported_signature`, as `Point(<circle>, t)`: the registry has no
-operation for a dependent path parameter (GeoGebra `PathParameter`).
+`unsupported_signature` for noncircular conics. A circle accepts
+`Point(<circle>, t)` through [`point.at_parameter`](ops/point.at_parameter.md).
 General intersections with functions (`Intersect(f, …)`) and `Intersect(a, b,
 <Point>)` keep their fallback reasons. A bare `pi`
 (`π`) argument, as in `Rotate(B, pi, O)`, is read as its number.
@@ -1087,6 +1094,10 @@ decision uses `policy`. If no rule produces an explicit boolean, including
 on a policy `remap` miss, keep the document's saved or evaluated visibility.
 
 #### Fills and boundaries
+
+For a regular polygon, [`polygon.regular_ggb`](ops/polygon.regular_ggb.md)
+keeps the vertices and zero-length sides at the common point when the
+defining endpoints coincide. Separating the endpoints restores its shape.
 
 The polygon's own fill and outline are independent of its named side
 segments. Those sides keep their own paint and visibility. For a polygon

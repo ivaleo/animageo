@@ -148,7 +148,7 @@ only on a structurally valid document.
 | `missing_input` | error | the element of the first output slot of a free op without an input value (not for an `angle` input, which defaults to `0`) |
 | `dangling_ref` | error | 1.12.0: `appearance.<id>.drag` of a missing element (`path` the hint) or a `via` item naming a missing element (`path` the item) |
 | `type_mismatch` | error | 1.12.0: `appearance.<id>.drag` of an element that is not a point |
-| `drag_via_not_free` | error | 1.12.0: a `via` item that is not the input element of `point.free`, `point.on_path` or `point.on_function` |
+| `drag_via_not_free` | error | 1.12.0: a `via` item that is not the input element of `point.free`, `point.on_path`, `point.on_function`, `point.on_ggb_line` or `point.on_ggb_conic` |
 | `drag_via_not_upstream` | error | 1.12.0: a `via` item the point is not built from (the point itself included) |
 | `region_chain` | error | registry 1.9: the arguments of a `region.by_boundary` do not walk into closed rings by IDs — lists of unequal length, a piece that neither starts nor ends where its ring has come, a ring left open, a whole circle (`from == to`) on a carrier that is not a circle or an arc or inside a ring, no ring at all (§16); `path` is `…/args`. Evaluation gives the operation `error/schema` |
 | `drag_singular` | warning | 1.12.0: at rest the point moves in fewer than `min(2, dim u)` directions through `via`, `dim u` the number of solve variables (a `point` input 2, a path parameter or the x of `point.on_function` 1; §8.1); `path` is `…/drag/via` |
@@ -2119,6 +2119,12 @@ or a graph in a `path` slot declares 1.9 (`needs_newer_registry` otherwise,
   has a canonical axis (`u_y > 0`, kernel `conic.py`): a turning ellipse
   flips `u` where it crosses the x direction, and its points move by `π`
   there; a near-circle ellipse whose major axis switches turns `u` by `π/2`.
+- With registry 1.17, [`point.on_ggb_conic`](ops/point.on_ggb_conic.md)
+  orients the axis for an imported point on an ellipse or hyperbola by
+  its dot product with the initial axis. The curve and other points
+  retain their own frames. Use the point ID with `native.project_input`
+  to project in the imported frame. The same principle applies to
+  [derived line gliders](ops/point.on_ggb_line.md).
 - `pathKind` (`"ellipse" | "hyperbola" | "parabola"`) of the input is the
   kind of conic the parameter was written for. A conic of another kind
   gives the point `undefined/path_kind_changed` (a new reason); when the
@@ -2139,9 +2145,9 @@ or a graph in a `path` slot declares 1.9 (`needs_newer_registry` otherwise,
   the domain, refined by the golden section (no value at all:
   `out_of_domain`). Formulas in
   [point.on_path](ops/point.on_path.md#inverse-nativeprojectdoc-id-x-y). New
-  noise decisions: `closest_axis`, `closest_branch`. The registry has no
-  `PathParameter` operation (a dependent path parameter of GeoGebra), so
-  none is added for the new paths.
+  noise decisions: `closest_axis`, `closest_branch`. A dependent parameter through
+  [`point.at_parameter`](ops/point.at_parameter.md) in registry 1.17
+  applies to circles, arcs and segments only.
 - Distances (`distance_to_path`; the check `on_path`, incidence): a conic
   gives its focal residual, a graph `|y − f(x)|` (as `on_both`, §15).
 - A cosh/sinh that overflows gives `undefined/non_finite`.

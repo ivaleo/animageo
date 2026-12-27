@@ -426,7 +426,7 @@ def _path_range(doc, op, base_eval) -> dict:
         return {}
     try:
         f = path_frame(path_id, doc.elements, doc.operations, base_eval.elements,
-                       base_eval.tolerances.scale, operation=op['op'])
+                       base_eval.tolerances.scale, operation=op)
         if f is None:
             return {}
     except (KeyError, ValueError, TypeError):

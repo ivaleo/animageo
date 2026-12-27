@@ -437,7 +437,7 @@ def _native_command_class():
             super().__init__(op_name, inputs, outputs)
             self.operation_id = operation_id
             self._runner = runner
-            if op_name in ('point.on_path', 'point.on_ggb_line'):
+            if op_name in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic'):
                 self.tparam_from_coords = runner.project_parameter
 
         def func(self, log_unsupported=True):
@@ -518,6 +518,8 @@ class _Runner:
             path = args['path']
             if self.op_name == 'point.on_ggb_line':
                 frame = ggb_line.frame(path.value, values)
+            elif self.op_name == 'point.on_ggb_conic':
+                frame = paths.ggb_conic_frame(path.value, args['axisX'], args['axisY'])
             else:
                 frame = paths.frame(path.type, path.value, producer_op, values, scale=self.tol.scale) \
                     if values is not None else None

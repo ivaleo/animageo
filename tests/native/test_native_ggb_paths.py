@@ -34,10 +34,11 @@ def test_point_on_a_conic_is_a_point_on_its_path(kind, xy, extra):
     doc, items = imported(conic_body(kind) + command('Point', ['q'], ['P']) + point('P', *xy))
     all_editable(items)
     assert items['P']['value_check'] == 'passed'
-    assert operation(doc, items, 'P')['op'] == 'point.on_path'
+    central = kind in ('Ellipse', 'Hyperbola')
+    assert operation(doc, items, 'P')['op'] == ('point.on_ggb_conic' if central else 'point.on_path')
     entry = doc['inputs'][eid(items, 'P')]
     assert {k: v for k, v in entry.items() if k != 'value'} == dict(extra, kind='pathParameter')
-    assert doc['operationRegistryVersion'] == '1.9'
+    assert doc['operationRegistryVersion'] == ('1.17' if central else '1.9')
     got = value(doc, items, 'P')
     assert (got['x'], got['y']) == pytest.approx(xy, abs=1e-9)
 

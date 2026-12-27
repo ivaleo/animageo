@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typed element references and apply after geometry in timeline frames,
   drawings and exports. The default keeps the saved visibility.
 - Registry 1.17 adds GeoGebra-specific operations for derived line gliders,
+  oriented points on ellipses and hyperbolas,
   normalized points on arcs, circles and segments, collapsed regular
   polygons, numbered ray and arc intersections and sliders with live
   bounds. A missing angle opens the corresponding end of the range.
@@ -31,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Imported intersection names follow a structurally shared point of the
   two paths when the saved coordinates identify both branches uniquely.
   The report flags ambiguous names at contact and at part boundaries.
+- Imported points on ellipses and hyperbolas keep a local reference
+  direction when the curve's axis reverses. The report flags five-point
+  conics where changing the curve kind can interrupt the motion.
 
 ## [1.36.1] - 2026-12-21
 

@@ -4,7 +4,7 @@
   "document": {
     "format": "animageo-construction/v1",
     "documentId": "ggb_conic_translate",
-    "operationRegistryVersion": "1.15",
+    "operationRegistryVersion": "1.17",
     "operations": {
       "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf": {
         "id": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
@@ -258,11 +258,19 @@
       },
       "b488abc9-a1ed-5612-adeb-6cd0f5bf16a6": {
         "id": "b488abc9-a1ed-5612-adeb-6cd0f5bf16a6",
-        "op": "point.on_path",
+        "op": "point.on_ggb_conic",
         "args": {
           "path": {
             "kind": "ref",
             "elementId": "a61ac389-5302-59cd-8eb3-f2d888d36a1a"
+          },
+          "axisX": {
+            "kind": "number",
+            "value": 0.6
+          },
+          "axisY": {
+            "kind": "number",
+            "value": 0.8
           }
         },
         "outputs": [
@@ -275,11 +283,19 @@
       },
       "00a98de5-45b7-5455-a6eb-5d4afb504743": {
         "id": "00a98de5-45b7-5455-a6eb-5d4afb504743",
-        "op": "point.on_path",
+        "op": "point.on_ggb_conic",
         "args": {
           "path": {
             "kind": "ref",
             "elementId": "b0793190-4d40-5b9e-9533-366aaede1eeb"
+          },
+          "axisX": {
+            "kind": "number",
+            "value": 0.6
+          },
+          "axisY": {
+            "kind": "number",
+            "value": 0.8
           }
         },
         "outputs": [

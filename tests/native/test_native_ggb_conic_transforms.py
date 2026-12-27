@@ -32,7 +32,8 @@ def test_translate_saved_matrix_and_glider_remain_live():
     t = producer(doc, eid(items, 'T'))
     assert t['op'] == 'transform.translate'
     assert t['outputs'] == [{'slot': 'image', 'elementId': eid(items, 'T')}]
-    assert doc['operationRegistryVersion'] == '1.15'
+    assert doc['operationRegistryVersion'] == '1.17'
+    assert all(producer(doc, eid(items, n))['op'] == 'point.on_ggb_conic' for n in ('P', 'S'))
     assert doc['inputs'][eid(items, 'P')] != doc['inputs'][eid(items, 'S')]
     moved = native.evaluate(doc, inputs={eid(items, 'B'): point_input(2, 1),
                                          eid(items, 'D'): point_input(-10, 0), eid(items, 'E'): point_input(10, 0)})

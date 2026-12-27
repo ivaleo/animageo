@@ -34,6 +34,7 @@ _ON = {
     'intersect.other_than': ('first', 'second'),
     'point.on_path': ('path',),
     'point.on_ggb_line': ('path',),
+    'point.on_ggb_conic': ('path',),
     'point.at_parameter': ('path',),
 }
 

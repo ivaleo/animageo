@@ -9,6 +9,7 @@ from tests.native.conftest import NATIVE_DIR, DocBuilder, num, ref
 from tests.native.ggb_synth import command, point
 from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
+from tests.native.test_native_ggb_conic_parameter import five_body, glider_body, swap, vertical
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
@@ -26,7 +27,21 @@ def nested_body():
             + on_line(x=1., y=4.))
 
 
+def glider_cases(kind):
+    return {
+        'negative-dot': {n: ('point', v) for n, v in swap(kind).items()},
+        'zero-dot': {n: ('point', v) for n, v in vertical(kind).items()},
+        'drag': {**{n: ('point', v) for n, v in swap(kind).items()}, 'P': ('pathParameter', .5)},
+    }
+
+
 CASES = {
+    'ggb_ellipse_axis': (glider_body, glider_cases('Ellipse')),
+    'ggb_hyperbola_axis': (lambda: glider_body('Hyperbola'), glider_cases('Hyperbola')),
+    'ggb_five_points_axis': (five_body, {
+        'change-kind': {'E': ('point', [5., 1.])},
+        'move': {'E': ('point', [2., 1.5])},
+    }),
     'ggb_shared_circle_point': (cc_body, {
         'reverse': {'T': ('point', [0., -1.])},
         'contact': {'T': ('point', [-1., 0.])},
@@ -103,6 +118,12 @@ def invalid_parameters():
     b.op('op_P', 'point.on_ggb_line', {'path': ref('f')}, [('point', 'P', 'point')])
     b.doc['inputs']['P'] = {'kind': 'pathParameter', 'value': .25}
     b.op('op_Q', 'point.at_parameter', {'path': ref('f'), 'parameter': num(.5)}, [('point', 'Q', 'point')])
+    b.free('T', 1., 2.)
+    b.op('op_E', 'conic.ellipse_foci_point', {'f1': ref('A'), 'f2': ref('B'), 'through': ref('T')},
+         [('conic', 'E', 'conic')])
+    b.op('op_R', 'point.on_ggb_conic', {'path': ref('E'), 'axisX': num(0.), 'axisY': num(0.)},
+         [('point', 'R', 'point')])
+    b.doc['inputs']['R'] = {'kind': 'pathParameter', 'value': .25, 'pathKind': 'ellipse'}
     b.op('op_S', 'polygon.regular_ggb', {'a': ref('A'), 'b': ref('B'), 'n': num(2)},
          [('polygon', 'S', 'polygon')])
     for op, kind in [('number.bounded', 'number'), ('number.bounded_angle', 'angle')]:
@@ -125,6 +146,11 @@ def scene(name):
         {'name': label, 'inputs': {eid(items, key): {'kind': kind, 'value': value}
                                    for key, (kind, value) in change.items()}}
         for label, change in changes.items()]
+    if name in ('ggb_ellipse_axis', 'ggb_hyperbola_axis'):
+        entry = cases[-1]['inputs'][eid(items, 'P')]
+        entry['pathKind'] = doc['inputs'][eid(items, 'P')]['pathKind']
+        if entry['pathKind'] == 'hyperbola':
+            entry['branch'] = 1
     return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': cases}
 
 
@@ -146,7 +172,7 @@ def test_import_only_operations_cannot_be_parsed_as_native_commands():
     assert special
     for name in special:
         assert deferred_op(name) and lexicon.lookup(name) == []
-    for body in (collapsed_polygon_body, bisector_body, indexed_pair_body, parameter_body, bound_body, lambda: bound_body('angle')):
+    for body in (collapsed_polygon_body, bisector_body, indexed_pair_body, glider_body, parameter_body, bound_body, lambda: bound_body('angle')):
         doc, _ = imported(body())
         printed = native.print_commands(doc)
         unsupported = [i for i in printed.issues if i.code == 'unprintable_operation']

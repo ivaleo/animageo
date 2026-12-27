@@ -976,14 +976,14 @@ def _needs(reg, record, args, elements):
     return out
 
 
-def _ggb_line_origins(data):
+def _ggb_path_origins(data):
     """Condition receivers temporarily implemented by an intersection."""
     conditions = data.get('conditions')
     if isinstance(conditions, list):
         for i, condition in enumerate(conditions):
             origin = condition.get('receiverOrigin') if isinstance(condition, dict) else None
-            if isinstance(origin, dict) and origin.get('op') == 'point.on_ggb_line':
-                yield i
+            if isinstance(origin, dict) and origin.get('op') in ('point.on_ggb_line', 'point.on_ggb_conic'):
+                yield i, origin['op']
 
 
 def min_registry_version(doc) -> str:
@@ -1018,7 +1018,7 @@ def min_registry_version(doc) -> str:
         if _version_tuple(version) > best:
             best, text = _version_tuple(version), version
     appearance = data.get('appearance')
-    if best < (1, 17) and next(_ggb_line_origins(data), None) is not None:
+    if best < (1, 17) and next(_ggb_path_origins(data), None) is not None:
         return '1.17'
     if best < (1, 17) and isinstance(appearance, dict) and any(
             isinstance(entry, dict) and any(key in entry for key in _GGB_APPEARANCE_FIELDS)
@@ -1097,9 +1097,9 @@ def validate(doc) -> list:
 
     declared_version = None if is_newer_registry(doc.registry_version) else _version_tuple(doc.registry_version)
     if declared_version is not None and declared_version < (1, 17):
-        for i in _ggb_line_origins(doc.data):
+        for i, name in _ggb_path_origins(doc.data):
             issues.append(Issue('needs_newer_registry', f'/conditions/{i}/receiverOrigin/op',
-                                f'point.on_ggb_line needs registry 1.17, the document declares {doc.registry_version}'))
+                                f'{name} needs registry 1.17, the document declares {doc.registry_version}'))
     bound_by: dict = {}
     for op_id in sorted(ops):
         op = ops[op_id]

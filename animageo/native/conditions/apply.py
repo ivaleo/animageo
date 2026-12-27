@@ -25,7 +25,8 @@ from .validate import MAX_CONSTRAINTS, condition_issues, condition_list
 __all__ = ['Refusal', 'ConditionResult', 'apply_condition', 'release_condition', 'condition_candidates',
            'shape_conditions', 'SHAPES']
 
-PATH_OPS = ('point.on_path', 'point.on_ggb_line')
+IMPORTED_PATHS = ('point.on_ggb_line', 'point.on_ggb_conic')
+PATH_OPS = ('point.on_path', *IMPORTED_PATHS)
 FREE_OPS = ('point.free', *PATH_OPS)
 
 
@@ -86,9 +87,9 @@ def _constraints(doc, receiver) -> int:
     constraints = [c for c in condition_list(doc) if c.get('mode') == 'construct' and c.get('receiver') == receiver]
     op_id, op = _producer_op(doc, receiver)
     own_path = op is not None and op['op'] in PATH_OPS and op_id not in _condition_ops(doc)
-    # Once the line meets the new place, the producer is the intersection.
+    # Once the path meets the new place, the producer is the intersection.
     # The original imported path still occupies one degree of freedom.
-    imported = any((c.get('receiverOrigin') or {}).get('op') == 'point.on_ggb_line' for c in constraints)
+    imported = any((c.get('receiverOrigin') or {}).get('op') in IMPORTED_PATHS for c in constraints)
     return len(constraints) + int(own_path or imported)
 
 
@@ -297,10 +298,16 @@ def _family(name):
     return set(registry().families.get(name, ())) | {name}
 
 
-def _meet(doc, first, second):
+def _meet(doc, first, second, *, imported_conic=False):
     """``(op, [(slot, args)])`` intersecting two places, or ``None``."""
     t1, t2 = doc.elements[first]['type'], doc.elements[second]['type']
     linear, circular = _family('linear'), _family('circular')
+    if imported_conic and t1 == 'conic':
+        if t2 in linear:
+            return 'intersect.line_conic', {'line': _ref(second), 'conic': _ref(first)}, ['first', 'second']
+        if t2 in circular:
+            return ('intersect.conic_conic', {'first': _ref(first), 'second': _ref(second)},
+                    ['first', 'second', 'third', 'fourth'])
     if t1 in linear and t2 in linear:
         return 'intersect.line_line', {'first': _ref(first), 'second': _ref(second)}, ['point']
     if t1 in linear and t2 in circular:
@@ -336,6 +343,8 @@ def _origin(doc, receiver) -> dict:
     value = doc.inputs.get(receiver)
     if value is not None:
         entry['input'] = {value['kind']: copy.deepcopy(value['value'])}
+        if op['op'] == 'point.on_ggb_conic':
+            entry['input'].update({k: value[k] for k in ('pathKind', 'branch') if k in value})
     return entry
 
 
@@ -428,7 +437,7 @@ def apply_condition(doc, condition, *, receiver=None, id_factory=None, ev=None, 
                           inputs={receiver: entry}, _take=True)
     else:
         old_path = next(iter(iter_refs(rop['args'].get('path') or {})), None)
-        meet = _meet(staged, old_path, locus) if old_path else None
+        meet = _meet(staged, old_path, locus, imported_conic=rop['op'] == 'point.on_ggb_conic') if old_path else None
         if meet is None:
             return _refuse(doc, 'unsupported_condition', 'these two places do not intersect by an operation',
                            list(_ESCAPE))
@@ -525,24 +534,28 @@ def release_condition(doc, condition_id, *, ev=None) -> ConditionResult:
         else:
             path = left[0]
             origin = cond.get('receiverOrigin') or {}
-            op_name = 'point.on_path'
-            if origin.get('op') == 'point.on_ggb_line' and origin.get('args') == {'path': _ref(path)}:
-                op_name = origin['op']
+            spec = {'op': 'point.on_path', 'args': {'path': _ref(path)}}
+            args = origin.get('args') or {}
+            if (origin.get('op') in IMPORTED_PATHS and isinstance(args, dict)
+                    and args.get('path') == _ref(path)):
+                spec = {'op': origin['op'], 'args': copy.deepcopy(args)}
                 current = ev if ev is not None else evaluate(doc)
                 xy = _xy(current, receiver)
-                entry = _project(staged, current, path, xy, operation=op_name) if xy is not None else None
-                if entry is None:
+                entry = _project(staged, current, path, xy, operation=spec) if xy is not None else None
+                saved = origin.get('input')
+                saved = saved if isinstance(saved, dict) else {}
+                if entry is None or ('pathKind' in saved and entry.get('pathKind') != saved['pathKind']):
                     from ..kernel.evaluate import valid_input
-                    saved = origin.get('input')
-                    t = saved.get('pathParameter') if isinstance(saved, dict) else None
-                    entry = {'kind': 'pathParameter', 'value': t}
+                    entry = {'kind': 'pathParameter', 'value': saved.get('pathParameter')}
+                    if spec['op'] == 'point.on_ggb_conic':
+                        entry.update({k: saved[k] for k in ('pathKind', 'branch') if k in saved})
                     if not valid_input('pathParameter', entry):
-                        entry['value'] = 0.
+                        entry = {'kind': 'pathParameter', 'value': 0.}
                     warnings.append('restored_origin')
             else:
                 xy = xy if xy is not None else _xy(evaluate(doc), receiver)
                 entry = project_input(staged, path, xy) or {'kind': 'pathParameter', 'value': 0.0}
-            result = redefine(staged, rop_id, {'op': op_name, 'args': {'path': _ref(path)}},
+            result = redefine(staged, rop_id, spec,
                               slot_map={rop_slot(doc, receiver): 'point'}, inputs={receiver: entry})
         staged = result.document
         for group in ('added', 'removed', 'modified'):

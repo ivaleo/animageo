@@ -1052,7 +1052,7 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
 
 
 def _project_on_path(builder: _Builder, points):
-    from .. import project_input
+    from .. import _project_with_frame
     for name, eid in points:
         if eid not in builder.doc['elements']:
             continue
@@ -1062,13 +1062,24 @@ def _project_on_path(builder: _Builder, points):
             if isinstance(data, builder._Point):
                 xy = [float(data.coords[0]), float(data.coords[1])]
         try:
-            entry = project_input(builder.doc, eid, xy) if xy is not None else None
+            entry, frame = _project_with_frame(builder.doc, eid, xy) if xy is not None else (None, None)
         except ValueError:
             entry = None
         if entry is None or not math.isfinite(entry['value']):
             builder.warnings.append({'code': 'path_parameter_default', 'name': name})
             continue
         builder.doc['inputs'][eid] = dict(entry, value=float(entry['value']))
+        if builder.ctx.prefix == 'ggb' and entry.get('pathKind') in ('ellipse', 'hyperbola'):
+            op = builder.doc['operations'][builder.records[name].op_id]
+            path = op['args']['path']['elementId']
+            source = builder.doc['elements'][path]['producer']['operationId']
+            curve = frame.curve
+            op['op'] = 'point.on_ggb_conic'
+            op['args'].update(axisX=_num(curve['axis'][0]), axisY=_num(curve['axis'][1]))
+            if builder.doc['operations'][source]['op'] == 'conic.five_points':
+                builder.warnings.append({'code': 'conic_branch_ambiguous', 'name': name,
+                    'detail': 'A five-point conic can change kind. Its point then remains undefined '
+                              'until the saved kind returns. The file does not specify a transition.'})
 
 
 def translate(constr, ctx: Context) -> Translation:

@@ -86,6 +86,65 @@
           }
         ]
       },
+      "op_T": {
+        "id": "op_T",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "T"
+          }
+        ]
+      },
+      "op_E": {
+        "id": "op_E",
+        "op": "conic.ellipse_foci_point",
+        "args": {
+          "f1": {
+            "kind": "ref",
+            "elementId": "A"
+          },
+          "f2": {
+            "kind": "ref",
+            "elementId": "B"
+          },
+          "through": {
+            "kind": "ref",
+            "elementId": "T"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "conic",
+            "elementId": "E"
+          }
+        ]
+      },
+      "op_R": {
+        "id": "op_R",
+        "op": "point.on_ggb_conic",
+        "args": {
+          "path": {
+            "kind": "ref",
+            "elementId": "E"
+          },
+          "axisX": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "axisY": {
+            "kind": "number",
+            "value": 0.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "R"
+          }
+        ]
+      },
       "op_S": {
         "id": "op_S",
         "op": "polygon.regular_ggb",
@@ -197,6 +256,33 @@
           "slot": "point"
         }
       },
+      "T": {
+        "id": "T",
+        "type": "point",
+        "displayName": "T",
+        "producer": {
+          "operationId": "op_T",
+          "slot": "point"
+        }
+      },
+      "E": {
+        "id": "E",
+        "type": "conic",
+        "displayName": "E",
+        "producer": {
+          "operationId": "op_E",
+          "slot": "conic"
+        }
+      },
+      "R": {
+        "id": "R",
+        "type": "point",
+        "displayName": "R",
+        "producer": {
+          "operationId": "op_R",
+          "slot": "point"
+        }
+      },
       "S": {
         "id": "S",
         "type": "polygon",
@@ -244,6 +330,18 @@
         "kind": "pathParameter",
         "value": 0.25
       },
+      "T": {
+        "kind": "point",
+        "value": [
+          1.0,
+          2.0
+        ]
+      },
+      "R": {
+        "kind": "pathParameter",
+        "value": 0.25,
+        "pathKind": "ellipse"
+      },
       "number": {
         "kind": "number",
         "value": 1.0
@@ -283,6 +381,23 @@
             "y": 0.0
           }
         },
+        "E": {
+          "state": "defined",
+          "type": "conic",
+          "value": {
+            "kind": "ellipse",
+            "c": [
+              1.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0
+            ],
+            "a": 2.23606797749979,
+            "b": 2.0
+          }
+        },
         "P": {
           "state": "undefined",
           "type": "point",
@@ -293,10 +408,23 @@
           "type": "point",
           "reason": "unsupported_signature"
         },
+        "R": {
+          "state": "undefined",
+          "type": "point",
+          "reason": "invalid_parameter"
+        },
         "S": {
           "state": "undefined",
           "type": "polygon",
           "reason": "invalid_parameter"
+        },
+        "T": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 2.0
+          }
         },
         "angle": {
           "state": "undefined",
@@ -324,6 +452,8 @@
         }
       },
       "checks": {
+        "op_E:on_curve": "passed",
+        "op_E:foci": "passed",
         "op_f:through_a": "passed",
         "op_f:through_b": "passed"
       }

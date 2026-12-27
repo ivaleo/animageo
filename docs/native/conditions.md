@@ -236,8 +236,8 @@ priority and then by form order.
 
 **Receivers.** The candidates are the receivers of the matches.
 
-- A point is `ok` when its producer is `point.free`, `point.on_path` or `point.on_ggb_line`, or
-  when it already has construct conditions.
+- A point is `ok` when its producer is `point.free`, `point.on_path`,
+  `point.on_ggb_line` or `point.on_ggb_conic`, or when it already has construct conditions.
 - It is `not_free` otherwise. It is `ancestor` when another participant is
   built on it.
 - The default receiver is the `ok` candidate with the largest order key of
@@ -250,7 +250,7 @@ priority and then by form order.
 | `unsupported_condition` | no match (or no match for the given receiver) | `keep_as_check`, `manual` |
 | `receiver_not_free` | — | `make_free` for every participant point that is not `point.free` and not an ancestor of another participant (by descending order key), then `keep_as_check`, `manual` |
 | `receiver_is_ancestor` | — | as for `receiver_not_free` |
-| `too_many_conditions` | the receiver already has 2 constraints (its conditions, plus 1 for its own path, including `point.on_ggb_line`) | `keep_as_check`, `manual` |
+| `too_many_conditions` | the receiver already has 2 constraints (its conditions, plus 1 for its own path, including imported lines and conics) | `keep_as_check`, `manual` |
 | `no_intersection_now` | the place, or the meeting of two places, is not defined now | `keep_as_check`, `manual` |
 
 **Places.**
@@ -278,6 +278,8 @@ priority and then by form order.
   - line–line gives `intersect.line_line`;
   - line–circle gives `intersect.line_circle`;
   - circle–circle gives `intersect.circle_circle`.
+  - For `point.on_ggb_conic`, a line gives `intersect.line_conic` and a
+    circle or arc gives `intersect.conic_conic`.
 
   It takes the slot nearest to its position.
 
@@ -318,6 +320,12 @@ registry 1.17, the source operation, its path ID and the original affine
 parameter. Releasing the condition projects the intersection onto that
 line in the same affine frame. If the intersection or line has disappeared,
 the point recovers its saved parameter with a `restored_origin` warning.
+
+For `point.on_ggb_conic` the same rule applies in the
+[point's oriented frame](ops/point.on_ggb_conic.md). The origin retains
+both axis parameters in `args` and the complete `input` with
+`pathParameter`, `pathKind` and the optional hyperbola `branch`. A change
+of curve kind also restores the saved input and raises the warning.
 
 The places, the automatic marks of the condition and its `suppressedMarks`
 entries go. The result has `effects.removed.conditions`.

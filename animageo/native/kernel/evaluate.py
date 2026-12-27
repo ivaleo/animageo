@@ -230,7 +230,14 @@ def producer_values(ref, elements, ops, states) -> tuple:
 
 def path_frame(ref, elements, ops, states, scale=1.0, *, operation=None):
     """Frame for a path, respecting the path coordinate of the consuming operation."""
-    if operation == 'point.on_ggb_line':
+    name = (operation or {}).get('op')
+    if name == 'point.on_ggb_conic':
+        args = operation['args']
+        axis = [(args.get(k) or {}).get('value') for k in ('axisX', 'axisY')]
+        if not all(_finite(v) for v in axis) or elements[ref]['type'] != 'conic':
+            return None
+        return paths.ggb_conic_frame(states[ref]['value'], *axis)
+    if name == 'point.on_ggb_line':
         from . import ggb_line
         refs = ggb_line.frame_refs(ref, elements, ops)
         if not refs or any(states.get(eid, {}).get('state') != 'defined' for eid in refs.values()):
@@ -276,7 +283,7 @@ def _side_ends(ref, elements, ops, states):
     return (a['x'], a['y']), (b['x'], b['y'])
 
 
-def build_args(record, resolved, elements, ops, states, scale=1.0) -> dict:
+def build_args(record, resolved, elements, ops, states, scale=1.0, *, operation=None) -> dict:
     """The implementation arguments of a call whose inputs are all defined:
     params, number literals, ``expr``/``template`` arguments and the input
     values (a ``path`` slot with its frame, an ``ends`` slot with
@@ -290,13 +297,13 @@ def build_args(record, resolved, elements, ops, states, scale=1.0) -> dict:
         args[slot] = Input('template', text)
     args.update({slot: Input('text-block', content) for slot, content in resolved.blocks.items()})
     path_slots = {item['slot'] for item in record['inputs'] if item['type'] == 'path'}
-    if record['op'] == 'point.on_ggb_line':
+    if record['op'] in ('point.on_ggb_line', 'point.on_ggb_conic'):
         path_slots.add('path')
     end_slots = {item['slot'] for item in record['inputs'] if item.get('ends')}
     for slot, is_list, ids in resolved.refs:
         if slot in path_slots:
             items = [Input(elements[ref]['type'], states[ref]['value'],
-                           path_frame(ref, elements, ops, states, scale, operation=record['op']), ref)
+                           path_frame(ref, elements, ops, states, scale, operation=operation), ref)
                      for ref in ids]
         elif slot in end_slots:
             items = [Input(elements[ref]['type'], states[ref]['value'],
@@ -644,7 +651,7 @@ def evaluate(doc, *, inputs=None, _decisions=None, _visible=None) -> Evaluated:
         if worst is not None:
             settle(op_id, worst[0], 'upstream', cause=worst[1])
             continue
-        args = build_args(record, resolved, elements, ops, states, tol.scale)
+        args = build_args(record, resolved, elements, ops, states, tol.scale, operation=op)
         scope = None
         if op['op'] in GRAPH_OPS:
             scope = GraphScope(doc, reg, op_id, resolved, states, values_in, bound, deps, order, tol,
