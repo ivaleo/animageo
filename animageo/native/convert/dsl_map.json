@@ -5646,6 +5646,7 @@
   "number.bounded_angle": "angle slider bounds are read from GeoGebra element attributes",
   "point.at_parameter": "an explicit normalized parameter is read from the GeoGebra source",
   "point.on_ggb_conic": "the saved conic axis orients an imported glider",
+  "point.on_ggb_locus": "the saved view controls the sampling of a circular trace",
   "point.on_ggb_line": "the imported carrier defines the affine frame",
   "polygon.regular_ggb": "imported regular polygons retain a collapsed side",
   "line.tangent_conic_at": "strict membership tangent at the input point; classic Tangent(Point,Conic) searches through the point instead",

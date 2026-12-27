@@ -25,7 +25,7 @@ from .validate import MAX_CONSTRAINTS, condition_issues, condition_list
 __all__ = ['Refusal', 'ConditionResult', 'apply_condition', 'release_condition', 'condition_candidates',
            'shape_conditions', 'SHAPES']
 
-IMPORTED_PATHS = ('point.on_ggb_line', 'point.on_ggb_conic')
+IMPORTED_PATHS = ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus')
 PATH_OPS = ('point.on_path', *IMPORTED_PATHS)
 FREE_OPS = ('point.free', *PATH_OPS)
 

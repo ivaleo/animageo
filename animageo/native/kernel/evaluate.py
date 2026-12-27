@@ -231,6 +231,12 @@ def producer_values(ref, elements, ops, states) -> tuple:
 def path_frame(ref, elements, ops, states, scale=1.0, *, operation=None):
     """Frame for a path, respecting the path coordinate of the consuming operation."""
     name = (operation or {}).get('op')
+    if name == 'point.on_ggb_locus':
+        from . import ggb_locus
+        params = [(operation['args'].get(k) or {}).get('value') for k in ('turns', 'scaleX', 'scaleY')]
+        if not all(_finite(v) for v in params) or elements[ref]['type'] != 'locus':
+            return None
+        return ggb_locus.frame(states[ref]['value'], *params, tolerances(scale).decide_length)
     if name == 'point.on_ggb_conic':
         args = operation['args']
         axis = [(args.get(k) or {}).get('value') for k in ('axisX', 'axisY')]
@@ -297,7 +303,7 @@ def build_args(record, resolved, elements, ops, states, scale=1.0, *, operation=
         args[slot] = Input('template', text)
     args.update({slot: Input('text-block', content) for slot, content in resolved.blocks.items()})
     path_slots = {item['slot'] for item in record['inputs'] if item['type'] == 'path'}
-    if record['op'] in ('point.on_ggb_line', 'point.on_ggb_conic'):
+    if record['op'] in ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
         path_slots.add('path')
     end_slots = {item['slot'] for item in record['inputs'] if item.get('ends')}
     for slot, is_list, ids in resolved.refs:

@@ -101,6 +101,7 @@
     "point.on_function": "sha256:8f5a007b4941c0d2dad142edf43098aba9af98e4401cb6aa56f77440fdb933f9",
     "point.on_ggb_conic": "sha256:a70e10f7fccc8125ae259f585b2d7b6117b5434f16bd898d24716059c8e3fd7d",
     "point.on_ggb_line": "sha256:db364001ad6b6b4031e1ff1c36be0b74339761982381de45e62f835b5944d488",
+    "point.on_ggb_locus": "sha256:31002fb9646cbbe1516ca22ef2145b2d9c12ec145f6ac4ce9eb9bdef3e48bad8",
     "point.on_locus": "sha256:c68dd8d35949566d4c91ce77143bfa6566c2ec45faa487e860ff47c570897bf8",
     "point.on_path": "sha256:6be50eade341c6f39273693152fcb25f733d8875492505670e76c12b38916a72",
     "point.projection": "sha256:d335c0ed75eeb527edd741676e32473b0fc8e3a23b4a46a36a8575f2f2d1bba5",

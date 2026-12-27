@@ -237,7 +237,7 @@ priority and then by form order.
 **Receivers.** The candidates are the receivers of the matches.
 
 - A point is `ok` when its producer is `point.free`, `point.on_path`,
-  `point.on_ggb_line` or `point.on_ggb_conic`, or when it already has construct conditions.
+  `point.on_ggb_line`, `point.on_ggb_conic` or `point.on_ggb_locus`, or when it already has construct conditions.
 - It is `not_free` otherwise. It is `ancestor` when another participant is
   built on it.
 - The default receiver is the `ok` candidate with the largest order key of
@@ -280,6 +280,8 @@ priority and then by form order.
   - circle–circle gives `intersect.circle_circle`.
   - For `point.on_ggb_conic`, a line gives `intersect.line_conic` and a
     circle or arc gives `intersect.conic_conic`.
+  - A locus already constrains its point. There is no intersection
+    recipe for a locus, including the imported circular sampling frame.
 
   It takes the slot nearest to its position.
 

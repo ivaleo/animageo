@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typed element references and apply after geometry in timeline frames,
   drawings and exports. The default keeps the saved visibility.
 - Registry 1.17 adds GeoGebra-specific operations for derived line gliders,
-  oriented points on ellipses and hyperbolas,
+  oriented points on ellipses and hyperbolas, points on the sampled
+  chords of verified circular traces,
   normalized points on arcs, circles and segments, collapsed regular
   polygons, numbered ray and arc intersections and sliders with live
   bounds. A missing angle opens the corresponding end of the range.

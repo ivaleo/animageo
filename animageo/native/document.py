@@ -982,7 +982,7 @@ def _ggb_path_origins(data):
     if isinstance(conditions, list):
         for i, condition in enumerate(conditions):
             origin = condition.get('receiverOrigin') if isinstance(condition, dict) else None
-            if isinstance(origin, dict) and origin.get('op') in ('point.on_ggb_line', 'point.on_ggb_conic'):
+            if isinstance(origin, dict) and origin.get('op') in ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
                 yield i, origin['op']
 
 

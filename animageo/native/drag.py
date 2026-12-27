@@ -6,7 +6,7 @@ conic its kind, on a hyperbola the nearest branch; a graph stops at the
 ends of its domain); a point on a graph (``point.on_function``) takes the x
 of the target within the domain. A dependent point moves only through the hint
 ``appearance.<id>.drag.via`` — free inputs (``point.free``,
-``point.on_path``, ``point.on_ggb_line``, ``point.on_ggb_conic``, ``point.on_function``) upstream of it: a Gauss–Newton
+``point.on_path``, ``point.on_ggb_line``, ``point.on_ggb_conic``, ``point.on_ggb_locus``, ``point.on_function``) upstream of it: a Gauss–Newton
 solve over the joined vector of their values moves them so that the point
 reaches the target, or the nearest point it can reach when a single path
 parameter or x drives it. A redefine drops a hint it leaves invalid
@@ -67,7 +67,7 @@ STEP_FRACTION = 1e-5
 RANK_EPSILON = 1e-6
 CURVATURE_FLOOR = 1e-2
 ACCEPT_SLACK = 1e-3
-VIA_OPS = ('point.free', 'point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_function')
+VIA_OPS = ('point.free', 'point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus', 'point.on_function')
 _KINDS = {op: 'point' if op == 'point.free' else 'pathParameter' for op in VIA_OPS}
 
 
@@ -99,7 +99,7 @@ class _Var:
 
 def _via_kind(doc: NativeDocument, el_id: str):
     """``"point"`` / ``"pathParameter"`` for the element of ``point.free`` /
-    ``point.on_path``, ``point.on_ggb_line``, ``point.on_ggb_conic`` or
+    ``point.on_path``, ``point.on_ggb_line``, ``point.on_ggb_conic``, ``point.on_ggb_locus`` or
     ``point.on_function`` holding the input, else
     ``None``."""
     producer = bound_producer(doc, el_id)
@@ -141,7 +141,7 @@ def _via_problems(doc: NativeDocument, el_id: str, via: list, ancestors=None) ->
             out.append((i, 'dangling_ref', f'element {via_id!r} does not exist'))
         elif _via_kind(doc, via_id) is None:
             out.append((i, 'drag_via_not_free',
-                        f'{via_id!r} is not a free input (point.free, point.on_path, point.on_ggb_line, point.on_ggb_conic, point.on_function)'))
+                        f'{via_id!r} is not a free input (point.free, point.on_path, point.on_ggb_line, point.on_ggb_conic, point.on_ggb_locus, point.on_function)'))
         else:
             if ancestors is None:
                 ancestors = _ancestors(doc, el_id)

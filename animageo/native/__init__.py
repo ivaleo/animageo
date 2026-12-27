@@ -351,7 +351,7 @@ def project(doc, element_id: str, xy, *, inputs=None) -> float | None:
 
 def project_input(doc, element_id: str, xy, *, inputs=None) -> dict | None:
     """The input of a point on a path nearest to ``xy``. This includes a
-    ``point.on_ggb_line`` or ``point.on_ggb_conic`` in its own frame (registry 1.17).
+    GeoGebra line, conic or locus glider in its own frame (registry 1.17).
     The result is ``{"kind": "pathParameter", "value": t}`` with
     ``project``'s ``t``; on a conic also ``"pathKind"`` (its kind now) and on
     a hyperbola ``"branch"`` (``±1``, the nearest branch). A graph is
@@ -369,7 +369,7 @@ def _project_with_frame(doc, element_id, xy, *, inputs=None):
     path_id = element_id
     producer = bound_producer(doc, element_id)
     operation = doc.operations[producer] if producer is not None else None
-    if operation and operation['op'] in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic'):
+    if operation and operation['op'] in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
         arg = doc.operations[producer]['args'].get('path') or {}
         path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
         if path_id not in doc.elements:

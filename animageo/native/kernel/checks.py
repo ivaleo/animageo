@@ -197,6 +197,12 @@ def _nearest_on_both(args, result, tol):
     return _on_both((result['point'],), args['first'], args['second'], tol)
 
 
+@register_check('point.on_ggb_locus', 'on_path')
+def _on_ggb_locus(args, result, tol):
+    x, y = _xy(result['point'])
+    return distance_to_path(x, y, 'polyline', {'vertices': args['path'].frame.vertices}, scale=tol.scale)
+
+
 @register_check('point.on_path', 'on_path')
 @register_check('point.on_ggb_conic', 'on_path')
 @register_check('point.on_ggb_line', 'on_path')
