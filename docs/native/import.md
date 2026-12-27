@@ -600,7 +600,7 @@ condition is false. Equality, inequality, CAS commands, lists and unknown
 math functions remain unsupported.
 The text is never executed, and existing expression work limits apply.
 
-Each definition becomes `function.expr`, retaining numeric source objects as
+A direct definition becomes `function.expr`, retaining numeric source objects as
 ordered references, including live `number.expression` results. Equal current
 values never merge two source objects or replace a named number with a literal.
 An angle may be a reference only if its native element is a number with angle
@@ -610,12 +610,20 @@ Named graph definitions also accept `x(A)` and `y(A)` for a named point.
 These are live scalar references backed by private geometry, not saved
 coordinates or the formal variable `x`. A named graph can call an earlier
 unbounded coordinate-dependent graph at its own formal variable, as in
-`f(t) = g(t) + t`. Import expands the callee's body under the same expression
-limits. Both graphs follow the source points and numbers, but replacing the
-callee's formula or deleting the callee after import does not change the
-caller. The caller is reported as `differs/value_unchecked`, with a diagnostic
-that the call link was not preserved. Other source function calls and
-coordinates in anonymous graph arguments are unsupported.
+`f(t) = g(t) + t`. Registry 1.17 uses
+[`function.from_graph`](ops/function.from_graph.md) to preserve this edge.
+The calling graph follows changes to the callee's definition, inputs and
+domain. Deleting the callee also removes the caller. Multiple calls to
+the same base share its references. The importer compares the expanded
+expression, ordered bindings, call identity, saved scalar values and
+domain against a separate reading of the source formula. Coincident
+values at sample arguments alone cannot verify a graph.
+
+A formula calling several different graphs still uses a snapshot of
+their definitions. Inputs stay live, and the report records
+`differs/value_unchecked` with a diagnostic about the missing edges.
+Other function calls and coordinates in anonymous graph arguments are
+unsupported.
 
 Ordinary functions omit `min` and `max`, giving domain `[null, null]`.
 Saved view bounds, zoom, sampling and renderer bounds do not restrict the

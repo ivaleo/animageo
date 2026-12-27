@@ -25,7 +25,10 @@ def _references(ctx, node):
             yield from ctx.slider_refs[name].values()
         if name in ctx.functions:
             from .ggb_function import source_ref_names
-            yield from source_ref_names(ctx.functions[name], ctx)
+            function = ctx.functions[name]
+            if function.call:
+                yield function.call.base
+            yield from source_ref_names(function.call or function, ctx)
         elif name in ctx.formulas:
             yield from ctx.formulas[name][1]
         if name in ctx.typed_formulas:

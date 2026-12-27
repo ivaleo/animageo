@@ -79,6 +79,47 @@ def expr(args, ctx):
     return {'function': {'expr': args['expr'].value, 'refs': refs, 'domain': [lo, hi]}}
 
 
+def _bind_graph(tree, base, offset):
+    """Bind y to a shared subtree and shift only the outer scope's refs."""
+    if tree.get('var') == 'y':
+        return base
+    if 'ref' in tree:
+        return {'ref': int(tree['ref']) + offset}
+    return {key: [_bind_graph(child, base, offset) for child in value] if isinstance(value, list)
+            else value for key, value in tree.items()}
+
+
+def _guarded_graph(value):
+    """A restricted base may still occur in a branch that is never taken."""
+    guards = [{'cmp': op, 'args': [{'var': 'x'}, {'num': bound}]}
+              for op, bound in zip(('>=', '<='), value['domain']) if bound is not None]
+    if not guards:
+        return value['expr']
+    condition = guards[0] if len(guards) == 1 else {'and': guards}
+    return {'if': [condition, value['expr']]}
+
+
+@op('function.from_graph')
+def from_graph(args, ctx):
+    """Apply a bounded expression in x and y = base(x) to a live graph."""
+    from ...expr.validate import MAX_NODES, problems
+
+    base = args['base'].value
+    n = len(base['refs'])
+    count = n + len(args['refs'])
+    if count > MAX_NODES:
+        return {'function': Undefined('invalid_parameter')}
+    value = expr(args, ctx)['function']
+    if isinstance(value, Undefined):
+        return {'function': value}
+    # All copies of y share one pointer. The validator counts each use
+    # and stops at the budget before any downstream tree is materialized.
+    body = _bind_graph(value['expr'], _guarded_graph(base), n)
+    if problems(body, count, vars=('x',)):
+        return {'function': Undefined('invalid_parameter')}
+    return {'function': dict(value, expr=body, refs=base['refs'] + value['refs'])}
+
+
 def _interval(args, ctx, *values):
     a = float(args['a'].value['value'])
     b = float(args['b'].value['value'])

@@ -266,5 +266,67 @@
       ]
     ],
     "moduleGroup": "regions"
+  },
+  {
+    "op": "function.from_graph",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "base",
+        "type": "function"
+      },
+      {
+        "slot": "expr",
+        "type": "expr",
+        "vars": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "slot": "refs",
+        "type": "number",
+        "list": true,
+        "min": 0
+      }
+    ],
+    "params": [
+      {
+        "slot": "min",
+        "type": "number",
+        "unit": "length",
+        "optional": true,
+        "text": "left end of the domain (absent: unbounded)"
+      },
+      {
+        "slot": "max",
+        "type": "number",
+        "unit": "length",
+        "optional": true,
+        "text": "right end of the domain (absent: unbounded); max <= min gives empty_range"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "function",
+        "type": "function"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "empty_range",
+      "invalid_parameter",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "function",
+    "phrases": {
+      "ru": "{function} — функция от графика {base}"
+    },
+    "math": "docs/native/ops/function.from_graph.md",
+    "signatureHash": "sha256:87988d24aad9cd65a94178867dce76534aef5833aa34fafedb35c99f89fce725"
   }
 ]

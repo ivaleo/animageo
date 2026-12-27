@@ -11,6 +11,7 @@ from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_conic_parameter import five_body, glider_body, swap, vertical
 from tests.native.test_native_ggb_degenerate import coords
+from tests.native.test_native_ggb_graph_call import X, Y, double, graph_call_body, graph_doc
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
 from tests.native.test_native_ggb_known_intersection import cc_body, lc_body
@@ -36,6 +37,10 @@ def glider_cases(kind):
 
 
 CASES = {
+    'ggb_graph_call': (graph_call_body, {
+        'move-source': {'A': ('point', [1.25, 4.])},
+        'move-both': {'a': ('number', 1.), 'b': ('number', -2.)},
+    }),
     'ggb_ellipse_axis': (glider_body, glider_cases('Ellipse')),
     'ggb_hyperbola_axis': (lambda: glider_body('Hyperbola'), glider_cases('Hyperbola')),
     'ggb_five_points_axis': (five_body, {
@@ -132,7 +137,24 @@ def invalid_parameters():
     return {'format': 'animageo-parity/v1', 'id': name, 'document': b.doc, 'cases': [{'name': 'invalid'}]}
 
 
+GRAPH_SCENES = ('ggb_graph_bounded', 'ggb_graph_edited', 'ggb_graph_limit')
+
+
+def graph_scene(name):
+    if name == 'ggb_graph_limit':
+        doc = graph_doc(double(X, 7), double(Y, 7), bounds=(None, None))
+    elif name == 'ggb_graph_edited':
+        doc = graph_doc(base={'op': '-', 'args': [{'ref': 0}, X]})
+    else:
+        doc = graph_doc()
+    doc['documentId'] = name
+    return {'format': 'animageo-parity/v1', 'id': name, 'document': doc,
+            'cases': [{'name': 'saved'}, {'name': 'change', 'inputs': {'a': num(4.), 'b': num(-2.)}}]}
+
+
 def scene(name):
+    if name in GRAPH_SCENES:
+        return graph_scene(name)
     if name == 'ggb_invalid_parameters':
         return invalid_parameters()
     body, changes = CASES[name]
@@ -154,7 +176,7 @@ def scene(name):
     return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': cases}
 
 
-@pytest.mark.parametrize('name', [*CASES, 'ggb_invalid_parameters'])
+@pytest.mark.parametrize('name', [*CASES, *GRAPH_SCENES, 'ggb_invalid_parameters'])
 def test_registry_extension_fixture(name):
     path = NATIVE_DIR / 'parity/v1/ggb' / (name + '.json')
     fixture = json.loads(path.read_text(encoding='utf-8'))

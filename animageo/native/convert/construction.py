@@ -467,25 +467,33 @@ class _Builder:
         if function is not None:
             from .ggb_function import coordinate_suffix, source_ref_names
             from .ggb_tangency import point_coordinate
-            ast, names = function.ast, source_ref_names(function, self.ctx)
+            definition = function.call or function
+            ast, names = definition.ast, source_ref_names(definition, self.ctx)
         else:
             ast, names = self.ctx.formulas[name]
         rec = self.record(name, key=self.key_for(name))
         rec.command, rec.signature, rec.inputs = 'Expression', None, list(dict.fromkeys(names))
         rec.status, rec.reason, rec.detail, rec.free = 'translated', None, None, False
         try:
+            if function is not None and function.call:
+                rec.inputs.insert(0, function.call.base)
+                base = self.element_of.get(function.call.base)
+                if base is None or self.doc['elements'][base]['type'] != 'function':
+                    raise _Untranslated('depends_on_unsupported', deps=[function.call.base])
             items = []
             for index, ref in enumerate(names):
                 eid = self.element_of.get(ref)
                 if eid is None:
                     raise _Untranslated('depends_on_unsupported', deps=[ref])
-                binding = function.refs[index] if function is not None else ref
+                binding = definition.refs[index] if function is not None else ref
                 expected_type = 'point' if isinstance(binding, tuple) else 'number'
                 if self.doc['elements'][eid]['type'] != expected_type:      # an angle of a figure, …
                     raise _Untranslated('formula_unsupported', NOTE_DETAILS[
                         'arithmetic of points, vectors, angles or segments (number.expression takes numbers only)'])
                 items.append(_ref(eid))
-            variables = ('x',) if function is not None else ('x', 'y') if name in self.ctx.equations else ()
+            variables = ('x', 'y') if name in self.ctx.equations else ()
+            if function is not None:
+                variables = ('x', 'y') if function.call else ('x',)
             if problems(ast, len(items), vars=variables):
                 raise _Untranslated('formula_unsupported', 'выражение выходит за пределы формул (expr.md §2)')
         except _Untranslated as exc:
@@ -494,7 +502,7 @@ class _Builder:
             return
         op_id = operation_id(self.ns, rec.key)
         if function is not None:
-            for index, binding in enumerate(function.refs):
+            for index, binding in enumerate(definition.refs):
                 if isinstance(binding, tuple):
                     items[index] = point_coordinate(self, rec, op_id, items[index], binding[1], coordinate_suffix(index))
         equation = name in self.ctx.equations
@@ -504,6 +512,9 @@ class _Builder:
               'outputs': []}
         self.doc['operations'][op_id] = op
         if function is not None:
+            if function.call:
+                op['op'] = 'function.from_graph'
+                op['args']['base'] = _ref(base)
             for key, value in zip(('min', 'max'), function.domain):
                 if value is not None:
                     op['args'][key] = _num(value)
@@ -930,16 +941,20 @@ def _check_record_value(rec: Record, st, *, ctx, operations, scale, data_of, ele
     if rec.type == 'function':
         from .ggb_function import coordinate_suffix, source_ref_names, source_ref_values, verify_function
         spec = ctx.functions.get(rec.name)
-        names = source_ref_names(spec, ctx) if spec is not None else []
+        definition = (spec.call or spec) if spec is not None else None
+        names = source_ref_names(definition, ctx) if definition is not None else []
         expected_ids = [element_id(ctx.namespace, f'{rec.key}/inline/{coordinate_suffix(i)}/signed')
-                        if isinstance(spec.refs[i], tuple) else element_of(n)
+                        if isinstance(definition.refs[i], tuple) else element_of(n)
                         for i, n in enumerate(names)]
         op = operations[rec.op_id]
         actual_ids = [item.get('elementId') for item in op['args']['refs']['items']]
+        if spec is not None and spec.call:
+            expected_ids.insert(0, element_of(spec.call.base))
+            actual_ids.insert(0, op['args'].get('base', {}).get('elementId'))
         rec.expected = ctx.expected.get(rec.name)
         rec.value_check, rec.delta = verify_function(spec, st.get('value'), actual_ids, expected_ids,
             source_ref_values(spec, ctx) if spec is not None else None, scale)
-        if spec is not None and spec.inlined_calls:
+        if spec is not None and spec.inlined_calls and spec.call is None:
             rec.detail = ('Снимок формулы без живой связи с вызываемыми графиками: '
                           + ', '.join(spec.inlined_calls))
         return

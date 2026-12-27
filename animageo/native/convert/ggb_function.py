@@ -11,6 +11,16 @@ from ..expr.validate import MAX_INTEGER_POWER, MAX_NODES
 
 
 @dataclass
+class GraphCall:
+    """One direct graph dependency, with its own scalar reference scope."""
+
+    base: str
+    ast: dict
+    refs: list
+    expanded_refs: list
+
+
+@dataclass
 class FunctionSpec:
     """Source AST and ordered scalar bindings (label or (point, axis))."""
 
@@ -19,6 +29,7 @@ class FunctionSpec:
     domain: list = field(default_factory=lambda: [None, None])
     dependencies: list = field(default_factory=list)
     inlined_calls: list = field(default_factory=list)
+    call: GraphCall | None = None
 
 
 def _label(binding):
@@ -166,7 +177,7 @@ _Y_HEADER = re.compile(r'^\s*y\s*=(?!=)(.*)$', re.DOTALL)
 _LABEL_HEADER = re.compile(r'^\s*([^\s:=(),]+)\s*:(?![:=])(.*)$', re.DOTALL)
 
 
-def parse_function(text, kinds, *, label, coordinate_graphs=None) -> FunctionSpec:
+def parse_function(text, kinds, *, label, coordinate_graphs=None, _template=False) -> FunctionSpec:
     """Read a bare body, matching ``f(x)=``/``f(t)=``, or ``y=`` graph,
     each optionally after the source label ``f:`` (another label is refused).
 
@@ -198,10 +209,29 @@ def parse_function(text, kinds, *, label, coordinate_graphs=None) -> FunctionSpe
             text = header.group(1)
     reader = _FunctionReader(_tokens(text, conditions=True), kinds, formal, coordinate_graphs)
     ast = reader.read()
-    if problems(ast, len(reader.labels), vars=('x',)):
+    if problems(ast, len(reader.labels), vars=('x', 'y') if _template else ('x',)):
         raise ExprError('formula_unsupported', 'function exceeds expression limits or condition grammar')
     return FunctionSpec(ast, reader.labels, dependencies=list(reader.dependencies),
                         inlined_calls=list(reader.inlined_calls))
+
+
+def _link_call(spec, text, label, kinds, norm, graphs):
+    """Read the outer expression independently of the fully expanded XML proof.
+
+    Calls use the same formal argument. A bounded graph or a snapshot of
+    multiple graphs cannot certify such a live edge.
+    """
+    if len(spec.inlined_calls) != 1:
+        return
+    name, = spec.inlined_calls
+    parent = graphs[name]
+    if parent.inlined_calls and parent.call is None:
+        return
+    placeholder = FunctionSpec({'var': 'y'}, [])
+    template = parse_function(text, kinds, label=label, coordinate_graphs={name: placeholder}, _template=True)
+    bindings = parent.call.expanded_refs if parent.call else parent.refs
+    if len(bindings) + len(template.refs) <= MAX_NODES:
+        spec.call = GraphCall(norm[name], template.ast, template.refs, bindings + template.refs)
 
 
 def source_ref_names(spec, ctx):
@@ -285,6 +315,7 @@ def read_functions(infos, norm, ctx) -> None:
                 spec.domain = domain
             else:
                 raise ExprError('unsupported_signature', 'unsupported source function definition')
+            _link_call(spec, inputs[0], info['label'], kinds, norm, coordinate_graphs)
         except (ExprError, EvaluationError) as exc:
             reason = exc.reason if isinstance(exc, ExprError) else 'formula_unsupported'
             ctx.forced[name] = (reason, str(exc))
@@ -331,6 +362,14 @@ def _read_graph_points(infos, norm, ctx):
         ctx.function_points[name] = function, x
 
 
+def _source_indices(tree, indices):
+    """Reindex repeated bindings into the source parser's unique reference list."""
+    if 'ref' in tree:
+        return {'ref': indices[int(tree['ref'])]}
+    return {key: [_source_indices(child, indices) for child in value] if isinstance(value, list)
+            else value for key, value in tree.items()}
+
+
 def verify_function(spec, native_value, actual_ref_ids, expected_ref_ids, expected_ref_values, scale):
     """Verify the definition and bindings against source, not successful evaluation.
 
@@ -342,13 +381,27 @@ def verify_function(spec, native_value, actual_ref_ids, expected_ref_ids, expect
 
     if spec is None or expected_ref_ids is None or expected_ref_values is None:
         return 'not_checked', None
-    if len(expected_ref_ids) != len(spec.refs) or len(expected_ref_values) != len(spec.refs) or any(
+    count = 1 + len(spec.call.refs) if spec.call else len(spec.refs)
+    if len(expected_ref_ids) != count or None in expected_ref_ids or len(expected_ref_values) != len(spec.refs) or any(
             value is None or not isinstance(value, (int, float)) or isinstance(value, bool)
             or not math.isfinite(value) for value in expected_ref_values):
         return 'not_checked', None
     if not isinstance(native_value, dict) or actual_ref_ids != expected_ref_ids:
         return 'failed', None
-    if native_value.get('expr') != spec.ast or native_value.get('domain') != list(spec.domain):
+    expression = native_value.get('expr')
+    if spec.call:
+        from ..expr.validate import problems
+
+        # The base's refs come first, then the caller's. A source point
+        # coordinate used in both scopes appears twice in the native value.
+        positions = {binding: i for i, binding in enumerate(spec.refs)}
+        ordered = spec.call.expanded_refs
+        if any(b not in positions for b in ordered) or problems(expression, len(ordered), vars=('x',)):
+            return 'failed', None
+        indices = [positions[b] for b in ordered]
+        expression = _source_indices(expression, indices)
+        expected_ref_values = [expected_ref_values[i] for i in indices]
+    if expression != spec.ast or native_value.get('domain') != list(spec.domain):
         return 'failed', None
     actual = native_value.get('refs')
     if not isinstance(actual, list) or len(actual) != len(expected_ref_values):
@@ -362,7 +415,7 @@ def verify_function(spec, native_value, actual_ref_ids, expected_ref_ids, expect
         if status != 'passed':
             return status, difference
         delta = max(delta, difference)
-    if spec.inlined_calls:
+    if spec.inlined_calls and spec.call is None:
         # Matching the expanded expression does not verify the source call edge.
         return 'not_checked', None
     return 'passed', delta

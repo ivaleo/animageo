@@ -783,13 +783,13 @@ def test_point_coordinate_function_follows_drag_with_private_scalar_refs():
     assert eid(items, 'A') in deleted.elements
 
 
-def test_snapshot_of_coordinate_graph_call_still_follows_the_same_point():
+def test_linked_coordinate_graph_call_follows_the_same_point():
     doc, items = imported(coordinate_graph() + point('B', 2., 4.) + function_source(
         'f(t) = g(t) + x(B) - y(A)*t', 'f'))
     assert items['g']['category'] == 'editable', items['g']
-    assert items['f']['category'] == 'differs', items['f']
-    assert items['f']['value_check'] == 'not_checked'
-    assert items['f']['reason'] == 'value_unchecked'
+    assert items['f']['category'] == 'editable', items['f']
+    assert items['f']['value_check'] == 'passed'
+    assert operation(doc, items, 'f')['op'] == 'function.from_graph'
     assert set(items['f']['depends_on']) == {'g', 'A', 'B'}
     assert evaluator(function_value(doc, items, 'f'))(2.) == 1.
     moved = native.drag(doc, {}, eid(items, 'A'), (1., -4.))
@@ -799,7 +799,7 @@ def test_snapshot_of_coordinate_graph_call_still_follows_the_same_point():
 
 
 @pytest.mark.parametrize('edit', ['replace', 'delete'])
-def test_graph_call_snapshot_reports_that_it_will_not_follow_callee_edits(edit):
+def test_graph_call_follows_callee_edits(edit):
     from animageo.native.edit import delete
 
     doc, items = imported(coordinate_graph() + function_source('f(t) = g(t)', 'f'))
@@ -809,14 +809,12 @@ def test_graph_call_snapshot_reports_that_it_will_not_follow_callee_edits(edit):
         graph = operation(doc, items, 'g')
         graph['args']['expr']['ast'] = {'num': 100.}
         assert evaluator(function_value(doc, items, 'g'))(2.) == 100.
+        assert evaluator(function_value(doc, items, 'f'))(2.) == 100.
     else:
         doc = delete(doc, [eid(items, 'g')]).document
         assert eid(items, 'g') not in doc.elements
-        assert eid(items, 'f') in doc.elements
-    assert evaluator(function_value(doc, items, 'f'))(2.) == 5.
-    assert items['f']['value_check'] == 'not_checked'
-    assert 'снимок формулы без живой связи' in items['f']['detail'].lower()
-    assert 'g' in items['f']['detail']
+        assert eid(items, 'f') not in doc.elements
+    assert items['f']['value_check'] == 'passed'
     assert items['f']['depends_on'] == ['g']
 
 

@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bounds. A missing angle opens the corresponding end of the range.
   Use `native.bounded_inputs` to commit additional clamped input values
   with a user edit.
+- [`function.from_graph`](docs/native/ops/function.from_graph.md) keeps
+  imported graph calls linked when the base formula or its domain changes.
+  Calls use the existing expression limits after substitution.
 
 ### Fixed
 

@@ -34,6 +34,7 @@
     "function.extrema_interval": "sha256:0137342756a2eaae32ce40ae8482fd6d585d51fcf22902197550515ab187be53",
     "function.extrema_polynomial": "sha256:a268db8a55d0bf582f5c52c9c8cb73aa51c1803b2b94ce699c0d1690d6e76993",
     "function.extremum": "sha256:b58f29a49f2029587d4fc90b1c39ca23f6f39ace1bff49ec973bb357ae7f0430",
+    "function.from_graph": "sha256:87988d24aad9cd65a94178867dce76534aef5833aa34fafedb35c99f89fce725",
     "function.root": "sha256:ba26a9c2b7e0ddc3ae2f258b08f940914b2d99a6a0925e64ca7fde806a8fad01",
     "function.root_interval": "sha256:a3d2a23f20b3069c2c5bc2f379f73394618e55eac8264736c6750419029cee65",
     "function.root_near": "sha256:ea32e777c720b59db5426e18b35c29fe278548e526442ab27559b518e5e1080d",

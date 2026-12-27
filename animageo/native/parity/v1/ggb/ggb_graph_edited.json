@@ -1,0 +1,505 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_graph_edited",
+  "registry": "1.17",
+  "generatedBy": "animageo 1.36.1",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_graph_edited",
+    "operationRegistryVersion": "1.17",
+    "operations": {
+      "op_a": {
+        "id": "op_a",
+        "op": "number.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "a"
+          }
+        ]
+      },
+      "op_b": {
+        "id": "op_b",
+        "op": "number.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "b"
+          }
+        ]
+      },
+      "op_g": {
+        "id": "op_g",
+        "op": "function.expr",
+        "args": {
+          "refs": {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "ref",
+                "elementId": "a"
+              }
+            ]
+          },
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "op": "-",
+              "args": [
+                {
+                  "ref": 0
+                },
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          },
+          "min": {
+            "kind": "number",
+            "value": -2.0
+          },
+          "max": {
+            "kind": "number",
+            "value": 3.0
+          }
+        },
+        "outputs": [
+          {
+            "slot": "function",
+            "elementId": "g"
+          }
+        ]
+      },
+      "op_f": {
+        "id": "op_f",
+        "op": "function.from_graph",
+        "args": {
+          "refs": {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "ref",
+                "elementId": "b"
+              }
+            ]
+          },
+          "expr": {
+            "kind": "expr",
+            "ast": {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    {
+                      "var": "y"
+                    },
+                    {
+                      "var": "y"
+                    }
+                  ]
+                },
+                {
+                  "ref": 0
+                }
+              ]
+            }
+          },
+          "base": {
+            "kind": "ref",
+            "elementId": "g"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "function",
+            "elementId": "f"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "a": {
+        "id": "a",
+        "type": "number",
+        "displayName": "a",
+        "producer": {
+          "operationId": "op_a",
+          "slot": "number"
+        }
+      },
+      "b": {
+        "id": "b",
+        "type": "number",
+        "displayName": "b",
+        "producer": {
+          "operationId": "op_b",
+          "slot": "number"
+        }
+      },
+      "g": {
+        "id": "g",
+        "type": "function",
+        "displayName": "g",
+        "producer": {
+          "operationId": "op_g",
+          "slot": "function"
+        }
+      },
+      "f": {
+        "id": "f",
+        "type": "function",
+        "displayName": "f",
+        "producer": {
+          "operationId": "op_f",
+          "slot": "function"
+        }
+      }
+    },
+    "inputs": {
+      "a": {
+        "kind": "number",
+        "value": 2.0
+      },
+      "b": {
+        "kind": "number",
+        "value": -1.0
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -10,
+        -10,
+        10,
+        10
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 20.0,
+      "expect": {
+        "a": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "scalar"
+          }
+        },
+        "b": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": -1.0,
+            "unit": "scalar"
+          }
+        },
+        "f": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    {
+                      "if": [
+                        {
+                          "and": [
+                            {
+                              "cmp": ">=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": -2.0
+                                }
+                              ]
+                            },
+                            {
+                              "cmp": "<=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": 3.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "ref": 0
+                            },
+                            {
+                              "var": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "if": [
+                        {
+                          "and": [
+                            {
+                              "cmp": ">=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": -2.0
+                                }
+                              ]
+                            },
+                            {
+                              "cmp": "<=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": 3.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "ref": 0
+                            },
+                            {
+                              "var": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ref": 1
+                }
+              ]
+            },
+            "refs": [
+              2.0,
+              -1.0
+            ],
+            "domain": [
+              null,
+              null
+            ]
+          }
+        },
+        "g": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "op": "-",
+              "args": [
+                {
+                  "ref": 0
+                },
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "refs": [
+              2.0
+            ],
+            "domain": [
+              -2.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "change",
+      "inputs": {
+        "a": {
+          "kind": "number",
+          "value": 4.0
+        },
+        "b": {
+          "kind": "number",
+          "value": -2.0
+        }
+      },
+      "scale": 20.0,
+      "expect": {
+        "a": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 4.0,
+            "unit": "scalar"
+          }
+        },
+        "b": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": -2.0,
+            "unit": "scalar"
+          }
+        },
+        "f": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    {
+                      "if": [
+                        {
+                          "and": [
+                            {
+                              "cmp": ">=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": -2.0
+                                }
+                              ]
+                            },
+                            {
+                              "cmp": "<=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": 3.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "ref": 0
+                            },
+                            {
+                              "var": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "if": [
+                        {
+                          "and": [
+                            {
+                              "cmp": ">=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": -2.0
+                                }
+                              ]
+                            },
+                            {
+                              "cmp": "<=",
+                              "args": [
+                                {
+                                  "var": "x"
+                                },
+                                {
+                                  "num": 3.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "-",
+                          "args": [
+                            {
+                              "ref": 0
+                            },
+                            {
+                              "var": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ref": 1
+                }
+              ]
+            },
+            "refs": [
+              4.0,
+              -2.0
+            ],
+            "domain": [
+              null,
+              null
+            ]
+          }
+        },
+        "g": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "op": "-",
+              "args": [
+                {
+                  "ref": 0
+                },
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "refs": [
+              4.0
+            ],
+            "domain": [
+              -2.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "checks": {}
+    }
+  ]
+}
