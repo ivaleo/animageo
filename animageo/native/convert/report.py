@@ -253,7 +253,7 @@ def report_problems(report: dict, document: dict | None = None) -> list:
     if 'boolean_dependents' in report and report['boolean_dependents'] != boolean_dependents_of(elements):
         out.append('boolean_dependents does not match the visibility references')
     if 'interactivity' in report and report['interactivity'] != interactivity_of(
-            elements, {d['kind'] for d in report['dropped']}):
+            elements, {d['kind'] for d in report['dropped']}, document):
         out.append('interactivity does not match the report')
     types = dict(zip(names, (e.get('ggb_type') for e in elements)))
     for e in elements:

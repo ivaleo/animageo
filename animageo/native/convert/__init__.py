@@ -225,7 +225,7 @@ def _text_of(expr: str) -> str:
 
 def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None, name: str | None = None,
              empty_document: bool = False, style_input: bool = False,
-             label_placement: str = 'world', view_defaults: bool = False):
+             label_placement: str = 'world', view_defaults: bool = False, live_controls: bool = False):
     """A ``.ggb`` (path or bytes) as ``(document | None, import_report.v1)``.
 
     Limits refuse the file before parsing (:class:`ImportRefused`); each
@@ -243,6 +243,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
 
     ``view_defaults=True`` also carries the representable classic axes and grid
     and the source background. View and omitted-part diagnostics are opt-in.
+
+    With ``live_controls=True`` preserve independent checkboxes and supported
+    show conditions as validated metadata. The default keeps a saved frame.
     """
     from .. import content_hash
     from ... import __version__
@@ -402,6 +405,10 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             reason = ('3d', None)
         elif t == 'list':
             reason = ('list', None)
+        elif (live_controls and t == 'boolean' and 'boolean_value' in info and command is None
+              and info['label'] not in sc['outputs']):
+            ctx.free_numbers[n] = {'value': float(info['boolean_value']), 'checkbox': True,
+                                   'min': 0., 'max': 1., 'step': 1.}
         elif t in TYPES_UI:
             reason = ('ui_object', None)
         elif t == 'image':
@@ -611,6 +618,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     _prune(doc, keep | {helper for nid in keep for helper in helpers.get(nid, ())})
     from .ggb_inline import own_helpers
     own_helpers(doc, entries, helpers)
+    if live_controls:
+        from .ggb_visibility import bind_conditions
+        bind_conditions(doc, entries, sc['dropped'])
     from .ggb_paint_order import apply_ggb_paint_order
     apply_ggb_paint_order(doc, entries)
     if any(info.get('layer') for info in infos):
@@ -770,7 +780,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         'warnings': warnings,
         'document_hash': content_hash(document) if document is not None else None,
     }
-    if interactivity := interactivity_of(elements, dropped):
+    if interactivity := interactivity_of(elements, dropped, document):
         report['interactivity'] = interactivity
     if boolean_dependents := boolean_dependents_of(elements):
         report['boolean_dependents'] = boolean_dependents

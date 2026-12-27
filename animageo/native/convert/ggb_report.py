@@ -17,13 +17,16 @@ def classify_controls(entries):
             entry.update(category='interactive', reason=None, detail=None)
 
 
-def interactivity_of(elements, dropped):
+def interactivity_of(elements, dropped, document=None):
     """Return the lost kinds of interactivity in stable order."""
     kinds = {e['ggb_type'] for e in elements if e['category'] == 'interactive'}
+    appearance = (document or {}).get('appearance', {})
+    lost_conditions = (e for e in elements if e.get('visibility_condition', {}).get('value') is not None
+                       and not any('showIf' in appearance.get(eid, {}) for eid in e['native_ids']))
     flags = [
         ('checkbox', 'boolean' in kinds),
         ('button', 'button' in kinds),
-        ('condition', any(e.get('visibility_condition', {}).get('value') is not None for e in elements)),
+        ('condition', any(lost_conditions)),
         ('script', 'script' in dropped),
         ('animation', 'animation' in dropped),
     ]

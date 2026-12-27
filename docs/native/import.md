@@ -1105,8 +1105,23 @@ and numerical comparisons (`<`, `≤`, `>`, `≥`, `=`, `≟`, `≠`),
 including chained comparisons, saved measures and `x(A)` / `y(A)`.
 Unknown or unavailable values and unsupported syntax leave the raw flag in
 place and include the condition in the `conditional_visibility_dropped`
-warning. The condition itself is always reported as dropped: visibility
-does not recompute when an input changes.
+warning. By default the report lists the condition as dropped and the
+document keeps the saved visibility.
+
+Pass `live_controls=True` or use the CLI option `--live-controls` to keep
+supported conditions and independent checkboxes live (registry 1.17).
+The importer turns each independent checkbox without a script into an
+editable `number.free` with minimum 0, maximum 1 and step 1. The entry
+`appearance[id].control` is `{"kind": "checkbox"}`. The checked state
+corresponds to the value 1. A computed Boolean stays unsupported.
+
+For a rule with a retained target and compatible references, the
+importer writes [`appearance[id].showIf`](kernel.md#conditional-visibility-registry-117).
+Its base visibility starts at true because the saved flag already
+accounts for the rule. Evaluation, timeline sampling, paint and exports
+apply the rule to the current geometry. The report still records the
+initial visibility. A rule outside this grammar or the tree budget
+keeps its saved flag and the loss diagnostic.
 
 Every conditioned entry has `visibility_condition`. Its `expression` is the
 original GGB text, `refs` lists known references in source order as
@@ -1119,7 +1134,8 @@ conditions and entries with no native IDs. Saved Booleans carry
 
 The top-level `interactivity` list names the behaviours that did not transfer:
 `checkbox`, `button`, `condition` (resolved conditions only), `script` and
-`animation`. It may be empty. The original `dropped` entries are retained.
+`animation`. It may be empty. Transferred rules and controls are omitted
+from the reported losses.
 
 `lineStyle` types 0, 10, 15, 20 and 30 use the pixel sequences of
 [GeoGebra's `EuclidianStatic.getStroke`](https://github.com/geogebra/geogebra/blob/main/source/shared/common/src/main/java/org/geogebra/common/euclidian/EuclidianStatic.java).

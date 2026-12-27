@@ -326,11 +326,15 @@ class _Builder:
             rec.status, rec.reason, rec.detail = 'untranslated', forced[0], forced[1]
             return
         data = obj.data
+        info = self.ctx.free_numbers.get(name, {})
+        if info.get('checkbox'):
+            self.free_number(name, rec, info['value'], slider=info)
+            self.doc['appearance'].setdefault(self.element_of[name], {})['control'] = {'kind': 'checkbox'}
+            return
         if isinstance(obj, Var):
             if isinstance(data, Boolean):
                 rec.status, rec.reason = 'untranslated', 'ui_object'
                 return
-            info = self.ctx.free_numbers.get(name, {})
             # A forward reference may leave the classic Var empty even
             # when the XML supplies an independent, finite input later.
             value = info.get('value') if data is None and info.get('independent') else _literal(data)

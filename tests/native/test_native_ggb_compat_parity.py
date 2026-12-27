@@ -12,6 +12,7 @@ from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
+from tests.native.test_native_ggb_live_visibility import live, live_body
 
 
 def nested_body():
@@ -23,6 +24,11 @@ def nested_body():
 
 
 CASES = {
+    'ggb_live_visibility': (live_body, {
+        'show': {'gate': ('number', 1.)},
+        'step': {'gate': ('number', 1.), 'n': ('number', 1.)},
+        'boundary': {'P': ('point', [3., 0.])},
+    }),
     'ggb_normalized_parameter': (parameter_body, {
         'move': {'t': ('number', .25), 'A': ('point', [4., 0.])},
         'start': {'t': ('number', -.5)},
@@ -63,7 +69,10 @@ CASES = {
 
 def scene(name):
     body, changes = CASES[name]
-    doc, items = imported(body())
+    if body is live_body:
+        doc, _, items = live(body())
+    else:
+        doc, items = imported(body())
     assert all(row['category'] == 'editable' for row in items.values())
     doc['documentId'] = name
     cases = [{'name': 'saved'}] + [

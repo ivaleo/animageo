@@ -203,10 +203,15 @@ def free_inputs(doc, ids) -> list:
 
 
 def _drop_stale_rules(data, effects):
+    from .controls import control_problem
     from .visibility import rule_problem
     for el_id, entry in (data.get('appearance') or {}).items():
-        if (isinstance(entry, dict) and 'showIf' in entry
-                and rule_problem(entry['showIf'], data['elements'])):
+        if not isinstance(entry, dict):
+            continue
+        if 'control' in entry and control_problem(data, el_id, entry['control']):
+            del entry['control']
+            effects['removed'].setdefault('control', []).append(el_id)
+        if 'showIf' in entry and rule_problem(entry['showIf'], data['elements']):
             del entry['showIf']
             effects['removed'].setdefault('showIf', []).append(el_id)
 

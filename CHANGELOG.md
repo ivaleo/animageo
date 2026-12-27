@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- GeoGebra import can retain conditional visibility and checkboxes with
+  `native.from_ggb(..., live_controls=True)` or `--live-controls`. Rules use
+  typed element references and apply after geometry in timeline frames,
+  drawings and exports. The default keeps the saved visibility.
+- Registry 1.17 adds GeoGebra-specific operations for derived line gliders,
+  normalized points on arcs, circles and segments, collapsed regular
+  polygons and sliders with live bounds. Use `native.bounded_inputs` to
+  commit additional clamped input values with a user edit.
+
+### Fixed
+
+- GeoGebra commands, formulas and hidden helper objects now resolve forward
+  references in dependency order. Cycles and missing inputs are reported.
+  A named polygon side can stay defined when another vertex disappears.
+  A point on an imported derived line keeps the original affine frame
+  through dragging, animation and removal of a geometric condition.
+
 ## [1.36.1] - 2026-12-21
 
 ### Fixed

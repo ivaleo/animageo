@@ -176,7 +176,11 @@ class TestNative:
         current = native_api()['names']
         # A capability is additive; retain the previous API snapshot as the
         # compatibility baseline and pin this extension explicitly.
-        assert current['FEATURES']['value'] == snapshot['native']['names']['FEATURES']['value'] + ['fill_order', 'tangency', 'conic_elements', 'text.block', 'text.block.v2']
+        assert current['FEATURES']['value'] == snapshot['native']['names']['FEATURES']['value'] + [
+            'fill_order', 'tangency', 'conic_elements', 'text.block', 'text.block.v2', 'from_ggb.live_controls']
+        previous = snapshot['native']['names']['from_ggb']
+        assert current['from_ggb']['signature'] == previous['signature'][:-1] + ', live_controls=False)'
+        current['from_ggb'] = previous
         for name, expected in {
             'bounded_inputs': '(doc, *, inputs=None)',
             'layout_text_block': "(content, widthEm=30, size=1, align='left', *, text_style=None)",

@@ -63,6 +63,10 @@
           "drag": {
             "$ref": "#/$defs/dragHint"
           },
+          "control": {
+            "type": "object", "required": ["kind"], "additionalProperties": false,
+            "properties": {"kind": {"const": "checkbox"}}
+          },
           "showIf": {"$ref": "#/$defs/visibilityRule"},
           "polygonSide": {
             "description": "An imported segment representing a separate polygon side (registry 1.17).",

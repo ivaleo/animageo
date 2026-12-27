@@ -48,7 +48,7 @@ OP_RE = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$')
 TYPE_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 VERSION_RE = re.compile(r'^[0-9]+\.[0-9]+$')
 
-_GGB_APPEARANCE_FIELDS = ('polygonSide', 'showIf')
+_GGB_APPEARANCE_FIELDS = ('polygonSide', 'showIf', 'control')
 _TEXT_BLOCK_REGISTRIES = {'text-block/v1': '1.14', 'text-block/v2': '1.16'}
 
 _REQUIRED = ('format', 'documentId', 'operationRegistryVersion', 'operations', 'elements')
@@ -687,6 +687,10 @@ class _Structure:
                     self.add('/appearance' + _pointer(key) + '/role', 'role must be a string')
                 if isinstance(entry, dict) and 'drag' in entry:
                     self.drag(entry['drag'], '/appearance' + _pointer(key) + '/drag')
+                if isinstance(entry, dict) and 'control' in entry:
+                    from .controls import control_problem
+                    if problem := control_problem(doc, key, entry['control']):
+                        self.add('/appearance' + _pointer(key) + '/control', problem)
                 if isinstance(entry, dict) and 'showIf' in entry:
                     from .visibility import rule_problem
                     elements = doc.get('elements')
