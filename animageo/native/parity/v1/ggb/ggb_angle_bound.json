@@ -326,6 +326,65 @@
       }
     },
     {
+      "name": "undefined",
+      "inputs": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "kind": "point",
+          "value": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+          "state": "undefined",
+          "type": "number",
+          "reason": "upstream",
+          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.25,
+            "unit": "angle"
+          }
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+          "state": "undefined",
+          "type": "angle",
+          "reason": "coincident_points"
+        }
+      },
+      "checks": {}
+    },
+    {
       "name": "narrow",
       "inputs": {
         "0d178f00-10cc-5e64-b3a7-004058ad2948": {

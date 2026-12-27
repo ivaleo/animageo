@@ -494,10 +494,12 @@
           }
         },
         "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
-          "state": "undefined",
+          "state": "defined",
           "type": "number",
-          "reason": "upstream",
-          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+          "value": {
+            "value": 1.25,
+            "unit": "scalar"
+          }
         },
         "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
           "state": "defined",
@@ -508,10 +510,15 @@
           }
         },
         "ad958bda-23b7-5bca-a975-a12535038a18": {
-          "state": "undefined",
+          "state": "defined",
           "type": "circle",
-          "reason": "upstream",
-          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 1.25
+          }
         },
         "f4a8091e-3600-53b3-a8ef-24425be6a552": {
           "state": "undefined",
@@ -519,7 +526,9 @@
           "reason": "coincident_points"
         }
       },
-      "checks": {}
+      "checks": {
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed"
+      }
     },
     {
       "name": "input",

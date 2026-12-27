@@ -18,7 +18,8 @@ Contract (``docs/native/kernel.md``), per operation in dependency order:
 4. an input not ``defined`` → the worst input state
    (``error > unsupported > undefined``), ``reason: upstream``, ``cause`` =
    that input's ``cause`` or its ID; ties go to the first input in registry
-   slot order (list items in order);
+   slot order (list items in order). A temporarily undefined bound of
+   a linked slider leaves that end of the range open (registry 1.17);
 5. otherwise the implementation runs; a non-finite value becomes
    ``undefined/non_finite``, an exception ``error/internal`` plus a
    diagnostics entry.
@@ -37,7 +38,7 @@ from __future__ import annotations
 
 import heapq
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ..document import (
     NativeDocument,
@@ -426,6 +427,19 @@ class Arguments:
         return iter(self.refs)
 
 
+def available_args(record, resolved, states):
+    """Open just the undefined limits of a slider, retaining broken references.
+
+    Structural checks and dependency ordering still use the entire graph.
+    The effective bounds can differ at every sample, including inside a locus.
+    """
+    if record['op'] not in ('number.bounded', 'number.bounded_angle'):
+        return resolved
+    refs = [(slot, is_list, ids) for slot, is_list, ids in resolved.refs
+            if states[ids[0]]['state'] != 'undefined']
+    return replace(resolved, refs=refs) if len(refs) != len(resolved.refs) else resolved
+
+
 def _argument_status(op, record, doc, reg):
     """``(state, reason)`` of a structurally broken call, else :class:`Arguments`.
 
@@ -618,6 +632,7 @@ def evaluate(doc, *, inputs=None, _decisions=None, _visible=None) -> Evaluated:
                 continue
             if not targets:
                 continue
+        resolved = available_args(record, resolved, states)
         worst = None
         for _slot, _is_list, ids in resolved.refs:
             for ref in ids:

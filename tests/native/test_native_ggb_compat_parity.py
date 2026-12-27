@@ -73,6 +73,7 @@ CASES = {
         'input': {'n': ('number', .4)},
     }),
     'ggb_angle_bound': (lambda: bound_body('angle'), {
+        'undefined': {'B': ('point', [0., 0.])},
         'narrow': {'B': ('point', [1., 1.])},
         'input': {'n': ('angle', 4.)},
     }),

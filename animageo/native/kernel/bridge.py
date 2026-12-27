@@ -485,6 +485,10 @@ class _Runner:
         args = dict(self.constants)
         i = 0
         for k, (slot, is_list, types) in enumerate(self.layout):
+            if self.op_name in ('number.bounded', 'number.bounded_angle') and classic[i] is None:
+                # A failed geometric bound does not erase the raw slider input.
+                i += 1
+                continue
             items = []
             for j, type_ in enumerate(types):
                 if type_ == 'locus':
@@ -698,6 +702,10 @@ def build_construction(doc, *, inputs=None, seed=None):
             continue
         resolved = _argument_status(op, record, doc, reg)
         if isinstance(resolved, tuple):
+            continue
+        if op['op'] in ('number.bounded', 'number.bounded_angle') and any(
+                ref not in created for _slot, _is_list, refs in resolved.refs for ref in refs):
+            # A structurally broken dependency must not become an open bound.
             continue
         outs = sorted(bound.get(op_id, ()), key=lambda e: _slot_key(elements[e]['producer']['slot']))
         if not outs:

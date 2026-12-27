@@ -180,7 +180,7 @@ class _Subgraph:
     def run(self, mover_kind: str, t: float, trace_id: str):
         """The trace value at mover parameter ``t`` (``None`` when not defined)."""
         from ...registry import free_slot
-        from ..evaluate import INPUT_DEFAULTS, build_args, valid_input
+        from ..evaluate import INPUT_DEFAULTS, available_args, build_args, valid_input
         from . import IMPLEMENTATIONS, OpContext
         scope = self.scope
         doc = scope.doc
@@ -208,6 +208,7 @@ class _Subgraph:
                     for el_id in outs:
                         local[el_id] = state_record('error', elements[el_id]['type'], 'schema')
                     continue
+            resolved = available_args(record, resolved, states)
             if any(states[ref]['state'] != 'defined' for _s, _l, ids in resolved.refs for ref in ids):
                 for el_id in outs:
                     local[el_id] = state_record('undefined', elements[el_id]['type'], 'upstream')

@@ -509,7 +509,10 @@ order):
    order) that are not `defined`, take the worst state by
    `error > unsupported > undefined`, the first one on a tie; every output
    gets that state, `reason: "upstream"` and `cause` = that input's `cause`,
-   or its ID when it has none (so `cause` always names the root element);
+   or its ID when it has none (so `cause` always names the root element).
+   Registry 1.17 gives `number.bounded` and `number.bounded_angle` one
+   exception. A bound whose state is `undefined` leaves that side open
+   for this evaluation. Errors and unsupported inputs still propagate.
 6. otherwise the implementation runs (`ops/*.md`) on the input values; a
    `path` slot also receives the frame of its element (§5.5). A value with
    NaN/∞ becomes `undefined/non_finite`; an exception gives `error/internal`

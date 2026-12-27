@@ -289,8 +289,8 @@ def bounded_inputs(doc, *, inputs=None) -> dict:
     """Additional input changes to retain after a confirmed slider edit.
 
     Evaluate the proposed inputs and return just those bounded number or
-    angle inputs whose values the current limits changed. Undefined bounds
-    leave inputs untouched. Merge the returned entries into the same edit
+    angle inputs whose values the current limits changed. A temporarily
+    undefined limit leaves that end open. Merge the entries into the same edit
     to retain the clamped values when the range expands. Evaluation and
     timeline sampling themselves never write back to the document.
     """

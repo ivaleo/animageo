@@ -1331,8 +1331,9 @@ A bound that names a number or an angle on an independent slider uses
 [number.bounded](ops/number.bounded.md) or
 [number.bounded_angle](ops/number.bounded_angle.md). A geometric angle
 is measured in radians. A linked range is checked on every evaluation.
-An undefined bound or reversed range makes the slider undefined until
-the range recovers. For a confirmed input change, merge the result of
+A temporarily undefined limit opens that end of the range. If neither
+limit is available, the slider keeps its input value. A reversed interval
+is undefined. For a confirmed input change, merge the result of
 `native.bounded_inputs(doc, inputs=proposed)` into the same transaction
 to retain any constrained values when the range expands.
 

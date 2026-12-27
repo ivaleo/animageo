@@ -13,7 +13,10 @@ Registry 1.17 · group `number` · beta · see [kernel.md](../kernel.md).
 Each bound is a numeric literal or a reference to a number. A linked
 geometric angle supplies a [measure.angle](measure.angle.md) in radians.
 A bound may itself depend on other inputs. It participates in dependency
-ordering and cycle checks. An undefined bound makes the output undefined.
+ordering and cycle checks. A temporarily undefined limit leaves that end
+open. The opposite limit still applies. When both limits are undefined,
+use the input unchanged. A bound whose state is `error` or `unsupported`
+still propagates that state to the slider.
 If the lower bound exceeds the upper bound, or the step is nonpositive, the
 result is `invalid_parameter`.
 

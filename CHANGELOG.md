@@ -17,8 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Registry 1.17 adds GeoGebra-specific operations for derived line gliders,
   normalized points on arcs, circles and segments, collapsed regular
   polygons, numbered ray and arc intersections and sliders with live
-  bounds. Use `native.bounded_inputs` to
-  commit additional clamped input values with a user edit.
+  bounds. A missing angle opens the corresponding end of the range.
+  Use `native.bounded_inputs` to commit additional clamped input values
+  with a user edit.
 
 ### Fixed
 

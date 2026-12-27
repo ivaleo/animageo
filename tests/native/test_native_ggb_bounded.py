@@ -72,7 +72,7 @@ def test_forward_angle_bound_is_live_in_radians_and_not_quantized(kind, operatio
     assert native.bounded_inputs(restored, inputs={**narrow, **committed}) == {}
     assert native.dump(restored) == doc
     vanished = {b: xy(0., 0.)}
-    assert native.evaluate(restored, inputs=vanished).elements[n]['reason'] == 'upstream'
+    assert native.evaluate(restored, inputs=vanished).elements[n]['value'] == {'value': 1.25, 'unit': unit}
     assert native.bounded_inputs(restored, inputs=vanished) == {}
     assert bridge_values(doc, narrow)[2][n]['value'] == pytest.approx(math.pi/4)
 
@@ -162,3 +162,78 @@ def test_bounded_number_locus_samples_the_current_limits():
         locus = ev.elements['l']['value']
         assert locus['range'] == [.5, end]
         assert locus['points'][0] == [.5, 0.] and locus['points'][-1] == [end, 0.]
+
+
+@pytest.mark.parametrize('kind', ['numeric', 'angle'])
+@pytest.mark.parametrize('attrs,low,high', [
+    ('min="0" max="theta"', 0., 1.1),
+    ('min="theta" max="1"', -.4, 1.),
+    ('min="theta" max="theta"', -.4, 1.1),
+    ('min="theta"', -.4, 1.1),
+    ('max="theta"', -.4, 1.1),
+])
+def test_a_temporarily_undefined_bound_leaves_only_its_own_side_open(kind, attrs, low, high):
+    from animageo.geo.lib_elements import Point
+    body = bound_body(kind).replace('min="0" max="theta"', attrs)
+    doc, rows = imported(body)
+    n, b = eid(rows, 'n'), eid(rows, 'B')
+    input_kind = 'number' if kind == 'numeric' else 'angle'
+    for raw, expected in [(-.4, low), (1.1, high)]:
+        value = {'kind': input_kind, 'value': raw}
+        changes = {b: xy(0., 0.), n: value}
+        ev = native.evaluate(doc, inputs=changes)
+        assert ev.elements[eid(rows, 'theta')]['state'] == 'undefined'
+        assert ev.elements[n]['value']['value'] == expected
+        assert native.bounded_inputs(doc, inputs=changes) == (
+            {} if expected == raw else {n: {'kind': input_kind, 'value': expected}})
+        classic, names, exported = bridge_values(doc, changes)
+        assert exported[n]['value'] == expected
+        for x, y in [(1., 1.), (0., 0.), (1., 1.)]:
+            classic.update(names.by_id[b], Point([x, y]))
+            classic.rebuild()
+            same_as_evaluate(classic, names, doc, {b: xy(x, y), n: value})
+
+
+def test_damaged_boundary_or_its_operation_is_still_an_error():
+    doc, rows = imported(bound_body())
+    n = eid(rows, 'n')
+    bound = producer(doc, rows, 'n')['args']['max']
+    helper = doc['elements'][bound['elementId']]['producer']['operationId']
+    doc['operations'][helper]['op'] = 'unknown.future_operation'
+    assert native.evaluate(doc).elements[n]['state'] == 'unsupported'
+    assert bridge_values(doc)[2][n] is None
+    bound['elementId'] = 'missing'
+    state = native.evaluate(doc).elements[n]
+    assert state['state'] == 'error' and state['reason'] == 'dangling_ref'
+
+
+def test_locus_samples_open_an_undefined_limit_at_one_parameter():
+    from tests.native.conftest import DocBuilder, ref
+    b = DocBuilder('linked-locus', registry_version='1.17').free('A', 0., 0.)
+    b.number('m', .5, min=0., max=1.)
+    expr = {'op': '/', 'args': [{'num': 1.}, {'ref': 0}]}
+    b.op('op_hi', 'number.expression', {'expr': {'kind': 'expr', 'ast': expr},
+         'refs': {'kind': 'list', 'items': [ref('m')]}}, [('number', 'hi', 'number')])
+    b.op('op_n', 'number.bounded', {'max': ref('hi')}, [('number', 'n', 'number')])
+    b.doc['inputs']['n'] = num(3.)
+    b.op('op_s', 'segment.from_point_length', {'start': ref('A'), 'length': ref('n')},
+         [('segment', 's', 'segment'), ('end', 'B', 'point')])
+    b.op('op_locus', 'locus.of_point', {'trace': ref('B'), 'mover': ref('m')}, [('locus', 'l', 'locus')])
+    assert native.validate(b.doc) == []
+    ev = native.evaluate(b.doc)
+    samples = ev.elements['l']['value']['points']
+    assert samples[0] == [3., 0.] and samples[-1] == [1., 0.]
+
+
+def test_seeking_a_frame_with_missing_angle_preserves_the_slider_key():
+    doc, rows = imported(bound_body())
+    n, b = eid(rows, 'n'), eid(rows, 'B')
+    timeline = {'version': 2, 'keyframes': [
+        {'t': 0., 'values': {n: 2., b: [1., 1.]}},
+        {'t': 1., 'values': {n: 2., b: [0., 0.]}},
+        {'t': 2., 'values': {n: 2., b: [0., 1.]}}]}
+    for t, expected in [(1., 2.), (2., math.pi/2), (0., math.pi/4), (1., 2.)]:
+        ev = native.evaluate(doc, timeline=timeline, t=t)
+        assert ev.elements[n]['value']['value'] == pytest.approx(expected)
+        assert ev.elements[eid(rows, 'c')]['value']['r'] == pytest.approx(expected)
+    assert doc['inputs'][n] == num(1.25)
