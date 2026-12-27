@@ -1,0 +1,605 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_geometric_bound",
+  "registry": "1.17",
+  "generatedBy": "animageo 1.36.1",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_geometric_bound",
+    "operationRegistryVersion": "1.17",
+    "operations": {
+      "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf": {
+        "id": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "4c92d719-9afb-5248-9ad1-f5008e4e5184"
+          }
+        ],
+        "seq": 2
+      },
+      "ec6aeb85-6d6f-563b-946c-334913eddbfd": {
+        "id": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+          }
+        ],
+        "seq": 3
+      },
+      "a602bd3f-ef10-501b-96fc-4f0b3a651add": {
+        "id": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
+        "op": "point.free",
+        "args": {},
+        "outputs": [
+          {
+            "slot": "point",
+            "elementId": "0d178f00-10cc-5e64-b3a7-004058ad2948"
+          }
+        ],
+        "seq": 4
+      },
+      "0d816b1f-3802-5289-a5d9-31bdfd372555": {
+        "id": "0d816b1f-3802-5289-a5d9-31bdfd372555",
+        "op": "angle.by_points",
+        "args": {
+          "a": {
+            "kind": "ref",
+            "elementId": "4c92d719-9afb-5248-9ad1-f5008e4e5184"
+          },
+          "vertex": {
+            "kind": "ref",
+            "elementId": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+          },
+          "b": {
+            "kind": "ref",
+            "elementId": "0d178f00-10cc-5e64-b3a7-004058ad2948"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "angle",
+            "elementId": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+          }
+        ],
+        "seq": 5
+      },
+      "48d9f18d-4d54-5629-92a8-f2ecadc430ee": {
+        "id": "48d9f18d-4d54-5629-92a8-f2ecadc430ee",
+        "op": "measure.angle",
+        "args": {
+          "angle": {
+            "kind": "ref",
+            "elementId": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "1e6348af-f2f3-50d7-bab6-1bbed708eae8"
+          }
+        ]
+      },
+      "3ae041bc-1cc2-540b-81e6-23f35867ea31": {
+        "id": "3ae041bc-1cc2-540b-81e6-23f35867ea31",
+        "op": "number.bounded",
+        "args": {
+          "min": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "step": {
+            "kind": "number",
+            "value": 0.1
+          },
+          "max": {
+            "kind": "ref",
+            "elementId": "1e6348af-f2f3-50d7-bab6-1bbed708eae8"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "666a9962-5c3d-53e1-95f0-e0ac9523916d"
+          }
+        ],
+        "seq": 1
+      },
+      "16776152-92ab-51a2-9143-dc6d2a939449": {
+        "id": "16776152-92ab-51a2-9143-dc6d2a939449",
+        "op": "circle.center_radius",
+        "args": {
+          "center": {
+            "kind": "ref",
+            "elementId": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1"
+          },
+          "radius": {
+            "kind": "ref",
+            "elementId": "666a9962-5c3d-53e1-95f0-e0ac9523916d"
+          }
+        },
+        "outputs": [
+          {
+            "slot": "circle",
+            "elementId": "ad958bda-23b7-5bca-a975-a12535038a18"
+          }
+        ],
+        "seq": 6
+      }
+    },
+    "elements": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "id": "4c92d719-9afb-5248-9ad1-f5008e4e5184",
+        "type": "point",
+        "producer": {
+          "operationId": "6a0dded1-ff9f-5bdf-bf0d-c2c1a67d22bf",
+          "slot": "point"
+        },
+        "displayName": "A",
+        "paintOrder": 4
+      },
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "id": "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1",
+        "type": "point",
+        "producer": {
+          "operationId": "ec6aeb85-6d6f-563b-946c-334913eddbfd",
+          "slot": "point"
+        },
+        "displayName": "O",
+        "paintOrder": 5
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "id": "0d178f00-10cc-5e64-b3a7-004058ad2948",
+        "type": "point",
+        "producer": {
+          "operationId": "a602bd3f-ef10-501b-96fc-4f0b3a651add",
+          "slot": "point"
+        },
+        "displayName": "B",
+        "paintOrder": 6
+      },
+      "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+        "id": "f4a8091e-3600-53b3-a8ef-24425be6a552",
+        "type": "angle",
+        "producer": {
+          "operationId": "0d816b1f-3802-5289-a5d9-31bdfd372555",
+          "slot": "angle"
+        },
+        "displayName": "theta",
+        "paintOrder": 1
+      },
+      "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+        "id": "1e6348af-f2f3-50d7-bab6-1bbed708eae8",
+        "type": "number",
+        "displayName": "",
+        "producer": {
+          "operationId": "48d9f18d-4d54-5629-92a8-f2ecadc430ee",
+          "slot": "number"
+        },
+        "origin": {
+          "kind": "auto",
+          "source": "3ae041bc-1cc2-540b-81e6-23f35867ea31"
+        },
+        "paintOrder": 3
+      },
+      "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+        "id": "666a9962-5c3d-53e1-95f0-e0ac9523916d",
+        "type": "number",
+        "producer": {
+          "operationId": "3ae041bc-1cc2-540b-81e6-23f35867ea31",
+          "slot": "number"
+        },
+        "displayName": "n",
+        "paintOrder": 2
+      },
+      "ad958bda-23b7-5bca-a975-a12535038a18": {
+        "id": "ad958bda-23b7-5bca-a975-a12535038a18",
+        "type": "circle",
+        "producer": {
+          "operationId": "16776152-92ab-51a2-9143-dc6d2a939449",
+          "slot": "circle"
+        },
+        "displayName": "c",
+        "paintOrder": 0
+      }
+    },
+    "inputs": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "kind": "point",
+        "value": [
+          1.0,
+          0.0
+        ]
+      },
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "kind": "point",
+        "value": [
+          0.0,
+          0.0
+        ]
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "kind": "point",
+        "value": [
+          0.0,
+          1.0
+        ]
+      },
+      "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+        "kind": "number",
+        "value": 1.25
+      }
+    },
+    "appearance": {
+      "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+        "visible": false,
+        "locked": true,
+        "role": "aux",
+        "label": {
+          "mode": "none"
+        }
+      },
+      "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      },
+      "ad958bda-23b7-5bca-a975-a12535038a18": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -8.0,
+        -6.0,
+        8.0,
+        6.0
+      ]
+    },
+    "bindings": {
+      "legacyNames": {
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": "A",
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": "O",
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": "B",
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": "theta",
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": "n",
+        "ad958bda-23b7-5bca-a975-a12535038a18": "c"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 16.0,
+      "expect": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 1.0
+          }
+        },
+        "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.5707963267948966,
+            "unit": "angle"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.25,
+            "unit": "scalar"
+          }
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 1.25
+          }
+        },
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+          "state": "defined",
+          "type": "angle",
+          "value": {
+            "vertex": [
+              0.0,
+              0.0
+            ],
+            "a0": 0.0,
+            "a1": 1.5707963267948966,
+            "size": 1.5707963267948966
+          }
+        }
+      },
+      "checks": {
+        "0d816b1f-3802-5289-a5d9-31bdfd372555:sides": "passed",
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed"
+      }
+    },
+    {
+      "name": "narrow",
+      "inputs": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "kind": "point",
+          "value": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 0.7853981633974483,
+            "unit": "angle"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 0.7853981633974483,
+            "unit": "scalar"
+          }
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 0.7853981633974483
+          }
+        },
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+          "state": "defined",
+          "type": "angle",
+          "value": {
+            "vertex": [
+              0.0,
+              0.0
+            ],
+            "a0": 0.0,
+            "a1": 0.7853981633974483,
+            "size": 0.7853981633974483
+          }
+        }
+      },
+      "checks": {
+        "0d816b1f-3802-5289-a5d9-31bdfd372555:sides": "passed",
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed"
+      }
+    },
+    {
+      "name": "undefined",
+      "inputs": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "kind": "point",
+          "value": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+          "state": "undefined",
+          "type": "number",
+          "reason": "upstream",
+          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "state": "undefined",
+          "type": "number",
+          "reason": "upstream",
+          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "undefined",
+          "type": "circle",
+          "reason": "upstream",
+          "cause": "f4a8091e-3600-53b3-a8ef-24425be6a552"
+        },
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+          "state": "undefined",
+          "type": "angle",
+          "reason": "coincident_points"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "input",
+      "inputs": {
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "kind": "number",
+          "value": 0.4
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "0d178f00-10cc-5e64-b3a7-004058ad2948": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 1.0
+          }
+        },
+        "1e6348af-f2f3-50d7-bab6-1bbed708eae8": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.5707963267948966,
+            "unit": "angle"
+          }
+        },
+        "4c92d719-9afb-5248-9ad1-f5008e4e5184": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 0.0
+          }
+        },
+        "666a9962-5c3d-53e1-95f0-e0ac9523916d": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 0.4,
+            "unit": "scalar"
+          }
+        },
+        "6a59dffd-a74d-5ce8-b9ad-a91a091af3d1": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "ad958bda-23b7-5bca-a975-a12535038a18": {
+          "state": "defined",
+          "type": "circle",
+          "value": {
+            "c": [
+              0.0,
+              0.0
+            ],
+            "r": 0.4
+          }
+        },
+        "f4a8091e-3600-53b3-a8ef-24425be6a552": {
+          "state": "defined",
+          "type": "angle",
+          "value": {
+            "vertex": [
+              0.0,
+              0.0
+            ],
+            "a0": 0.0,
+            "a1": 1.5707963267948966,
+            "size": 1.5707963267948966
+          }
+        }
+      },
+      "checks": {
+        "0d816b1f-3802-5289-a5d9-31bdfd372555:sides": "passed",
+        "16776152-92ab-51a2-9143-dc6d2a939449:matches": "passed"
+      }
+    }
+  ]
+}

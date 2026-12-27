@@ -198,6 +198,7 @@ __all__ = [
     'dumps',
     'evaluate',
     'free_inputs',
+    'bounded_inputs',
     'from_construction',
     'from_ggb',
     'layout_labels',
@@ -281,6 +282,36 @@ def evaluate(doc, *, inputs=None, t=None, timeline=None) -> Evaluated:
     ev.t = sample['t']
     ev.visible = sample['visible']
     return ev
+
+
+def bounded_inputs(doc, *, inputs=None) -> dict:
+    """Additional input changes to retain after a confirmed slider edit.
+
+    Evaluate the proposed inputs and return just those bounded number or
+    angle inputs whose values the current limits changed. Undefined bounds
+    leave inputs untouched. Merge the returned entries into the same edit
+    to retain the clamped values when the range expands. Evaluation and
+    timeline sampling themselves never write back to the document.
+    """
+    from .kernel.evaluate import check_inputs
+    doc = as_document(doc)
+    targets = [out['elementId'] for op in doc.operations.values()
+               if op['op'] in ('number.bounded', 'number.bounded_angle') for out in op['outputs']]
+    if not targets:
+        check_inputs(doc, inputs)
+        return {}
+    states = _evaluate(doc, inputs=inputs).elements
+    values = dict(doc.inputs)
+    values.update(inputs or {})
+    changed = {}
+    for eid in targets:
+        state = states.get(eid, {})
+        if state.get('state') != 'defined' or eid not in values:
+            continue
+        value = state['value']['value']
+        if value != values[eid]['value']:
+            changed[eid] = {'kind': values[eid]['kind'], 'value': value}
+    return changed
 
 
 def check(doc, checks=None, *, inputs=None, relations=None, trials=0, seed=None) -> CheckReport:

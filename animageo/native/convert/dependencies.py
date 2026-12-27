@@ -21,6 +21,8 @@ def _references(ctx, node):
     if node.command is not None:
         yield from (v for v in node.command.inputs if isinstance(v, str))
     for name in node.outputs:
+        if node.free and name in ctx.slider_refs:
+            yield from ctx.slider_refs[name].values()
         if name in ctx.functions:
             from .ggb_function import source_ref_names
             yield from source_ref_names(ctx.functions[name], ctx)

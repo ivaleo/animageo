@@ -30,6 +30,7 @@ from collections import ChainMap
 
 from ..values import Detailed, Undefined, defined_record, is_finite_value, state_record
 from . import op
+from .number import limits
 
 SAMPLES = 256
 TWO_PI = 2 * math.pi
@@ -147,13 +148,8 @@ def _path_range(scope, mover_op, ctx):
     return Undefined('unsupported_signature')
 
 
-def _number_range(mover_op, ctx):
-    lo = mover_op['args'].get('min')
-    hi = mover_op['args'].get('max')
-    if not (isinstance(lo, dict) and lo.get('kind') == 'number' and isinstance(hi, dict)
-            and hi.get('kind') == 'number'):
-        return Undefined('unsupported_signature')
-    t0, t1 = float(lo['value']), float(hi['value'])
+def _number_range(bounds, ctx):
+    t0, t1 = bounds['min'], bounds['max']
     tol = ctx.tol.decide_scalar
     ctx.decide('empty_range', t1 - t0, tol)
     if t1 - t0 <= tol:
@@ -246,7 +242,7 @@ def mover_signature(doc, mover_id: str):
     name = doc.operations[op_id]['op']
     if el['type'] == 'point' and name in ('point.on_path', 'point.on_ggb_line'):
         return op_id, 'pathParameter'
-    if el['type'] == 'number' and name == 'number.free':
+    if el['type'] == 'number' and name in ('number.free', 'number.bounded'):
         return op_id, 'number'
     return None
 
@@ -264,13 +260,14 @@ def of_point(args, ctx):
         return {'locus': Undefined('unsupported_signature')}
     mover_op_id, kind = signature
     mover_op = doc.operations[mover_op_id]
-    if kind == 'number' and not all(isinstance(mover_op['args'].get(k), dict)
-                                    and mover_op['args'][k].get('kind') == 'number' for k in ('min', 'max')):
-        return {'locus': Undefined('unsupported_signature')}
+    if kind == 'number':
+        bounds = limits(mover_op['args'], scope.states)
+        if len(bounds) != 2:
+            return {'locus': Undefined('unsupported_signature')}
     trace_op_id = doc.elements[trace_id]['producer']['operationId']
     if trace_op_id not in _downstream_ops(scope, mover_op_id):
         return {'locus': Undefined('not_dependent')}
-    rng = _path_range(scope, mover_op, ctx) if kind == 'pathParameter' else _number_range(mover_op, ctx)
+    rng = _path_range(scope, mover_op, ctx) if kind == 'pathParameter' else _number_range(bounds, ctx)
     if isinstance(rng, Undefined):
         return {'locus': rng}
     t0, t1, closed = rng

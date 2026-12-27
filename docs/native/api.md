@@ -83,6 +83,7 @@ Values, states and reasons (kernel.md §5–§7); checks and the general case (c
 - `EVALUATED_FORMAT = 'animageo-evaluated/v1'`
 - `class Evaluated(document_id, scale, elements, diagnostics, tolerances, library='', registry='1.17', computed=<factory>, t=None, visible=None)` — The result of `evaluate()`; `to_dict()` is `animageo-evaluated/v1`.
 - `evaluate(doc, *, inputs=None, t=None, timeline=None)` — Values, states and reasons of every element of `doc`.
+- `bounded_inputs(doc, *, inputs=None)` — Additional input updates to keep when committing an edit to a [linked slider](ops/number.bounded.md).
 - `project(doc, element_id, xy, *, inputs=None)` — The path parameter of the point of a path nearest to `xy`.
 - `project_input(doc, element_id, xy, *, inputs=None)` — The input of a `point.on_path` point at the point of a path nearest to `xy`: `{"kind": "pathParameter", "value"}`, on a conic with `pathKind` and on a hyperbola with the nearest `branch` (1.14.0, kernel.md §16).
 - `drag(doc, inputs, element_id, target)` — Move the point `element_id` towards `target` by changing input values: `{"inputs", "status"}`, `status` one of `ok`, `clamped`, `no_convergence`, `singular`; a refusal returns the given `inputs` object. A dependent point moves through `appearance.<id>.drag.via` (1.12.0, kernel.md §8.1).

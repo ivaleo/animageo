@@ -170,7 +170,7 @@ class TestNative:
         assert native_api()['all'] == sorted(snapshot['native']['all'] +
             ['UnsupportedGlyphError', 'layout_text_block', 'normalize_text_block', 'text_block_plain_text',
              'TextBlockError', 'validate_text_block', 'validate_text_formula', 'text_block_glyph_codes',
-             'text_block_glyph_paths'])
+             'text_block_glyph_paths', 'bounded_inputs'])
 
     def test_signatures(self, snapshot):
         current = native_api()['names']
@@ -178,6 +178,7 @@ class TestNative:
         # compatibility baseline and pin this extension explicitly.
         assert current['FEATURES']['value'] == snapshot['native']['names']['FEATURES']['value'] + ['fill_order', 'tangency', 'conic_elements', 'text.block', 'text.block.v2']
         for name, expected in {
+            'bounded_inputs': '(doc, *, inputs=None)',
             'layout_text_block': "(content, widthEm=30, size=1, align='left', *, text_style=None)",
             'normalize_text_block': '(text)',
             'text_block_plain_text': '(content)',

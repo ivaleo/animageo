@@ -140,5 +140,123 @@
     },
     "math": "docs/native/ops/number.expression.md",
     "signatureHash": "sha256:505399eccb4aa57b83b582daf2430cec60b49bbfefe864ef30e6d27f4429fb9f"
+  },
+  {
+    "op": "number.bounded",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "min",
+        "type": "number"
+      },
+      {
+        "slot": "max",
+        "type": "number"
+      }
+    ],
+    "params": [
+      {
+        "slot": "step",
+        "type": "number",
+        "unit": null,
+        "optional": true,
+        "text": "slider step for the interface, > 0 (invalid_parameter otherwise); the value is not snapped"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "number",
+        "type": "number"
+      }
+    ],
+    "free": {
+      "kind": "number"
+    },
+    "branch": null,
+    "undefined": [
+      "invalid_parameter",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "number",
+    "phrases": {
+      "ru": "{number} — число"
+    },
+    "math": "docs/native/ops/number.bounded.md",
+    "signatureHash": "sha256:34422247371ff688e1780b616a42e64297728cd2dbdeef6b9ec6fb996d604a26",
+    "inputSets": [
+      [
+        "min"
+      ],
+      [
+        "max"
+      ],
+      [
+        "min",
+        "max"
+      ]
+    ]
+  },
+  {
+    "op": "number.bounded_angle",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "min",
+        "type": "number"
+      },
+      {
+        "slot": "max",
+        "type": "number"
+      }
+    ],
+    "params": [
+      {
+        "slot": "step",
+        "type": "number",
+        "unit": "angle",
+        "optional": true,
+        "text": "slider step for the interface in radians, > 0 (invalid_parameter otherwise); the value is not snapped"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "number",
+        "type": "number"
+      }
+    ],
+    "free": {
+      "kind": "angle"
+    },
+    "branch": null,
+    "undefined": [
+      "invalid_parameter",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "number",
+    "phrases": {
+      "ru": "{number} — угол-параметр"
+    },
+    "math": "docs/native/ops/number.bounded_angle.md",
+    "signatureHash": "sha256:2fdb2de4b33141998a38a4f6c71924f4e44a2b1f41d1069ec0589bfd515cc2ed",
+    "inputSets": [
+      [
+        "min"
+      ],
+      [
+        "max"
+      ],
+      [
+        "min",
+        "max"
+      ]
+    ]
   }
 ]

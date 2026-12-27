@@ -712,10 +712,11 @@ operation — `op:` + the key of its first output; `documentId` —
 
 ## 3. Translation
 
-Free objects first (a point → `point.free`, a number or slider →
-`number.free` / `number.angle` with `min`, `max`, `step`), then the commands
-in the classic order. A command whose input did not translate makes the
-closure. Multi-output commands (intersections, tangents, bisectors of lines,
+The importer schedules classic commands, XML expressions and slider
+dependencies together. XML order breaks ties and provides the drawing
+order. A formula can refer to an input defined later. Cycles and missing
+names produce separate `dependency_cycle` and `missing_reference`
+diagnostics. A command whose input did not translate makes the closure. Multi-output commands (intersections, tangents, bisectors of lines,
 sector-line intersections) choose the slot of each classic output by value:
 one evaluation of a probe document that binds every slot (decision 9; the
 order of the classic is not static — C3). A point on a path gets its
@@ -1246,10 +1247,19 @@ function label is omitted and reported as `label_type_unsupported`.
 Numeric slider bounds come from `<slider min max>` and their step from
 `<animation step>` (the legacy `slider step` is also accepted). Numeric
 literal bounds and positive steps go to `number.free` / `number.angle`.
-Dynamic, nonfinite or inconsistent bounds and invalid steps have
-`slider_range_dropped`; the saved number remains editable without these
-constraints. Native number operations retain a step for UI consumers and
-clamp to bounds; they do not quantize values. The slider bar and its label
+A bound that names a number or an angle on an independent slider uses
+[number.bounded](ops/number.bounded.md) or
+[number.bounded_angle](ops/number.bounded_angle.md). A geometric angle
+is measured in radians. A linked range is checked on every evaluation.
+An undefined bound or reversed range makes the slider undefined until
+the range recovers. For a confirmed input change, merge the result of
+`native.bounded_inputs(doc, inputs=proposed)` into the same transaction
+to retain any constrained values when the range expands.
+
+Unsupported expressions, nonfinite or inconsistent literals and invalid
+steps have `slider_range_dropped`. The saved number remains editable
+without these constraints. A step is an editing hint, so evaluated values
+can lie between steps. The slider bar and its label
 are not drawn and have `slider_display_dropped`. No timeline is synthesized:
 `playing=true` is `dropped: animation`, while
 `animation_settings_dropped` lists playing, speed, type and step even for

@@ -410,10 +410,8 @@ def _free_specs(doc, base_eval, values_in):
         kind = record['free']['kind']
         info = {}
         if kind == 'number':
-            for name in ('min', 'max'):
-                arg = op['args'].get(name)
-                if isinstance(arg, dict) and arg.get('kind') == 'number':
-                    info[name] = float(arg['value'])
+            from .ops.number import limits
+            info = limits(op['args'], base_eval.elements)
         elif kind == 'pathParameter':
             info = _path_range(doc, op, base_eval)
         out.append((el_id, kind, info))

@@ -89,6 +89,7 @@ class Context:
     saved_conic_matrices: dict = field(default_factory=dict)  # raw XML evidence for native conics
     free_points: dict = field(default_factory=dict)   # classic name → [x, y] of a free point
     free_numbers: dict = field(default_factory=dict)  # classic name → {value, min?, max?, step?, angle?}
+    slider_refs: dict = field(default_factory=dict)   # free number → min/max source names
     xml_types: dict = field(default_factory=dict)     # classic name → GGB element type
     forced: dict = field(default_factory=dict)        # classic name → (reason, detail) decided by the caller
     appearance: dict = field(default_factory=dict)    # classic name → appearance entry
@@ -294,6 +295,16 @@ class _Builder:
             if v is not None and math.isfinite(float(v)):
                 args[k] = _num(v)
         op = 'number.angle' if angle else 'number.free'
+        refs = self.ctx.slider_refs.get(name)
+        if refs:
+            from .ggb_slider import bound_arguments
+            rec.inputs = list(dict.fromkeys(refs.values()))
+            linked = bound_arguments(self, rec, refs)
+            if linked is None:
+                rec.status, rec.reason = 'closure', 'depends_on_unsupported'
+                return
+            args.update(linked)
+            op = 'number.bounded_angle' if angle else 'number.bounded'
         self.doc['operations'][op_id] = {'id': op_id, 'op': op, 'args': args,
                                          'outputs': [{'slot': 'number', 'elementId': None}]}
         eid = self.add_element(name, rec, op_id, 'number', 'number')

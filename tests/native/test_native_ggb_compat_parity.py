@@ -7,6 +7,7 @@ from animageo.native import parity
 from animageo.native._fixture_compare import same_fixture
 from tests.native.conftest import NATIVE_DIR
 from tests.native.ggb_synth import command, point
+from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
@@ -21,6 +22,20 @@ def nested_body():
 
 
 CASES = {
+    'ggb_numeric_bounds': (numeric_body, {
+        'lower': {'lo': ('number', 2.)},
+        'upper': {'a': ('number', -.5)},
+        'invalid': {'lo': ('number', 4.)},
+    }),
+    'ggb_geometric_bound': (bound_body, {
+        'narrow': {'B': ('point', [1., 1.])},
+        'undefined': {'B': ('point', [0., 0.])},
+        'input': {'n': ('number', .4)},
+    }),
+    'ggb_angle_bound': (lambda: bound_body('angle'), {
+        'narrow': {'B': ('point', [1., 1.])},
+        'input': {'n': ('angle', 4.)},
+    }),
     'ggb_bisector_parameter': (bisector_body, {
         'stretch': {'B': ('point', [8., 0.])},
         'tilt': {'B': ('point', [4., 2.])},

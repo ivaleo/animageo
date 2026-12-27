@@ -19,6 +19,8 @@ compared exactly. `locus` is not in the families `path`, `curve` or `linear`
 
 1. **Mover.** A `point` mover must be the point of `point.on_path`; a `number`
    mover the number of `number.free` with both params `min` and `max`.
+   Registry 1.17 also supports `number.bounded` with both current limits,
+   and `point.on_ggb_line` with the line's imported affine frame.
    Anything else (a free point has no one-dimensional range) →
    `unsupported/unsupported_signature`.
 2. **Dependence.** The producer of `trace` must be a dependent of the

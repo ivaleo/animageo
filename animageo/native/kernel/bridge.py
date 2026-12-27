@@ -97,6 +97,15 @@ def classic_name(element_id: str) -> str:
     return 'e_' + re.sub(r'[^A-Za-z0-9_]', '_', element_id)
 
 
+def number_input_name(doc, names, el_id):
+    """Classic variable of a numeric edit, separate from a bounded output."""
+    source = doc.elements[el_id]['producer']['operationId']
+    op = doc.operations.get(source)
+    name = names[el_id]
+    # Element names always start with e_, so this prefix cannot collide.
+    return 'input_' + name if op and op['op'] == 'number.bounded' else name
+
+
 def build_names(element_ids) -> Names:
     """Classic names of ``element_ids``; a collision gets ``_2``, ``_3``… in ID order."""
     by_id = {}
@@ -487,6 +496,11 @@ class _Runner:
                 items.append(Input(type_, value, None, self.ids[k][j] if self.ids is not None else None))
             args[slot] = items if is_list else items[0]
         input_value = self.free_input
+        if self.op_name == 'number.bounded':
+            if classic[i] is None:
+                return none
+            input_value = {'kind': 'number', 'value': float(classic[i])}
+            i += 1
         if self.path_frame is not None:
             producer_op, producer_layout = self.path_frame
             values = {}
@@ -551,7 +565,8 @@ class _LocusRunner:
     def _inputs(self):
         inputs = {}
         for el_id, kind in self.free_ids:
-            element = self.construction.objectByName(self.names.by_id[el_id])
+            name = number_input_name(self.doc, self.names.by_id, el_id) if kind == 'number' else self.names.by_id[el_id]
+            element = self.construction.objectByName(name)
             data = getattr(element, 'data', None)
             if kind == 'point' and data is not None:
                 value = from_classic('point', data)
@@ -668,7 +683,7 @@ def build_construction(doc, *, inputs=None, seed=None):
                 construction.add(Element(names.by_id[outs[0]], Point(value['value'])))
                 created.add(outs[0])
                 continue
-            if free['kind'] == 'number':     # a level-0 Var with the kernel value (clamped), None if undefined
+            if op['op'] == 'number.free':    # a level-0 Var with the kernel value (clamped), None if undefined
                 result = IMPLEMENTATIONS[op['op']](dict(resolved.params), OpContext(tol, input=value))
                 number = result.get(elements[outs[0]]['producer']['slot'])
                 if isinstance(number, Detailed):
@@ -679,6 +694,12 @@ def build_construction(doc, *, inputs=None, seed=None):
                 continue
         layout = [(slot, is_list, [elements[r]['type'] for r in ids]) for slot, is_list, ids in resolved.refs]
         input_names = [names.by_id[r] for _slot, _is_list, ids in resolved.refs for r in ids]
+        if op['op'] == 'number.bounded':
+            # Drive the raw input, then recompute the visible value from
+            # the current bounds even if only a bound was animated.
+            name = number_input_name(doc, names.by_id, outs[0])
+            construction.add(Var(name, float(value['value'])))
+            input_names.append(name)
         if op['op'] == 'locus.of_point':
             for el_id in outs:
                 construction.add(Element(names.by_id[el_id], None))

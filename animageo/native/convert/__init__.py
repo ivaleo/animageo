@@ -320,6 +320,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         return getattr(el, 'data', None)
 
     from .ggb_visibility import condition_report, resolve_visibility
+    from .ggb_slider import read_bounds
     unresolved_visibility = resolve_visibility(infos, by_label, point_of)
     properties = [w for info in infos for w in property_warnings(info, sc['view'], label_placement=label_placement)]
     invalid_sliders = {w['ggb_name'] for w in properties if w['code'] == 'slider_range_dropped'}
@@ -386,7 +387,12 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         if t in ('numeric', 'angle') and info.get('value') is not None:
             slider = info.get('slider', {})
             if info['label'] in invalid_sliders:
-                slider = {}
+                refs = read_bounds(info, by_label, norm)
+                if refs:
+                    ctx.slider_refs[n] = refs
+                    info['slider_refs'] = list(dict.fromkeys(display[r] for r in refs.values()))
+                else:
+                    slider = {}
             ctx.free_numbers[n] = {'value': info['value'], 'angle': t == 'angle',
                                    'independent': command is None, **slider}
         reason = None
@@ -487,6 +493,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         deps = [d for d in names_in(info.get('inputs', []), labels) if d != label]
         if n in ctx.functions:
             deps = ctx.functions[n].dependencies
+        if 'slider_refs' in info:
+            deps = info['slider_refs']
         if t == 'text' and info.get('command') == 'Expression':
             info['text'] = _text_of(info['inputs'][0]) if info.get('inputs') else ''
             deps = [d for d in deps if d not in ('text',)]
@@ -717,7 +725,11 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         if names:
             entry['names'] = names[:50]
         drop_list.append(entry)
-    warnings = [*properties, *wire_warnings]
+    linked_sliders = {e['name'] for e in entries if 'slider_refs' in e['info']
+                      and any(doc['operations'][doc['elements'][eid]['producer']['operationId']]['op']
+                              in ('number.bounded', 'number.bounded_angle') for eid in e['native_ids'])}
+    warnings = [w for w in properties if w['code'] != 'slider_range_dropped' or w['ggb_name'] not in linked_sliders]
+    warnings.extend(wire_warnings)
     if protocol_steps_dropped:
         warnings.append({'code': 'protocol_steps_dropped',
                          'detail': 'Construction protocol groups contradict the dependency order.'})

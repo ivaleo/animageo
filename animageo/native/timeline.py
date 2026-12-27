@@ -424,7 +424,7 @@ def _clamp_number(doc, el_id, value: float) -> float:
 
 def timeline_to_bridge(doc, timeline) -> dict:
     """The classic keyframe JSON v2 of ``timeline`` for the scene of the bridge."""
-    from .kernel.bridge import build_names
+    from .kernel.bridge import build_names, number_input_name
     doc = as_document(doc)
     norm = normalize_timeline(doc, timeline)
     names = build_names(doc.elements).by_id
@@ -442,7 +442,8 @@ def timeline_to_bridge(doc, timeline) -> dict:
             if kind == 'point':
                 values[names[el_id]] = [at[k][0], at[k][1]]
             elif kind == 'number':
-                values[names[el_id]] = _clamp_number(doc, el_id, at[k])
+                name = number_input_name(doc, names, el_id)
+                values[name] = at[k] if name != names[el_id] else _clamp_number(doc, el_id, at[k])
             else:
                 d = at[k] - at[k - 1] if k > 0 else 0.0
                 values[names[el_id]] = {'tparam': at[k],
