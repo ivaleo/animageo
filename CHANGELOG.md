@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through dragging, animation and removal of a geometric condition.
 - Imported intersection names follow a structurally shared point of the
   two paths when the saved coordinates identify both branches uniquely.
+  The report flags ambiguous names at contact and at part boundaries.
 
 ## [1.36.1] - 2026-12-21
 

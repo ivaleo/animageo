@@ -329,6 +329,17 @@ The helpers test the same local distance gaps and length tolerance as the
 intersection solver. Part filters apply only to the selected root.
 Explicitly undefined saved values must still match an undefined evaluation.
 
+A verified saved position can leave future names ambiguous. With a
+second index at contact, a pair of names at a double root or named roots
+outside a segment or ray, the report adds `intersection_branch_ambiguous`
+for the affected names. The warning identifies the retained slot and
+the alternative or explains how the second point is treated at contact.
+The import keeps the XML assignment, including a defined second output
+after an undefined first one. Reopening in GeoGebra can put that point
+in the first output. Review the affected names and dependent construction
+before treating a moving scene as equivalent. The warning is separate
+from `value_check`, which compares the saved position alone.
+
 If a plain segment with an all-zero carrier evaluates to a segment, the
 comparison uses the saved endpoints and their length, when available. If
 an undefined dependency prevents rebuilding it, the saved carrier still

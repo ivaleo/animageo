@@ -974,7 +974,7 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
     """Bind each output of a ``byValue`` operation to the slot whose value matches it."""
     from ..kernel.evaluate import evaluate, _order
     from ..document import op_dependencies
-    from .ggb_intersection import bind_shared, shared_bindings
+    from .ggb_intersection import bind_shared, shared_bindings, warn_branch
     if not builder.by_value and not builder.on_path:
         return {}
     gated_roots = {}  # named point → generated helper before its distinctness gate
@@ -1033,24 +1033,20 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
         for out in builder.doc['operations'][op_id]['outputs']:
             out['slot'] = by_id[out['elementId']]
             builder.doc['elements'][out['elementId']]['producer']['slot'] = out['slot']
-        if op['op'] == 'intersect.ggb_ray_arc' and (all(values.values()) or selected[0] != outputs[0][1]):
-            builder.warnings.append({'code': 'intersection_branch_ambiguous', 'name': outputs[0][0],
-                                     'detail': 'The saved arc and ray select slot ' + selected[0]
-                                               + '. GeoGebra may follow a different branch after a drag.'})
+        states = {s: ev.elements[e] for s, e in probe_ids.items()}
+        # Some files retain a finite second point at a double root.
+        # When the saved value verifies it, keep that branch contract.
+        slot = selected[0]
+        saved_contact = (states[slot].get('detail', {}).get('multiplicity') == 2 and values[slot] is not None
+                         and compare(expected[0], values[slot], scale)[0] == 'passed')
+        warn_branch(builder, op, info, selected, states, saved_contact)
         bindings = shared_bindings(builder, op, outputs, selected, values, ev, scale, gated_roots)
-        if info.get('distinct_second'):
+        if info.get('distinct_second') and not saved_contact:
             from .ggb_indexed_intersection import distinct_second_root
-            slot, = selected
-            state = ev.elements[probe_ids[slot]]
-            # Some files retain a finite second point at a double root.
-            # When the saved value verifies it, keep that branch contract.
-            saved_contact = (state.get('detail', {}).get('multiplicity') == 2 and values[slot] is not None
-                             and compare(expected[0], values[slot], scale)[0] == 'passed')
-            if not saved_contact:
-                name = outputs[0][0]
-                gated_roots[builder.element_of[name]] = distinct_second_root(
-                    builder, op_id, builder.records[name], binding=bindings.get(name))
-                continue
+            name = outputs[0][0]
+            gated_roots[builder.element_of[name]] = distinct_second_root(
+                builder, op_id, builder.records[name], binding=bindings.get(name))
+            continue
         bind_shared(builder, bindings)
     return {}
 

@@ -106,3 +106,35 @@ def bind_shared(builder, bindings):
         builder.doc['operations'][oid] = {'id': oid, 'op': operation, 'args': args,
                                          'outputs': [{'slot': 'point', 'elementId': eid}]}
         builder.doc['elements'][eid]['producer'] = {'operationId': oid, 'slot': 'point'}
+
+
+def warn_branch(builder, op, info, selected, states, saved_contact):
+    """Report ambiguous name assignments separately from equation failures."""
+    if builder.ctx.prefix != 'ggb' or op['op'] not in (*_PAIR, 'intersect.ggb_ray_arc'):
+        return
+    outputs = info['outputs']
+    defined = sum(s.get('state') == 'defined' for s in states.values())
+    contact = any(s.get('detail', {}).get('multiplicity') == 2 for s in states.values())
+    filtered = any(s.get('reason') == 'outside_part' for s in states.values())
+    for (name, provisional), slot in zip(outputs, selected):
+        if name not in builder.ctx.display:
+            continue
+        alternative = 'second' if slot == 'first' else 'first'
+        if op['op'] == 'intersect.ggb_ray_arc':
+            if defined < 2 and slot == provisional:
+                continue
+            detail = (f'The arc and ray use slot {slot}. After a drag GeoGebra can '
+                      f'assign this name to {alternative} instead.')
+        elif info.get('distinct_second') and contact:
+            policy = 'retains the second point' if saved_contact else 'requires two distinct points'
+            detail = (f'At contact the carrier has one double root. The import {policy}. '
+                      'GeoGebra can change whether the second index is defined after a move.')
+        elif len(outputs) == 2 and filtered:
+            detail = (f'The import keeps slot {slot}. One or both roots are outside the path. '
+                      f'GeoGebra can assign this name to {alternative} when a single root is admissible.')
+        elif len(outputs) == 2 and contact:
+            detail = (f'The roots coincide at contact. The import keeps slot {slot}. '
+                      f'The saved coordinates cannot distinguish it from {alternative}.')
+        else:
+            continue
+        builder.warnings.append({'code': 'intersection_branch_ambiguous', 'name': name, 'detail': detail})
