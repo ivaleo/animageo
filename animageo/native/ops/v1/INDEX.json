@@ -89,6 +89,7 @@
     "number.expression": "sha256:505399eccb4aa57b83b582daf2430cec60b49bbfefe864ef30e6d27f4429fb9f",
     "number.free": "sha256:1b23a21461be5d9d3b96461a10823bfc46c347a8bc7da320cffa91e36bca6f2a",
     "point.at_distance": "sha256:502a94cc805fd807497a7b5a5e5b63088dec178422408840a2f754d98c861fa3",
+    "point.at_parameter": "sha256:b8f8c2731b32b41d0ba991883ea584fa02b8187dea1bcb7f1ee185d8308323cc",
     "point.center": "sha256:72226b6a4de7942d76e49ef33880d34ffe0c316aa9b787bdbaba3d12a0163935",
     "point.closest": "sha256:75d52848e5699863005a819907c866fc141483bf50ecc12e42e5b349e88b07c5",
     "point.divide": "sha256:fff526a27a4a155d9b6b7bf7d215e2f6baa4b37d24388e7c1974d28b7795c658",

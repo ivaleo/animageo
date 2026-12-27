@@ -256,14 +256,18 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             refs, types, attrs = args[:3], 'ppp' + 'i' * (len(args) - 3), ('a0',)
             prefix, output_kind = ('triangle_center' if name == 'TriangleCenter' else 'trilinear'), 'point'
         elif name == 'Point':
-            if len(args) != 2 or kinds.get(args[0]) != 'segment':
+            if len(args) != 2 or kinds.get(args[0]) not in ('segment', 'arc', 'conicpart', 'conic'):
                 continue
-            t = _constant_parameter(args[1], kinds)
-            if t is None:
+            named = kinds.get(args[1]) == 'numeric'
+            t = None if named else _constant_parameter(args[1], kinds)
+            if not named and t is None:
                 continue
-            refs, types, attrs = args[:1], 'si', ('a0',)
+            path_type = {'segment': 's', 'conic': 'c'}.get(kinds[args[0]], 'a')
+            refs, types, attrs = args if named else args[:1], path_type + ('n' if named else 'i'), ('a0',)
             prefix, output_kind = 'point', 'point'
-            row, adapter = None, ('point_on_segment', t)
+            # Keep the pre-1.17 lowering for a literal on a segment.
+            adapter = ('point_on_segment' if types == 'si' else 'point_at_parameter', t)
+            row = None
         elif name == 'Segment':
             if len(args) != 2 or kinds.get(args[0]) != 'point':
                 continue
@@ -354,7 +358,14 @@ def build_small_geometry(builder, cmd, inputs, rec):
     adapter, t = cmd.source_adapter
     refs = [builder.arg_for(n, '', ()) for n in inputs]
     first, second = {'ref': 0}, {'ref': 1}
-    if adapter == 'point_on_segment':
+    if adapter == 'point_at_parameter':
+        from .construction import _Untranslated
+        types = [builder.doc['elements'].get(arg.get('elementId'), {}).get('type') for arg in refs]
+        if types[0] not in ('circle', 'segment', 'arc') or t is None and types[1] != 'number':
+            raise _Untranslated('unsupported_signature', 'параметр точки на этом пути не поддерживается')
+        op, slot = 'point.at_parameter', 'point'
+        args = {'path': refs[0], 'parameter': refs[1] if t is None else _num(t)}
+    elif adapter == 'point_on_segment':
         ends = [emit(f'end-{i}', 'polygon.vertex', {'of': refs[0], 'k': _num(i)}, 'vertex', 'point')
                 for i in (1, 2)]
         ast = binary('+', binary('*', {'num': 1 - t}, first), binary('*', {'num': t}, second))

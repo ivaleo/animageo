@@ -486,10 +486,12 @@ Some GGB signatures lower directly from XML without adding registry operations:
   The native angle, text inserts and rotations use the live minor
   angle. A missing style or styles 0, 2 and 3 are not imported for two
   segments. Parallel carriers retain the native undefined state.
-- `Point(segment, t)` accepts finite constant expressions and clamps
-  the parameter to `[0, 1]`. It interpolates the live ordered endpoints
-  without adding a draggable path parameter. Named numeric inputs are
-  not treated as constants.
+- `Point(path, t)` on a segment, arc or circle accepts a named number
+  or a finite constant expression. A named number remains a dependency.
+  [`point.at_parameter`](ops/point.at_parameter.md) clamps the normalized
+  parameter to `[0, 1]`. A constant on a segment retains the earlier
+  interpolation of the live ordered endpoints. None of these forms adds
+  a draggable path parameter.
 - `Segment(A, B * Polygon(P, Q, R))` uses the second argument as a point,
   not as a length. It scales `B` about the origin by the triangle's
   unsigned area. The saved start and unnormalized carrier coefficients

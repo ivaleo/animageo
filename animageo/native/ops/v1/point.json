@@ -503,5 +503,46 @@
     },
     "math": "docs/native/ops/point.on_ggb_line.md",
     "signatureHash": "sha256:db364001ad6b6b4031e1ff1c36be0b74339761982381de45e62f835b5944d488"
+  },
+  {
+    "op": "point.at_parameter",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "path",
+        "type": "path"
+      },
+      {
+        "slot": "parameter",
+        "type": "number"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "point",
+        "type": "point"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "unsupported_signature",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "on_path",
+        "text": "the point lies on the segment, arc or circle"
+      }
+    ],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "point_on_path",
+    "phrases": {
+      "ru": "{point} — точка на {path} с параметром {parameter}"
+    },
+    "math": "docs/native/ops/point.at_parameter.md",
+    "signatureHash": "sha256:b8f8c2731b32b41d0ba991883ea584fa02b8187dea1bcb7f1ee185d8308323cc"
   }
 ]

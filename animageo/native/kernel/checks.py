@@ -198,6 +198,7 @@ def _nearest_on_both(args, result, tol):
 
 @register_check('point.on_path', 'on_path')
 @register_check('point.on_ggb_line', 'on_path')
+@register_check('point.at_parameter', 'on_path')
 def _on_path(args, result, tol):
     x, y = _xy(result['point'])
     return distance_to_path(x, y, args['path'].type, args['path'].value, scale=tol.scale)

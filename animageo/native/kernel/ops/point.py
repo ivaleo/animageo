@@ -49,6 +49,18 @@ def _on_path(path, inp, ctx):
             if point is None else point}
 
 
+@op('point.at_parameter')
+def at_parameter(args, ctx):
+    """GeoGebra Point(path, t) uses a normalized interval even on a circle."""
+    path = args['path']
+    if path.type not in ('segment', 'arc', 'circle'):
+        return {'point': Undefined('unsupported_signature')}
+    t = min(1., max(0., args['parameter'].value['value']))
+    if path.type == 'circle':
+        t = math.tau * t - math.pi
+    return _on_path(path, {'value': t}, ctx)
+
+
 @op('point.on_locus')
 def on_locus(args, ctx):
     """A dependent normalized parameter, as in GeoGebra Point(locus, t)."""

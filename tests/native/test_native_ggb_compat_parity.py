@@ -7,6 +7,7 @@ from animageo.native import parity
 from animageo.native._fixture_compare import same_fixture
 from tests.native.conftest import NATIVE_DIR
 from tests.native.ggb_synth import command, point
+from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
@@ -22,6 +23,12 @@ def nested_body():
 
 
 CASES = {
+    'ggb_normalized_parameter': (parameter_body, {
+        'move': {'t': ('number', .25), 'A': ('point', [4., 0.])},
+        'start': {'t': ('number', -.5)},
+        'end': {'t': ('number', 2.)},
+        'coincident': {'A': ('point', [0., 0.])},
+    }),
     'ggb_numeric_bounds': (numeric_body, {
         'lower': {'lo': ('number', 2.)},
         'upper': {'a': ('number', -.5)},
@@ -84,7 +91,7 @@ def test_import_only_operations_cannot_be_parsed_as_native_commands():
     assert special
     for name in special:
         assert deferred_op(name) and lexicon.lookup(name) == []
-    for body in (collapsed_polygon_body, bisector_body):
+    for body in (collapsed_polygon_body, bisector_body, parameter_body, bound_body, lambda: bound_body('angle')):
         doc, _ = imported(body())
         printed = native.print_commands(doc)
         unsupported = [i for i in printed.issues if i.code == 'unprintable_operation']
