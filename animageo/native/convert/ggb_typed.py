@@ -124,25 +124,6 @@ def read_expressions(infos, norm, ctx, constr):
                 read(inp, text, 'vector')
 
 
-def commands_with_source(constr, ctx):
-    """Insert recovered commands before the next classic command's helpers."""
-    pending = sorted(ctx.source_commands, key=lambda c: ctx.order[c.outputs[0]])
-    recovered = {name for cmd in pending for name in cmd.outputs}
-    result, chunk = [], []
-    for cmd in constr.commands:
-        if any(str(getattr(o, 'name', o)) in recovered for o in cmd.outputs):
-            continue
-        chunk.append(cmd)
-        names = [str(getattr(o, 'name', o)) for o in cmd.outputs]
-        order = [ctx.order[o] for o in names if o in ctx.order]
-        if order:
-            while pending and ctx.order[pending[0].outputs[0]] < min(order):
-                result.append(pending.pop(0))
-            result.extend(chunk)
-            chunk = []
-    return result + pending + chunk
-
-
 def build_expression(builder, name):
     """Emit one typed source definition after resolving all operands."""
     from .construction import _Untranslated

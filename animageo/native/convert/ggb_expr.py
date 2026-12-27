@@ -58,7 +58,8 @@ class ExprError(ValueError):
     expression of GeoGebra this module knows) or ``formula_unsupported``
     (read, but not a formula of the kernel); ``detail`` — for people."""
 
-    def __init__(self, reason: str, detail: str):
+    def __init__(self, reason: str, detail: str, *, missing=None):
+        self.missing = missing
         super().__init__(f'{reason}: {detail}')
         self.reason = reason
         self.detail = detail[:300]
@@ -374,7 +375,7 @@ class _Reader:
             if name[:1].isupper():
                 raise ExprError('formula_unsupported', 'в выражении есть команда, которой нет в формулах')
             raise ExprError('formula_unsupported', f'функции {name[:40]} нет в формулах')
-        raise ExprError('parse_error', f'неизвестное имя {name[:40]}')
+        raise ExprError('parse_error', f'неизвестное имя {name[:40]}', missing=name)
 
 
 def parse_number(text: str, kinds: dict, *, variables=()):

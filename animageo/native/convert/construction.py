@@ -1,7 +1,7 @@
 """Classic ``Construction`` → document by the table ``dsl_map.json`` (plan L5 §3.4).
 
-:func:`translate` walks the free objects and then ``constr.commands`` in the
-order of the construction (topological), looks every command up by its
+:func:`translate` walks all definitions in dependency order, looks up each
+command by its
 classic key (``strFullCommand``) and builds operations of the registry with
 IDs ``uuid5(namespace, key)`` (:mod:`.keys`). What does not translate gets a
 reason; what depends on it is the closure. The document is checked by
@@ -110,6 +110,7 @@ class Context:
     angle_formulas: dict = field(default_factory=dict)
     typed_formulas: dict = field(default_factory=dict)  # source/phantom → (AST, normalized refs, point|vector, text)
     typed_errors: dict = field(default_factory=dict)    # source/phantom → explicit formula refusal
+    missing_refs: dict = field(default_factory=dict)    # output → first missing source label
     source_commands: list = field(default_factory=list)  # XML commands absent from the classic graph
     function_analysis: dict = field(default_factory=dict)  # source output -> grouped analysis plan
     tangency: dict = field(default_factory=dict)      # source output -> grouped tangency plan
@@ -304,6 +305,10 @@ class _Builder:
     def free_object(self, name):
         from ...geo.lib_vars import AngleSize, Boolean, Var
         obj = self.constr.objectByName(name)
+        if isinstance(obj, Var) and KeyMaker.is_phantom(name):
+            key = self.key_for(name, 'value', (str(_literal(obj.data)),), 0)
+            self.record(name, key=key, status='constant')
+            return
         rec = self.record(name, key=self.key_for(name), command=None, inputs=[])
         forced = self.ctx.forced.get(name)
         if forced:
@@ -1030,40 +1035,10 @@ def _project_on_path(builder: _Builder, points):
 
 def translate(constr, ctx: Context) -> Translation:
     """Translate ``constr`` with what ``ctx`` knows; see the module doc."""
-    from ...geo.lib_vars import Var
     from ..kernel.evaluate import evaluate
+    from .dependencies import populate
     builder = _Builder(constr, ctx)
-    from .ggb_typed import commands_with_source
-    commands = commands_with_source(constr, ctx)
-    produced = set()
-    for cmd in commands:
-        for o in cmd.outputs:
-            produced.add(str(getattr(o, 'name', o)))
-    free = [e.name for e in constr.elements if e.name not in AXES and e.name not in produced]
-    free += [v.name for v in constr.vars if v.name not in produced]
-    free = list(dict.fromkeys(free))          # a name twice (a damaged file): one free object
-    # an expression of a .ggb the classic did not parse (its saved value is a free object of the
-    # classic): the formula the import read itself, in its place among the commands (1.10.0a3)
-    source_formulas = (set(ctx.formulas) | set(ctx.functions) | set(ctx.function_points)
-                       | set(ctx.typed_formulas) | set(ctx.typed_errors) | set(ctx.locus_points))
-    pending = sorted((n for n in source_formulas if n not in produced), key=lambda n: ctx.order.get(n, 10 ** 6))
-    for name in sorted(free, key=lambda n: ctx.order.get(n, 10 ** 6)):
-        if name in source_formulas:
-            continue
-        obj = constr.objectByName(name)
-        if isinstance(obj, Var) and KeyMaker.is_phantom(name):
-            builder.record(name, key=builder.key_for(name, 'value', (str(_literal(obj.data)),), 0),
-                           status='untranslated', reason='formula_unsupported')
-            builder.records[name].status = 'constant'
-            continue
-        builder.free_object(name)
-    for cmd in commands:
-        named = [ctx.order[o] for o in (str(getattr(o, 'name', o)) for o in cmd.outputs) if o in ctx.order]
-        while pending and named and ctx.order.get(pending[0], 10 ** 6) < min(named):
-            builder.source_definition(pending.pop(0))
-        builder.command(cmd)
-    for name in pending:
-        builder.source_definition(name)
+    populate(builder)
     doc = _validate(builder)
     ev0 = evaluate(doc)
     scale = float(ev0.tolerances.scale)

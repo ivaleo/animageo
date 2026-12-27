@@ -194,13 +194,15 @@ def _read_formulas(infos, norm, ctx, built_by_command, parse_number, ExprError) 
             continue
         n = norm[info['label']]
         forced = ctx.forced.get(n)
-        if forced is not None and forced[0] != 'parse_error' or forced is None and n not in built_by_command:
+        if forced is not None and forced[0] != 'parse_error':
             continue
         if t == 'angle' and forced is None:
             continue
         try:
             ast, refs = parse_number(info['inputs'][0], kinds)
         except ExprError as exc:
+            if exc.missing and (forced or n not in built_by_command):
+                ctx.missing_refs[n] = exc.missing
             if forced is not None and exc.reason == 'formula_unsupported':
                 ctx.forced[n] = (exc.reason, exc.detail)
             continue
@@ -247,7 +249,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from ..registry import REGISTRY_VERSION
     from .ggb import (COMMANDS_3D, DEFAULT_JS, PLACEABLE, TYPES_3D, TYPES_FORMULA, TYPES_UI, canonical_commands,
                       ggb_value, parse_xml, read_ggb, scan, text_extras, view_bounds)
-    from .ggb_expr import ExprError, names_in, parse_number
+    from .ggb_expr import ExprError, _NAME, names_in, parse_number
     from ..document import iter_refs
     from .keys import make_id
     from .style import appearance, ggb_style, layer_overrides, property_warnings
@@ -354,6 +356,13 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         ctx.order[n] = info['order']
         t = info['type']
         command = info.get('command')
+        if command in dsl_map().by_ggb and command != 'Function' and not info.get('invalid_inputs'):
+            for text in info.get('inputs', ()):
+                token = text.strip()
+                if (_NAME.fullmatch(token) and token not in labels and token not in ('true', 'false', 'pi', 'π',
+                       'ℯ', 'xAxis', 'yAxis') and token not in sc['outputs']):
+                    ctx.missing_refs[n] = token
+                    break
         matrix = info.get('matrix')
         if t == 'conic' and matrix is not None and None not in matrix:
             ctx.saved_conic_matrices[n] = matrix
@@ -712,7 +721,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                          'detail': 'Construction protocol groups contradict the dependency order.'})
     for w in tr.warnings:
         warnings.append({'code': w['code'], **({'ggb_name': display.get(w['name'], w['name'])}
-                                                 if w.get('name') else {})})
+                                                 if w.get('name') else {}),
+                         **({'detail': w['detail'][:500]} if w.get('detail') else {})})
     for label in sc.get('duplicates', []):
         if {'code': 'duplicate_definition', 'ggb_name': label} not in warnings:
             warnings.append({'code': 'duplicate_definition', 'ggb_name': label})
