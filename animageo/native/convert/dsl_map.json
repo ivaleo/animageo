@@ -5641,6 +5641,7 @@
   }
  },
  "opsWithoutClassic": {
+  "intersect.ggb_ray_arc": "literal indices count distinct admissible roots of the arc and ray",
   "number.bounded": "slider bounds are read from GeoGebra element attributes",
   "number.bounded_angle": "angle slider bounds are read from GeoGebra element attributes",
   "point.at_parameter": "an explicit normalized parameter is read from the GeoGebra source",

@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   drawings and exports. The default keeps the saved visibility.
 - Registry 1.17 adds GeoGebra-specific operations for derived line gliders,
   normalized points on arcs, circles and segments, collapsed regular
-  polygons and sliders with live bounds. Use `native.bounded_inputs` to
+  polygons, numbered ray and arc intersections and sliders with live
+  bounds. Use `native.bounded_inputs` to
   commit additional clamped input values with a user edit.
 
 ### Fixed

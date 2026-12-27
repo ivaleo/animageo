@@ -75,7 +75,7 @@ TANGENCY_OPS = {'line.tangent_function_at', 'line.slope', 'line.tangent_conic_at
                 'line.tangents_from_point_conic', 'line.tangents_parallel_conic'}
 CONIC_ELEMENTS_OPS = {'conic.from_circle', 'conic.directrices', 'conic.asymptotes',
                       'line.polar_conic', 'line.conjugate_diameter'}
-GGB_OPS = {'polygon.regular_ggb', 'point.on_ggb_line', 'point.at_parameter', 'number.bounded', 'number.bounded_angle'}
+GGB_OPS = {'intersect.ggb_ray_arc', 'polygon.regular_ggb', 'point.on_ggb_line', 'point.at_parameter', 'number.bounded', 'number.bounded_angle'}
 ALL_OPS = GGB_OPS | CONIC_ELEMENTS_OPS | TANGENCY_OPS | FUNCTION_ANALYSIS_OPS | LOCUS_OPS | EXPRESSION_OPS | REGION_OPS | MEET_OPS | MARK_18_OPS | SCHOOL_B_OPS | L0_OPS | L1_OPS | L2A1_OPS | L2A2_OPS | L2A4_OPS | L2A5_OPS | L3A1_OPS | G2_OPS
 # Registries 1.1–1.7 extend 1.0: earlier operations keep their signatures.
 # Registry 1.6 is frozen since 1.11.0rc5; new school operations go to 1.7.
@@ -530,7 +530,7 @@ def test_registry_problems_catch_bad_params(tmp_path):
 def test_types_and_policies_catalogs():
     reg = registry()
     assert reg.types['ray']['value'] == {'origin': 'length', 'dir': 'scalar'}
-    assert set(reg.policies) == {'single', 'line_param_order', 'circle_side', 'other_than',
+    assert set(reg.policies) == {'valid_ray_order', 'single', 'line_param_order', 'circle_side', 'other_than',
                                  'tangent_side', 'bisector_kind', 'vertex_index', 'sector_sides', 'nearest_to',
                                  'roots_ascending', 'conic_axis_order', 'first_curve_order', 'distinct_roots_ascending',
                                  'polar_contacts_descending', 'oriented_conic_support', 'conic_directrix_order',

@@ -129,23 +129,14 @@ def _saved_segment(info, start):
         return {'kind': 'segment', 'value': [[x, y], end]}
 
 
-def _indexed_arc_ray_refusal(args, by_label, kinds):
-    if len(args) != 3:
-        return None
-    pair = {kinds.get(n) for n in args[:2]}
-    if pair not in ({'arc', 'ray'}, {'conicpart', 'ray'}):
-        return None
-    index = _decimal(args[2], kinds)
+def _indexed_arc_ray_refusal(index, paths, by_label):
     if index is None:
         return 'вычисляемый индекс пересечения не переносится'
     if index not in (1, 2):
         return 'индекс пересечения должен быть 1 или 2'
-    if any(by_label[n].get('outlying_intersections') for n in args[:2]):
+    if any(by_label[n].get('outlying_intersections') for n in paths):
         return 'пересечение с продолжением пути (outlyingIntersections) не переносится'
-    # GeoGebra compacts valid roots until it sees two distinct ones. Even
-    # non-continuous mode uses that initialization before fixing its order.
-    # The saved point does not tell us which phase the source is in.
-    return 'номер допустимой ветви пересечения зависит от истории построения'
+    return None
 
 
 def _regular_evidence(group, by_label, norm, ctx, point_of):
@@ -249,6 +240,7 @@ def read_commands(nodes, infos, norm, ctx, point_of):
         except ExprError:
             continue
         sector = adapter = saved_segment = refusal = None
+        literals = []
         if name in ('TriangleCenter', 'Trilinear'):
             row = _center_row(name, args, kinds)
             if row is None:
@@ -279,10 +271,19 @@ def read_commands(nodes, infos, norm, ctx, point_of):
             prefix, output_kind = 'segment', 'segment'
             row, adapter = None, ('scaled_endpoint', None)
         elif name == 'Intersect':
-            refusal = _indexed_arc_ray_refusal(args, by_label, kinds)
-            if refusal is None:
+            pair = {kinds.get(n) for n in args[:2]}
+            if len(args) != 3 or pair not in ({'arc', 'ray'}, {'conicpart', 'ray'}):
                 continue
+            refs = args[:2]
+            index = _decimal(args[2], kinds)
+            refusal = _indexed_arc_ray_refusal(index, refs, by_label)
             attrs, output_kind = ('a0',), 'point'
+            prefix, types = 'intersect', ('rai' if kinds[refs[0]] == 'ray' else 'ari')
+            if refusal is None:
+                literals = [int(index)]
+                row = {'op': 'intersect.ggb_ray_arc', 'index': {'input': 2},
+                       'args': ['line' if kinds[n] == 'ray' else 'circle' for n in refs],
+                       'outputs': {'byValue': ['first', 'second']}}
         else:
             if len(args) != 2 or any(kinds.get(n) not in _LINEAR for n in args):
                 continue
@@ -336,7 +337,7 @@ def read_commands(nodes, infos, norm, ctx, point_of):
                     if saved is not None and 0 <= saved <= math.tau:
                         numeric = min(saved, math.tau - saved)
                         ctx.expected[n]['value'] = by_label[label]['shown_angle'] = numeric
-        ctx.source_commands.append(SimpleNamespace(name=name, inputs=[norm[n] for n in refs],
+        ctx.source_commands.append(SimpleNamespace(name=name, inputs=[norm[n] for n in refs] + literals,
                                                    outputs=outputs, source_signature=f'{prefix}_{types}',
                                                    source_row=row, source_adapter=adapter))
 

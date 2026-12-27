@@ -4,8 +4,9 @@ from copy import deepcopy
 import pytest
 
 from animageo import native
-from tests.native.ggb_synth import command, element, point
+from tests.native.ggb_synth import command, element, ggb_bytes, point
 from tests.native.test_native_ggb_inline import eid, imported
+from tests.native.test_native_l5_ggb import NS
 from tests.native.test_native_ggb_line_equation import line
 from tests.native.test_native_ggb_linear_angles import linear
 
@@ -84,27 +85,30 @@ def test_live_arc_ray_index_is_not_frozen(index):
     ((0., 3.), (0., -1.), (0., 2.)),        # same root is now carrier slot first
     ((-3., 1.), (3., 1.), (-(3. ** .5), 1.)),  # two admissible roots
 ])
-def test_one_or_two_valid_roots_do_not_prove_a_live_branch(args, start, end, saved):
+def test_literal_index_keeps_a_live_point_and_segment(args, start, end, saved):
     x, y = saved
     body = (_arc_and_ray(start, end) + command('Intersect', [*args, '1'], ['P']) + point('P', x, y)
             + linear('Segment', ['A', 'P'], 's', (-y, x - 2, 2 * y)))
     doc, items = imported(body)
     p, s = items['P'], items['s']
-    assert p['category'] == s['category'] == 'picture'
-    assert p['native_ids'] == s['native_ids'] == []
-    assert p['reason'] == 'unsupported_signature' and 'истори' in p['detail']
+    assert p['category'] == s['category'] == 'editable'
+    assert p['value_check'] == s['value_check'] == 'passed'
+    assert set(p['depends_on']) == {'arc', 'r'}
     assert p['ggb_value']['value'] == [x, y]
-    assert s['reason'] == 'depends_on_unsupported'
-    moved = dragged(doc, items, 'D', (0., 3.))
-    assert moved[eid(items, 'r')]['value']['origin'] == [0., 3.]
+    assert doc['elements'][eid(items, 'P')]['producer']['slot'] == 'first'
+    inputs = native.drag(doc, {}, eid(items, 'D'), (-3., 1.))['inputs']
+    inputs = native.drag(doc, inputs, eid(items, 'E'), (3., 1.))['inputs']
+    moved = native.evaluate(native.load(native.dumps(doc)), inputs=inputs).elements
+    assert moved[eid(items, 'P')]['value'] == pytest.approx(dict(x=-(3. ** .5), y=1.))
+    assert moved[eid(items, 's')]['value']['b'] == pytest.approx([-(3. ** .5), 1.])
 
 
 def test_carrier_slots_change_as_a_ray_moves_between_one_and_two_valid_roots():
     body = (_arc_and_ray((0., -3.), (0., -1.))
             + command('Intersect', ['arc', 'r', '1'], ['P']) + point('P', 0., 2.))
     doc, items = imported(body)
-    assert items['P']['category'] == 'picture' and items['P']['native_ids'] == []
-    # Probe the unchanged kernel independently of the declined import.
+    assert items['P']['category'] == 'editable'
+    # Probe the unchanged native carrier slots alongside the imported point.
     # The same sole admissible point can be in either carrier slot.
     probe = deepcopy(doc)
     outputs = [{'slot': s, 'elementId': 'probe-' + s} for s in ('first', 'second')]
@@ -125,19 +129,70 @@ def test_carrier_slots_change_as_a_ray_moves_between_one_and_two_valid_roots():
         inputs = native.drag(probe, inputs, eid(items, 'E'), end)['inputs']
         states = native.evaluate(probe, inputs=inputs).elements
         assert [out['slot'] for out in outputs if states[out['elementId']]['state'] == 'defined'] == valid
+        assert states[eid(items, 'P')]['value'] == states['probe-' + valid[0]]['value']
 
 
 @pytest.mark.parametrize('index', ['1', '2'])
-def test_tangent_arc_ray_keeps_only_the_source_snapshot(index):
+def test_tangent_arc_ray_gives_one_distinct_point_and_regains_both_after_drag(index):
     saved = point('P', 0., 2.) if index == '1' else element('point', 'P',
         extra='<coords x="NaN" y="NaN" z="NaN"/>')
     body = _arc_and_ray((-3., 2.), (3., 2.)) + command('Intersect', ['arc', 'r', index], ['P']) + saved
     doc, items = imported(body)
     p = items['P']
-    assert p['category'] == ('picture' if index == '1' else 'unsupported')
-    assert p['reason'] == 'unsupported_signature' and p['native_ids'] == []
+    assert p['category'] == 'editable' and p['value_check'] == 'passed'
     assert p['ggb_value']['value'] == ([0., 2.] if index == '1' else None)
-    assert 'P' not in doc['bindings']['legacyNames'].values()
+    saved = native.evaluate(doc).elements[eid(items, 'P')]
+    if index == '1':
+        assert saved['detail']['multiplicity'] == 2
+    else:
+        assert saved['state'] == 'undefined' and saved['reason'] == 'branch_absent'
+    inputs = native.drag(doc, {}, eid(items, 'D'), (-3., 1.))['inputs']
+    inputs = native.drag(doc, inputs, eid(items, 'E'), (3., 1.))['inputs']
+    value = native.evaluate(doc, inputs=inputs).elements[eid(items, 'P')]['value']
+    assert value == pytest.approx(dict(x=(3. ** .5) * (-1 if index == '1' else 1), y=1.))
+
+
+def indexed_pair_body():
+    return (_arc_and_ray((-3., 1.), (3., 1.))
+            + command('Intersect', ['arc', 'r', '1'], ['P']) + point('P', -(3. ** .5), 1.)
+            + command('Intersect', ['r', 'arc', '2'], ['Q']) + point('Q', 3. ** .5, 1.))
+
+
+def test_distinct_roots_preserve_the_verified_name_and_warn_about_branch_history():
+    body = (_arc_and_ray((-3., 1.), (3., 1.))
+            + command('Intersect', ['r', 'arc', '1'], ['P']) + point('P', 3. ** .5, 1.))
+    doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
+    entry = next(e for e in report['elements'] if e['ggb_name'] == 'P')
+    assert entry['category'] == 'editable' and entry['value_check'] == 'passed'
+    assert doc['elements'][entry['native_ids'][0]]['producer']['slot'] == 'second'
+    assert any(w['code'] == 'intersection_branch_ambiguous' and w['ggb_name'] == 'P'
+               for w in report['warnings'])
+
+
+@pytest.mark.parametrize('start,end,valid', [
+    ((0., -3.), (0., -1.), [0]),     # first carrier root misses the arc
+    ((0., 1.), (2., 1.), [0]),       # first carrier root lies behind the ray
+    ((3., 1.), (4., 1.), []),        # both behind the ray
+    ((-3., -1.), (3., -1.), []),     # both miss the arc
+    ((-3., 3.), (3., 3.), []),       # empty carrier intersection
+    ((-3., 2.), (3., 2.), [0]),      # tangency
+    ((-3., 1.), (3., 1.), [0, 1]),   # secant
+])
+def test_both_part_filters_run_before_the_distinct_root_index(start, end, valid):
+    doc, items = imported(indexed_pair_body())
+    inputs = native.drag(doc, {}, eid(items, 'D'), start)['inputs']
+    inputs = native.drag(doc, inputs, eid(items, 'E'), end)['inputs']
+    ev = native.evaluate(doc, inputs=inputs)
+    assert [i for i, n in enumerate('PQ') if ev.elements[eid(items, n)]['state'] == 'defined'] == valid
+
+
+@pytest.mark.parametrize('index', ['0', '3', '1.5', '1.00000000000000001', '1 + 0'])
+def test_index_must_be_an_exact_literal_one_or_two(index):
+    body = (_arc_and_ray((-3., 1.), (3., 1.))
+            + command('Intersect', ['arc', 'r', index], ['P']) + point('P', -(3. ** .5), 1.))
+    _, items = imported(body)
+    assert items['P']['category'] == 'picture'
+    assert items['P']['reason'] == 'unsupported_signature'
 
 
 @pytest.mark.parametrize('outlying', ['ray', 'arc'])

@@ -176,6 +176,7 @@ def _on_both(points, first, second, tol):
     return error
 
 
+@register_check('intersect.ggb_ray_arc', 'on_both')
 @register_check('intersect.line_circle', 'on_both')
 def _line_circle_on_both(args, result, tol):
     return _on_both((result['first'], result['second']), args['line'], args['circle'], tol)

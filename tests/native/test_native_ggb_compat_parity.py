@@ -14,6 +14,7 @@ from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
 from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
 from tests.native.test_native_ggb_live_visibility import live, live_body
+from tests.native.test_native_ggb_small_geometry import indexed_pair_body
 
 
 def nested_body():
@@ -25,6 +26,15 @@ def nested_body():
 
 
 CASES = {
+    'ggb_ray_arc': (indexed_pair_body, {
+        'from-below': {'D': ('point', [0., -3.]), 'E': ('point', [0., -1.])},
+        'from-above': {'D': ('point', [0., 3.]), 'E': ('point', [0., 1.])},
+        'tangent': {'D': ('point', [-3., 2.]), 'E': ('point', [3., 2.])},
+        'outside-arc': {'D': ('point', [-3., -1.]), 'E': ('point', [3., -1.])},
+        'behind-ray': {'D': ('point', [3., 1.]), 'E': ('point', [4., 1.])},
+        'miss': {'D': ('point', [-3., 3.]), 'E': ('point', [3., 3.])},
+        'collapsed-ray': {'D': ('point', [3., 1.])},
+    }),
     'ggb_intersection_parameter': (intersection_body, {
         'move': {'D': ('point', [3., 3.])},
         'parallel': {'D': ('point', [3., -1.])},
@@ -124,7 +134,7 @@ def test_import_only_operations_cannot_be_parsed_as_native_commands():
     assert special
     for name in special:
         assert deferred_op(name) and lexicon.lookup(name) == []
-    for body in (collapsed_polygon_body, bisector_body, parameter_body, bound_body, lambda: bound_body('angle')):
+    for body in (collapsed_polygon_body, bisector_body, indexed_pair_body, parameter_body, bound_body, lambda: bound_body('angle')):
         doc, _ = imported(body())
         printed = native.print_commands(doc)
         unsupported = [i for i in printed.issues if i.code == 'unprintable_operation']

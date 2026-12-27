@@ -1031,6 +1031,10 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
         for out in builder.doc['operations'][op_id]['outputs']:
             out['slot'] = by_id[out['elementId']]
             builder.doc['elements'][out['elementId']]['producer']['slot'] = out['slot']
+        if op['op'] == 'intersect.ggb_ray_arc' and (all(values.values()) or selected[0] != outputs[0][1]):
+            builder.warnings.append({'code': 'intersection_branch_ambiguous', 'name': outputs[0][0],
+                                     'detail': 'The saved arc and ray select slot ' + selected[0]
+                                               + '. GeoGebra may follow a different branch after a drag.'})
         if info.get('distinct_second'):
             from .ggb_indexed_intersection import distinct_second_root
             slot, = selected

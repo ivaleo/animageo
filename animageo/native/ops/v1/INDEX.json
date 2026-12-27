@@ -45,6 +45,7 @@
     "intersect.function_conic": "sha256:3acee86cf9b0af82a54149197688ab46425415433a28801f20a934c9863a1787",
     "intersect.function_function": "sha256:989197f22defd4d2563965c73a5ada60e27bdb80430767ef03abbdb77c093830",
     "intersect.function_line": "sha256:8f3df17ee8795b5fb33a8fd23825da54cec385892b7edf5975ca47ea61dbf4d6",
+    "intersect.ggb_ray_arc": "sha256:b0b261dd0644647b4170e7d31ad899c0e4c10d04c7a55086b20aa82150abccfd",
     "intersect.line_circle": "sha256:f02f846a64efd9254acce5e15862bd73b76e1da86dd91851d65720ef0cbdb8c8",
     "intersect.line_conic": "sha256:5c8b43984d7edc2e1ab5cdfaff44c00b745b90a00f459e9607e1dc5c5e717bb6",
     "intersect.line_line": "sha256:be74b127f909906e8dfe346f7ad79043e483defde31d0aac29628ae550f925d2",

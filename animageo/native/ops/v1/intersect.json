@@ -630,5 +630,59 @@
     },
     "math": "docs/native/ops/intersect.function_conic.md",
     "signatureHash": "sha256:3acee86cf9b0af82a54149197688ab46425415433a28801f20a934c9863a1787"
+  },
+  {
+    "op": "intersect.ggb_ray_arc",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "line",
+        "type": "ray"
+      },
+      {
+        "slot": "circle",
+        "type": "arc"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "first",
+        "type": "point"
+      },
+      {
+        "slot": "second",
+        "type": "point"
+      }
+    ],
+    "branch": {
+      "policy": "valid_ray_order",
+      "slots": [
+        "first",
+        "second"
+      ],
+      "text": "Distinct points on the ray and the arc in increasing order of distance from the ray origin"
+    },
+    "undefined": [
+      "branch_absent",
+      "no_intersection",
+      "outside_part",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "on_both",
+        "text": "every point of the result lies on both inputs: the largest distance of a result point to the carrier line of a linear input or to the circle (| |X - c| - r |)"
+      }
+    ],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "intersection",
+    "phrases": {
+      "ru": "{first}, {second} — точки пересечения {line} и {circle}"
+    },
+    "math": "docs/native/ops/intersect.ggb_ray_arc.md",
+    "signatureHash": "sha256:b0b261dd0644647b4170e7d31ad899c0e4c10d04c7a55086b20aa82150abccfd"
   }
 ]

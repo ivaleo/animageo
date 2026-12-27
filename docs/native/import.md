@@ -497,16 +497,16 @@ Some GGB signatures lower directly from XML without adding registry operations:
   unsigned area. The saved start and unnormalized carrier coefficients
   check both ordered endpoints. The triangle and calculations stay hidden.
 
-No index is currently imported live for `Intersect(arc, ray, n)` in
-either argument order. Named or computed indices and an enabled
-`outlyingIntersections` flag on either path are explicitly refused.
-Even for literal indices 1 and 2 with both part filters enabled, the
-saved coordinates do not establish which branch will follow a drag.
-GeoGebra first numbers only admissible roots. After it sees two distinct
-admissible roots, it uses their previous positions or an initialized
-permutation. Native slots keep their carrier order through filtering and
-cannot reproduce those rules from a snapshot. Finite saved coordinates
-remain a `picture`. This does not change indexed circle intersections.
+For `Intersect(arc, ray, n)` in either argument order, literal indices
+1 and 2 select the distinct admissible points of
+[`intersect.ggb_ray_arc`](ops/intersect.ggb_ray_arc.md). A sole solution
+occupies the first slot, even when the first carrier root failed a part
+filter. At tangency only the first slot is available. Saved coordinates
+take precedence over the provisional index when they identify a different
+slot. With two valid choices or a changed assignment, the report warns
+`intersection_branch_ambiguous`. A saved file cannot reproduce a permutation
+retained by GeoGebra from an earlier drag. Named or computed indices and
+an enabled `outlyingIntersections` flag on either path are refused.
 
 A line formula with a saved zero normal and nonzero constant does not
 define a drawable line. An unsupported formula of this kind is not

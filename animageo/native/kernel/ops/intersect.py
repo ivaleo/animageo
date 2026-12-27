@@ -180,6 +180,18 @@ def line_circle(args, ctx):
     return {'first': arc_filter(first, circle, ctx, 'circle'), 'second': arc_filter(second, circle, ctx, 'circle')}
 
 
+@op('intersect.ggb_ray_arc')
+def ggb_ray_arc(args, ctx):
+    """Count admissible intersections, preserving carrier order within the ray."""
+    roots = line_circle(args, ctx)
+    first, second = roots['first'], roots['second']
+    if isinstance(first, Undefined) and not isinstance(second, Undefined):
+        return {'first': second, 'second': first}
+    if isinstance(first, Detailed) and first.detail.get('multiplicity') == 2:
+        roots['second'] = Undefined('branch_absent')
+    return roots
+
+
 def circle_circle_points(first, second, ctx) -> list:
     """``[first, second]`` of two circles (``circle_side``): ``first`` lies to
     the left of the directed segment from the first centre to the second."""
