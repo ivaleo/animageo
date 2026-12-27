@@ -12,6 +12,7 @@ from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
+from tests.native.test_native_ggb_known_intersection import cc_body, lc_body
 from tests.native.test_native_ggb_line_parameter import bisector_body, on_line, tangent_body
 from tests.native.test_native_ggb_live_visibility import live, live_body
 from tests.native.test_native_ggb_small_geometry import indexed_pair_body
@@ -26,6 +27,16 @@ def nested_body():
 
 
 CASES = {
+    'ggb_shared_circle_point': (cc_body, {
+        'reverse': {'T': ('point', [0., -1.])},
+        'contact': {'T': ('point', [-1., 0.])},
+        'coincident': {'T': ('point', [1., 0.])},
+    }),
+    'ggb_shared_line_point': (lc_body, {
+        'contact': {'B': ('point', [2., 1.])},
+        'reverse': {'B': ('point', [4., 1.])},
+        'collapse': {'B': ('point', [2., 0.])},
+    }),
     'ggb_ray_arc': (indexed_pair_body, {
         'from-below': {'D': ('point', [0., -3.]), 'E': ('point', [0., -1.])},
         'from-above': {'D': ('point', [0., 3.]), 'E': ('point', [0., 1.])},

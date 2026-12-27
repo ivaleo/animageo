@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   A named polygon side can stay defined when another vertex disappears.
   A point on an imported derived line keeps the original affine frame
   through dragging, animation and removal of a geometric condition.
+- Imported intersection names follow a structurally shared point of the
+  two paths when the saved coordinates identify both branches uniquely.
 
 ## [1.36.1] - 2026-12-21
 

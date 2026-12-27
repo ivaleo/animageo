@@ -974,8 +974,10 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
     """Bind each output of a ``byValue`` operation to the slot whose value matches it."""
     from ..kernel.evaluate import evaluate, _order
     from ..document import op_dependencies
+    from .ggb_intersection import bind_shared, shared_bindings
     if not builder.by_value and not builder.on_path:
         return {}
+    gated_roots = {}  # named point → generated helper before its distinctness gate
     paths = {builder.records[name].op_id: (name, eid) for name, eid in builder.on_path
              if eid in builder.doc['elements']}
     for op_id in _order(list(builder.doc['operations']), op_dependencies(doc), set()):
@@ -1035,6 +1037,7 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
             builder.warnings.append({'code': 'intersection_branch_ambiguous', 'name': outputs[0][0],
                                      'detail': 'The saved arc and ray select slot ' + selected[0]
                                                + '. GeoGebra may follow a different branch after a drag.'})
+        bindings = shared_bindings(builder, op, outputs, selected, values, ev, scale, gated_roots)
         if info.get('distinct_second'):
             from .ggb_indexed_intersection import distinct_second_root
             slot, = selected
@@ -1044,7 +1047,11 @@ def _resolve_by_value(builder: _Builder, doc, scale: float):
             saved_contact = (state.get('detail', {}).get('multiplicity') == 2 and values[slot] is not None
                              and compare(expected[0], values[slot], scale)[0] == 'passed')
             if not saved_contact:
-                distinct_second_root(builder, op_id, builder.records[outputs[0][0]])
+                name = outputs[0][0]
+                gated_roots[builder.element_of[name]] = distinct_second_root(
+                    builder, op_id, builder.records[name], binding=bindings.get(name))
+                continue
+        bind_shared(builder, bindings)
     return {}
 
 

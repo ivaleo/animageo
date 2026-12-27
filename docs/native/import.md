@@ -119,8 +119,11 @@ The current importer also maps `Ellipse(F1, F2, P)`, `Hyperbola(F1, F2, P)`,
 axes and line/ray/segment intersections with conics to the existing registry.
 Conic equations such as `y = a*x^2` retain numeric references. Their homogeneous
 matrices are compared with the saved GeoGebra matrices up to a nonzero factor.
-Intersection slots are assigned together by saved value, then kept fixed during
-movement. Branch selection and projection of points on paths follow graph order.
+Intersection outputs are matched jointly against the saved coordinates.
+By default their carrier slots stay fixed as the inputs move. When both
+curves have a [provable shared point](#shared-intersection-points), the
+importer can keep the corresponding name as the root order changes.
+Branch selection and point projection follow graph order.
 Since registry 1.8 (`mapVersion` 5) `Intersect` of two conics, of a conic
 and a circle or of a conic and an arc (with or without the output number)
 is `intersect.conic_conic`: its four slots are bound by the saved values as
@@ -294,6 +297,24 @@ Reproduce the function source archives, scenes and shared parity data with
 and saved GeoGebra 5.4.936.0 scenes. Their `ggb_function_*` fixtures in
 `parity/v1/ggb/` include import report expectations and changed inputs;
 analytical assertions check roots and extrema independently of generation.
+
+### Shared intersection points
+
+For two circles, or a linear object and a circle or conic, the construction
+can identify one point common to both inputs. For example, two circles
+may be defined through the same point, or a line may pass through a glider
+on an ellipse. A point previously constructed by intersecting a segment
+with a line can also define a circle meeting that segment.
+
+The importer requires a unique shared point proved by the input operations,
+two distinguishable roots and a unique match to each saved output. It uses
+[`intersect.nearest`](ops/intersect.nearest.md) with the shared point for
+the matching root and [`intersect.other_than`](ops/intersect.other_than.md)
+for the other one. Each name retains its element ID. Both operations still
+solve the input equations and apply the part filters. Reversing a direction
+or moving the centres through collinearity can exchange the carrier slots
+without exchanging the names. Coincident coordinates of independent inputs,
+a missing witness or a stale saved point cannot establish the assignment.
 
 ### Indexed circle intersections and zero-length segments
 

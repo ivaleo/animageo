@@ -22,7 +22,7 @@ def _call(fn, *args):
     return {'fn': fn, 'args': list(args)}
 
 
-def distinct_second_root(builder, op_id, rec):
+def distinct_second_root(builder, op_id, rec, *, binding=None):
     """Gate the selected root on the same local gaps as the native solver.
 
     Only the original intersection applies part filters. Measuring a gap
@@ -35,7 +35,11 @@ def distinct_second_root(builder, op_id, rec):
     op = builder.doc['operations'][op_id]
     operation, args = op['op'], op['args']
     out, = op['outputs']
-    root = emit('root', operation, args, out['slot'], 'point')
+    if binding is None:
+        root = emit('root', operation, args, out['slot'], 'point')
+    else:
+        # Select by the shared point, retaining the original pair's gap test.
+        root = emit('root', *binding, 'point', 'point')
     zero, a, b, d = ({'num': 0.0}, {'ref': 0}, {'ref': 1}, {'ref': 2})
     origin = emit('origin', 'point.expression', _expr({'pair': [zero, zero]}), 'point')
     if operation == 'intersect.line_circle':
@@ -72,3 +76,4 @@ def distinct_second_root(builder, op_id, rec):
     op['args'] = _expr(_binary('+', a, b), root, gate)
     out['slot'] = 'point'
     builder.doc['elements'][out['elementId']]['producer']['slot'] = 'point'
+    return root['elementId']
