@@ -121,3 +121,46 @@ def test_bounded_number_with_two_literals_clamps_the_interpolated_raw_value():
         classic, names = _classic_at(b.doc, bridge, t)
         assert classic.objectByName(names.by_id['k']).data == pytest.approx(value)
         assert native.evaluate(b.doc, timeline=tm, t=t).elements['k']['value']['value'] == pytest.approx(value)
+
+
+def _override_scene(op):
+    doc = angle_scene()
+    kind = 'number' if op == 'number.bounded' else 'angle'
+    doc['operations']['op_u'].update(op=op, args={'min': num(-math.pi), 'max': num(math.pi)})
+    doc['inputs']['u'] = {'kind': kind, 'value': 0.}
+    doc['appearance'] = {key: {'visible': key == 'P', 'label': {'mode': 'none'}} for key in doc['elements']}
+    timeline = {'version': 2, 'keyframes': [
+        {'t': 0., 'values': {'u': 0., 'v': .25}},
+        {'t': 1., 'values': {'u': math.pi, 'v': .75}, 'easing': 'linear'},
+    ]}
+    return doc, timeline, {'u': {'kind': kind, 'value': math.pi/2}}
+
+
+@pytest.mark.parametrize('op', ['number.angle', 'number.bounded_angle', 'number.bounded'])
+def test_an_explicit_input_suppresses_only_its_raw_slider_track(op):
+    from animageo.native.rendering import _bridged_timeline
+
+    doc, timeline, fixed = _override_scene(op)
+    assert native.validate(doc) == []
+    assert native.evaluate(doc, timeline=timeline, inputs=fixed, t=.25).elements['P']['value'] == pytest.approx(
+        {'x': 0., 'y': 1.})
+    bridge = _bridged_timeline(doc, timeline, fixed)
+    assert [key['values'] for key in bridge['keyframes']] == [{'input_e_v': .25}, {'input_e_v': .75}]
+    assert 'u' in timeline['keyframes'][0]['values']
+
+
+@pytest.mark.manim
+@pytest.mark.parametrize('op', ['number.angle', 'number.bounded_angle', 'number.bounded'])
+def test_explicit_slider_in_svg_and_video_matches_the_static_position(tmp_path, op):
+    pytest.importorskip('manim')
+    from tests.native.test_native_frame_equals_video import _psnr, _video_frames
+
+    doc, timeline, fixed = _override_scene(op)
+    still = native.render(doc, fmt='svg', out=tmp_path / 'static.svg', inputs=fixed).report
+    seek = native.render(doc, fmt='svg', out=tmp_path / 'seek.svg', timeline=timeline, t=.25, inputs=fixed).report
+    assert seek['elements']['P']['box'] == still['elements']['P']['box']
+    assert still['elements']['P']['box'] is not None
+    frames, _, _ = _video_frames(doc, timeline, {0, 3, 7}, inputs=fixed)
+    reference, _, _ = _video_frames(doc, {'version': 2, 'keyframes': [{'t': 0.}, {'t': 1.}]}, {0}, inputs=fixed)
+    assert set(frames) == {0, 3, 7}
+    assert all(_psnr(frame, reference[0]) >= 60 for frame in frames.values())

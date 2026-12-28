@@ -877,7 +877,7 @@ def _bridged_timeline(doc, timeline, inputs=None, *, hold=HOLD_DURATION) -> dict
     needs two, its one interval holds the state of the keyframe still — the
     video is a still of ``hold`` seconds, the frame at any ``t`` is that
     state."""
-    from .kernel.bridge import build_names
+    from .kernel.bridge import build_names, number_input_name
     from .timeline import timeline_to_bridge
     doc = as_document(doc)
     bridge = timeline_to_bridge(doc, timeline)
@@ -885,7 +885,7 @@ def _bridged_timeline(doc, timeline, inputs=None, *, hold=HOLD_DURATION) -> dict
         bridge['keyframes'].append({'t': float(bridge['keyframes'][0]['t']) + float(hold)})
     if inputs:
         names = build_names(doc.elements).by_id
-        fixed = {names[el_id] for el_id in inputs if el_id in names}
+        fixed = {number_input_name(doc, names, el_id) for el_id in inputs if el_id in names}
         for kf in bridge['keyframes']:
             values = kf.get('values')
             if values:
