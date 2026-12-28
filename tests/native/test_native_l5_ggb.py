@@ -188,7 +188,38 @@ def test_a_script_drops_only_the_handler():
     assert rep['dropped'] == []
 
 
+@pytest.mark.parametrize('live', [False, True])
 @pytest.mark.parametrize('handler', [
+    '<ggbscript val=""/><ggbscript onUpdate=""/>',
+    '<ggbscript val=""/>', '<ggbscript onUpdate=""/>', '<ggbscript onUpdate="" val=""/>',
+])
+def test_empty_figure_handlers_do_not_report_lost_scripts(handler, live):
+    body = (point('A', 0., 0.) + command('Circle', ['A', '3'], ['c'])
+            + element('conic', 'c', extra=CIRCLE_R3 + handler)
+            + command('Point', ['c'], ['P']) + point('P', 3., 0.))
+    doc, report = _import(ggb_bytes(body), live_controls=live)
+    plain, _ = _import(ggb_bytes(body.replace(handler, '')), live_controls=live)
+    assert doc == plain
+    assert all(row['category'] == 'editable' for row in report['elements'])
+    assert report['dropped'] == []
+    assert 'script' not in report.get('interactivity', [])
+
+
+def test_empty_figure_handlers_keep_global_and_other_object_scripts_in_the_report():
+    empty = '<ggbscript val=""/><ggbscript onUpdate=""/>'
+    body = (point('A', 0., 0., extra=empty)
+            + point('B', 2., 1., extra=empty + '<ggbscript val="SetValue[n,9]"/>'))
+    _, report = _import(ggb_bytes(body, js='function ggbOnInit() { return 1; }'), live_controls=True)
+    assert report['dropped'] == [{'kind': 'script', 'count': 2, 'names': ['B']}]
+    assert 'script' in report['interactivity']
+
+
+@pytest.mark.parametrize('handler', [
+    '<ggbscript/>', '<ggbscript val=" "/>', '<ggbscript onUpdate="&#10;"/>',
+    '<ggbscript onClick=""/>', '<ggbscript val="" extra=""/>', '<javascript val=""/>',
+    '<ggbscript val="">SetValue[n,9]</ggbscript>', '<ggbscript val=""> </ggbscript>',
+    '<ggbscript onUpdate=""><unknown/></ggbscript>', '<ggbscript val=""/>unexpected',
+    '<ggbscript val="" onUpdate="SetValue[n,9]"/>',
     '<ggbscript onUpdate="SetValue[n,9]"/>',
     '<javascript onClick="ggbApplet.setValue(&quot;n&quot;, 9);"/>',
 ])

@@ -60,8 +60,8 @@ COMMANDS_3D = frozenset({'Sphere', 'Plane', 'Pyramid', 'Prism', 'Cube', 'Cone', 
                          'Octahedron', 'Dodecahedron', 'Icosahedron', 'Net', 'Surface', 'PerpendicularPlane',
                          'PlaneBisector', 'Point3D'})
 PLACEABLE = ('point', 'segment', 'polygon', 'text')
-_LOCKABLE_GEOMETRY = frozenset({'point', 'line', 'segment', 'ray', 'vector', 'polygon', 'circle', 'conic',
-                                'conicpart', 'arc', 'sector', 'circlesegment'})
+_PLANE_FIGURES = frozenset({'point', 'line', 'segment', 'ray', 'vector', 'polygon', 'circle', 'conic',
+                            'conicpart', 'arc', 'sector', 'circlesegment'})
 # a name of a command of the interface of GeoGebra → the internal name its XML has and the classic parser
 # knows (1.10.0a3): GeoGebra itself writes the internal one, a hand-made file may not
 COMMAND_SYNONYMS = {'AngleBisector': 'AngularBisector'}
@@ -252,6 +252,15 @@ def _bool(v):
     return None if v is None else v == 'true'
 
 
+def _empty_figure_handlers(info, scripts):
+    """GeoGebra sometimes serializes unset click and update handlers."""
+    if info['type'] not in _PLANE_FIGURES or info.get('is3d'):
+        return False
+    return all(s.tag == 'ggbscript' and s.attrib and s.attrib.keys() <= {'val', 'onUpdate'}
+               and not any(s.attrib.values()) and not s.text and not len(s) and not (s.tail or '').strip()
+               for s in scripts)
+
+
 def scan(root, *, live_controls=False) -> dict:
     """``{elements: [info], dropped: {kind: [labels]}, view, app, version,
     decimals, font_size_px, outputs: [labels], duplicates: [labels]}`` of the GGB XML root
@@ -313,7 +322,7 @@ def scan(root, *, live_controls=False) -> dict:
             seen_labels.add(label)
             type_ = node.attrib.get('type', '')
             info = {'label': label, 'type': type_, 'order': pos, 'paint_position': (pos, 0, '')}
-            if type_ in _LOCKABLE_GEOMETRY and any(item.get('val') == 'true' for item in node.findall('fixed')):
+            if type_ in _PLANE_FIGURES and any(item.get('val') == 'true' for item in node.findall('fixed')):
                 info['fixed'] = True
             if type_ in ('arc', 'conicpart', 'ray'):
                 outlying = node.find('outlyingIntersections')
@@ -440,7 +449,7 @@ def scan(root, *, live_controls=False) -> dict:
             latex = node.find('isLaTeX')
             info['latex'] = latex is not None and latex.attrib.get('val') == 'true'
             scripts = [s for s in node if s.tag in ('javascript', 'ggbscript')]
-            if scripts:
+            if scripts and not _empty_figure_handlers(info, scripts):
                 info['script'] = True
                 if live_controls and type_ == 'button':
                     from .ggb_buttons import read_action

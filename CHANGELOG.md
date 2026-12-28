@@ -73,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Empty GeoGebra click and update handlers on planar figures no longer
+  count as lost scripts. Button actions still require a single supported
+  handler.
+
 - A missing or nonfinite point coordinate in a GeoGebra file no longer
   interrupts the import of unrelated objects. A saved position that
   overflows during conversion cannot replace a computed point.

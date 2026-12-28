@@ -1010,9 +1010,12 @@ is an expression: `detail` names it), `style_only`, `script`, `3d`, `cas`,
 `ink_style_invalid`. Object handlers do not
 prevent the import of otherwise supported geometry, appearance, or live
 dependents. The importer never runs or copies GGBScript or JavaScript
-handlers. Unmapped actions stay in `dropped: script`. Buttons have no
-native geometry. An object frozen by the classic parser becomes editable
-only when a direct source lowering can rebuild and verify it.
+handlers. Unmapped actions stay in `dropped: script`. A planar figure
+can have empty `ggbscript` placeholders for `val` or `onUpdate`. They
+count as absent only when every handler has just these empty attributes
+and no content. This exception does not apply to controls or JavaScript.
+Buttons have no native geometry. An object frozen by the classic parser
+becomes editable only when a direct source lowering can rebuild and verify it.
 
 Each entry also carries `command`, `signature`, `detail` (Russian), `ggb_value`,
 `native_value`, `delta`, `label {visible, mode, caption?}`, `ggb_style` (keys

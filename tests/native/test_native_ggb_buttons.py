@@ -93,6 +93,8 @@ def test_an_unknown_action_is_never_partially_recovered(script):
     {'show': False}, {'extra': '<condition showObject="step ≥ 1"/>'},
     {'extra': '<condition showObject="unknown"/>'}, {'extra': '<javascript val="unknown()"/>'},
     {'extra': '<ggbscript val="SetValue(step, 1)"/>'}, {'attrs': 'onUpdate="unknown()"'},
+    {'extra': '<ggbscript val=""/>'}, {'extra': '<ggbscript onUpdate=""/>'},
+    {'attrs': 'onUpdate=""'}, {'script': ''},
     {'label': 'A'*201}, {'label': 'unsafe\u202Elabel'},
 ])
 def test_ambiguity_or_extra_handlers_keep_the_original_loss_diagnostics(options):
@@ -106,6 +108,7 @@ def test_ambiguity_or_extra_handlers_keep_the_original_loss_diagnostics(options)
 
 @pytest.mark.parametrize('target', [
     checkbox('step'), expression('step', 'a + 1', 'numeric') + count() + element('numeric', 'a', extra='<value val="1"/>'),
+    element('numeric', 'step', extra='<value val="2"/><ggbscript val=""/>'),
     element('numeric', 'step', extra='<value val="2"/><javascript val="run()"/>')])
 def test_targets_must_be_unambiguous_independent_numbers(target):
     _, report, rows = live(target + button())
