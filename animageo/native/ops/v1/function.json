@@ -328,5 +328,47 @@
     },
     "math": "docs/native/ops/function.from_graph.md",
     "signatureHash": "sha256:87988d24aad9cd65a94178867dce76534aef5833aa34fafedb35c99f89fce725"
+  },
+  {
+    "op": "function.dilate_ggb",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "base",
+        "type": "function"
+      },
+      {
+        "slot": "factor",
+        "type": "number"
+      },
+      {
+        "slot": "center",
+        "type": "point"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "function",
+        "type": "function"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "empty_range",
+      "invalid_parameter",
+      "non_finite",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "function",
+    "phrases": {
+      "ru": "{function} — образ графика {base} при гомотетии с центром {center} и коэффициентом {factor}"
+    },
+    "math": "docs/native/ops/function.dilate_ggb.md",
+    "signatureHash": "sha256:4ff57a8d1c42aa60896ea9b18a4c809eb5b14c28fe8d4dac64aedbdea3b9e28a"
   }
 ]

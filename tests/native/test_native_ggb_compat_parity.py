@@ -11,6 +11,7 @@ from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_conic_parameter import five_body, glider_body, swap, vertical
 from tests.native.test_native_ggb_degenerate import coords
+from tests.native.test_native_ggb_dilate_graph import dilation_document
 from tests.native.test_native_ggb_graph_call import X, Y, double, graph_call_body, graph_doc
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
@@ -137,10 +138,22 @@ def invalid_parameters():
     return {'format': 'animageo-parity/v1', 'id': name, 'document': b.doc, 'cases': [{'name': 'invalid'}]}
 
 
-GRAPH_SCENES = ('ggb_graph_bounded', 'ggb_graph_edited', 'ggb_graph_limit')
+GRAPH_SCENES = ('ggb_graph_bounded', 'ggb_graph_edited', 'ggb_graph_limit',
+                'ggb_dilate_bounded', 'ggb_dilate_open', 'ggb_dilate_limit')
 
 
 def graph_scene(name):
+    if name.startswith('ggb_dilate_'):
+        if name == 'ggb_dilate_limit':
+            doc = dilation_document(double(X, 5))
+        else:
+            doc = dilation_document(domain=(None if name.endswith('open') else -2., 4.))
+        doc['documentId'] = name
+        return {'format': 'animageo-parity/v1', 'id': name, 'document': doc,
+                'cases': [{'name': 'saved'}, {'name': 'negative', 'inputs': {
+                    'k': num(-2.), 'a': num(1.), 'C': {'kind': 'point', 'value': [-1., 2.]}}},
+                    {'name': 'zero', 'inputs': {'k': num(0.)}},
+                    {'name': 'tiny', 'inputs': {'k': num(1e-18)}}]}
     if name == 'ggb_graph_limit':
         doc = graph_doc(double(X, 7), double(Y, 7), bounds=(None, None))
     elif name == 'ggb_graph_edited':

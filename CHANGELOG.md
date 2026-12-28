@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [`function.dilate_ggb`](docs/native/ops/function.dilate_ggb.md) keeps a
+  graph, its dilation factor and its centre linked, including for negative
+  factors and restricted domains.
+
 - [`image.by_corners`](docs/native/ops/image.by_corners.md) anchors an
   embedded PNG to two moving points. Registry 1.17 keeps its geometry
   separate from the checked pixel data in the document. Enable PNG

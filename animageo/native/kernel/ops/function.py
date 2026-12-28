@@ -9,6 +9,8 @@ fills two slots.
 """
 from __future__ import annotations
 
+import math
+
 from ...registry import repeat_count
 from ..function import evaluator, find_extrema, find_roots, search_interval
 from ..numeric import default_bounds
@@ -79,13 +81,13 @@ def expr(args, ctx):
     return {'function': {'expr': args['expr'].value, 'refs': refs, 'domain': [lo, hi]}}
 
 
-def _bind_graph(tree, base, offset):
-    """Bind y to a shared subtree and shift only the outer scope's refs."""
-    if tree.get('var') == 'y':
-        return base
+def _substitute(tree, variable, replacement, offset=0):
+    """Bind one variable to a shared subtree and shift the original refs."""
+    if tree.get('var') == variable:
+        return replacement
     if 'ref' in tree:
         return {'ref': int(tree['ref']) + offset}
-    return {key: [_bind_graph(child, base, offset) for child in value] if isinstance(value, list)
+    return {key: [_substitute(child, variable, replacement, offset) for child in value] if isinstance(value, list)
             else value for key, value in tree.items()}
 
 
@@ -114,10 +116,44 @@ def from_graph(args, ctx):
         return {'function': value}
     # All copies of y share one pointer. The validator counts each use
     # and stops at the budget before any downstream tree is materialized.
-    body = _bind_graph(value['expr'], _guarded_graph(base), n)
+    body = _substitute(value['expr'], 'y', _guarded_graph(base), n)
     if problems(body, count, vars=('x',)):
         return {'function': Undefined('invalid_parameter')}
     return {'function': dict(value, expr=body, refs=base['refs'] + value['refs'])}
+
+
+@op('function.dilate_ggb')
+def dilate_ggb(args, ctx):
+    """Dilate the graph, including the endpoints of a restricted domain."""
+    from ...expr.validate import MAX_NODES, problems
+
+    base = args['base'].value
+    k = args['factor'].value['value']
+    center = args['center'].value
+    cx, cy = center['x'], center['y']
+    if k == 0 or len(base['refs']) > MAX_NODES:
+        return {'function': Undefined('invalid_parameter')}
+    domain = [None if t is None else cx+k*(t-cx) for t in base['domain']]
+    if k < 0:
+        domain.reverse()
+    if any(t is not None and not math.isfinite(t) for t in domain):
+        return {'function': Undefined('non_finite')}
+    lo, hi = domain
+    if lo is not None and hi is not None:
+        ctx.decide('empty_range', hi-lo, ctx.tol.decide_length)
+        if hi-lo <= ctx.tol.decide_length:
+            return {'function': Undefined('empty_range')}
+
+    def binary(operator, left, right):
+        return {'op': operator, 'args': [left, right]}
+
+    x, y, factor = {'num': cx}, {'num': cy}, {'num': k}
+    inverse = binary('+', x, binary('/', binary('-', {'var': 'x'}, x), factor))
+    inner = _substitute(base['expr'], 'x', inverse)
+    body = binary('+', y, binary('*', factor, binary('-', inner, y)))
+    if problems(body, len(base['refs']), vars=('x',)):
+        return {'function': Undefined('invalid_parameter')}
+    return {'function': {'expr': body, 'refs': base['refs'], 'domain': domain}}
 
 
 def _interval(args, ctx, *values):

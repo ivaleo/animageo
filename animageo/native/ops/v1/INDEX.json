@@ -31,6 +31,7 @@
     "conic.parabola_focus_directrix": "sha256:69b9f66775d86c1b90b2545c5cb75d4c2f1b506fecba7c0de2b46c1d15e70621",
     "conic.vertices": "sha256:66ad2e08a54061894a38d2cd3aba395c571b9c4ddb74d98668e363fb310c87bc",
     "function.area_between": "sha256:b084270b2b32e23316996a6eab95e3d33af257c169bc96d347c6ba49b3c56015",
+    "function.dilate_ggb": "sha256:4ff57a8d1c42aa60896ea9b18a4c809eb5b14c28fe8d4dac64aedbdea3b9e28a",
     "function.expr": "sha256:333c52964319c9e8e42870a3fd5bec84fe0d8d954f310fc54fcaf26a40e8f60e",
     "function.extrema_interval": "sha256:0137342756a2eaae32ce40ae8482fd6d585d51fcf22902197550515ab187be53",
     "function.extrema_polynomial": "sha256:a268db8a55d0bf582f5c52c9c8cb73aa51c1803b2b94ce699c0d1690d6e76993",
