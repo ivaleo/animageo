@@ -216,3 +216,28 @@ def test_empty_equation_named_like_a_segment_is_not_imported_as_geometry():
     assert eq['depends_on'] == ['A', 'B']
     assert dragged(doc, items, 'B', (1., 5.))[eid(items, 's')]['value']['length'] == 4.
     assert 'eq' not in doc['bindings']['legacyNames'].values()
+
+
+def test_undefined_source_diagnostics_distinguish_missing_definitions_and_live_degeneracy():
+    from tests.native.test_native_l5_ggb import _check
+
+    missing = '<coords x="NaN" y="NaN" z="1"/>'
+    body = (point('A', 1., 1.) + point('B', 4., 1.) + point('C', 4., 1.)
+            + element('point', 'U', extra=missing)
+            + command('Line', ['B', 'C'], ['l'])
+            + element('line', 'l', extra='<coords x="0" y="0" z="0"/>')
+            + command('Point', ['l'], ['P']) + element('point', 'P', extra=missing)
+            + line('eq', 'radius = Segment[A, B]', (0, 0, -2)))
+    doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
+    _check(doc, report)
+    rows = {e['ggb_name']: e for e in report['elements']}
+    assert rows['U']['category'] == 'unsupported' and rows['U']['native_ids'] == []
+    assert 'нет' in rows['U']['detail'] and 'координат' in rows['U']['detail']
+    assert rows['eq']['reason'] == 'formula_unsupported'
+    assert 'не задаёт прямую' in rows['eq']['detail']
+    assert 'Segment[' not in rows['eq']['detail']
+    warnings = [(w['code'], w['ggb_name']) for w in report['warnings']
+                if w['code'] in ('undefined_source_point', 'equation_zero_normal')]
+    assert warnings == [('undefined_source_point', 'U'), ('equation_zero_normal', 'eq')]
+    assert rows['l']['category'] == 'editable'
+    assert dragged(doc, rows, 'C', (4., 2.))[eid(rows, 'l')]['state'] == 'defined'

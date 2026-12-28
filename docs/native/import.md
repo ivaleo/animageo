@@ -323,6 +323,16 @@ and saved GeoGebra 5.4.936.0 scenes. Their `ggb_function_*` fixtures in
 `parity/v1/ggb/` include import report expectations and changed inputs;
 analytical assertions check roots and extrema independently of generation.
 
+### Missing source geometry
+
+Two warnings distinguish missing source definitions from temporary
+degeneracy. `undefined_source_point` describes an unsupported point with
+neither a source definition nor usable coordinates. `equation_zero_normal`
+describes a rejected equation whose saved normal is zero and whose
+constant term is nonzero. Neither record creates a native shape. A
+supported construction that is undefined at the saved inputs keeps
+its dependencies and can reappear when those inputs change.
+
 ### Shared intersection points
 
 For two circles, or a linear object and a circle or conic, the construction

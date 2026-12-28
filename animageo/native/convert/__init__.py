@@ -706,6 +706,19 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             item['reason'] = e['reason']
         if e.get('detail'):
             item['detail'] = str(e['detail'])[:300]
+        if e['category'] == 'unsupported':
+            coords = info.get('coords') or {}
+            warning = None
+            if (info['type'] == 'point' and not command and not info.get('is3d')
+                    and (not coords or (e['ggb_value'] or {}).get('value') is None)):
+                warning = 'undefined_source_point'
+                item['detail'] = 'В исходном файле нет ни определения точки, ни конечных координат.'
+            elif (info['type'] == 'line' and command == 'Expression' and e.get('reason') == 'formula_unsupported'
+                  and coords.get('x') == coords.get('y') == 0 and coords.get('z') not in (None, 0)):
+                warning = 'equation_zero_normal'
+                item['detail'] = 'Сохранённое уравнение имеет нулевую нормаль и не задаёт прямую.'
+            if warning:
+                properties.append({'code': warning, 'ggb_name': e['name'], 'detail': item['detail']})
         if e['ggb_value'] is not None:
             item['ggb_value'] = e['ggb_value']
         elif 'boolean_value' in info:

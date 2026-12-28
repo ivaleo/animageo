@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Import reports distinguish undefined points without a source definition
+  and rejected line equations with a zero normal.
+
 - GeoGebra intersections of two graphs or a graph and a straight path
   retain explicit root ranks and uniquely matched saved points.
 
