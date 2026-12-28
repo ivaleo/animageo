@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import math
 from pathlib import Path
 
 from . import build_document_label_task, build_label_task, solve_label_task
@@ -211,6 +212,52 @@ def write_fixtures(directory=DEFAULT_DIR, *, classic_root=DEFAULT_CLASSIC_ROOT) 
     return paths
 
 
+# Only coordinates computed by the layout differ across libm implementations.
+# A None component stands for a label ID. Lists preserve order and length.
+_CHECKPOINT_LABELS = ('cases', 'expect', 'checkpoints', 'labels')
+_PLACEMENTS = ('cases', 'expect', 'placements')
+_CLASSIC = ('classic',)
+_COORDINATES = {
+    ('cases', 'task', 'obstacles'): {'segments', 'arcPoints', 'pointMarkers', 'angleWedges'},
+    ('cases', 'task', 'labels'): {'anchor'},
+    (*_CHECKPOINT_LABELS, None): {'center', 'currentCenter', 'bisectorDirection'},
+    (*_CHECKPOINT_LABELS, None, 'leader'): {'attach'},
+    (*_PLACEMENTS, None): {'offset_ggb'},
+    (*_PLACEMENTS, None, 'leader'): {'attach'},
+    (*_CLASSIC, None): {'offset_ggb'},
+}
+
+
+def _same_layout(expected, actual, path=()):
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        # Preserve canonical key order in the packaged files. The independent
+        # oracle compares placement mappings, whose insertion order is free.
+        if path[:1] == _CLASSIC:
+            if expected.keys() != actual.keys():
+                return False
+        elif list(expected) != list(actual):
+            return False
+        named = path in (_CHECKPOINT_LABELS, _PLACEMENTS, _CLASSIC)
+        return all(_same_layout(value, actual[key], (*path, None if named else key))
+                   for key, value in expected.items())
+    if type(expected) is not type(actual):
+        return False
+    if isinstance(expected, list):
+        return len(expected) == len(actual) and all(
+            _same_layout(a, b, path) for a, b in zip(expected, actual))
+    if isinstance(expected, float):
+        if not math.isfinite(expected) or not math.isfinite(actual):
+            return False
+        if path and path[-1] in _COORDINATES.get(path[:-1], ()):
+            return abs(expected - actual) <= 1e-12
+    return expected == actual
+
+
+def same_classic_placements(expected, actual):
+    """Compare classic results with absolute roundoff only in the offset pairs."""
+    return _same_layout(expected, actual, _CLASSIC)
+
+
 def check_fixtures(directory=DEFAULT_DIR, *, classic_root=DEFAULT_CLASSIC_ROOT) -> list:
     """Compare canonical contents without writing, ignoring the generator version."""
     directory = Path(directory)
@@ -223,11 +270,18 @@ def check_fixtures(directory=DEFAULT_DIR, *, classic_root=DEFAULT_CLASSIC_ROOT) 
             continue
         text = path.read_text(encoding='utf-8')
         try:
-            old_version = json.loads(text)['generatedBy']
-        except (json.JSONDecodeError, KeyError, TypeError):
+            saved = json.loads(text)
+            old_version = saved['generatedBy']
+            if not isinstance(old_version, str):
+                raise ValueError('invalid generator')
+            canonical = _dump(saved)
+        except (ValueError, KeyError, TypeError):
             problems.append(f'{path}: invalid fixture')
             continue
-        if text != _dump({**fixture, 'generatedBy': old_version}):
+        # Round-trip generated tuples and NumPy scalars through the same
+        # JSON representation as the packaged fixture. Never rewrite it.
+        actual = json.loads(_dump({**fixture, 'generatedBy': old_version}))
+        if text != canonical or not _same_layout(saved, actual):
             problems.append(f'{path}: out of date')
     for path in sorted(directory.glob('*.json')):
         if path.name not in built:
