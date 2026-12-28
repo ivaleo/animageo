@@ -1549,7 +1549,11 @@ unencrypted and stored or deflated. No network request or filesystem
 extraction is involved. Metadata is discarded, and all consecutive
 pixel chunks are combined after verification. See the
 [PNG limits](ops/image.by_corners.md#embedded-asset) for dimensions,
-checksums and shared budgets. Multiple uses of a member count separately.
+checksums and shared budgets. Decoding and storage have separate limits
+of 768 KiB and 8,388,608 pixels each. The importer reserves the size of
+the cleaned PNG and all its pixels before decompressing the scanlines.
+A failed scan still consumes that allowance. Each member is checked once,
+while each saved copy counts toward the document limits.
 The document carries the data only in `appearance[id].png`. The report
 contains neither the payload nor the archive path.
 

@@ -52,13 +52,23 @@ class _Images:
         self.archive = archive
         self.cache = {}
         self.used_bytes = self.used_pixels = 0
+        self.scanned_bytes = self.scanned_pixels = 0
+
+    def _charge_scan(self, size, pixels):
+        # Reserve before inflating the scanlines. A bad stream or filter
+        # consumes work even though the document will never store it.
+        if self.scanned_bytes + size > png.MAX_BYTES or self.scanned_pixels + pixels > png.TOTAL_PIXELS:
+            raise png.PngError('image decoding budget exceeded', 'image_budget_exceeded')
+        self.scanned_bytes += size
+        self.scanned_pixels += pixels
 
     def take(self, name):
         if name not in self.cache:
             try:
                 self.cache[name] = png.read(_member(self.archive, name), clean=True,
                                             remaining_bytes=png.MAX_BYTES-self.used_bytes,
-                                            remaining_pixels=png.TOTAL_PIXELS-self.used_pixels)
+                                            remaining_pixels=png.TOTAL_PIXELS-self.used_pixels,
+                                            charge_scan=self._charge_scan)
             except png.PngError as exc:
                 # A damaged image used many times should cost one inspection.
                 self.cache[name] = (str(exc), exc.code)

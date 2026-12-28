@@ -152,3 +152,41 @@ def test_option_is_strictly_boolean_and_exposed_by_the_cli(tmp_path):
     source.write_bytes(raw)
     assert main(['from-ggb', str(source), '--embed-images', '--namespace', str(NS), '-o', str(output)]) == 0
     assert any(app.get('png') == encoded() for app in native.load(output).data['appearance'].values())
+
+
+@pytest.mark.parametrize('limit', ['bytes', 'pixels'])
+def test_rejected_scanlines_consume_a_separate_decode_budget(limit, monkeypatch):
+    import zlib
+
+    from animageo.native import png as codec
+
+    good = png()
+    # Checksums, sizes and compression are valid. A filter of five
+    # fails only after decompression, and must still cost one attempt.
+    bad_rows = b'\x05' + b'\x00'*17
+    damaged = png(rows=bad_rows)
+    if limit == 'pixels':
+        monkeypatch.setattr(codec, 'TOTAL_PIXELS', 12)
+    else:
+        monkeypatch.setattr(codec, 'MAX_BYTES', len(good) + 2*len(damaged))
+    visits = []
+    verify = codec._scanlines
+
+    def count(data, width, height):
+        visits.append(bytes(data))
+        return verify(data, width, height)
+
+    monkeypatch.setattr(codec, '_scanlines', count)
+    files = {'good.png': good, 'new.png': good, 'one.png': damaged, 'two.png': damaged, 'three.png': damaged}
+    order = [('I', 'good'), ('J', 'one'), ('K', 'one'), ('M', 'two'), ('N', 'three'),
+             ('P', 'new'), ('Q', 'good')]
+    doc, rows, report = read(ggb_bytes(BASE + ''.join(picture(name, file=base+'.png') for name, base in order),
+                                      extra=files))
+    warnings = {w['ggb_name']: w['code'] for w in report['warnings'] if w['code'].startswith('image_')}
+    assert warnings == {'J': 'image_invalid', 'K': 'image_invalid', 'M': 'image_invalid',
+                        'N': 'image_budget_exceeded', 'P': 'image_budget_exceeded'}
+    assert all(rows[e]['category'] == 'editable' for e in ('I', 'Q', 'A', 'B'))
+    assert len([entry for entry in doc['appearance'].values() if 'png' in entry]) == 2
+    # The cached successful member is reusable after exhausting the
+    # work budget. Only its extra stored copy spends the document budget.
+    assert visits.count(zlib.compress(bad_rows)) == 2

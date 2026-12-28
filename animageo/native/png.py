@@ -82,7 +82,7 @@ def _scanlines(data, w, h):
         raise PngError('invalid PNG scanlines')
 
 
-def read(data, *, clean=False, remaining_bytes=MAX_BYTES, remaining_pixels=TOTAL_PIXELS):
+def read(data, *, clean=False, remaining_bytes=MAX_BYTES, remaining_pixels=TOTAL_PIXELS, charge_scan=None):
     """Accept a single fixed document profile. On import, also strip metadata
     and merge consecutive image data chunks without re-encoding the pixels.
     """
@@ -124,8 +124,11 @@ def read(data, *, clean=False, remaining_bytes=MAX_BYTES, remaining_pixels=TOTAL
         raise PngError('missing PNG end marker')
     if not compressed:
         raise PngError('missing PNG pixels')
-    if len(compressed) + 57 > remaining_bytes:  # signature + 13-byte header + three chunk envelopes
+    size = len(compressed) + 57  # signature + 13-byte header + three chunk envelopes
+    if size > remaining_bytes:
         _budget()
+    if charge_scan is not None:
+        charge_scan(size, w*h)
     _scanlines(compressed, w, h)
     if clean:
         data = _MAGIC + _chunk(b'IHDR', header) + _chunk(b'IDAT', bytes(compressed)) + _chunk(b'IEND', b'')
