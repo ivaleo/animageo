@@ -150,3 +150,47 @@ def test_extreme_output_size_is_rejected_before_creating_a_video_frame(tmp_path)
     with pytest.raises(ValueError, match='image.by_corners: scene raster limit'):
         native.render(image_doc(), fmt='png', out=tmp_path / 'oversize.png',
                       export_layout={'export': {'ptWidth': 17000, 'ptHeight': 40}}, video={'quality': 'low'})
+
+
+@pytest.mark.parametrize('export', [
+    {'ptWidth': 2622, 'ptHeight': 100},
+    {'ptWidth': 10**330, 'ptHeight': 100},
+    {'ptWidth': 100, 'ptHeight': 2622},
+    {'size': [1310, 1311]},
+    {'size': {'width': 1311, 'height': 1310}},
+])
+def test_eps_checks_the_full_transparency_fallback_before_scene_creation(tmp_path, monkeypatch, export):
+    from animageo.native import rendering
+
+    out = tmp_path / 'oversize.eps'
+    monkeypatch.setattr(rendering, '_import_scene', lambda: pytest.fail('oversized EPS reached the renderer'))
+    with pytest.raises(ValueError, match='image.by_corners: scene raster limit'):
+        native.render(image_doc(), fmt='eps', out=out, export_layout={'export': export})
+    assert not out.exists()
+
+
+def test_direct_eps_export_checks_the_actual_frame_and_its_requested_dpi(tmp_path, monkeypatch):
+    from animageo import AnimaGeoScene
+    from animageo import animageo as scene_module
+
+    scene = AnimaGeoScene()
+    scene.loadDocument(image_doc())
+    out = tmp_path / 'direct.eps'
+
+    def reject_surface(*args, **kwargs):
+        pytest.fail('oversized EPS reached Cairo')
+
+    monkeypatch.setattr(scene_module, '_get_cairo_context', reject_surface)
+    with pytest.raises(ValueError, match='image.by_corners: scene raster limit'):
+        scene.exportEPS(out, dpi=24.)
+    assert not out.exists()
+
+
+def test_eps_rounds_to_whole_points_before_rounding_to_fallback_pixels(monkeypatch):
+    from animageo.native import rendering
+
+    checked = []
+    monkeypatch.setattr(rendering, '_check_scene_bitmap', lambda w, h, op: checked.append((w, h)))
+    rendering._check_eps_bitmap(480, 398, 'image.by_corners')
+    rendering._check_eps_bitmap(2621, 1310, 'image.by_corners')
+    assert checked == [(1500, 1246), (8192, 4096)]

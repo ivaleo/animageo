@@ -38,7 +38,10 @@ four corners. EPS flattens transparency onto the sheet. The layer is
 standard fills, strokes and points. The display part is `body`. Visibility
 and the positions of both anchors can change on a timeline. A PNG frame
 or video frame with an image is limited to 8192 pixels per side and
-16,777,216 pixels in total.
+16,777,216 pixels in total. The same limits apply to the full-page EPS
+transparency fallback. Cairo rounds each page dimension up to whole
+PostScript points, then up to whole pixels at 300 dpi. A 480 × 398
+canvas at the default 96 dpi needs a 1500 × 1246 fallback raster.
 
 These documents require a format that can carry the pixels. TikZ and
 standalone TeX exports raise `ValueError` before writing the file. The

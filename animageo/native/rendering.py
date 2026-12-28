@@ -605,6 +605,25 @@ def _check_scene_bitmap(width, height, operation):
         raise ValueError(f'{operation}: scene raster limit is 16777216 pixels and 8192 pixels per side')
 
 
+def _check_eps_bitmap(width, height, operation, *, dpi=96.0):
+    """Check a page-sized transparency fallback before creating a surface."""
+    from ..export_layout import EPS_FALLBACK_DPI
+
+    def extent(px):
+        # Cairo covers a whole number of PostScript points, then a
+        # whole number of pixels at the fallback resolution.
+        try:
+            points = math.ceil(float(px) * (72. / dpi))
+            return math.ceil(points * EPS_FALLBACK_DPI / 72.)
+        except (ValueError, OverflowError):
+            # Let the shared check report non-finite or oversized pages.
+            return 0
+
+    if not math.isfinite(dpi) or dpi <= 0.:
+        raise ValueError('EPS resolution must be positive and finite')
+    _check_scene_bitmap(extent(width), extent(height), operation)
+
+
 def _check_block_states(doc, inputs, block_ops):
     from .kernel.evaluate import evaluate
     for element_id, state in evaluate(doc, inputs=inputs).elements.items():
@@ -702,6 +721,13 @@ def _render(doc, *, style_config=None, export_layout=None, fmt='svg', out=None,
         from .text_block import check_render_budget
         check_render_budget(doc, block_ops)
     bitmap_operation = 'text.block' if block_ops else 'image.by_corners'
+    if (block_ops or has_images) and fmt == 'eps':
+        from ..export_layout import size_from_config
+        frame = layout.get('export') or {}
+        view = source_view(doc)
+        size = size_from_config(frame.get('size')) or [frame.get(k, view[k]) for k in ('ptWidth', 'ptHeight')]
+        if all(isinstance(v, (int, float)) for v in size):
+            _check_eps_bitmap(*size, bitmap_operation)
     if (block_ops or has_images) and (fmt == 'png' or fmt in VIDEO_FORMATS):
         dimensions = (_video_size(doc, layout, _check_video(video))
                       if video is not None or fmt in VIDEO_FORMATS else None)

@@ -15,6 +15,10 @@ from typing import Any, Mapping, Sequence
 
 logger = logging.getLogger(__name__)
 
+# The EPS page is measured in PostScript points. Cairo rasterizes a
+# transparency fallback separately at this resolution.
+EPS_FALLBACK_DPI = 300.0
+
 FIT_MODES = frozenset({'contain', 'cover', 'width', 'height', 'none', 'manual'})
 SOURCE_RECTS = frozenset({'source_view', 'ggb_view', 'rendered_bounds', 'reference'})
 INFINITE_POLICIES = frozenset({'ignore', 'clip'})

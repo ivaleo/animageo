@@ -3019,6 +3019,15 @@ class AnimaGeoScene(MovingCameraScene):
         SVG, PDF, EPS and native block previews share the same mobject walk.
         The surface kind and, for PDF/EPS, the px→pt conversion differ.
         """
+        if surface == 'eps':
+            # The layout may have resolved an automatic page size. Check
+            # the actual surface too, including direct scene exports.
+            images = any(hasattr(elem, '_native_png') for elem in self.geo.elements)
+            if images or self._native_block_layouts:
+                from .native.rendering import _check_eps_bitmap
+                export = self.style.export
+                _check_eps_bitmap(export['ptWidth'], export['ptHeight'],
+                                  'image.by_corners' if images else 'text.block', dpi=dpi)
         if filepath is None:
             fd, filepath = tempfile.mkstemp(suffix="." + surface)
             os.close(fd)

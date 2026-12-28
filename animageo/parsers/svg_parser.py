@@ -11,6 +11,7 @@ from manim import ManimColor, VGroup, VMobject, constants
 from manim.utils.family import extract_mobject_family_members
 
 from ..dash import apply_cairo_dash
+from ..export_layout import EPS_FALLBACK_DPI
 
 CAIRO_LINE_WIDTH_MULTIPLE: float = 0.01
 
@@ -42,6 +43,7 @@ def _make_cairo_surface(kind: str, file_name: str | Path, width: float, height: 
         surface = cairo.PSSurface(file_name, width, height)
         if kind == "eps":
             surface.set_eps(True)
+            surface.set_fallback_resolution(EPS_FALLBACK_DPI, EPS_FALLBACK_DPI)
         return surface
     raise ValueError(f"unsupported cairo surface kind: {kind!r} (expected one of {CAIRO_SURFACES})")
 
