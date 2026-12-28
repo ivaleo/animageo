@@ -1065,6 +1065,24 @@ gives the same IDs); `native.validate(doc)` lists the problems of a document
 a newer release. Every public name and signature: `docs/native/api.md`;
 the command line: `python -m animageo.native --help`.
 
+For GeoGebra import, keep the document and `report` separate. Inspect
+`report['elements']` and `report['warnings']` before promising that an
+animation will transfer. In registry 1.17, `live_controls=True` preserves
+supported visibility rules and controls, and `embed_images=True` embeds
+checked PNGs with two anchors. Check `native.has('from_ggb.live_controls')`
+and `native.has('from_ggb.embed_images')` when supporting older versions.
+The import never executes source scripts or turns autoplay into keyframes.
+Pen annotations can appear in the private report. They stay out of the
+document and its rendered output.
+
+Use the glider's own ID with `native.project_input(doc, point_id, xy)`
+to preserve the imported parameter frame. For a confirmed slider edit,
+merge `native.bounded_inputs(doc, inputs=proposed)` into the same change.
+Use radians for angle keys and keep full turns. Check
+`native.has('timeline.angle')` for this feature. An ambiguous intersection,
+a conic that changes kind or a change of path parameter calls for checking
+the motion with several inputs and returning to the original position.
+
 Registry `1.6` (`native.__registry_version__`; documents built by hand, not
 yet by «Команды»): graphs — `function.expr` (`expr` an expression AST of `x`
 with `vars: ["x"]`, `refs`, optional `min`/`max`), `function.root`,

@@ -54,6 +54,39 @@ python -m animageo.native evaluate doc.json
 python -m animageo.native describe doc.json
 ```
 
+### Importing an interactive drawing
+
+The default keeps the saved visibility and leaves embedded images out
+of the document. To keep supported controls and two-corner PNGs, enable
+the two options separately or together.
+
+```python
+doc, report = native.from_ggb(
+    'drawing.ggb', id_namespace=namespace,
+    live_controls=True, embed_images=True,
+)
+for warning in report['warnings']:
+    print(warning['code'], warning.get('ggb_name', ''))
+if doc is not None:
+    states = native.evaluate(doc).elements
+```
+
+```bash
+python -m animageo.native from-ggb drawing.ggb -o doc.json --report report.json --live-controls --embed-images
+```
+
+Check `native.has('from_ggb.live_controls')` and
+`native.has('from_ggb.embed_images')` if the application supports older
+package versions. The importer recognizes a limited set of numeric button
+actions and never runs source scripts. Keep the report private if the
+drawing contains pen annotations.
+
+Before reusing an animation, compare more than the saved frame. Move the
+inputs and check the return to their initial values. In particular, review
+`intersection_branch_ambiguous`, `conic_branch_ambiguous` and
+`implicit_curve_parameter_changed` in the [import report](native/import.md).
+GeoGebra autoplay and the keyframes you supply are independent.
+
 ## What to read
 
 - [API reference](native/api.md) — every public name with its signature.

@@ -1,10 +1,11 @@
 # Import: `.ggb` and the classic graph as documents (`native.from_ggb`, `native.from_construction`)
 
-animageo 1.10.0a1–1.10.0a3, kernel stage L5, stages 1–3 (plan L5 §3). The package
-`animageo.native.convert` translates the classic `Construction` — the graph
-`ggb_parser` builds from a `.ggb` and the DSL builds from a scene — into an
-`animageo-construction/v1` document, by one table of commands. What does not
-translate is reported with a reason; nothing is translated falsely.
+The package `animageo.native.convert` translates a GeoGebra file or
+a classic `Construction` into an `animageo-construction/v1` document.
+For a file, the importer combines the classic construction with definitions
+read from the XML. Commands, formulas and their helper objects share one
+dependency order. The report records which objects were recovered and
+where movement or appearance may differ.
 
 ```python
 from animageo import native

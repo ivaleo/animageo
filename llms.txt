@@ -31,6 +31,7 @@ run `animageo --ai-guide`, or read AI_USAGE_PROMPT.md below.
 - [Architecture](https://raw.githubusercontent.com/ivaleo/animageo/main/docs/architecture.md): pipeline and module map
 - [Native kernel](https://raw.githubusercontent.com/ivaleo/animageo/main/docs/native.md): `animageo.native` — constructions as JSON documents with stable IDs (evaluate, check, edit, describe, render; import of `.ggb` and DSL); no manim except to render
 - [Native API](https://raw.githubusercontent.com/ivaleo/animageo/main/docs/native/api.md): every public name of `animageo.native` with its signature
+- [GeoGebra import into native documents](https://raw.githubusercontent.com/ivaleo/animageo/main/docs/native/import.md) — import options, live controls, embedded PNGs, diagnostics and limits
 - [Native kernel contract](https://raw.githubusercontent.com/ivaleo/animageo/main/docs/native/kernel.md): the document format, the frozen operation registry, evaluation and edits
 
 ## Optional

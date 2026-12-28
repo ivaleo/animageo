@@ -210,6 +210,13 @@ native.render(doc, fmt='svg', out='midpoint.svg')      # manim needed here
 doc, report = native.from_ggb('drawing.ggb', id_namespace='6ba7b811-9dad-11d1-80b4-00c04fd430c8')
 ```
 
+By default the importer keeps the saved visibility. To retain supported
+checkboxes, button actions and visibility rules, pass `live_controls=True`.
+To bring in embedded PNGs anchored by two points, pass `embed_images=True`.
+Inspect `report['warnings']` before reusing an animation. A saved frame
+can match even when an intersection changes branch after a move. See the
+[GeoGebra import guide](https://github.com/ivaleo/animageo/blob/main/docs/native/import.md).
+
 The overview is [docs/native.md](https://github.com/ivaleo/animageo/blob/main/docs/native.md),
 the API with every signature is
 [docs/native/api.md](https://github.com/ivaleo/animageo/blob/main/docs/native/api.md);

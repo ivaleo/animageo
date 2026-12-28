@@ -1,6 +1,6 @@
 # `animageo.native` — API reference
 
-The public API of `animageo.native`, as of 1.11.0rc1: every name of
+This reference lists every name of
 `animageo.native.__all__` with its actual signature, and the three names
 outside `__all__` that the web service imports (`REGISTRY_VERSION`,
 `as_document`, `bound_producer`). The signatures are those of
