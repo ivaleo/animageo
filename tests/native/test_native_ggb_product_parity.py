@@ -45,6 +45,8 @@ def scene(name):
             {'name': 'near-pole-overflow', 'inputs': {
                 **{n: point_input(x*1e300, y*1e300) for n, (x, y) in zip('ABCD', QUAD)},
                 'Q': path_input(2e-10),
+                # At t=0 scaling magnifies cancellation in the oval's y coordinate (exactly zero).
+                'oval': path_input(1.),
             }},
             {'name': 'restore'},
         ]
