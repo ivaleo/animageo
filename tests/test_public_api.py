@@ -235,6 +235,7 @@ class TestTopLevel:
         # adapters preserve the inherited calling convention.
         for name, method, inherited in (
             ('DashCamera', 'get_mobjects_to_display', MovingCamera.get_mobjects_to_display),
+            ('DashCamera', 'display_vectorized', MovingCamera.display_vectorized),
             ('AnimaGeoScene', 'get_moving_mobjects', MovingCameraScene.get_moving_mobjects),
         ):
             assert current[name]['members'].pop(method) == signature(inherited)
