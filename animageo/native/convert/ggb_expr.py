@@ -136,7 +136,11 @@ def _tokens(text: str, *, conditions=False, visibility=False) -> list:
         m = _SUP.match(text, i)
         if m:
             digits = m.group().translate(str.maketrans(_SUPERSCRIPT + '⁻⁺', '0123456789-+'))
-            out.append(('sup', int(digits)))
+            from ..expr.validate import MAX_INTEGER_POWER
+            magnitude = digits.lstrip('+-').lstrip('0') or '0'
+            if len(magnitude) > len(str(MAX_INTEGER_POWER)) or int(magnitude) > MAX_INTEGER_POWER:
+                raise ExprError('formula_unsupported', 'степень выходит за пределы формул (expr.md §2)')
+            out.append(('sup', -int(magnitude) if digits.startswith('-') else int(magnitude)))
             i = m.end()
             continue
         if c == '°':
@@ -162,6 +166,7 @@ class _Reader:
     def __init__(self, tokens, kinds, variables=(), *, typed=False):
         self.variables = variables
         self.typed = typed
+        self.count_plus = typed
         self.t = tokens
         self.i = 0
         self.kinds = kinds
@@ -231,6 +236,8 @@ class _Reader:
         return False
 
     def unary(self):
+        while not self.count_plus and self.is_op('+'):
+            self.take()
         if self.is_op('-'):
             self.take()
             self.deeper()
@@ -239,8 +246,6 @@ class _Reader:
             return node
         if self.is_op('+'):
             self.take()
-            if not self.typed:
-                return self.unary()
             self.deeper()
             node = self.unary()
             self.depth -= 1
@@ -258,6 +263,8 @@ class _Reader:
         return node
 
     def exponent(self):
+        while not self.count_plus and self.is_op('+'):
+            self.take()
         if self.is_op('-'):
             self.take()
             self.deeper()
@@ -266,8 +273,6 @@ class _Reader:
             return node
         if self.is_op('+'):
             self.take()
-            if not self.typed:
-                return self.exponent()
             self.deeper()
             node = self.exponent()
             self.depth -= 1
@@ -416,7 +421,7 @@ def parse_typed(text: str, kinds: dict, *, result: str, vector_calls: bool = Fal
     include the source formula, including syntax outside this language.
     The legacy number/function readers keep their original node set.
     """
-    from ..expr.validate import MAX_INTEGER_POWER, problems
+    from ..expr.validate import problems
     if result not in ('num', 'vec'):
         raise ValueError('result must be num or vec')
     text = str(text)
@@ -424,8 +429,6 @@ def parse_typed(text: str, kinds: dict, *, result: str, vector_calls: bool = Fal
         if len(text) > MAX_CHARS:
             raise ExprError('formula_unsupported', 'выражение выходит за пределы формул (expr.md §2)')
         tokens = _tokens(text)
-        if any(k == 'sup' and abs(v) > MAX_INTEGER_POWER for k, v in tokens):
-            raise ExprError('formula_unsupported', 'степень выходит за пределы формул (expr.md §2)')
         reader = (_VectorReader if vector_calls else _Reader)(tokens, kinds, typed=True)
         ast = reader.read()
         # Lowerings such as log(base, value) reorder children. References

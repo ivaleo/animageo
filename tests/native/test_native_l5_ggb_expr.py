@@ -213,3 +213,19 @@ def test_long_inputs_take_linear_time():
         with pytest.raises(ExprError):
             parse_number(text, KINDS)
         assert cpu_time() - start < 1.0, text[:10]
+
+
+@pytest.mark.parametrize('prefix', ['', '2^'])
+def test_redundant_numeric_plus_signs_do_not_consume_the_python_stack(prefix):
+    text = prefix + '+' * (MAX_CHARS-len(prefix)-1) + '1'
+    assert parse_number(text, KINDS) == parse_number(prefix+'1', KINDS)
+    assert parse_number('+'*40+'-a', KINDS) == parse_number('-a', KINDS)
+    assert parse_number('a^'+'+'*40+'-1', KINDS) == parse_number('a^-1', KINDS)
+
+
+def test_superscripts_are_checked_before_conversion_to_a_float():
+    for count in (309, MAX_CHARS-1):
+        with pytest.raises(ExprError) as exc:
+            parse_number('a'+'⁹'*count, KINDS)
+        assert exc.value.reason == 'formula_unsupported'
+    assert parse_number('a'+'⁰'*990+'⁶⁴', KINDS) == parse_number('a^64', KINDS)

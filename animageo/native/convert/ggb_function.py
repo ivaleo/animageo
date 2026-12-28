@@ -7,7 +7,7 @@ import math
 import re
 
 from .ggb_expr import ExprError, MAX_CHARS, _NAME, _Reader, _tokens
-from ..expr.validate import MAX_INTEGER_POWER, MAX_NODES
+from ..expr.validate import MAX_NODES
 
 
 @dataclass
@@ -41,30 +41,7 @@ class _BoundedReader(_Reader):
 
     def __init__(self, tokens, kinds, variables=()):
         super().__init__(tokens, kinds, variables=variables)
-        # postfix() converts superscript integers to float before AST validation.
-        # Check the integer first, including values too large for a finite float.
-        if any(kind == 'sup' and abs(value) > MAX_INTEGER_POWER for kind, value in tokens):
-            raise ExprError('formula_unsupported', 'superscript exceeds the integer power limit')
-
-    def unary(self):
-        # The base number reader's unary + does not contribute to AST depth.
-        # Bound source recursion too, including long runs of redundant +.
-        if self.is_op('+'):
-            self.take()
-            self.deeper()
-            node = self.unary()
-            self.depth -= 1
-            return node
-        return super().unary()
-
-    def exponent(self):
-        if self.is_op('+'):
-            self.take()
-            self.deeper()
-            node = self.exponent()
-            self.depth -= 1
-            return node
-        return super().exponent()
+        self.count_plus = True
 
 
 class _FunctionReader(_BoundedReader):
