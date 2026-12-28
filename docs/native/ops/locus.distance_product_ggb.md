@@ -40,7 +40,8 @@ from 0 to 2π, starting with the unbounded branch. Only points inside
 `viewDefaults.bounds` (or the default bounds) are retained. A change
 between inside and outside adds the last inside sample after 32 bisections.
 Nulls break the path outside the window and between branches. Consecutive
-duplicates are removed.
+duplicates are removed. Only a null splits a branch. The ordinary locus
+gap threshold would cut valid long chords near the pole.
 
 Clipping keeps the unbounded branch from expanding the drawing window.
 A fully clipped curve has `points: [null]` and keeps its four anchors.

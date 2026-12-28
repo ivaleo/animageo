@@ -152,3 +152,18 @@ def test_zooming_out_redraws_an_otherwise_stationary_branch_in_video_and_stills(
     with Image.open(frame) as image:
         assert _right_edge(image) >= .99
     assert len(edges) >= 5 and min(edges) >= .99
+
+
+@pytest.mark.parametrize('video', [None, {'quality': 'low'}])
+def test_coarse_segments_of_a_continuous_branch_reach_the_same_pixel_columns(tmp_path, video):
+    from PIL import Image, ImageChops
+
+    doc = drawing((-8., -8., 8., 8.))
+    path = tmp_path / 'continuous.png'
+    native.render(doc, out=path, fmt='png', export_layout=WIDE, video=video)
+    with Image.open(path) as image:
+        mask = ImageChops.invert(image.convert('L')).point(lambda x: 255 if x > 24 else 0)
+        # The right arc spans x=13..15 in the final window [-16, 16].
+        # One long chord used to leave a gap between two visible pixels.
+        columns, _ = mask.getprojection()
+        assert all(columns[round(29*image.width/32):round(31*image.width/32)])

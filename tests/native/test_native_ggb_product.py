@@ -100,3 +100,15 @@ def test_a_second_path_without_a_registered_intersection_preserves_the_original(
     result = native.apply_condition(doc, {'statement': statement, 'mode': 'construct'}, receiver='Q')
     assert result.refusal.code == 'unsupported_condition'
     assert native.dump(result.document) == doc
+
+
+def test_product_uses_the_native_scale_and_only_explicit_gaps_break_a_branch():
+    from animageo.native.kernel.bridge import locus_runs
+
+    doc = product_doc()
+    scene, names, _ = bridge_values(doc)
+    curve = scene.objectByName(names.by_id['L']).data
+    assert curve._native_locus_scale == native.evaluate(doc).tolerances.scale
+    samples = [[0., 1.], [2., 3.], None, [2.01, 3.], [2.02, 4.]]
+    assert locus_runs({'points': samples, 'product': QUAD}, 1.)[1] == [2]
+    assert locus_runs({'points': samples}, 1.)[1] == [1, 2, 3]

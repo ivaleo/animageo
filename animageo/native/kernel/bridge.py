@@ -224,7 +224,10 @@ def locus_runs(value, scale: float):
     ``null`` or farther than ``LOCUS_GAP·scale``); a closed locus whose first
     and last samples are defined and near repeats the first at the end.
     ``breaks`` is empty for one run."""
-    gap = LOCUS_GAP * scale
+    # The two smooth product branches carry explicit separators at
+    # every clip and pole. Consecutive samples near infinity can be
+    # far apart while still belonging to the same run.
+    gap = math.inf if 'product' in value else LOCUS_GAP * scale
     samples = value['points']
     points: list = []
     breaks: list = []
@@ -566,7 +569,8 @@ class _Runner:
             if value is None or isinstance(value, Undefined) or not is_finite_value(value):
                 out.append(None)
             else:
-                out.append(to_classic(type_, value, sides=_classic_sides(self.op_name, type_, args)))
+                out.append(to_classic(type_, value, sides=_classic_sides(self.op_name, type_, args),
+                                      scale=self.tol.scale))
         return out
 
 
