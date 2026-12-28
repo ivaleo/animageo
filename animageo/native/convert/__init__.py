@@ -518,11 +518,14 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
         label, t = info['label'], info['type']
         n = norm[label]
         rec = tr.records.get(n)
-        deps = [d for d in names_in(info.get('inputs', []), labels) if d != label]
+        deps = names_in(info.get('inputs', []), labels)
         if n in ctx.functions:
             deps = ctx.functions[n].dependencies
         if 'slider_refs' in info:
             deps = info['slider_refs']
+        # Keep self-edges for cycle detection above. The report only
+        # links *other* objects, including named limits and functions.
+        deps = [d for d in deps if d != label]
         if t == 'text' and info.get('command') == 'Expression':
             info['text'] = _text_of(info['inputs'][0]) if info.get('inputs') else ''
             deps = [d for d in deps if d not in ('text',)]

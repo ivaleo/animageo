@@ -302,3 +302,20 @@ def test_internal_failure_is_not_an_open_limit_and_retry_clears_the_error(monkey
         classic.update(names.by_id[a], raw)
         classic.rebuild()
         same_as_evaluate(classic, names, doc, inputs)
+
+
+@pytest.mark.parametrize('attrs,others', [
+    ('max="n"', []), ('min="n" max="n"', []), ('min="lo" max="n"', ['lo']),
+])
+@pytest.mark.parametrize('kind', ['numeric', 'angle'])
+def test_a_slider_with_its_own_bound_reports_the_cycle_and_keeps_unrelated_geometry(attrs, others, kind):
+    body = (slider(attrs=attrs, kind=kind) + element('numeric', 'lo', extra='<value val="0"/>')
+            + point('A', 2., 3.))
+    doc, report = native.from_ggb(ggb_bytes(body), id_namespace=NS)
+    _check(doc, report)
+    rows = _by_name(report)
+    assert rows['n']['depends_on'] == others
+    assert rows['n']['reason'] == 'parse_error' and not rows['n']['native_ids']
+    assert rows['A']['category'] == rows['lo']['category'] == 'editable'
+    assert [w['ggb_name'] for w in report['warnings'] if w['code'] == 'dependency_cycle'] == ['n']
+    assert native.evaluate(doc).elements[eid(rows, 'A')]['value'] == {'x': 2., 'y': 3.}
