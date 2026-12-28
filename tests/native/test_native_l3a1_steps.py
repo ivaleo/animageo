@@ -185,6 +185,21 @@ def test_describe_names_hidden_lines_by_their_points():
     assert native.describe(data)[-1] == '3. Проводим высоту h из вершины A к стороне BC.'
 
 
+@pytest.mark.parametrize('fixture,fragment', [
+    ('image', 'изображение I с нижними углами в точках A и B'),
+    ('ray_arc', 'и дуги arc отмечаем P.'),
+    ('ray_arc', 'и дуги arc отмечаем Q.'),
+    ('product', 'кривую L, на которой произведение расстояний до точек A и C'),
+    ('angle_bound', 'Задаём угол n.'),
+    ('normalized_parameter', 'точку P на c с параметром t.'),
+    ('dilate_open', 'графика f при гомотетии с центром C и коэффициентом k'),
+    ('graph_bounded', 'график f по графику g'),
+])
+def test_imported_step_describes_the_actual_arguments(fixture, fragment):
+    doc = read_json(STEPS_DIR.parent / 'ggb' / f'ggb_{fixture}.json')['document']
+    assert any(fragment in line for line in native.describe(doc))
+
+
 def test_phrases_cover_registry():
     table = phrase_table()
     assert table['format'] == 'animageo-phrases/v1' and table['lang'] == 'ru'

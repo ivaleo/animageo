@@ -8,6 +8,7 @@
     "point_on_path": {
       "text": "Отмечаем точку {point} на {path}",
       "ops": {
+        "point.at_parameter": "Отмечаем точку {point} на {path} с параметром {parameter}",
         "point.on_function": "Отмечаем точку {point} на графике {function}",
         "point.on_locus": "Отмечаем точку {point} на {locus} с параметром {parameter}"
       }
@@ -24,6 +25,7 @@
     "intersection": {
       "text": "Отмечаем точку {out:point} пересечения {first} и {second}",
       "ops": {
+        "intersect.ggb_ray_arc": "На пересечении луча {line} и дуги {circle} отмечаем {out:first,second}",
         "intersect.line_circle": "Отмечаем точки {out:first,second} пересечения {line} и {circle}",
         "intersect.circle_circle": "Отмечаем точки {out:first,second} пересечения {first} и {second}",
         "intersect.other_than": "Отмечаем вторую точку {point} пересечения {first} и {second}",
@@ -197,6 +199,7 @@
       "text": "Задаём число {number}",
       "ops": {
         "number.angle": "Задаём угол {number}",
+        "number.bounded_angle": "Задаём угол {number}",
         "number.expression": "Вычисляем {number} по формуле"
       }
     },
@@ -305,7 +308,13 @@
         }
       ]
     },
+    "image": {
+      "text": "Размещаем изображение {image} с нижними углами в точках {a} и {b}"
+    },
     "locus": {
+      "ops": {
+        "locus.distance_product_ggb": "Строим кривую {locus}, на которой произведение расстояний до точек {a} и {c} равно произведению расстояний до точек {b} и {d}"
+      },
       "text": "Строим геометрическое место {locus} точки {trace} при движении точки {mover}",
       "context": [
         {
@@ -315,7 +324,11 @@
       ]
     },
     "function": {
-      "text": "Строим график функции {function}"
+      "text": "Строим график функции {function}",
+      "ops": {
+        "function.from_graph": "Строим график {function} по графику {base}",
+        "function.dilate_ggb": "Строим образ {function} графика {base} при гомотетии с центром {center} и коэффициентом {factor}"
+      }
     },
     "function_root": {
       "text": "Отмечаем нули {out:root} функции {function} на промежутке от {a} до {b}"
