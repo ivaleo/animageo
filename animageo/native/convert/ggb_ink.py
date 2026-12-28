@@ -111,6 +111,36 @@ def _paths(raw, bezier, tolerance, budget):
     return paths
 
 
+def read_ink(entry, scan, namespace, index, budget):
+    """Preserve valid report payloads and say which ones have no visible mark."""
+    info = entry['info']
+    if info['type'] != 'penstroke':
+        return []
+    label = info['label']
+    if 'stroke' not in info:
+        detail = 'В файле нет сохранённых координат штриха.'
+        entry.update(status='untranslated', reason='unsupported_signature', detail=detail)
+        scan['dropped'].setdefault('ink', []).append(label)
+        return [{'code': 'ink_geometry_missing', 'ggb_name': label, 'detail': detail}]
+    try:
+        ink = pen_stroke(info, scan['view'], namespace, index, budget)
+    except PenStrokeRefused as exc:
+        entry.update(status='untranslated', reason=exc.reason, detail=str(exc))
+        scan['dropped'].setdefault('ink', []).append(label)
+        return []
+    if ink is None:
+        return []
+    entry['ink'] = ink
+    warnings = []
+    if not ink['parts']:
+        warnings.append({'code': 'ink_empty', 'ggb_name': label,
+                         'detail': 'В сохранённом штрихе нет точек для отрисовки.'})
+    if info.get('show_object') is False:
+        warnings.append({'code': 'ink_hidden', 'ggb_name': label,
+                         'detail': 'Штрих скрыт в исходном положении. Его координаты доступны только в отчёте.'})
+    return warnings
+
+
 def pen_stroke(info, view, namespace, index, budget):
     """Return a pen payload or report a budget or invalid-style refusal."""
     if 'stroke' not in info:

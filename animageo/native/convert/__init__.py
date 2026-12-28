@@ -498,7 +498,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 return found
         return None
 
-    from .ggb_ink import InkBudget, PenStrokeRefused, pen_stroke
+    from .ggb_ink import InkBudget, read_ink
     from .ggb_report import boolean_dependents_of, classify_controls, interactivity_of
     entries = []
     ink_budget = InkBudget()
@@ -565,14 +565,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
             e['native_ids'] = list(rec.native_ids)
         if 'condition' in info:
             e['visibility_condition'] = condition_report(info, by_label, label in unresolved_visibility)
-        try:
-            ink = pen_stroke(info, sc['view'], ns, index, ink_budget)
-        except PenStrokeRefused as exc:
-            e.update(status='untranslated', reason=exc.reason, detail=str(exc))
-            sc['dropped'].setdefault('ink', []).append(label)
-        else:
-            if ink is not None:
-                e['ink'] = ink
+        properties.extend(read_ink(e, sc, ns, index, ink_budget))
         entries.append(e)
     doc = tr.document
     if view_defaults:

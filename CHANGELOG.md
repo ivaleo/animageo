@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pen-stroke reports distinguish empty paths, hidden annotations and
+  missing coordinates. A file containing only hidden ink no longer
+  qualifies as a complete visible picture in the import audit.
+
 - Registry 1.17 adds a [distance-product curve](docs/native/ops/locus.distance_product_ggb.md)
   with four moving anchors and a [point](docs/native/ops/point.on_ggb_product.md)
   that retains its phase on the oval or the unbounded branch.

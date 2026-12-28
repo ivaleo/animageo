@@ -1553,7 +1553,13 @@ operation. `ink.parts` has one record per contiguous subpath. Each record
 has a stable `id` and `points` as `[x, y, t]` in world coordinates. `t` is
 the zero-based point index in that part, not captured time. A break starts
 a new part instead of joining paths or emitting non-finite coordinates.
-An empty defined stroke has no parts. `strokeCoords` supplies samples directly.
+An empty defined stroke has no parts and raises `ink_empty`. For a hidden
+stroke, `ink_hidden` accompanies the `hidden` flag, including a visibility
+condition that resolves to false. Both stay in the report. Neither can
+supply a visible picture by itself. A missing coordinate field gives
+`ink_geometry_missing` and a dropped ink entry. A report can contain
+private annotations. Keep it separate from public documents and drawings.
+`strokeCoords` supplies samples directly.
 For `strokeBezierCoords`, cubic segments are subdivided to a flatness
 bound of 0.25 saved-view pixels, rather than drawing the control polygon.
 Malformed paths and unsupported styles retain their previous refusal.

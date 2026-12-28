@@ -78,7 +78,8 @@ def _counts(elements, document, dropped) -> dict:
     conditions = [e['visibility_condition'] for e in elements if 'visibility_condition' in e]
     unresolved = any(c['value'] is None for c in conditions) or (
         'conditional_visibility' in dropped_kinds and not conditions)
-    has_picture = document is not None or any(e.get('ink', {}).get('parts') for e in elements)
+    has_picture = document is not None or any(
+        e.get('ink', {}).get('parts') and not e.get('hidden') for e in elements)
     out['picture_full'] = bool(has_picture and no_visual_losses and not unresolved and not (
         dropped_kinds - {'script', 'animation', 'conditional_visibility'}))
     return out

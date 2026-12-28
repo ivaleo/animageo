@@ -132,3 +132,43 @@ def test_pen_uses_defaults_when_style_attributes_are_absent():
     body = pen('ink1', 'strokeCoords', '1,2,2,3', layer=0).replace(' type="0" opacity="204"', '')
     _, report = _import(ggb_bytes(body))
     assert _by_name(report)['ink1']['ink']['opacity'] == 1.
+
+
+def test_empty_and_hidden_strokes_remain_report_only_and_are_distinguished_from_missing_data():
+    body = (point('A', 1., 2.) + pen('empty', 'strokeBezierCoords', '')
+            + pen('breaks', 'strokeCoords', 'NaN,NaN')
+            + pen('private', 'strokeCoords', '3,4,5,6', show=False)
+            + pen('visible', 'strokeCoords', '0,1,2,3')
+            + element('penstroke', 'missing', extra='<lineStyle thickness="8" type="0"/>'))
+    doc, report = _import(ggb_bytes(body))
+    rows = _by_name(report)
+    assert set(doc['bindings']['legacyNames'].values()) == {'A'}
+    assert 'ink' not in doc
+    assert rows['empty']['ink']['parts'] == rows['breaks']['ink']['parts'] == []
+    assert rows['private']['hidden'] and rows['private']['ink']['parts']
+    assert rows['visible']['ink']['parts'] and not rows['visible'].get('hidden')
+    assert rows['missing']['category'] == 'unsupported'
+    assert 'ink' not in rows['missing'] and not rows['missing']['native_ids']
+    assert {'kind': 'ink', 'count': 1, 'names': ['missing']} in report['dropped']
+    assert {(w['code'], w['ggb_name']) for w in report['warnings'] if w['code'].startswith('ink_')} == {
+        ('ink_empty', 'empty'), ('ink_empty', 'breaks'), ('ink_hidden', 'private'),
+        ('ink_geometry_missing', 'missing')}
+    assert all(w['detail'] for w in report['warnings'] if w['code'].startswith('ink_'))
+
+
+def test_resolved_hidden_stroke_has_no_public_drawing_operation():
+    data = (element('boolean', 'g', extra='<value val="false"/>')
+            + pen('p', 'strokeCoords', '2,4,3,3').replace('</element>', '<condition showObject="g"/></element>'))
+    doc, report = _import(ggb_bytes(data), live_controls=True)
+    row = _by_name(report)['p']
+    assert row['hidden'] and row['category'] == 'ink' and not row['native_ids']
+    assert any(w['code'] == 'ink_hidden' and w['ggb_name'] == 'p' for w in report['warnings'])
+    assert not doc or 'p' not in doc['bindings']['legacyNames'].values()
+
+
+@pytest.mark.parametrize('raw,show', [('', True), ('2,5,4,7', False)])
+def test_hidden_or_empty_ink_alone_does_not_supply_a_visible_picture(tmp_path, raw, show):
+    file = tmp_path / 'no-visible-ink.ggb'
+    file.write_bytes(ggb_bytes(pen('p', 'strokeCoords', raw, layer=0, show=show)))
+    row, = audit([file])['files']
+    assert not row['document'] and row['ink'] == 1 and not row['picture_full']
