@@ -156,3 +156,58 @@ def test_excessive_nesting_is_a_load_error_before_generic_json_copy():
     doc['appearance']['A']['showIf'] = rule(ast, ())
     with pytest.raises(native.LoadError):
         native.load(doc)
+
+
+def _threshold_scene():
+    doc = example()
+    doc['appearance'] = {'A': {'visible': True, 'label': {'mode': 'none'},
+                               'showIf': rule(condition(op='>', limit=.5))},
+                         's': {'visible': False}, 'B': {'visible': False}}
+    track = {'version': 2, 'keyframes': [
+        {'t': 0., 'values': {'n': .499999}},
+        {'t': 1., 'values': {'n': .500001}, 'easing': 'linear'},
+    ]}
+    return doc, track
+
+
+def test_close_values_can_cross_a_visibility_threshold_in_the_bridge():
+    from animageo.style.resolver import resolve
+    from tests.native.test_native_l3a4_timeline import _classic_at
+
+    doc, track = _threshold_scene()
+    bridge = native.timeline_to_bridge(doc, track)
+    for t in (0., .25, .5, .75, 1.):
+        wanted = t > .5
+        assert native.evaluate(doc, timeline=track, t=t).visible['A'] is wanted
+        classic, names = _classic_at(doc, bridge, t)
+        assert resolve(None, classic.element(names.by_id['A']), 'visible') is wanted
+
+
+def test_native_close_points_and_parameters_are_not_rounded_to_a_hold():
+    from animageo.keyframes import KeyframeSequence
+    from animageo.native.kernel.bridge import build_construction
+
+    b = DocBuilder(registry_version='1.17')
+    b.free('A', .5, 0.).free('B', 1., 0.).segment('s', 'A', 'B').on_path('P', 's', .5)
+    keys = {'version': 2, 'keyframes': [
+        {'t': t, 'values': {'P': {'tparam': x}, 'A': [x, 0.]}}
+        for t, x in [(0., .499999), (1., .500001), (2., .500001)]]}
+    classic, names = build_construction(b.doc)
+    seq = KeyframeSequence.from_json(native.timeline_to_bridge(b.doc, keys), classic)
+    assert {i.name for i in seq.intervals[0].interpolators} == {names.by_id[e] for e in ('P', 'A')}
+    assert not seq.intervals[1].interpolators
+
+
+@pytest.mark.manim
+def test_tiny_slider_motion_still_changes_the_svg_and_video(tmp_path):
+    pytest.importorskip('manim')
+    from tests.native.test_native_frame_equals_video import _video_frames
+
+    doc, track = _threshold_scene()
+    for t in (.25, .75):
+        report = native.render(doc, fmt='svg', out=tmp_path / 'threshold.svg', timeline=track, t=t).report
+        assert report['elements']['A']['visible'] is (t > .5)
+    frames, _, times = _video_frames(doc, track, {2, 8})
+    assert times[2] < .5 < times[8]
+    assert frames[2][:, :, :3].min() == 255
+    assert frames[8][:, :, :3].min() < 200

@@ -122,6 +122,8 @@ the bridge builds (`kernel/bridge.py`):
   the classic lerps the unwrapped `tparam`; 1.9.0a5 test); the test
   checks segment, ray, line, circle, polygon, arc, sector and polyline at
   and between keyframes.
+- Native tracks hold only when the input values are equal. Small changes
+  still play, even when two nearby numbers straddle a visibility threshold.
 - The bridge sends numeric angles and `number.bounded` through the raw
   variable `input_e_<id>`. The operation applies its current bounds
   after interpolation. A missing geometric bound leaves that end open.

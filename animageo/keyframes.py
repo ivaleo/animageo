@@ -929,6 +929,7 @@ def _build_intervals(keyframes, element_info, construction=None):
 
     running_camera = dict(keyframes[0].camera)
     switches = getattr(construction, '_native_checkbox_names', ())
+    exact = getattr(construction, '_native_exact_keys', False)
 
     for i in range(1, len(keyframes)):
         kf_prev = keyframes[i - 1]
@@ -951,21 +952,23 @@ def _build_intervals(keyframes, element_info, construction=None):
                 info = element_info[name]
                 start_val = _get_current_value(info)
 
-            # Skip if value hasn't changed (for non-bool types)
-            if kind == 'tparam_hyperbola':
+            # In native documents even a tiny move can cross a visibility
+            # threshold or a bound. Classic tracks keep their tolerances.
+            if kind == 'bool':
+                unchanged = False
+            elif exact:
+                unchanged = np.array_equal(start_val, end_val)
+            elif kind == 'tparam_hyperbola':
                 b0, t0 = Interpolator._hyperbola_pair(start_val)
                 b1, t1 = Interpolator._hyperbola_pair(end_val)
-                if b0 == b1 and np.isclose(t0, t1):
-                    current_values[name] = (kind, end_val, direction)
-                    continue
-            elif kind != 'bool' and kind not in ('point', 'text_position'):
-                if np.isclose(start_val, end_val):
-                    current_values[name] = (kind, end_val, direction)
-                    continue
+                unchanged = b0 == b1 and np.isclose(t0, t1)
             elif kind in ('point', 'text_position'):
-                if np.allclose(start_val, end_val):
-                    current_values[name] = (kind, end_val, direction)
-                    continue
+                unchanged = np.allclose(start_val, end_val)
+            else:
+                unchanged = np.isclose(start_val, end_val)
+            if unchanged:
+                current_values[name] = (kind, end_val, direction)
+                continue
 
             interp = Interpolator(
                 name=name,
