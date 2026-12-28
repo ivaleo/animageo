@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-28
+
 ### Added
 
 - Angle sliders retain bounds and steps written in degrees in GeoGebra
@@ -4503,7 +4505,8 @@ First stable release. Substantial rewrite of the style system, parsers, and geom
 - **`package-data`** — `style/builtin.json` and `*.pyi` stub files now ship inside the wheel.
 - **`find_packages`** — restricted to `animageo*`; `tests/` is no longer included in the distribution.
 
-[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.36.1...HEAD
+[Unreleased]: https://github.com/ivaleo/animageo/compare/v1.37.0...HEAD
+[1.37.0]: https://github.com/ivaleo/animageo/compare/v1.36.1...v1.37.0
 [1.36.1]: https://github.com/ivaleo/animageo/compare/v1.36.0...v1.36.1
 [1.36.0]: https://github.com/ivaleo/animageo/compare/v1.35.0...v1.36.0
 [1.35.0]: https://github.com/ivaleo/animageo/compare/v1.34.1...v1.35.0
