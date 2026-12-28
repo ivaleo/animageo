@@ -299,6 +299,8 @@ def scan(root, *, live_controls=False) -> dict:
             seen_labels.add(label)
             type_ = node.attrib.get('type', '')
             info = {'label': label, 'type': type_, 'order': pos, 'paint_position': (pos, 0, '')}
+            if type_ == 'point' and any(item.get('val') == 'true' for item in node.findall('fixed')):
+                info['fixed'] = True
             if type_ in ('arc', 'conicpart', 'ray'):
                 outlying = node.find('outlyingIntersections')
                 if outlying is not None:

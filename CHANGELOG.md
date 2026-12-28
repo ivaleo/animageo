@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- GeoGebra points marked fixed retain their editor lock, dependencies
+  and saved motion.
+
 - Import diagnostics identify objects set to play when GeoGebra opens
   a file. Saved animation settings on paused objects remain separate.
 
