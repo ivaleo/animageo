@@ -7,6 +7,7 @@ from animageo.native import parity
 from animageo.native._fixture_compare import same_fixture
 from tests.native.conftest import NATIVE_DIR, DocBuilder, num, ref
 from tests.native.ggb_synth import command, point
+from tests.native.test_native_ggb_angle_slider import slider_body as angle_slider_body
 from tests.native.test_native_ggb_at_parameter import parameter_body
 from tests.native.test_native_ggb_bounded import bound_body, numeric_body
 from tests.native.test_native_ggb_conic_parameter import five_body, glider_body, swap, vertical
@@ -104,6 +105,11 @@ CASES = {
         'narrow': {'B': ('point', [1., 1.])},
         'undefined': {'B': ('point', [0., 0.])},
         'input': {'n': ('number', .4)},
+    }),
+    'ggb_angle_degrees': (angle_slider_body, {
+        'lower': {'a': ('angle', -2.)},
+        'between-steps': {'a': ('angle', .173)},
+        'upper': {'a': ('angle', 2.)},
     }),
     'ggb_angle_bound': (lambda: bound_body('angle'), {
         'undefined': {'B': ('point', [0., 0.])},

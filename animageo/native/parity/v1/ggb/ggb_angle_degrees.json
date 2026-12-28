@@ -1,0 +1,157 @@
+{
+  "format": "animageo-parity/v1",
+  "id": "ggb_angle_degrees",
+  "registry": "1.12",
+  "generatedBy": "animageo 1.36.1",
+  "document": {
+    "format": "animageo-construction/v1",
+    "documentId": "ggb_angle_degrees",
+    "operationRegistryVersion": "1.4",
+    "operations": {
+      "a768ac95-7422-591e-871e-7ed780013ba1": {
+        "id": "a768ac95-7422-591e-871e-7ed780013ba1",
+        "op": "number.angle",
+        "args": {
+          "min": {
+            "kind": "number",
+            "value": -1.5707963267948966
+          },
+          "max": {
+            "kind": "number",
+            "value": 1.5707963267948966
+          },
+          "step": {
+            "kind": "number",
+            "value": 0.017453292519943295
+          }
+        },
+        "outputs": [
+          {
+            "slot": "number",
+            "elementId": "d3854594-e95f-59c3-8ff7-1ff02a55eaa0"
+          }
+        ],
+        "seq": 1
+      }
+    },
+    "elements": {
+      "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+        "id": "d3854594-e95f-59c3-8ff7-1ff02a55eaa0",
+        "type": "number",
+        "producer": {
+          "operationId": "a768ac95-7422-591e-871e-7ed780013ba1",
+          "slot": "number"
+        },
+        "displayName": "a",
+        "paintOrder": 0
+      }
+    },
+    "inputs": {
+      "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+        "kind": "angle",
+        "value": 0.43
+      }
+    },
+    "appearance": {
+      "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+        "visible": true,
+        "label": {
+          "mode": "name"
+        }
+      }
+    },
+    "viewDefaults": {
+      "bounds": [
+        -8.0,
+        -6.0,
+        8.0,
+        6.0
+      ]
+    },
+    "bindings": {
+      "legacyNames": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": "a"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "saved",
+      "scale": 16.0,
+      "expect": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 0.43,
+            "unit": "angle"
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "lower",
+      "inputs": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "kind": "angle",
+          "value": -2.0
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": -1.5707963267948966,
+            "unit": "angle"
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "between-steps",
+      "inputs": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "kind": "angle",
+          "value": 0.173
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 0.173,
+            "unit": "angle"
+          }
+        }
+      },
+      "checks": {}
+    },
+    {
+      "name": "upper",
+      "inputs": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "kind": "angle",
+          "value": 2.0
+        }
+      },
+      "scale": 16.0,
+      "expect": {
+        "d3854594-e95f-59c3-8ff7-1ff02a55eaa0": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1.5707963267948966,
+            "unit": "angle"
+          }
+        }
+      },
+      "checks": {}
+    }
+  ]
+}

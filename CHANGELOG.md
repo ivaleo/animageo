@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Angle sliders retain bounds and steps written in degrees in GeoGebra
+  files. The document stores radians and keeps the original slider input
+  even when it lies outside the range.
+
 - Fixed GeoGebra points and figures retain their editor locks.
   Their anchors keep their own locks and saved motion.
 

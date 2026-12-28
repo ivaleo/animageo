@@ -1446,6 +1446,11 @@ function label is omitted and reported as `label_type_unsupported`.
 Numeric slider bounds come from `<slider min max>` and their step from
 `<animation step>` (the legacy `slider step` is also accepted). Numeric
 literal bounds and positive steps go to `number.free` / `number.angle`.
+For angle sliders, a finite decimal literal with a degree sign such as
+`-90°` or `0.1°` converts to radians in either bound and in the step.
+Bare values, saved inputs and timeline keys are already in radians.
+For an input outside the range the document keeps the raw value.
+Evaluation clamps the value after interpolation.
 A bound that names a number or an angle on an independent slider uses
 [number.bounded](ops/number.bounded.md) or
 [number.bounded_angle](ops/number.bounded_angle.md). A geometric angle

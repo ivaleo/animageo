@@ -236,6 +236,18 @@ def _float(v):
     return f if math.isfinite(f) else None
 
 
+def _slider_number(text, kind):
+    """Bare angle settings are radians. A degree suffix is literal-only."""
+    if kind == 'angle' and (value := text.strip()).endswith('°'):
+        from .ggb_expr import MAX_CHARS, REAL_LITERAL
+        literal = value[:-1]
+        if len(literal) > MAX_CHARS or not re.fullmatch(REAL_LITERAL, literal):
+            return None
+        degrees = _float(literal.replace('−', '-'))
+        return math.radians(degrees) if degrees is not None else None
+    return _float(text)
+
+
 def _bool(v):
     return None if v is None else v == 'true'
 
@@ -406,8 +418,8 @@ def scan(root, *, live_controls=False) -> dict:
                     info['matrix_undefined'] = True
             slider = node.find('slider')
             if slider is not None:
-                info['slider'] = {k: _float(slider.attrib.get(k)) for k in ('min', 'max', 'step')
-                                  if slider.attrib.get(k) is not None}
+                info['slider'] = {k: _slider_number(slider.attrib[k], type_) for k in ('min', 'max', 'step')
+                                  if k in slider.attrib}
                 info['slider_raw'] = dict(slider.attrib)
             if type_ == 'penstroke':
                 for tag_name in ('strokeBezierCoords', 'strokeCoords'):
@@ -444,7 +456,7 @@ def scan(root, *, live_controls=False) -> dict:
             if anim is not None:
                 info['animation'] = dict(anim.attrib)
                 if slider is not None and 'step' in anim.attrib:
-                    info['slider']['step'] = _float(anim.attrib['step'])
+                    info['slider']['step'] = _slider_number(anim.attrib['step'], type_)
                 if anim.attrib.get('playing') == 'true':
                     drop('animation', label)
             bp = node.find('breakpoint')
