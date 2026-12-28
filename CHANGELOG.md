@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Import diagnostics identify objects set to play when GeoGebra opens
+  a file. Saved animation settings on paused objects remain separate.
+
 - Pen-stroke reports distinguish empty paths, hidden annotations and
   missing coordinates. A file containing only hidden ink no longer
   qualifies as a complete visible picture in the import audit.

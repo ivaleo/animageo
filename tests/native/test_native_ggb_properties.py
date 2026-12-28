@@ -9,7 +9,7 @@ from tests.native.ggb_imp5 import DIRECTORY, PATTERNS, bodies, dash_body, labels
 from tests.native.ggb_synth import element, ggb_bytes, point
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_texts import text
-from tests.native.test_native_l5_ggb import NS, _check
+from tests.native.test_native_l5_ggb import NS, _check, _import
 
 
 def styled(body):
@@ -262,3 +262,18 @@ def test_null_label_layer_uses_automatic_order_in_paint_and_renderer(tmp_path):
     doc['appearance'][key]['overrides'] = {'z_index_label': None}
     assert native.resolve_paint(doc)['elements'][key]['label']['z'] == automatic_z
     native.render(doc, fmt='svg', out=str(tmp_path / 'automatic.svg'), report=False)
+
+
+@pytest.mark.parametrize('live', [False, True])
+def test_only_playing_sources_are_reported_as_dropped_autoplay(live):
+    body = ''.join(element('numeric', name, extra=f'<value val="2"/><animation {attr} step="0.5"/>')
+                   for name, attr in [('on', 'playing="true"'), ('off', 'playing="false"'), ('step', '')])
+    doc, report = _import(ggb_bytes(body), live_controls=live)
+    assert not doc.get('timeline')
+    assert report['interactivity'] == ['animation']
+    assert report['dropped'] == [{'kind': 'animation', 'count': 1, 'names': ['on']}]
+    settings = [w['ggb_name'] for w in report['warnings'] if w['code'] == 'animation_settings_dropped']
+    assert settings == ['on', 'off', 'step']
+    playing = [w for w in report['warnings'] if w['code'] == 'animation_dropped']
+    assert [w['ggb_name'] for w in playing] == ['on']
+    assert 'GeoGebra' in playing[0]['detail']

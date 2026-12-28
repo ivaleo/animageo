@@ -187,7 +187,8 @@ def property_warnings(info, view, *, label_placement='world'):
     anim = info.get('animation')
     if anim is not None:
         settings = ', '.join(f'{k}={anim[k][:80]}' for k in ('playing', 'speed', 'type', 'step') if k in anim)
-        warn('animation_settings_dropped', 'Автоматический таймлайн не создаётся; настройки GeoGebra: ' + settings)
+        warn('animation_settings_dropped', 'Сохранённые настройки движения GeoGebra не создают шкалу времени. '
+                                           + settings)
     slider = info.get('slider')
     if slider is not None:
         if any(v is None for v in slider.values()) or (slider.get('step') is not None and slider['step'] <= 0) or (

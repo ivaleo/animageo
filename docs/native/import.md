@@ -1450,10 +1450,15 @@ Unsupported expressions, nonfinite or inconsistent literals and invalid
 steps have `slider_range_dropped`. The saved number remains editable
 without these constraints. A step is an editing hint, so evaluated values
 can lie between steps. The slider bar and its label
-are not drawn and have `slider_display_dropped`. No timeline is synthesized:
-`playing=true` is `dropped: animation`, while
-`animation_settings_dropped` lists playing, speed, type and step even for
-a paused animation.
+are not drawn and have `slider_display_dropped`.
+
+A source with `playing=true` produces an `animation_dropped` warning for
+that object, an `animation` entry in `dropped`, and `animation` in
+`interactivity`. The `animation_settings_dropped` warning also appears on
+paused objects. It lists the saved playing state, speed, type and step
+where present. Only the first warning indicates autoplay. Import never
+starts playback or synthesizes a timeline from these settings. A supplied
+keyframe timeline remains independent of GeoGebra's built-in motion.
 
 Consumers must accept the new explicit dash sequence and label z key, and
 retain layer/precision overrides when choosing their own colours. The web

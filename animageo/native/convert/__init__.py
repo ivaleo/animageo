@@ -785,6 +785,9 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
                 diagnostic = {'code': f'{kind}_dropped', 'ggb_name': label}
                 if kind == 'conditional_visibility' and label in unresolved_visibility:
                     diagnostic['detail'] = unresolved_visibility[label]
+                elif kind == 'animation':
+                    diagnostic['detail'] = ('В GeoGebra при открытии включено движение этого объекта. '
+                                            'Импорт сохраняет положение без автозапуска и создания ключевых кадров.')
                 warnings.append(diagnostic)
     summary = {c: sum(1 for e in elements if e['category'] == c) for c in CATEGORIES}
     for category in ('interactive', 'ink'):
