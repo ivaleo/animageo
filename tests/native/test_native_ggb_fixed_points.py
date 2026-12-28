@@ -43,3 +43,31 @@ def test_only_an_explicit_true_flag_locks_a_point_and_hidden_points_stay_hidden(
     assert a['locked'] is True and a['visible'] is False
     for name in ('B', 'C'):
         assert 'locked' not in doc['appearance'][eid(rows, name)]
+
+
+@pytest.mark.parametrize('command_name,source_type,arguments,extra', [
+    ('Circle', 'conic', ['O', 'A'], '<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>'),
+    ('CircleArc', 'conicpart', ['O', 'A', 'B'], '<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>'),
+    ('CircleSector', 'conicpart', ['O', 'A', 'B'], '<matrix A0="1" A1="1" A2="-4" A3="0" A4="0" A5="0"/>'),
+    ('Line', 'line', ['O', 'A'], '<coords x="0" y="2" z="0"/>'),
+    ('Segment', 'segment', ['O', 'A'], '<coords x="0" y="2" z="0"/>'),
+    ('Ray', 'ray', ['O', 'A'], '<coords x="0" y="2" z="0"/>'),
+    ('Vector', 'vector', ['O', 'A'], '<coords x="2" y="0" z="0"/>'),
+    ('Polygon', 'polygon', ['O', 'A', 'B'], ''),
+])
+def test_a_locked_figure_retains_moving_anchors(command_name, source_type, arguments, extra):
+    sides = ['s', 'u', 'v'] if source_type == 'polygon' else []
+    body = (point('O', 0., 0.) + point('A', 2., 0.) + point('B', 0., 2.)
+            + command(command_name, arguments, ['f'] + sides)
+            + element(source_type, 'f', extra=extra + FIXED)
+            + ''.join(element('segment', name) for name in sides))
+    doc, rows = imported(body)
+    figure = eid(rows, 'f')
+    assert rows['f']['category'] == 'editable'
+    assert doc['appearance'][figure]['locked'] is True
+    assert all('locked' not in doc['appearance'].get(eid(rows, name), {}) for name in arguments + sides)
+    before = native.evaluate(doc).elements[figure]
+    after = native.evaluate(doc, inputs={eid(rows, 'A'): {'kind': 'point', 'value': [3., 1.]}}).elements[figure]
+    assert before['state'] == after['state'] == 'defined'
+    assert before['value'] != after['value']
+    assert native.dump(native.load(native.dumps(doc))) == doc

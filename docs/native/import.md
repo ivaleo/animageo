@@ -1237,9 +1237,12 @@ or check just the fills with `python -m animageo.native.fill_import_fixtures --c
 
 ### Imported appearance and sliders
 
-A point with `<fixed val="true"/>` keeps `appearance[id].locked = true`.
-Editors can use this flag to prevent manual dragging. The point keeps its
-original operation, inputs and dependencies. Saved keyframes still apply.
+For points, lines, segments, rays, vectors, polygons, circles, conics
+and circular arcs or sectors, `<fixed val="true"/>` sets
+`appearance[id].locked = true`. Editors can use this flag to prevent
+manual dragging of the object. Its anchors keep their own locks and
+can still move independently. Saved keyframes and dependencies remain
+active. Numbers and controls keep their existing editing rules.
 
 When an object has `<condition showObject="…">`, a supported condition
 overrides the raw `show.object` flag. The importer sets

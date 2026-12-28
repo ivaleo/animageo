@@ -140,9 +140,9 @@ def _appearance_offset(info, native_type, view, label_placement, font_size_px=No
 
 def appearance(info: dict, native_type: str | None, *, view=None,
                label_placement='world', font_size_px=None) -> dict:
-    """Visibility, point lock and label settings of a source object."""
+    """Visibility, geometry lock and label settings of a source object."""
     entry: dict = {}
-    if native_type == 'point' and info.get('fixed') is True:
+    if info.get('fixed') is True:
         entry['locked'] = True
     if info.get('show_object') is not None:
         entry['visible'] = bool(info['show_object'])

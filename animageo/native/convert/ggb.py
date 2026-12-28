@@ -60,6 +60,8 @@ COMMANDS_3D = frozenset({'Sphere', 'Plane', 'Pyramid', 'Prism', 'Cube', 'Cone', 
                          'Octahedron', 'Dodecahedron', 'Icosahedron', 'Net', 'Surface', 'PerpendicularPlane',
                          'PlaneBisector', 'Point3D'})
 PLACEABLE = ('point', 'segment', 'polygon', 'text')
+_LOCKABLE_GEOMETRY = frozenset({'point', 'line', 'segment', 'ray', 'vector', 'polygon', 'circle', 'conic',
+                                'conicpart', 'arc', 'sector', 'circlesegment'})
 # a name of a command of the interface of GeoGebra → the internal name its XML has and the classic parser
 # knows (1.10.0a3): GeoGebra itself writes the internal one, a hand-made file may not
 COMMAND_SYNONYMS = {'AngleBisector': 'AngularBisector'}
@@ -299,7 +301,7 @@ def scan(root, *, live_controls=False) -> dict:
             seen_labels.add(label)
             type_ = node.attrib.get('type', '')
             info = {'label': label, 'type': type_, 'order': pos, 'paint_position': (pos, 0, '')}
-            if type_ == 'point' and any(item.get('val') == 'true' for item in node.findall('fixed')):
+            if type_ in _LOCKABLE_GEOMETRY and any(item.get('val') == 'true' for item in node.findall('fixed')):
                 info['fixed'] = True
             if type_ in ('arc', 'conicpart', 'ray'):
                 outlying = node.find('outlyingIntersections')
