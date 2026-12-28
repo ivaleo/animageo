@@ -67,7 +67,7 @@ def _function(text, kinds, norm, ctx):
     name = text.strip()
     if name in kinds:
         normalized = norm[name]
-        if kinds[name] != 'function' or normalized not in ctx.functions:
+        if kinds[name] != 'function' or (normalized not in ctx.functions and normalized not in ctx.dilations):
             raise ExprError('unsupported_signature', 'a native function definition is required')
         return normalized
     return parse_function(text, kinds, label='')
@@ -260,9 +260,18 @@ def build_analysis(builder, plan, outs, recs):
     ctx = builder.ctx
     owner = operation_id(builder.ns, recs[0].key)
     polynomial = plan.operation in ('function.roots_polynomial', 'function.extrema_polynomial')
-    source = ctx.functions[plan.function] if isinstance(plan.function, str) else plan.function
-    if polynomial and not _polynomial_shape(source.ast):
-        raise _Untranslated('unsupported_signature', 'polynomial mode requires a native polynomial')
+    if polynomial:
+        # A nonzero dilation preserves polynomial shape. Check its source
+        # even when the current scale makes the graph undefined.
+        source = plan.function
+        seen = set()
+        while isinstance(source, str) and source in ctx.dilations and source not in seen:
+            seen.add(source)
+            source = ctx.dilations[source].base
+        if isinstance(source, str):
+            source = ctx.functions.get(source)
+        if source is None or not _polynomial_shape(source.ast):
+            raise _Untranslated('unsupported_signature', 'polynomial mode requires a native polynomial')
 
     def references(names):
         items = []

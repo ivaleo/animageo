@@ -119,6 +119,7 @@ class Context:
     conic_elements: dict = field(default_factory=dict)  # source output -> grouped conic element plan
     xml_only: set = field(default_factory=set)         # source outputs checked only against saved XML
     segment_angle_sectors: dict = field(default_factory=dict)  # source output -> saved vertex and headings
+    dilations: dict = field(default_factory=dict)     # source graph -> dilation operands
     conic_transforms: dict = field(default_factory=dict)  # source output -> conic similarity arguments
 
 
@@ -649,6 +650,10 @@ class _Builder:
                 self.source_definition(o)
 
     def build(self, cmd, sig, inputs, outs, recs):
+        if outs[0] in self.ctx.dilations:
+            from .ggb_dilation import build_dilation
+            build_dilation(self, self.ctx.dilations[outs[0]], recs[0])
+            return
         if outs[0] in self.ctx.conic_transforms:
             from .ggb_conic_transforms import build_transform
             build_transform(self, self.ctx.conic_transforms[outs[0]], recs[0])
@@ -939,6 +944,10 @@ def _check_record_value(rec: Record, st, *, ctx, operations, scale, data_of, ele
     value = st.get('value') if st.get('state') == 'defined' else None
     rec.native_value = native_report_value(rec.type, value)
     conic = value if rec.type == 'conic' else None
+    if rec.type == 'function' and rec.name in ctx.dilations:
+        from .ggb_dilation import verify_dilation
+        rec.value_check = verify_dilation(ctx.dilations[rec.name], rec, st, operations, ctx, element_of)
+        return
     if rec.type == 'function':
         from .ggb_function import coordinate_suffix, source_ref_names, source_ref_values, verify_function
         spec = ctx.functions.get(rec.name)

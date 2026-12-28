@@ -625,6 +625,15 @@ their definitions. Inputs stay live, and the report records
 Other function calls and coordinates in anonymous graph arguments are
 unsupported.
 
+GeoGebra `Dilate(f, k, C)` on a named graph becomes
+[`function.dilate_ggb`](ops/function.dilate_ggb.md). An omitted centre
+defaults to the origin. The scale may be a number or a bounded numeric
+expression. The importer checks the operator, the identities of the named
+operands and the definitions of the private helpers. At a zero scale the
+graph is undefined and can reappear when the scale changes. Graph points,
+numeric calls, polynomial root analysis and further dilations can depend
+on this graph.
+
 Ordinary functions omit `min` and `max`, giving domain `[null, null]`.
 Saved view bounds, zoom, sampling and renderer bounds do not restrict the
 mathematical domain. Formula operations can still be undefined at particular

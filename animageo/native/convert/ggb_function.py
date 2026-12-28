@@ -327,6 +327,8 @@ def read_functions(infos, norm, ctx) -> None:
         expected = source_report_value(spec, ctx)
         if expected is not None:
             ctx.expected[name] = expected
+    from .ggb_dilation import read_dilations
+    read_dilations(infos, norm, ctx)
     _read_graph_points(infos, norm, ctx)
 
 
@@ -342,8 +344,7 @@ def _read_graph_points(infos, norm, ctx):
         if info['type'] != 'point' or info.get('command') != 'Point' or len(inputs) != 1:
             continue
         function = norm.get(inputs[0])
-        spec = ctx.functions.get(function)
-        if spec is None:
+        if function not in ctx.functions and function not in ctx.dilations:
             continue
         name = norm[info['label']]
         forced = ctx.forced.get(name)
