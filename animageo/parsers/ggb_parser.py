@@ -402,18 +402,26 @@ def _function_formula_input(constr, raw):
 _PATH_TYPES = (Circle, Arc, Segment, Line, Ray, Conic, Function, LocusCurve, Polygon)
 
 
+def _saved_point_xy(coords):
+    """Only a finite Cartesian pair can identify an imported point."""
+    try:
+        x, y, z = (float(coords.attrib[k]) for k in ('x', 'y', 'z'))
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    if not z or not all(map(math.isfinite, (x, y, z))):
+        return None
+    xy = (x / z, y / z)
+    return np.array(xy) if all(map(math.isfinite, xy)) else None
+
+
 def _check_point_on_path(constr, name, source, coords_xelem) -> None:
     """``Point(path, t)`` is rebuilt from our port of GeoGebra's path
     parameter. If it disagrees with the position saved in the file, keep the
     saved point (fixed) and record why — the static frame then matches the
     applet, the point just won't follow ``t``."""
-    try:
-        x, y, z = (float(coords_xelem.attrib[k]) for k in ('x', 'y', 'z'))
-    except (AttributeError, KeyError, ValueError):
-        return
-    if z == 0 or not np.isfinite([x, y, z]).all():
-        return                                   # undefined in GeoGebra too
-    saved = np.array([x / z, y / z])
+    saved = _saved_point_xy(coords_xelem)
+    if saved is None:
+        return                                   # no usable saved position
     elem = constr.element(name)
     built = getattr(elem, 'data', None)
     if isinstance(built, Point) and np.allclose(built.coords, saved, rtol=1e-6, atol=1e-6):
@@ -594,12 +602,7 @@ def parse_constr(constr: Construction, constr_xelem: XElement, debug = False):
         coords = elem_xml.find('coords')
         if elem_xml.get('type') != 'point' or coords is None:
             continue
-        try:
-            xyz = np.array([float(coords.get(k, 'nan')) for k in ('x', 'y', 'z')])
-            point = xyz[:2] / xyz[2] if np.isfinite(xyz).all() and xyz[2] != 0 else None
-        except (TypeError, ValueError):
-            point = None
-        saved_points[elem_xml.get('label')] = point
+        saved_points[elem_xml.get('label')] = _saved_point_xy(coords)
 
     for xelem in constr_xelem:                    
         if xelem.tag == "element":                    

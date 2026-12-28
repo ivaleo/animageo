@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from ..registry import REGISTRY_VERSION, registry
 from .keys import KeyMaker, document_id, element_id, operation_id
 from .mapping import dsl_map
-from .values import TOL_IMPORT, classic_report_value, compare, native_report_value
+from .values import TOL_IMPORT, classic_report_value, compare, finite_xy, native_report_value
 
 __all__ = ['ConvertError', 'Record', 'Context', 'Translation', 'translate', 'DOCUMENT_BOUNDS']
 
@@ -281,6 +281,21 @@ class _Builder:
         return eid
 
     # -- free objects -------------------------------------------------------
+    def point_xy(self, name):
+        """Read a finite planar pair without guessing a missing XML axis."""
+        xy = self.ctx.free_points.get(name)
+        if xy is None:
+            # The classic parser reads attributes positionally. A malformed
+            # saved pair can leave a short array or put z in place of y.
+            saved = self.ctx.expected.get(name)
+            if saved and saved['kind'] == 'point' and saved['value'] is None:
+                return None
+            data = self.data_of(name)
+            if not isinstance(data, self._Point):
+                return None
+            xy = data.coords
+        return finite_xy(xy)
+
     def free_point(self, name, rec, xy):
         op_id = operation_id(self.ns, rec.key)
         self.doc['operations'][op_id] = {'id': op_id, 'op': 'point.free', 'args': {},
@@ -349,10 +364,8 @@ class _Builder:
             self.free_number(name, rec, info.get('value', value), angle=angle, slider=info)
             return
         if isinstance(data, self._Point) or name in self.ctx.free_points:
-            xy = self.ctx.free_points.get(name)
+            xy = self.point_xy(name)
             if xy is None:
-                xy = [float(data.coords[0]), float(data.coords[1])]
-            if not all(math.isfinite(float(v)) for v in xy):
                 rec.status, rec.reason = 'untranslated', 'no_registry_op'
                 rec.detail = 'точка без конечных координат'
                 return
@@ -741,10 +754,7 @@ class _Builder:
                    and getattr(self.records.get(arg), 'status', None) != 'constant' for arg in inputs):
                 raise _Untranslated('unsupported_signature', NOTE_DETAILS[
                     'a point by coordinates or a fixed path parameter given by numbers'])
-            data = self.data_of(outs[0])
-            xy = self.ctx.free_points.get(outs[0])
-            if xy is None and isinstance(data, self._Point):
-                xy = [float(data.coords[0]), float(data.coords[1])]
+            xy = self.point_xy(outs[0])
             if xy is None:
                 raise _Untranslated('no_registry_op', 'точка без координат')
             self.free_point(outs[0], recs[0], xy)
@@ -1091,11 +1101,7 @@ def _project_on_path(builder: _Builder, points):
     for name, eid in points:
         if eid not in builder.doc['elements']:
             continue
-        xy = builder.ctx.free_points.get(name)
-        if xy is None:
-            data = builder.data_of(name)
-            if isinstance(data, builder._Point):
-                xy = [float(data.coords[0]), float(data.coords[1])]
+        xy = builder.point_xy(name)
         try:
             entry, frame = _project_with_frame(builder.doc, eid, xy) if xy is not None else (None, None)
         except ValueError:

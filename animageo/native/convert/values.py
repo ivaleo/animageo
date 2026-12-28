@@ -41,6 +41,17 @@ def _f(v) -> float:
     return float(v)
 
 
+def finite_xy(coords):
+    """The first two coordinates of a flat point, or no usable position."""
+    if getattr(coords, 'ndim', 1) != 1:
+        return None
+    try:
+        x, y = map(float, coords[:2])
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return [x, y] if math.isfinite(x) and math.isfinite(y) else None
+
+
 def line_coefficients(a: float, b: float, c: float):
     """Normalized ``[a, b, c]`` (``None`` for a degenerate line)."""
     n = math.hypot(a, b)
@@ -82,7 +93,7 @@ def native_report_value(type_: str, value):
         return None
     try:
         if type_ == 'point':
-            return {'kind': 'point', 'value': [_f(value['x']), _f(value['y'])]}
+            return {'kind': 'point', 'value': finite_xy((value['x'], value['y']))}
         if type_ in ('segment', 'vector'):
             return {'kind': type_, 'value': [[_f(v) for v in value['a']], [_f(v) for v in value['b']]]}
         if type_ == 'line':

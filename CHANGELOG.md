@@ -73,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A missing or nonfinite point coordinate in a GeoGebra file no longer
+  interrupts the import of unrelated objects. A saved position that
+  overflows during conversion cannot replace a computed point.
+
 - Long unary plus sequences in numeric expressions and oversize
   superscripts no longer escape the formula reader. Sparse command
   outputs honor their capacity limits even with very long ordinal

@@ -328,7 +328,10 @@ analytical assertions check roots and extrema independently of generation.
 
 Two warnings distinguish missing source definitions from temporary
 degeneracy. `undefined_source_point` describes an unsupported point with
-neither a source definition nor usable coordinates. `equation_zero_normal`
+neither a source definition nor usable coordinates. Both named axes must
+be present. A zero homogeneous scale or a nonfinite Cartesian result
+also leaves a free point unavailable. Unrelated objects remain editable.
+`equation_zero_normal`
 describes a rejected equation whose saved normal is zero and whose
 constant term is nonzero. Neither record creates a native shape. A
 supported construction that is undefined at the saved inputs keeps

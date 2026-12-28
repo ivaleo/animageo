@@ -502,6 +502,14 @@ def test_point_on_path_mismatch_keeps_saved_position():
                for d in c.command_diagnostics)
 
 
+def test_overflowing_saved_position_does_not_replace_a_computed_point():
+    bad = pt('C', '1e308', 0).replace('z="1"', 'z="1e-308"')
+    body = num('t', 0) + POINT_ON_CIRCLE.replace(pt('C', -3, 0), bad)
+    c = load(body)
+    assert np.allclose(c.element('C').data.coords, [-3, 0])
+    assert not any(d['reason'] == 'parametric_dependency_frozen' for d in c.command_diagnostics)
+
+
 def test_saved_curve_guard_normalises_tiny_matrices():
     from animageo.parsers.ggb_parser import _same_curve
     a = Conic.from_ggb_matrix(-1e-9, 0, 0, 0, 0, 0.5e-9)     # y = x²

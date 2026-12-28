@@ -631,7 +631,7 @@ def _shown_value(info, as_, point_of, places, format_value, classic_of=None):
 
 def ggb_value(info: dict, point_of=None):
     """The value of a scanned element in report form (``None`` — none)."""
-    from .values import circle_from_matrix, line_coefficients
+    from .values import circle_from_matrix, finite_xy, line_coefficients
     type_ = info.get('type')
     c = info.get('coords')
     if type_ == 'vector' and c is not None:
@@ -644,7 +644,7 @@ def ggb_value(info: dict, point_of=None):
             return {'kind': 'point', 'value': None}
         if z == 0:
             return {'kind': 'point', 'value': None}
-        return {'kind': 'point', 'value': [x / z, y / z]}
+        return {'kind': 'point', 'value': finite_xy((x / z, y / z))}
     if type_ == 'segment' and point_of is not None and len(info.get('inputs') or ()) == 2:
         if 'saved_segment' in info:
             return info['saved_segment']
