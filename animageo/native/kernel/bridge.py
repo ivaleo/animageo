@@ -73,7 +73,7 @@ from typing import NamedTuple
 from .._path_ops import PATH_OPS
 from ..registry import FREE_INPUT_DEFAULTS, free_slot, registry
 from . import ggb_line, paths
-from .evaluate import _argument_status, _order, number_literal, side_end_slots, valid_input
+from .evaluate import _argument_status, _order, number_literal, side_end_slots, undefined_state, valid_input
 from .numeric import scene_scale, tolerances
 from .ops import IMPLEMENTATIONS, OpContext
 from .values import Detailed, Input, Undefined, is_finite_value
@@ -460,15 +460,31 @@ def _native_command_class():
     return NativeCommand
 
 
+def _failed_upstream(failures, input_groups, outputs):
+    """Propagate errors separately from temporary undefined geometry.
+
+    Both look like None to classic commands. Only a geometric failure
+    can leave a slider limit open. Clear stale flags on each rebuild.
+    """
+    if not failures:
+        return False
+    failures.difference_update(outputs)
+    if any(e in failures for group in input_groups for e in group):
+        failures.update(outputs)
+        return True
+    return False
+
+
 class _Runner:
     """The function of one :class:`NativeCommand`: classic inputs → kernel → classic outputs."""
 
     def __init__(self, construction, op_name, layout, out_slots, out_types, tol, *,
                  free_value=None, path_frame=None, tparam_of=None, constants=None, free_input=None,
-                 end_slots=(), bounds=None, ids=None):
+                 end_slots=(), bounds=None, ids, output_ids):
         self.construction = construction
         self.op_name = op_name
         self.layout = layout              # [(slot, is_list, [element type…])]
+        self.output_ids = output_ids
         self.ids = ids                    # [[element ID…]] per layout entry (the Input.id of each item)
         self.constants = constants or {}  # params and number literals: {slot: float | None | Input}
         self.out_slots = out_slots
@@ -493,6 +509,18 @@ class _Runner:
     def __call__(self, *classic):
         none = [None] * len(self.out_slots)
         self._last_path_frame = None
+        failures = self.construction._native_failures
+        if _failed_upstream(failures, self.ids, self.output_ids):
+            return none
+        try:
+            return self._compute(classic, failures, none)
+        except Exception:
+            # Classic reports a command exception and writes None. Its
+            # dependents must still see a failed operation on this frame.
+            failures.update(self.output_ids)
+            raise
+
+    def _compute(self, classic, failures, none):
         args = dict(self.constants)
         i = 0
         for k, (slot, is_list, types) in enumerate(self.layout):
@@ -508,7 +536,7 @@ class _Runner:
                 i += 1
                 if value is None:
                     return none
-                items.append(Input(type_, value, None, self.ids[k][j] if self.ids is not None else None))
+                items.append(Input(type_, value, None, self.ids[k][j]))
             args[slot] = items if is_list else items[0]
         input_value = self.free_input
         if self.op_name in _RAW_NUMBER_KINDS:
@@ -562,11 +590,14 @@ class _Runner:
             args[slot] = Input(side.type, side.value, frame, side.id)
         result = IMPLEMENTATIONS[self.op_name](args, OpContext(self.tol, input=input_value, bounds=self.bounds))
         out = []
-        for slot, type_ in zip(self.out_slots, self.out_types):
+        for eid, slot, type_ in zip(self.output_ids, self.out_slots, self.out_types):
             value = result.get(slot)
             if isinstance(value, Detailed):
                 value = value.value
             if value is None or isinstance(value, Undefined) or not is_finite_value(value):
+                if value is None or (isinstance(value, Undefined) and
+                                     undefined_state(registry(), value.reason) != 'undefined'):
+                    failures.add(eid)
                 out.append(None)
             else:
                 out.append(to_classic(type_, value, sides=_classic_sides(self.op_name, type_, args),
@@ -579,7 +610,8 @@ class _LocusRunner:
     the current free inputs of the construction, its locus as a classic
     ``LocusCurve`` (or ``None``)."""
 
-    def __init__(self, construction, doc, names, values_in, element_id, free_ids):
+    def __init__(self, construction, doc, names, values_in, element_id, free_ids, ids):
+        self.ids = ids
         self.construction = construction
         self.doc = doc
         self.names = names
@@ -609,10 +641,13 @@ class _LocusRunner:
 
     def __call__(self, *classic):
         from .evaluate import evaluate
-        if any(c is None for c in classic):
+        failures = self.construction._native_failures
+        if _failed_upstream(failures, self.ids, [self.element_id]) or any(c is None for c in classic):
             return [None]
         ev = evaluate(self.doc, inputs=self._inputs())
         record = ev.elements[self.element_id]
+        if record['state'] in ('error', 'unsupported'):
+            failures.add(self.element_id)
         if record['state'] != 'defined':
             return [None]
         return [to_classic('locus', record['value'], scale=ev.tolerances.scale)]
@@ -689,6 +724,7 @@ def build_construction(doc, *, inputs=None, seed=None):
 
     Construction = _construction_class(doc, names)
     construction = Construction() if seed is None else Construction(seed=seed)
+    construction._native_failures = set()
     from ..controls import checkbox_ids
     if switches := checkbox_ids(doc):
         construction._native_checkbox_names = {names.by_id[e] for e in switches}
@@ -726,10 +762,6 @@ def build_construction(doc, *, inputs=None, seed=None):
         resolved = _argument_status(op, record, doc, reg)
         if isinstance(resolved, tuple):
             continue
-        if op['op'] in ('number.bounded', 'number.bounded_angle') and any(
-                ref not in created for _slot, _is_list, refs in resolved.refs for ref in refs):
-            # A structurally broken dependency must not become an open bound.
-            continue
         outs = sorted(bound.get(op_id, ()), key=lambda e: _slot_key(elements[e]['producer']['slot']))
         if not outs:
             continue
@@ -757,7 +789,8 @@ def build_construction(doc, *, inputs=None, seed=None):
                 created.add(outs[0])
                 continue
         layout = [(slot, is_list, [elements[r]['type'] for r in ids]) for slot, is_list, ids in resolved.refs]
-        input_names = [names.by_id[r] for _slot, _is_list, ids in resolved.refs for r in ids]
+        input_groups = [ids for _slot, _is_list, ids in resolved.refs]
+        input_names = [names.by_id[r] for ids in input_groups for r in ids]
         if op['op'] in _RAW_NUMBER_KINDS:
             # Drive the raw input, then recompute the visible value from
             # the current bounds even if only a bound was animated.
@@ -768,7 +801,7 @@ def build_construction(doc, *, inputs=None, seed=None):
             for el_id in outs:
                 construction.add(Element(names.by_id[el_id], None))
                 created.add(el_id)
-            runner = _LocusRunner(construction, doc, names, values_in, outs[0], free_ids)
+            runner = _LocusRunner(construction, doc, names, values_in, outs[0], free_ids, input_groups)
             construction.add(NativeCommand(op['op'], input_names, [names.by_id[e] for e in outs], op_id, runner))
             continue
         constants = dict(resolved.params)
@@ -837,12 +870,13 @@ def build_construction(doc, *, inputs=None, seed=None):
                          [elements[e]['type'] for e in outs], tol,
                          free_value=free_value, path_frame=path_frame, tparam_of=tparam_of,
                          constants=constants, free_input=free_input, end_slots=end_slots, bounds=doc.bounds,
-                         ids=[ids for _slot, _is_list, ids in resolved.refs])
+                         ids=input_groups, output_ids=outs)
         construction.add(NativeCommand(op['op'], input_names, [names.by_id[e] for e in outs], op_id, runner))
 
     for el_id in sorted(elements):      # elements of broken operations
         if el_id not in created:
             construction.add(Element(names.by_id[el_id], None))
+            construction._native_failures.add(el_id)
     return construction, names
 
 

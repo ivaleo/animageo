@@ -237,3 +237,68 @@ def test_seeking_a_frame_with_missing_angle_preserves_the_slider_key():
         assert ev.elements[n]['value']['value'] == pytest.approx(expected)
         assert ev.elements[eid(rows, 'c')]['value']['r'] == pytest.approx(expected)
     assert doc['inputs'][n] == num(1.25)
+
+
+@pytest.mark.parametrize('problem,state', [('unknown', 'unsupported'), ('bad_slot', 'error'), ('cycle', 'error')])
+@pytest.mark.parametrize('kind', ['number', 'angle'])
+def test_an_expression_cannot_turn_a_broken_dependency_into_an_open_limit(problem, state, kind):
+    doc, rows = imported(numeric_body())
+    n, hi, a, lo = (eid(rows, name) for name in ('n', 'hi', 'a', 'lo'))
+    if kind == 'angle':
+        producer(doc, rows, 'n')['op'] = 'number.bounded_angle'
+        doc['inputs'][n]['kind'] = 'angle'
+    op = producer(doc, rows, 'a')
+    if problem == 'unknown':
+        op['op'] = 'unknown.future_operation'
+    elif problem == 'bad_slot':
+        op['args']['unexpected'] = num(3.)
+    else:
+        op['op'] = 'number.expression'
+        op['args'] = {'expr': {'kind': 'expr', 'ast': {'ref': 0}},
+                      'refs': {'kind': 'list', 'items': [{'kind': 'ref', 'elementId': hi}]}}
+    ev = native.evaluate(doc).elements
+    assert ev[n]['state'] == ev[hi]['state'] == state
+    assert ev[lo]['state'] == 'defined'
+    classic, names, values = bridge_values(doc)
+    assert values[n] is values[hi] is None
+    classic.update(names.by_id[lo], -2.)
+    classic.rebuild()
+    same_as_evaluate(classic, names, doc, {lo: num(-2.)})
+
+
+def test_unsupported_locus_cannot_open_a_bound_through_a_point_and_a_distance():
+    from tests.native.conftest import DocBuilder, ref
+    b = DocBuilder('unsupported-limit', registry_version='1.17')
+    b.free('F', 1., 1.).free('A', 0., 0.).midpoint('N', 'A', 'F')
+    b.op('op_L', 'locus.of_point', {'trace': ref('N'), 'mover': ref('F')}, [('locus', 'L', 'locus')])
+    b.op('op_P', 'point.on_locus', {'locus': ref('L'), 'parameter': num(.2)}, [('point', 'P', 'point')])
+    b.op('op_hi', 'measure.distance', {'point': ref('P'), 'to': ref('A')}, [('number', 'hi', 'number')])
+    b.op('op_n', 'number.bounded', {'max': ref('hi')}, [('number', 'n', 'number')])
+    b.doc['inputs']['n'] = num(3.)
+    assert native.validate(b.doc) == []
+    ev = native.evaluate(b.doc).elements
+    assert ev['L']['reason'] == 'unsupported_signature'
+    assert ev['n']['state'] == 'unsupported'
+    assert bridge_values(b.doc)[2]['n'] is None
+
+
+def test_internal_failure_is_not_an_open_limit_and_retry_clears_the_error(monkeypatch):
+    from animageo.native.kernel.ops import IMPLEMENTATIONS
+
+    doc, rows = imported(numeric_body())
+    n, a = eid(rows, 'n'), eid(rows, 'a')
+    real = IMPLEMENTATIONS['number.expression']
+
+    def formula(args, context):
+        if args['refs'][0].value['value'] == 0.:
+            raise ValueError('synthetic failure')
+        return real(args, context)
+
+    monkeypatch.setitem(IMPLEMENTATIONS, 'number.expression', formula)
+    classic, names, _ = bridge_values(doc)
+    for raw, expected in [(0., 'error'), (-.75, 'defined'), (0., 'error'), (2., 'defined')]:
+        inputs = {a: num(raw)}
+        assert native.evaluate(doc, inputs=inputs).elements[n]['state'] == expected
+        classic.update(names.by_id[a], raw)
+        classic.rebuild()
+        same_as_evaluate(classic, names, doc, inputs)
