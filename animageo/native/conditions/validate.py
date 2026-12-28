@@ -2,6 +2,7 @@
 of automatic marks (plan L3 §3.1)."""
 from __future__ import annotations
 
+from .._path_ops import IMPORTED_PATHS
 from ..document import MARK_KINDS, Issue, _pointer, bound_producer
 from .statements import statement_problems
 
@@ -48,7 +49,7 @@ def condition_issues(doc) -> list:
                                         elementId=receiver))
                 per_receiver.setdefault(receiver, []).append(i)
     for receiver, indexes in sorted(per_receiver.items()):
-        imported = any((conditions[i].get('receiverOrigin') or {}).get('op') in ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus')
+        imported = any((conditions[i].get('receiverOrigin') or {}).get('op') in IMPORTED_PATHS
                        for i in indexes)
         limit = MAX_CONSTRAINTS - int(imported)
         if len(indexes) > limit:

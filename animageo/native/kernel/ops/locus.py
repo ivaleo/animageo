@@ -277,3 +277,17 @@ def of_point(args, ctx):
     args['$locus'] = (doc, mover_id, kind, scope.values_in)    # for the check on_trace (full evaluations)
     args['$trace'] = trace_id
     return {'locus': {'points': points, 'range': [t0, t1], 'closed': closed}}
+
+
+@op('locus.distance_product_ggb')
+def distance_product_ggb(args, ctx):
+    """Clip only the rendering mesh. The four anchors define the exact path."""
+    from ..ggb_product import profile
+    from ..numeric import default_bounds
+
+    quad = [[args[s].value['x'], args[s].value['y']] for s in 'abcd']
+    shape = profile(quad, ctx.tol.decide_length)
+    if shape is None:
+        return {'locus': Undefined('degenerate_locus')}
+    return {'locus': {'points': shape.samples(ctx.bounds or default_bounds()),
+                      'range': [0., 2*math.tau], 'closed': False, 'product': quad}}

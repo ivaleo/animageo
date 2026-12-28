@@ -364,6 +364,7 @@ _MODULE_GROUPS = {
     'region.by_boundary': 'regions', 'function.area_between': 'regions',
     'point.expression': 'expressions', 'vector.expression': 'expressions',
     'line.equation': 'expressions', 'point.on_locus': 'locus',
+    'point.on_ggb_product': 'locus', 'locus.distance_product_ggb': 'locus',
     **{'function.' + name: 'function_analysis' for name in (
         'roots_polynomial', 'extrema_polynomial', 'value', 'root_near',
         'root_interval', 'roots_interval', 'extrema_interval')},

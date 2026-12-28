@@ -41,5 +41,50 @@
     },
     "math": "docs/native/ops/locus.of_point.md",
     "signatureHash": "sha256:9c8bcc1eb0d5c74546855b4b573922cb44209c0393e3f9b442e78d0851bf4f07"
+  },
+  {
+    "op": "locus.distance_product_ggb",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "a",
+        "type": "point"
+      },
+      {
+        "slot": "b",
+        "type": "point"
+      },
+      {
+        "slot": "c",
+        "type": "point"
+      },
+      {
+        "slot": "d",
+        "type": "point"
+      }
+    ],
+    "params": [],
+    "outputs": [
+      {
+        "slot": "locus",
+        "type": "locus"
+      }
+    ],
+    "branch": null,
+    "undefined": [
+      "degenerate_locus",
+      "upstream"
+    ],
+    "checks": [],
+    "orientation": null,
+    "pathParam": null,
+    "stepKind": "locus",
+    "phrases": {
+      "ru": "{locus} — кривая равных произведений расстояний до точек {a}, {c} и {b}, {d}"
+    },
+    "math": "docs/native/ops/locus.distance_product_ggb.md",
+    "signatureHash": "sha256:e6873b9eb75c67008d0e349833f30b29d20c8e067a145a2149df2ff6300d2865",
+    "moduleGroup": "locus"
   }
 ]

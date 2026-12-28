@@ -148,7 +148,7 @@ only on a structurally valid document.
 | `missing_input` | error | the element of the first output slot of a free op without an input value (not for an `angle` input, which defaults to `0`) |
 | `dangling_ref` | error | 1.12.0: `appearance.<id>.drag` of a missing element (`path` the hint) or a `via` item naming a missing element (`path` the item) |
 | `type_mismatch` | error | 1.12.0: `appearance.<id>.drag` of an element that is not a point |
-| `drag_via_not_free` | error | 1.12.0: a `via` item that is not the input element of `point.free`, `point.on_path`, `point.on_function`, `point.on_ggb_line`, `point.on_ggb_conic` or `point.on_ggb_locus` |
+| `drag_via_not_free` | error | 1.12.0: a `via` item that is not the input element of `point.free`, `point.on_path`, `point.on_function`, `point.on_ggb_line`, `point.on_ggb_conic`, `point.on_ggb_locus` or `point.on_ggb_product` |
 | `drag_via_not_upstream` | error | 1.12.0: a `via` item the point is not built from (the point itself included) |
 | `region_chain` | error | registry 1.9: the arguments of a `region.by_boundary` do not walk into closed rings by IDs — lists of unequal length, a piece that neither starts nor ends where its ring has come, a ring left open, a whole circle (`from == to`) on a carrier that is not a circle or an arc or inside a ring, no ring at all (§16); `path` is `…/args`. Evaluation gives the operation `error/schema` |
 | `drag_singular` | warning | 1.12.0: at rest the point moves in fewer than `min(2, dim u)` directions through `via`, `dim u` the number of solve variables (a `point` input 2, a path parameter or the x of `point.on_function` 1; §8.1); `path` is `…/drag/via` |
@@ -2129,6 +2129,10 @@ or a graph in a `path` slot declares 1.9 (`needs_newer_registry` otherwise,
   [derived line gliders](ops/point.on_ggb_line.md) and points on a
   [verified circular locus](ops/point.on_ggb_locus.md). The latter use
   a fractional vertex index in an adaptive polyline in the saved view.
+- For an imported [distance-product curve](ops/locus.distance_product_ggb.md),
+  the locus also carries four anchor pairs in `product`. Its
+  [imported point](ops/point.on_ggb_product.md) uses a phase in radians
+  on a fixed component, independently of the clipped drawing.
 - `pathKind` (`"ellipse" | "hyperbola" | "parabola"`) of the input is the
   kind of conic the parameter was written for. A conic of another kind
   gives the point `undefined/path_kind_changed` (a new reason); when the

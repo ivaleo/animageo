@@ -70,6 +70,7 @@ import math
 import re
 from typing import NamedTuple
 
+from .._path_ops import PATH_OPS
 from ..registry import FREE_INPUT_DEFAULTS, free_slot, registry
 from . import ggb_line, paths
 from .evaluate import _argument_status, _order, number_literal, side_end_slots, valid_input
@@ -288,7 +289,7 @@ def to_classic(type_: str, value, *, sides=None, scale=None):
         obj = LocusCurve(value['vertices'])
     elif type_ == 'locus':
         points, breaks = locus_runs(value, 1.0 if scale is None else float(scale))
-        if not points:
+        if not points and 'product' not in value:
             return None
         obj = LocusCurve(points, breaks=breaks or None)
         obj._native_locus_scale = 1.0 if scale is None else float(scale)
@@ -444,7 +445,7 @@ def _native_command_class():
             super().__init__(op_name, inputs, outputs)
             self.operation_id = operation_id
             self._runner = runner
-            if op_name in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
+            if op_name in PATH_OPS:
                 self.tparam_from_coords = runner.project_parameter
 
         def func(self, log_unsupported=True):
@@ -525,6 +526,10 @@ class _Runner:
             path = args['path']
             if self.op_name == 'point.on_ggb_line':
                 frame = ggb_line.frame(path.value, values)
+            elif self.op_name == 'point.on_ggb_product':
+                from . import ggb_product
+                frame = (ggb_product.frame(path.value, args['component'], self.tol.decide_length)
+                         if producer_op == 'locus.distance_product_ggb' else None)
             elif self.op_name == 'point.on_ggb_locus':
                 from . import ggb_locus
                 frame = ggb_locus.frame(path.value, args['turns'], args['scaleX'], args['scaleY'],

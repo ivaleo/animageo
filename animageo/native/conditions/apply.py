@@ -12,6 +12,7 @@ import copy
 import math
 from typing import NamedTuple
 
+from .._path_ops import IMPORTED_PATHS, PATH_OPS
 from ..document import NativeDocument, as_document, bound_producer, iter_refs
 from ..edit import _delete as delete
 from ..edit import _effects, _finish, _reach, json_copy
@@ -25,10 +26,7 @@ from .validate import MAX_CONSTRAINTS, condition_issues, condition_list
 __all__ = ['Refusal', 'ConditionResult', 'apply_condition', 'release_condition', 'condition_candidates',
            'shape_conditions', 'SHAPES']
 
-IMPORTED_PATHS = ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus')
-PATH_OPS = ('point.on_path', *IMPORTED_PATHS)
 FREE_OPS = ('point.free', *PATH_OPS)
-
 
 
 class Refusal(NamedTuple):

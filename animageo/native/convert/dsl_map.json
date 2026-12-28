@@ -5661,6 +5661,8 @@
   "region.by_boundary": "registry 1.9: no classic command builds a region; the bridge carries its value",
   "circle.three_points_ggb": "a singleton circle has no classic command lowering",
   "image.by_corners": "the imported PNG is a document asset",
+  "locus.distance_product_ggb": "an imported cubic has no classic command lowering",
+  "point.on_ggb_product": "an exact phase on a distance-product curve is import-only",
   "function.dilate_ggb": "graph dilation is a GeoGebra import operation",
   "function.from_graph": "a live graph call has no classic command lowering",
   "function.expr": "registry 1.6: classic functions are not translated yet",

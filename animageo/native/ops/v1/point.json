@@ -658,5 +658,55 @@
     },
     "math": "docs/native/ops/point.on_ggb_locus.md",
     "signatureHash": "sha256:31002fb9646cbbe1516ca22ef2145b2d9c12ec145f6ac4ce9eb9bdef3e48bad8"
+  },
+  {
+    "op": "point.on_ggb_product",
+    "status": "beta",
+    "since": "1.17",
+    "inputs": [
+      {
+        "slot": "path",
+        "type": "locus"
+      }
+    ],
+    "params": [
+      {
+        "slot": "component",
+        "type": "number",
+        "unit": null,
+        "text": "0 for the open branch, 1 for the oval"
+      }
+    ],
+    "outputs": [
+      {
+        "slot": "point",
+        "type": "point"
+      }
+    ],
+    "free": {
+      "kind": "pathParameter"
+    },
+    "branch": null,
+    "undefined": [
+      "invalid_parameter",
+      "out_of_domain",
+      "non_finite",
+      "upstream"
+    ],
+    "checks": [
+      {
+        "id": "on_path",
+        "text": "scaled residual of the product of the two distances"
+      }
+    ],
+    "orientation": null,
+    "pathParam": "ggb-product/v1",
+    "stepKind": "point_on_path",
+    "phrases": {
+      "ru": "{point} — точка на {path}"
+    },
+    "math": "docs/native/ops/point.on_ggb_product.md",
+    "signatureHash": "sha256:34441a33b820694549a760139d6d644cddaa0889bfd00bc60a841357032295c9",
+    "moduleGroup": "locus"
   }
 ]

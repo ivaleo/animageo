@@ -197,6 +197,12 @@ def _nearest_on_both(args, result, tol):
     return _on_both((result['point'],), args['first'], args['second'], tol)
 
 
+@register_check('point.on_ggb_product', 'on_path')
+def _on_ggb_product(args, result, tol):
+    x, y = _xy(result['point'])
+    return args['path'].frame.curve['profile'].residual(complex(x, y))
+
+
 @register_check('point.on_ggb_locus', 'on_path')
 def _on_ggb_locus(args, result, tol):
     x, y = _xy(result['point'])

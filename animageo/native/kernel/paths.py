@@ -207,7 +207,7 @@ def parameter_range(f: Frame) -> tuple:
         return f.lo, f.hi
     if f.kind == 'conic':
         return (0.0, TWO_PI) if f.curve['kind'] == 'ellipse' else (None, None)
-    if f.kind == 'angle':
+    if f.kind in ('angle', 'ggb_product'):
         return 0.0, TWO_PI
     if f.kind == 'perimeter':
         return 0.0, float(len(f.vertices))
@@ -220,7 +220,7 @@ def parameter_range(f: Frame) -> tuple:
     return 0.0, float(len(f.vertices) - 1)
 
 
-_WRAPPED = ('angle', 'perimeter', 'sector', 'circlesegment')
+_WRAPPED = ('angle', 'ggb_product', 'perimeter', 'sector', 'circlesegment')
 
 
 def outside(f: Frame) -> str:
@@ -281,6 +281,9 @@ def point_at(f: Frame, t: float, branch: int = 1) -> dict | None:
     """``P(t)`` as an encoded point ``{x, y}``; ``branch`` (``±1``) picks the
     branch of a hyperbola, other paths ignore it. A graph gives ``None``
     where its function has no value."""
+    if f.kind == 'ggb_product':
+        p = f.curve['profile'].point(f.curve['component'], t)
+        return None if p is None else {'x': p.real, 'y': p.imag}
     if f.kind == 'locus':
         if locus_reason(f) is not None:
             return None
@@ -609,6 +612,8 @@ def project(f: Frame, x: float, y: float, tol: float, bounds=None) -> float | No
     Registry 1.9: a conic and a graph by :func:`locate` (``None`` when a
     graph has no point; the branch of a hyperbola is that of ``locate``).
     """
+    if f.kind == 'ggb_product':
+        return f.curve['profile'].project(f.curve['component'], complex(x, y), tol)
     if f.kind == 'locus':
         if locus_reason(f, tol) is not None:
             return None

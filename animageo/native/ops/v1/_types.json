@@ -70,8 +70,8 @@
       "text": "text {anchor: [x, y], text, parts}; text is the template with its inserts filled, parts the pieces in order: {text} for a literal, {ref: k, text} for an insert; both compare exactly (registry 1.4, a5)"
     },
     "locus": {
-      "value": {"points": "length", "range": "scalar"},
-      "text": "locus {points: [[x, y] | null, ...], range: [t0, t1], closed}: the trace sampled at N = 256 parameter values of the mover over range (closed: the end t1 is not sampled); a null sample is an undefined trace; closed compares exactly (registry 1.5)"
+      "value": {"points": "length", "range": "scalar", "product": "length"},
+      "text": "locus {points: [[x, y] | null, ...], range: [t0, t1], closed}: the trace sampled at N = 256 parameter values of the mover over range (closed: the end t1 is not sampled); a null sample is an undefined trace; closed compares exactly (registry 1.5). A distance-product locus (1.17) adds product: four ordered anchors, with points clipped to the document bounds"
     },
     "function": {
       "value": {"refs": "length", "domain": "length"},

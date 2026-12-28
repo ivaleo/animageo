@@ -40,6 +40,7 @@ import heapq
 import math
 from dataclasses import dataclass, field, replace
 
+from .._path_ops import IMPORTED_PATHS
 from ..document import (
     NativeDocument,
     _text_block_registry,
@@ -231,6 +232,13 @@ def producer_values(ref, elements, ops, states) -> tuple:
 def path_frame(ref, elements, ops, states, scale=1.0, *, operation=None):
     """Frame for a path, respecting the path coordinate of the consuming operation."""
     name = (operation or {}).get('op')
+    if name == 'point.on_ggb_product':
+        from . import ggb_product
+        if (elements[ref]['type'] != 'locus'
+                or ops[elements[ref]['producer']['operationId']]['op'] != 'locus.distance_product_ggb'):
+            return None
+        component = (operation['args'].get('component') or {}).get('value')
+        return ggb_product.frame(states[ref]['value'], component, tolerances(scale).decide_length)
     if name == 'point.on_ggb_locus':
         from . import ggb_locus
         params = [(operation['args'].get(k) or {}).get('value') for k in ('turns', 'scaleX', 'scaleY')]
@@ -303,7 +311,7 @@ def build_args(record, resolved, elements, ops, states, scale=1.0, *, operation=
         args[slot] = Input('template', text)
     args.update({slot: Input('text-block', content) for slot, content in resolved.blocks.items()})
     path_slots = {item['slot'] for item in record['inputs'] if item['type'] == 'path'}
-    if record['op'] in ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
+    if record['op'] in IMPORTED_PATHS:
         path_slots.add('path')
     end_slots = {item['slot'] for item in record['inputs'] if item.get('ends')}
     for slot, is_list, ids in resolved.refs:

@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from ._path_ops import IMPORTED_PATHS
 from .canonical import canonical_json, sha256_of
 from .expr import MAX_TEMPLATE_LENGTH, template_problems
 from .expr import problems as expr_problems
@@ -987,7 +988,7 @@ def _ggb_path_origins(data):
     if isinstance(conditions, list):
         for i, condition in enumerate(conditions):
             origin = condition.get('receiverOrigin') if isinstance(condition, dict) else None
-            if isinstance(origin, dict) and origin.get('op') in ('point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
+            if isinstance(origin, dict) and origin.get('op') in IMPORTED_PATHS:
                 yield i, origin['op']
 
 

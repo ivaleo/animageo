@@ -369,7 +369,8 @@ def _project_with_frame(doc, element_id, xy, *, inputs=None):
     path_id = element_id
     producer = bound_producer(doc, element_id)
     operation = doc.operations[producer] if producer is not None else None
-    if operation and operation['op'] in ('point.on_path', 'point.on_ggb_line', 'point.on_ggb_conic', 'point.on_ggb_locus'):
+    from ._path_ops import PATH_OPS
+    if operation and operation['op'] in PATH_OPS:
         arg = doc.operations[producer]['args'].get('path') or {}
         path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
         if path_id not in doc.elements:
