@@ -166,6 +166,7 @@
     },
     "appearance": {
       "951608cb-59a9-55d1-902a-0c49772efb03": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"

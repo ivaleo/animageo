@@ -1082,18 +1082,21 @@
         }
       },
       "951608cb-59a9-55d1-902a-0c49772efb03": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"
         }
       },
       "a61ac389-5302-59cd-8eb3-f2d888d36a1a": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"
         }
       },
       "06a17f48-500f-58b8-8cda-395c93ed8b20": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"

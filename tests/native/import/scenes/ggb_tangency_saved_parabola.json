@@ -209,12 +209,14 @@
         }
       },
       "951608cb-59a9-55d1-902a-0c49772efb03": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"
         }
       },
       "565e5a1d-b3f1-5636-9703-3a258daaf018": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"

@@ -185,6 +185,7 @@
         }
       },
       "ad958bda-23b7-5bca-a975-a12535038a18": {
+        "locked": true,
         "visible": true,
         "label": {
           "mode": "name"
