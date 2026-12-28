@@ -856,6 +856,8 @@ their diagonals must have different lengths. This admits a
 components. The importer verifies the references, the four saved
 positions and the equation on the drawn samples. Editing an anchor so
 the conditions fail makes the curve undefined until they hold again.
+Automatic fitting uses the saved view. Drawings and video sample the
+curve again up to the edges of the final frame.
 
 A one-argument `Point(L)` needs a finite saved position on the curve.
 The importer checks that either the oval or the unbounded branch

@@ -824,14 +824,15 @@ def emit_implicitcurve(ctx: TikzContext, elem, labels: List[str]) -> None:
 
 
 def emit_locuscurve(ctx: TikzContext, elem, labels: List[str]) -> None:
-    if getattr(elem.data, "breaks", None):     # a native locus with gaps: one polyline per run
+    locus = ctx.scene._drawable_locus(elem.data) if hasattr(elem.data, '_native') else elem.data
+    if getattr(locus, "breaks", None):     # a native locus with gaps: one polyline per run
         opts = stroke_options(ctx, elem)
-        for run in elem.data.runs():
+        for run in locus.runs():
             _polyline(ctx, opts, run)
         return
-    if len(elem.data.points) < 2:
+    if len(locus.points) < 2:
         return
-    _polyline(ctx, stroke_options(ctx, elem), elem.data.points)
+    _polyline(ctx, stroke_options(ctx, elem), locus.points)
 
 
 # ── free text ─────────────────────────────────────────────────────────────

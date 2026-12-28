@@ -450,11 +450,15 @@ class AnimaGeoScene(MovingCameraScene):
     @contextmanager
     def _measure_source_canvas(self, source_view):
         bounds = getattr(self, '_crop_measurement_bounds', None)
-        self._crop_measurement_bounds = _source_canvas_bounds(source_view)
+        measuring = getattr(self, '_measuring_source_loci', False)
+        self._measuring_source_loci = True
+        if source_view is not None:
+            self._crop_measurement_bounds = _source_canvas_bounds(source_view)
         try:
             yield
         finally:
             self._crop_measurement_bounds = bounds
+            self._measuring_source_loci = measuring
 
     def _source_view_from_bounds_px(
         self,
@@ -964,9 +968,7 @@ class AnimaGeoScene(MovingCameraScene):
                     # Crop tight to the rendered bounds (no source-view expansion);
                     # content.padding is now a canvas-edge margin applied by the
                     # reference→export layout stage, not a source crop inset.
-                    measurement = (self._measure_source_canvas(source_view)
-                                   if measure_at_source else _nullcontext())
-                    with measurement:
+                    with self._measure_source_canvas(source_view if measure_at_source else None):
                         if measure_at_source and place_labels:
                             self._place_labels_for_measured_crop()
                         layout_source_view = self._rendered_bounds_source_view(
@@ -1182,6 +1184,8 @@ class AnimaGeoScene(MovingCameraScene):
         """
         self.geo = geo.Construction()
         self._label_tracker = None
+        self._camera_loci = ()
+        self._pending_locus_camera = None
         self._construction_source = {'kind': 'unknown'}
         if getattr(self, '_world_per_style_px', None) is not None:
             _restore_nominal_style_density(self.style.export)
@@ -1298,6 +1302,12 @@ class AnimaGeoScene(MovingCameraScene):
         self.style.export = dict(view)
         self.style.export['ptUnit_ggb'] = view['ptUnit']
         construction, names = build_construction(doc, inputs=inputs)
+        if getattr(self, '_native_camera_output', False):
+            self._camera_loci = tuple(
+                names.by_id[out['elementId']] for op in doc.operations.values()
+                if op['op'] == 'locus.distance_product_ggb' for out in op['outputs']
+                if out['elementId'] in names.by_id
+            )
         if images:
             from .image_render import EmbeddedImage
             for el_id, png in images.items():
@@ -1909,6 +1919,8 @@ class AnimaGeoScene(MovingCameraScene):
                 touched.add(name)
 
         self._apply_camera(kf.camera)
+        if kf.camera:
+            touched.update(getattr(self, '_camera_loci', ()))
 
         updates = self.geo.rebuild()
         touched.update(updates.keys())
@@ -2376,6 +2388,12 @@ class AnimaGeoScene(MovingCameraScene):
             for name in spec.targets:
                 updates[name] = updates.get(name, True)
 
+        # Geometry is drawn before the camera effect. Clip the product
+        # curves to this frame's target even when no anchors have moved.
+        if getattr(self, '_camera_loci', ()) and interval.camera_interp:
+            self._pending_locus_camera = interval.camera_interp.at(p)
+            for name in self._camera_loci:
+                updates.setdefault(name, True)
         self._marks_absent = frozenset(absent)
         try:
             self.updateGeoElements(updates)
@@ -2391,7 +2409,9 @@ class AnimaGeoScene(MovingCameraScene):
                 self._apply_effect_alpha(e.name, e.kind, self._effect_alpha(e, t_abs))
 
         if interval.camera_interp:
-            self._apply_camera(interval.camera_interp.at(p))
+            camera = getattr(self, '_pending_locus_camera', None)
+            self._pending_locus_camera = None
+            self._apply_camera(camera if camera is not None else interval.camera_interp.at(p))
 
         if events:
             self._apply_events(interval, t_abs, active_events)
@@ -4900,8 +4920,35 @@ class AnimaGeoScene(MovingCameraScene):
             return None
         return VGroup(*arr, name=elem.name)
 
+    def _drawable_locus(self, locus):
+        """Sample exact branches after fitting, leaving the original path intact."""
+        saved = getattr(locus, '_native', None)
+        if not saved or 'product' not in saved[1] or getattr(self, '_measuring_source_loci', False):
+            return locus
+        from .native.kernel.bridge import from_classic, to_classic
+        from .native.kernel.ggb_product import profile
+        from .native.kernel.numeric import tolerances
+
+        value = from_classic('locus', locus)
+        scale = locus._native_locus_scale
+        shape = profile((value or {}).get('product'), tolerances(scale).decide_length)
+        if shape is None:
+            return locus
+        if getattr(self, '_camera_loci', ()):
+            bounds = self._get_scene_bounds(padding=0)
+            camera = self._pending_locus_camera
+            if camera:
+                frame = self.camera.frame
+                x, y = camera.get('center', frame.get_center())[:2]
+                w = camera.get('width', frame.width) / 2
+                h = w * frame.height / frame.width
+                bounds = (x-w, y-h, x+w, y+h)
+        else:
+            bounds = self._export_canvas_bounds()
+        return to_classic('locus', dict(value, points=shape.samples(bounds)), scale=scale)
+
     def _render_locuscurve(self, elem, ctx):
-        locus = elem.data
+        locus = self._drawable_locus(elem.data)
         if getattr(locus, 'breaks', None):      # a native locus with gaps: one polyline per run
             parts = []
             for run in locus.runs():

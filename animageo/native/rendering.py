@@ -896,8 +896,9 @@ def _bridged_timeline(doc, timeline, inputs=None, *, hold=HOLD_DURATION) -> dict
     return bridge
 
 
-def _load(scene_class, doc, style_config, inputs, layout, *, blocks_tikz=False, decorate=None):
+def _load(scene_class, doc, style_config, inputs, layout, *, blocks_tikz=False, decorate=None, camera_frame=False):
     scene = scene_class()
+    scene._native_camera_output = camera_frame
     scene._native_blocks_tikz = blocks_tikz
     if decorate is not None:
         scene._native_sheet_decoration = decorate
@@ -907,7 +908,8 @@ def _load(scene_class, doc, style_config, inputs, layout, *, blocks_tikz=False, 
     return scene
 
 
-def _still_scene(doc, style_config, inputs, layout, timeline, t, *, scene_class=None, video_labels=False, blocks_tikz=False):
+def _still_scene(doc, style_config, inputs, layout, timeline, t, *, scene_class=None, video_labels=False,
+                 blocks_tikz=False, camera_frame=False):
     """The scene of the frame of the video at ``t`` (``render(t=…)``,
     1.11.0): the document loaded as the video loads it, then
     ``seek_keyframes`` of its bridged timeline — the frame function of the
@@ -916,6 +918,7 @@ def _still_scene(doc, style_config, inputs, layout, timeline, t, *, scene_class=
     builds are built with those of the frame, once (``_deferring_builds``)."""
     doc = as_document(doc)
     scene = (scene_class or _import_scene())()
+    scene._native_camera_output = camera_frame
     scene._native_blocks_tikz = blocks_tikz
     with scene._deferring_builds():
         scene.loadDocument(doc, style=style_config, inputs=inputs,
@@ -937,9 +940,9 @@ def _camera_png(scene_class, doc, style_config, inputs, layout, size, out, timel
                      'verbosity': 'ERROR', 'progress_bar': 'none', 'write_to_movie': False}):
         if timeline is not None:
             frame = _still_scene(doc, style_config, inputs, layout, timeline, t, scene_class=scene_class,
-                                 video_labels=True)
+                                 video_labels=True, camera_frame=True)
         else:
-            frame = _load(scene_class, doc, style_config, inputs, layout)
+            frame = _load(scene_class, doc, style_config, inputs, layout, camera_frame=True)
         frame.renderer.update_frame(frame, ignore_skipping=True)
         frame.renderer.camera.get_image().convert('RGBA').save(out, format='PNG')
     return frame
@@ -969,6 +972,8 @@ def _render_video(doc, style_config, layout, fmt, out, inputs, timeline, report,
     width, height, _quality = _video_size(doc, layout, video)
 
     class NativeTimelineScene(AnimaGeoScene):
+        _native_camera_output = True
+
         def construct(self):
             self.loadDocument(doc, style=style_config, inputs=inputs,
                               reference=layout.get('reference'), content=layout.get('content'),
@@ -1152,7 +1157,8 @@ def build_report(scene, doc, *, fmt: str, inputs=None) -> dict:
             if decoration is not None:
                 record['parallelDecoration'] = decoration
             box = _leaf_boxes(mobj, labels=False)
-            if states[el_id]['state'] == 'defined' and states[el_id]['type'] == 'locus':
+            if (states[el_id]['state'] == 'defined' and states[el_id]['type'] == 'locus'
+                    and 'product' not in states[el_id]['value']):
                 box = _locus_box(states[el_id]['value'])
             record['box'] = _px_box(box, export) if box is not None else None
             if box is not None and isinstance(getattr(elem, 'data', None), geo.Point):

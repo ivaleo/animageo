@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with four moving anchors and a [point](docs/native/ops/point.on_ggb_product.md)
   that retains its phase on the oval or the unbounded branch.
   Import of the factored GeoGebra equation checks the saved position.
+  Drawings and video extend the curve to the final frame while fitting
+  the scene from the original window.
   The `implicit_curve_parameter_changed` warning flags the difference
   between the stable phase and GeoGebra's view-dependent path.
 

@@ -44,5 +44,11 @@ duplicates are removed.
 
 Clipping keeps the unbounded branch from expanding the drawing window.
 A fully clipped curve has `points: [null]` and keeps its four anchors.
-An ordinary [point on a path](point.on_path.md) uses the displayed
+An ordinary [point on a path](point.on_path.md) uses this stored
 polyline. The imported point uses its own phase on the exact curve.
+
+Automatic fitting measures the stored polyline. Once the canvas is
+known, the renderer samples both branches again within the final
+frame. The same rule applies to each video frame when the camera
+moves. A wider canvas can therefore reveal a section beyond the
+saved window without changing either point or the document.
