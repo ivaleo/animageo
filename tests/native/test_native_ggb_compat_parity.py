@@ -13,6 +13,7 @@ from tests.native.test_native_ggb_conic_parameter import five_body, glider_body,
 from tests.native.test_native_ggb_degenerate import coords
 from tests.native.test_native_ggb_dilate_graph import dilation_document
 from tests.native.test_native_ggb_graph_call import X, Y, double, graph_call_body, graph_doc
+from tests.native.test_native_ggb_graph_intersection import graph_line_body, pair_body
 from tests.native.test_native_ggb_inline import eid, imported
 from tests.native.test_native_ggb_intersection_frame import intersection_body
 from tests.native.test_native_ggb_known_intersection import cc_body, lc_body
@@ -38,6 +39,17 @@ def glider_cases(kind):
 
 
 CASES = {
+    'ggb_graph_meet': (pair_body, {
+        'between-nodes': {'a': ('number', .37)},
+        'contact': {'a': ('number', 0.)},
+        'missing': {'a': ('number', -1.)},
+    }),
+    'ggb_graph_line': (graph_line_body, {
+        'vertical': {'A': ('point', [-.75, 0.]), 'B': ('point', [-.75, 5.])},
+        'horizontal': {'A': ('point', [-1., .37]), 'B': ('point', [1., .37])},
+        'contact': {'A': ('point', [-1., 0.]), 'B': ('point', [1., 0.])},
+        'collapsed': {'B': ('point', [2., 0.])},
+    }),
     'ggb_graph_call': (graph_call_body, {
         'move-source': {'A': ('point', [1.25, 4.])},
         'move-both': {'a': ('number', 1.), 'b': ('number', -2.)},

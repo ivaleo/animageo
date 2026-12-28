@@ -17,6 +17,10 @@ from .keys import element_id, operation_id
 
 _RECOVERABLE = {'parse_error', 'unsupported_signature', 'no_registry_op'}
 _COMMANDS = {'Root', 'Roots', 'Extremum'}
+_LINEAR = {'line', 'ray', 'segment'}
+_GRAPH_MEETS = {'intersect.function_function', 'intersect.function_line'}
+_REPEATED = _GRAPH_MEETS | {'function.roots_polynomial', 'function.roots_interval',
+                            'function.extrema_polynomial', 'function.extrema_interval'}
 _INDEX = re.compile(r'\+?\d+(?:\.0*)?\Z')
 
 
@@ -33,6 +37,7 @@ class AnalysisPlan:
     signature: str = ''
     operation: str = ''
     function: str | FunctionSpec | None = None
+    other: str | None = None          # named graph or straight path
     numbers: dict = field(default_factory=dict)
     index: int | None = None
     capacity: int = 1
@@ -41,6 +46,8 @@ class AnalysisPlan:
     def dependencies(self, ctx):
         names = [self.function] if isinstance(self.function, str) else (
             source_ref_names(self.function, ctx) if self.function is not None else [])
+        if self.other is not None:
+            names.append(self.other)
         for number in self.numbers.values():
             names.extend(number.refs)
         return list(dict.fromkeys(names))
@@ -105,27 +112,46 @@ def _arguments(node):
     return args
 
 
+def _named_meet(pair, kinds):
+    types = [kinds.get(name.strip()) for name in pair]
+    return 'function' in types and all(t == 'function' or t in _LINEAR for t in types)
+
+
 def _configure(plan, inputs, kinds, norm, ctx):
     name = plan.command
     if name == 'Intersect':
+        pair = [part.strip() for part in inputs[:2]]
+        axes = [i for i, text in enumerate(pair) if text in ('xAxis', 'yAxis')]
+        subject = 'axis intersection' if axes else 'graph intersection'
         if len(inputs) not in (2, 3):
-            raise ExprError('unsupported_signature', 'axis intersection requires two inputs and an optional static index')
-        axes = [i for i, text in enumerate(inputs[:2]) if text.strip() in ('xAxis', 'yAxis')]
-        if len(axes) != 1:
-            raise ExprError('unsupported_signature', 'one coordinate axis and one function are required')
-        axis = inputs[axes[0]].strip()
+            raise ExprError('unsupported_signature', f'{subject} requires two inputs and an optional static index')
         if len(inputs) == 3:
             text = inputs[2].strip()
             if not _INDEX.fullmatch(text) or text in kinds:
-                raise ExprError('unsupported_signature', 'axis intersection index must be a positive integer literal')
-            # Bound the source integer before converting untrusted text.
+                raise ExprError('unsupported_signature', f'{subject} index must be a positive integer literal')
             if len(text) > 16 or not 1 <= float(text) <= 100:
-                raise ExprError('unsupported_signature', 'axis intersection index is outside the supported slots')
+                raise ExprError('unsupported_signature', f'{subject} index is outside the supported slots')
+            if plan.capacity != 1:
+                raise ExprError('unsupported_signature', 'an indexed intersection has only one output')
             plan.index = int(float(text))
-        if axis == 'yAxis' and plan.index not in (None, 1):
-            raise ExprError('unsupported_signature', 'the y-axis intersection has only static output 1')
-        plan.function = _function(inputs[1 - axes[0]], kinds, norm, ctx)
-        plan.operation = 'point.expression' if axis == 'yAxis' else 'function.roots_polynomial'
+        if len(axes) == 1:
+            axis = pair[axes[0]]
+            if axis == 'yAxis' and plan.index not in (None, 1):
+                raise ExprError('unsupported_signature', 'the y-axis intersection has only static output 1')
+            plan.function = _function(pair[1 - axes[0]], kinds, norm, ctx)
+            plan.operation = 'point.expression' if axis == 'yAxis' else 'function.roots_polynomial'
+        elif _named_meet(pair, kinds):
+            if kinds[pair[0]] != 'function':
+                pair.reverse()
+            plan.function = _function(pair[0], kinds, norm, ctx)
+            if kinds[pair[1]] == 'function':
+                plan.other = _function(pair[1], kinds, norm, ctx)
+                plan.operation = 'intersect.function_function'
+            else:
+                plan.other = norm[pair[1]]
+                plan.operation = 'intersect.function_line'
+        else:
+            raise ExprError('unsupported_signature', 'a graph and a second graph, linear path or axis are required')
     else:
         modes = {('Root', 1): 'roots_polynomial', ('Root', 2): 'root_near',
                  ('Root', 3): 'root_interval', ('Roots', 3): 'roots_interval',
@@ -137,8 +163,7 @@ def _configure(plan, inputs, kinds, norm, ctx):
         plan.function = _function(inputs[0], kinds, norm, ctx)
         slots = ('start',) if mode == 'root_near' else ('a', 'b')
         plan.numbers = {slot: _number(text, kinds, norm) for slot, text in zip(slots, inputs[1:])}
-    repeated = plan.operation in ('function.roots_polynomial', 'function.roots_interval',
-                                 'function.extrema_polynomial', 'function.extrema_interval')
+    repeated = plan.operation in _REPEATED
     if not repeated and (len(plan.outputs) != 1 or next(iter(plan.outputs.values())) != 0):
         raise ExprError('unsupported_signature', 'the command has one output')
 
@@ -193,10 +218,10 @@ def read_analysis(root, infos, norm, ctx):
         name = node.attrib.get('name')
         inp, out = node.find('input'), node.find('output')
         texts = [inp.attrib.get(f'a{i}', '') for i in range(2)] if inp is not None else []
-        targeted = name in _COMMANDS or name == 'Intersect' and any(
-            t.strip() in ('xAxis', 'yAxis') for t in texts[:2]) and any(
-                kinds.get(t.strip()) == 'function' or 'x' in t and t.strip() not in kinds for t in texts[:2]
-                if t.strip() not in ('xAxis', 'yAxis'))
+        axis_meet = any(t.strip() in ('xAxis', 'yAxis') for t in texts) and any(
+            kinds.get(t.strip()) == 'function' or 'x' in t and t.strip() not in kinds for t in texts
+            if t.strip() not in ('xAxis', 'yAxis'))
+        targeted = name in _COMMANDS or name == 'Intersect' and (axis_meet or _named_meet(texts, kinds))
         if not targeted or out is None:
             continue
         ordinals = {}
@@ -340,6 +365,18 @@ def build_analysis(builder, plan, outs, recs):
         spec = plan.function
         function_arg = helper('function', spec.ast, function_refs, 'function', spec.domain)
     args = {'function': function_arg}
+    if plan.operation in _GRAPH_MEETS:
+        other_id = builder.element_of.get(plan.other)
+        if other_id is None:
+            raise _Untranslated('depends_on_unsupported', deps=[plan.other])
+        other = {'kind': 'ref', 'elementId': other_id}
+        kind = builder.doc['elements'][other_id]['type']
+        if plan.operation == 'intersect.function_function' and kind == 'function':
+            args = {'first': function_arg, 'second': other}
+        elif plan.operation == 'intersect.function_line' and kind in _LINEAR:
+            args['line'] = other
+        else:
+            raise _Untranslated('unsupported_signature', 'unsupported graph intersection operand')
     for slot, (ast, refs) in numbers.items():
         if 'num' in ast:
             args[slot] = {'kind': 'number', 'value': ast['num']}
@@ -350,9 +387,9 @@ def build_analysis(builder, plan, outs, recs):
     if plan.operation == 'point.expression':
         args = {'expr': {'kind': 'expr', 'ast': {'pair': [{'num': 0.}, {'call': 0, 'args': [{'num': 0.}]}]}},
                 'refs': {'kind': 'list', 'items': [function_arg]}}
-    repeated = plan.operation in ('function.roots_polynomial', 'function.roots_interval',
-                                 'function.extrema_polynomial', 'function.extrema_interval')
-    base = 'extremum' if 'extrema' in plan.operation else 'root'
+    repeated = plan.operation in _REPEATED
+    base = ('point' if plan.operation in _GRAPH_MEETS else
+            'extremum' if 'extrema' in plan.operation else 'root')
     if repeated:
         args['count'] = {'kind': 'number', 'value': max(plan.capacity, plan.index or 1)}
     op = {'id': owner, 'op': plan.operation, 'args': args, 'outputs': []}

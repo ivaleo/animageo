@@ -298,6 +298,24 @@ Unsupported formula language is `formula_unsupported`; malformed numeric
 text is `parse_error`. A source function's explicit domain also applies to
 ordinate and scalar evaluation, without clamping the requested abscissa.
 
+For two named graphs, `Intersect(f, g)` uses
+[`intersect.function_function`](ops/intersect.function_function.md). A
+named graph and a named line, ray or segment in either order use
+[`intersect.function_line`](ops/intersect.function_line.md). The search
+uses the x extent of the document bounds expanded by a factor of four
+about the centre, intersected with the graph domains. A vertical line
+evaluates the graph directly at its abscissa.
+
+A third argument must be a literal integer rank in 1..100. Ranks run
+in ascending x, including both slots at a double root. A ray or segment
+filters each carrier slot after ordering. An explicit rank survives
+changes to the inputs, even if a different rank would match the saved
+point. Without an index, the importer checks the saved points against
+the available ranks. A saved point that matches two slots cannot prove
+a unique binding, so the importer reports `unsupported_signature`.
+The same numerical search limits apply between grid nodes and near
+tangencies. An extra search interval in the command is unsupported.
+
 Reproduce the function source archives, scenes and shared parity data with
 `python -m tests.native.ggb_function_analysis_fixtures [--check]`.
 `tests/native/import/functions/` includes reproducible synthetic archives

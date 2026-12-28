@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- GeoGebra intersections of two graphs or a graph and a straight path
+  retain explicit root ranks and uniquely matched saved points.
+
 - [`function.dilate_ggb`](docs/native/ops/function.dilate_ggb.md) keeps a
   graph, its dilation factor and its centre linked, including for negative
   factors and restricted domains.
