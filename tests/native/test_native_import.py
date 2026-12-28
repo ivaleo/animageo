@@ -58,6 +58,28 @@ print('LOADED', loaded)
     assert 'LOADED []' in proc.stdout
 
 
+def test_eps_preflight_loads_only_the_lightweight_layout_helpers():
+    code = _BLOCKER + f"""
+import json
+import animageo.native as native
+from animageo.native import rendering
+assert 'animageo.export_layout' not in sys.modules
+with open('animageo/native/parity/v1/ggb/ggb_image.json', encoding='utf-8') as fh:
+    doc = json.load(fh)['document']
+layout = {{'export': {{'size': {{'width': 2622, 'height': 100}}}}}}
+try:
+    native.render(doc, fmt='eps', export_layout=layout)
+except ValueError as exc:
+    assert 'image.by_corners: scene raster limit' in str(exc)
+else:
+    raise AssertionError('Oversized EPS reached the renderer')
+assert 'animageo.export_layout' in sys.modules
+assert not any(m in sys.modules for m in ({CLASSIC!r}, {GEO!r}, {BLOCKED!r}))
+"""
+    proc = _run(code)
+    assert proc.returncode == 0, proc.stderr
+
+
 def test_layout_labels_without_manim():
     code = _BLOCKER + f"""
 import json
@@ -161,8 +183,9 @@ LAZY_ALLOWED = {
     # The public text block atlas is requested lazily, like the renderer itself.
     # 1.9.0a4: video — manim (tempconfig) and render_config inside _render_video;
     # 1.9.0a5: styles and @camera at t — the classic KeyframeSequence inside _apply_extras
+    # EPS preflight shares page sizing and fallback resolution with the renderer.
     'animageo/native/rendering.py': (CLASSIC, GEO, 'animageo.labels', 'cairosvg', BLOCKED, 'animageo.render_config',
-                                     'animageo.keyframes', 'animageo.text_block_render'),
+                                     'animageo.keyframes', 'animageo.text_block_render', 'animageo.export_layout'),
     # backend='tex' loads animageo.ui (manim) on purpose, inside a function
     'animageo/native/labels/layout.py': (GEO, 'animageo.labels', 'animageo.label_placement', 'animageo.style',
                                          'animageo.export_layout', 'animageo.ui', 'numpy'),
