@@ -22,6 +22,7 @@ import io
 import lzma
 import math
 import re
+import sys
 import zipfile
 import zlib
 from dataclasses import dataclass, field
@@ -183,6 +184,22 @@ def parse_xml(data: bytes, *, depth: int = 64):
     return root
 
 
+def output_ordinals(node):
+    """Sparse zero-based XML output slots, including oversize rejections.
+
+    A slot beyond the platform's maximum sequence length cannot refer to
+    an output. Keep it out of range for each command's capacity check
+    without converting an unbounded string or compacting the slots.
+    """
+    result = {}
+    for attr in node.attrib:
+        digits = attr[1:]
+        if attr.startswith('a') and digits.isascii() and digits.isdigit():
+            digits = digits.lstrip('0') or '0'
+            result[attr] = int(digits) if len(digits) <= len(str(sys.maxsize)) else sys.maxsize
+    return result
+
+
 def command_arguments(node):
     """Return inputs in ordinal order, or ``None`` for a malformed index set."""
     attrs = node.attrib if node is not None else {}
@@ -300,8 +317,13 @@ def scan(root, *, live_controls=False) -> dict:
                 info['show_object'] = _bool(show.attrib.get('object'))
                 info['show_label'] = _bool(show.attrib.get('label'))
             lm = node.find('labelMode')
-            if lm is not None and lm.attrib.get('val', '').lstrip('-').isdigit():
-                info['label_mode'] = int(lm.attrib['val'])
+            if lm is not None:
+                mode = lm.get('val', '')
+                match = re.fullmatch(r'(-?)0*([0-9]{1,9})', mode)
+                if match:
+                    info['label_mode'] = int(match[1]+match[2])
+                else:
+                    info['label_mode_invalid'] = True
             offset = node.find('labelOffset')
             if offset is not None:
                 info['label_offset'] = [_float(offset.attrib.get(k)) for k in ('x', 'y')]

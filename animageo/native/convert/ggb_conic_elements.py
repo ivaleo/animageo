@@ -59,15 +59,11 @@ def snapshot_commands(root):
 
 
 def _output_ordinals(out):
-    ordinals = {}
-    for attr in out.attrib:
-        if not (attr.startswith('a') and attr[1:].isascii() and attr[1:].isdigit()):
-            continue
-        digits = attr[1:].lstrip('0') or '0'
-        if len(digits) > 2:
-            from .ggb import ImportRefused
-            raise ImportRefused('import_too_many_objects', 'conic output capacity exceeds 100')
-        ordinals[attr] = int(digits)
+    from .ggb import ImportRefused, output_ordinals
+
+    ordinals = output_ordinals(out)
+    if any(index >= 100 for index in ordinals.values()):
+        raise ImportRefused('import_too_many_objects', 'conic output capacity exceeds 100')
     return ordinals
 
 

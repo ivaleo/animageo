@@ -117,6 +117,18 @@ def _classic_parse(root, macro_root, scanned):
     # into another valid signature. The scanner still reports those outputs.
     children = [node for node in constr_xelem
                 if node.tag != 'command' or command_arguments(node.find('input')) is not None]
+    # An invalid optional label mode would make classic drop the whole
+    # element. It has already been diagnosed in the source scan.
+    modes = {i['label']: i.get('label_mode') for i in scanned['elements']
+             if i.get('label_mode_invalid') or 'label_mode' in i}
+    for node in children:
+        if node.tag == 'element' and node.get('label') in modes:
+            value = modes[node.get('label')]
+            for mode in node.findall('labelMode'):
+                if value is None:
+                    node.remove(mode)
+                else:
+                    mode.set('val', str(value))
     removed: list = []
 
     def attempt(nodes):
@@ -254,7 +266,7 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from ... import __version__
     from ..registry import REGISTRY_VERSION
     from .ggb import (COMMANDS_3D, DEFAULT_JS, PLACEABLE, TYPES_3D, TYPES_FORMULA, TYPES_UI, canonical_commands,
-                      ggb_value, parse_xml, read_ggb, scan, text_extras, view_bounds)
+                      ggb_value, output_ordinals, parse_xml, read_ggb, scan, text_extras, view_bounds)
     from .ggb_expr import ExprError, _NAME, names_in, parse_number
     from ..document import iter_refs
     from .keys import make_id
@@ -347,12 +359,12 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     for node in root.findall('./construction/command'):
         inp, out = node.find('input'), node.find('output')
         if out is not None:
-            for attr, label in out.attrib.items():
-                if attr.startswith('a') and attr[1:].isdigit():
-                    if label in norm:
-                        ctx.output_positions[norm[label]] = int(attr[1:])
-                    elif view_defaults:
-                        command_outputs.add(label)
+            for attr, ordinal in output_ordinals(out).items():
+                label = out.attrib[attr]
+                if label in norm:
+                    ctx.output_positions[norm[label]] = ordinal
+                elif view_defaults:
+                    command_outputs.add(label)
     for label in sc['outputs']:
         if label not in labels:
             # defined by a command but without its <element>: not an object of the report, so its

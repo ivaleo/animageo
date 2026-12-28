@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from itertools import permutations
 from types import SimpleNamespace
 
+from .ggb import output_ordinals
 from .ggb_expr import ExprError, parse_typed
 from .ggb_function import FunctionSpec, source_ref_names
 from .ggb_function_analysis import NumberSource, _arguments, _function
@@ -81,7 +82,7 @@ def read_tangency(nodes, infos, norm, ctx):
                     and circle_from_matrix(matrix) is not None and not is_circle(texts[0])):
                 # Earlier point/circle signatures retain their classic lowering.
                 continue
-        ordinals = {a: int(a[1:]) for a in out.attrib if a.startswith('a') and a[1:].isdigit()}
+        ordinals = output_ordinals(out)
         outputs = {norm[label]: ordinals[a] for a, label in sorted(
             out.attrib.items(), key=lambda item: ordinals.get(item[0], 0))
             if a in ordinals and label in norm and by_label[label].get('command') == command

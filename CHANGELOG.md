@@ -64,6 +64,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Long unary plus sequences in numeric expressions and oversize
+  superscripts no longer escape the formula reader. Sparse command
+  outputs honor their capacity limits even with very long ordinal
+  strings. An invalid label mode no longer removes its geometry.
+
 - GeoGebra commands, formulas and hidden helper objects now resolve forward
   references in dependency order. Cycles and missing inputs are reported.
   A named polygon side can stay defined when another vertex disappears.

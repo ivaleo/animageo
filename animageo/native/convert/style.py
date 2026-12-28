@@ -170,6 +170,8 @@ def property_warnings(info, view, *, label_placement='world'):
 
     def warn(code, detail):
         out.append({'code': code, 'ggb_name': info['label'], 'detail': detail[:500]})
+    if info.get('label_mode_invalid'):
+        warn('label_mode_invalid', 'Некорректный режим подписи GeoGebra пропущен.')
     if 'layer_invalid' in info:
         warn('layer_unsupported', f'Слой GeoGebra {info["layer_invalid"]} не является целым числом от 0 до 9; не перенесён.')
     if info['type'] == 'numeric' and (info.get('show_label') or info.get('slider') is not None):

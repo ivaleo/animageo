@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import re
 from types import SimpleNamespace
 
-from .ggb import command_arguments
+from .ggb import command_arguments, output_ordinals
 from .ggb_expr import ExprError, parse_typed
 from .ggb_function import FunctionSpec, _parse_domain, parse_function, source_ref_names
 from .keys import element_id, operation_id
@@ -224,10 +224,7 @@ def read_analysis(root, infos, norm, ctx):
         targeted = name in _COMMANDS or name == 'Intersect' and (axis_meet or _named_meet(texts, kinds))
         if not targeted or out is None:
             continue
-        ordinals = {}
-        for attr, label in out.attrib.items():
-            if attr.startswith('a') and attr[1:].isdigit():
-                ordinals[attr] = int(attr[1:])
+        ordinals = output_ordinals(out)
         outputs = {norm[label]: ordinals[attr] for attr, label in sorted(
             out.attrib.items(), key=lambda item: ordinals.get(item[0], 0))
             if attr in ordinals and label in norm and by_label[label].get('command') == name
