@@ -167,3 +167,24 @@ def test_coarse_segments_of_a_continuous_branch_reach_the_same_pixel_columns(tmp
         # One long chord used to leave a gap between two visible pixels.
         columns, _ = mask.getprojection()
         assert all(columns[round(29*image.width/32):round(31*image.width/32)])
+
+
+def test_oval_seek_and_video_use_the_short_arc_through_zero(tmp_path):
+    import math
+
+    from tests.native.test_native_frame_equals_video import FPS, _psnr, _video_frames
+    from tests.native.test_native_ggb_product import phase_track
+
+    doc = product_doc(1, bounds=(-20., -15., 20., 15.))
+    doc['appearance'] = {e: {'visible': e == 'Q', 'label': {'mode': 'none'}} for e in doc['elements']}
+    track = phase_track(6.2, .1)
+    middle = (6.2 + .1 + math.tau) / 2
+    hold = phase_track(middle, middle)
+    expected = native.render(doc, out=tmp_path / 'fixed.svg', timeline=hold, t=.5).report
+    actual = native.render(doc, out=tmp_path / 'seek.svg', timeline=track, t=.5).report
+    assert actual['elements']['Q']['box'] == expected['elements']['Q']['box']
+    i = FPS // 2
+    moving, _, _ = _video_frames(doc, track, {i})
+    frozen, _, _ = _video_frames(doc, hold, {i})
+    assert frozen[i][:, :, :3].min() < 200
+    assert _psnr(moving[i], frozen[i]) >= 60

@@ -188,7 +188,7 @@ def normalize_timeline(doc, timeline) -> dict:
 
 def _path_periods(doc, ids) -> dict:
     """``{id: period | None}`` of the points on a path in ``ids``: ``2π`` on a
-    circle and on an ellipse (registry 1.9: a conic that is an ellipse with
+    circle, on a distance-product oval and on an ellipse (a conic that is an ellipse with
     the document's values), ``n`` on a polygon of ``n`` vertices (the
     document's values), ``3`` on a sector, ``None`` on other paths."""
     from .registry import registry
@@ -201,7 +201,12 @@ def _path_periods(doc, ids) -> dict:
         arg = (op or {}).get('args', {}).get('path') or {}
         path_id = arg.get('elementId') if arg.get('kind') == 'ref' else None
         spec = paths.get(doc.elements[path_id]['type']) if path_id in doc.elements else None
-        if spec is not None and spec['kind'] == 'conic':
+        if op and op['op'] == 'point.on_ggb_product':
+            # Only the oval goes through phase zero. The other sheet
+            # has a pole there and must follow the literal interval.
+            component = op['args'].get('component') or {}
+            out[el_id] = TWO_PI if component.get('value') == 1 else None
+        elif spec is not None and spec['kind'] == 'conic':
             if ev is None:
                 from .kernel.evaluate import evaluate
                 ev = evaluate(doc)

@@ -135,6 +135,18 @@ def _angle_document():
     return d.doc
 
 
+def _product_document():
+    d = _Doc('timeline_product', bounds=(-20., -15., 20., 15.))
+    d.doc['operationRegistryVersion'] = '1.17'
+    d.free('A', 5., 0.).free('B', 3., 4.).free('C', -5., 0.).free('D', 0., -5.)
+    d.op('locus.distance_product_ggb', {e.lower(): _ref(e) for e in 'ABCD'}, [('locus', 'L', 'locus')])
+    for component, name in enumerate(('open', 'oval')):
+        d.op('point.on_ggb_product', {'path': _ref('L'), 'component': {'kind': 'number', 'value': component}},
+             [('point', name, 'point')])
+        d.doc['inputs'][name] = {'kind': 'pathParameter', 'value': 6.2}
+    return d.doc
+
+
 def _cases() -> list:
     """``[(document builder, [(name, timeline, samples)])]``."""
     grid = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
@@ -185,8 +197,13 @@ def _cases() -> list:
         _kf(2, values={'u': 2*math.tau, 'v': 3., 'w': 1.5}, easing='linear'),
         _kf(4, values={'u': 0., 'v': 0.}, easing='in')]},
         [0., .5, 1., 1.25, 2., 2.5, 3., 4.])]
+    product = [(direction, {'version': 2, 'keyframes': [
+        _kf(0, values={e: {'tparam': 6.2} for e in ('open', 'oval')}),
+        _kf(1, values={e: {'tparam': .1, 'direction': direction} for e in ('open', 'oval')}, easing='linear'),
+        _kf(2, values={e: {'tparam': 6.2, 'direction': direction} for e in ('open', 'oval')}, easing='smooth')]},
+        [0., .25, .5, .75, 1., 1.25, 1.5, 2.]) for direction in ('short', 'long', 'cw', 'ccw')]
     return [(paths_document, paths), (triangle_document, triangle), (_checkbox_document, switches),
-            (_angle_document, angles)]
+            (_angle_document, angles), (_product_document, product)]
 
 
 def _expect(document, timeline, samples) -> dict:

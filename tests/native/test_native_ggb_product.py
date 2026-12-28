@@ -112,3 +112,36 @@ def test_product_uses_the_native_scale_and_only_explicit_gaps_break_a_branch():
     samples = [[0., 1.], [2., 3.], None, [2.01, 3.], [2.02, 4.]]
     assert locus_runs({'points': samples, 'product': QUAD}, 1.)[1] == [2]
     assert locus_runs({'points': samples}, 1.)[1] == [1, 2, 3]
+
+
+def phase_track(start, end, direction='short'):
+    return {'version': 2, 'keyframes': [
+        {'t': 0., 'values': {'Q': {'tparam': start}}},
+        {'t': 1., 'values': {'Q': {'tparam': end, 'direction': direction}}, 'easing': 'linear'},
+    ]}
+
+
+@pytest.mark.parametrize('component', [0, 1])
+@pytest.mark.parametrize('start,end', [(6.2, .1), (.1, 6.2)])
+@pytest.mark.parametrize('direction', ['short', 'long', 'cw', 'ccw'])
+def test_only_the_oval_interpolates_across_the_phase_cut(component, start, end, direction):
+    from tests.native.test_native_l3a4_timeline import _classic_at
+
+    doc = product_doc(component)
+    track = phase_track(start, end, direction)
+    bridge = native.timeline_to_bridge(doc, track)
+    if component and direction in ('short', 'cw' if start < end else 'ccw'):
+        end += -math.tau if start < end else math.tau
+    assert bridge['keyframes'][1]['values']['e_Q']['tparam'] == pytest.approx(end)
+    for t in (0., .25, .5, .75, 1.):
+        value = start + (end-start)*t
+        assert native.sample_timeline(doc, track, t)['inputs']['Q']['value'] == pytest.approx(value)
+        current = native.evaluate(doc, inputs={'Q': path_input(value)}).elements['Q']['value']
+        classic, names = _classic_at(doc, bridge, t)
+        assert list(classic.element(names.by_id['Q']).data.coords) == pytest.approx([current['x'], current['y']])
+
+
+def test_a_literal_crossing_of_infinity_is_not_shortened_on_the_open_branch():
+    doc = product_doc(0)
+    track = phase_track(-.1, .1)
+    assert native.evaluate(doc, timeline=track, t=.5).elements['Q']['reason'] == 'out_of_domain'

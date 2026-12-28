@@ -70,8 +70,12 @@ No classic code, no evaluation except the vertex count of a polygon path.
    | `ccw` | `r` |
    | `cw` | `r − P` if `r > 0`, else `0` |
 
-   The direction is ignored on segment, ray, line, arc, polyline, a
-   hyperbola, a parabola and a graph.
+   For a [distance-product curve](ops/point.on_ggb_product.md) in
+   registry 1.17, the oval has period 2π. On the unbounded branch,
+   the literal interval between phases determines the motion. It can
+   pass through a pole where the point is undefined. The direction
+   is ignored there and on a segment, ray, line, arc, polyline,
+   hyperbola, parabola or graph.
 3. In the interval, an `id` with a value in keyframe `k+1` is
    `(1 − e)·a + e·b` (point coordinates one by one, numbers, path
    parameters on non-wrapping paths) or `a + e·(b − a)` (a path parameter

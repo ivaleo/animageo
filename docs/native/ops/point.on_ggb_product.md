@@ -41,6 +41,13 @@ The final point is A + S z. The check uses the absolute difference
 of the two products in normalized coordinates, divided by the largest of
 1 and the four normalized distances, and multiplied by S.
 
+## Keyframes
+
+On the oval, [timeline](../timeline.md) directions use a period of 2π.
+For example, the short arc from 6.2 to 0.1 crosses zero. On the open
+branch, interpolate the phase values directly. This keeps the move
+between those same endpoints on the finite part of the curve.
+
 ## Projection and dragging
 
 The argument of the ratio above gives the inverse phase of a point
