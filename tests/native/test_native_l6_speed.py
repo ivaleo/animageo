@@ -3,7 +3,7 @@
 
 - the chain of the L0 contract (midpoints, lines, intersections);
 - a mix of every operation of the registry: the parity scenes (and the
-  fixtures of graphs and conics) merged
+  fixtures of graphs, conics and GeoGebra imports) merged
   under prefixed IDs, chosen greedily to cover all ops, then filled to 300.
   A locus samples its mover (≈ 8–18 ms each, its own budget in
   ``test_native_l3a1_ops.py``), so the mix holds one locus.
@@ -19,6 +19,8 @@ import pytest
 
 from animageo import native
 from tests.budgets import cpu_p95
+from tests.native.conftest import DocBuilder, ref
+from tests.native.test_native_ggb_locus_grid import locus_doc
 from tests.native.test_native_perf import chain_document
 
 PARITY = Path(__file__).resolve().parents[2] / 'animageo' / 'native' / 'parity' / 'v1'
@@ -47,22 +49,27 @@ def _prefixed(value, prefix):
 
 
 def _scenes():
-    out = []
-    for path in sorted(SCENES.glob('*.json')) + sorted(CURVES.glob('*.json')) + sorted((PARITY / 'text_blocks').glob('*.json')):
+    paths = (p for folder in (SCENES, CURVES, PARITY / 'text_blocks', PARITY / 'ggb')
+             for p in sorted(folder.glob('*.json')))
+    for path in paths:
         doc = json.loads(path.read_text(encoding='utf-8'))['document']
         if native.validate(doc):
             continue                                  # scenes of broken documents
-        loci = sum(op['op'] == 'locus.of_point' for op in doc['operations'].values())
-        out.append((path.stem, doc, loci))
-    return out
+        if not any(op['op'] == 'locus.of_point' for op in doc['operations'].values()):
+            yield doc
 
 
 def mix_document(target=TARGET_OPS):
     """Every op of the registry (one locus), ``target`` operations or more."""
-    doc = {'format': 'animageo-construction/v1', 'documentId': 'mix', 'operationRegistryVersion': native.__registry_version__,
-           'operations': {}, 'elements': {}, 'inputs': {}, 'viewDefaults': {'bounds': [-10, -10, 10, 10]}}
-    scenes = _scenes()
-    covered, loci, used = set(), 0, 0
+    # A single sampled path serves both the explicit parameter and the
+    # imported glider. Further scenes add no sampled movers.
+    b = DocBuilder()
+    b.doc = locus_doc()
+    b.number('u', .25).op('op_R', 'point.on_locus', {'locus': ref('L'), 'parameter': ref('u')},
+                          [('point', 'R', 'point')])
+    doc = dict(b.doc, documentId='mix', operationRegistryVersion=native.__registry_version__, appearance={})
+    covered = {o['op'] for o in doc['operations'].values()}
+    used = 0
 
     def add(scene):
         nonlocal doc, used
@@ -70,31 +77,34 @@ def mix_document(target=TARGET_OPS):
         trial = json.loads(json.dumps(doc))
         for section in ('operations', 'elements', 'inputs'):
             for key, value in scene.get(section, {}).items():
-                trial[section][prefix + key] = _prefixed(value, prefix)
+                item = _prefixed(value, prefix)
+                if section == 'operations':
+                    item.pop('seq', None)  # presentation order is local to each imported construction
+                trial[section][prefix + key] = item
+        for key, appearance in scene.get('appearance', {}).items():
+            if 'png' in appearance:             # required by image.by_corners
+                trial['appearance'][prefix + key] = {'png': appearance['png']}
         if native.validate(trial):
             return False
         doc, used = trial, used + 1
         return True
 
-    remaining = list(scenes)
-    while True:                                       # cover: most new ops first
-        best = max(remaining, default=None,
-                   key=lambda s: (len({o['op'] for o in s[1]['operations'].values()} - covered)
-                                  if loci + s[2] <= 1 else -1, -len(s[1]['operations'])))
-        if best is None:
-            break
-        gain = {o['op'] for o in best[1]['operations'].values()} - covered
-        if not gain or loci + best[2] > 1:
+    def missing(scene):
+        return {op['op'] for op in scene['operations'].values()} - covered
+
+    remaining = list(_scenes())
+    while remaining:                                 # cover: most new ops first
+        best = max(remaining, key=lambda s: (len(missing(s)), -len(s['operations'])))
+        gain = missing(best)
+        if not gain:
             break
         remaining.remove(best)
-        if add(best[1]):
+        if add(best):
             covered |= gain
-            loci += best[2]
-    for _name, scene, scene_loci in remaining:        # fill without another locus
+    for scene in remaining:
         if len(doc['operations']) >= target:
             break
-        if not scene_loci:
-            add(scene)
+        add(scene)
     return doc
 
 

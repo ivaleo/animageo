@@ -14,7 +14,7 @@ from tests.native.conftest import DocBuilder, num, ref, ref_list
 
 DRAWN = ('point', 'segment', 'line', 'ray', 'vector', 'circle', 'polygon', 'arc', 'sector', 'circlesegment', 'polyline',
          'locus', 'angle', 'text', 'mark.right_angle', 'function', 'conic',     # registry 1.6: graphs, conics
-         'region')                                                              # registry 1.9: regions
+         'region', 'image')                                                     # registry 1.9 and 1.17
 NOT_DRAWN = ('number', 'expr', 'template', 'mark.equal_segments', 'mark.equal_angles', 'mark.parallel')
 
 
@@ -51,6 +51,7 @@ class TestStyleKeys:
         keys = native.style_keys()
         assert keys['format'] == 'animageo-style-keys/v1'
         assert set(keys['types']) == set(DRAWN) | set(NOT_DRAWN)
+        assert set(keys['types']['image']['keys']) == {'z_index'}
         for type_ in ('number', 'expr', 'template'):
             assert keys['types'][type_]['keys'] == {}
         assert keys['types']['mark.equal_segments']['transfers'] == [
@@ -139,19 +140,23 @@ class TestIneffective:
 
     @pytest.mark.parametrize('type_', DRAWN)
     def test_read_keys_are_not_warned(self, type_):
-        b = zoo()
+        from tests.native.test_native_image import image_doc
+
+        doc = image_doc() if type_ == 'image' else zoo().doc
         el_id = {t: e for e, t in (('A', 'point'), ('s', 'segment'), ('l', 'line'), ('r', 'ray'),
                                    ('v', 'vector'), ('c', 'circle'), ('T', 'polygon'), ('k', 'arc'),
                                    ('q', 'sector'), ('w', 'polyline'), ('alpha', 'angle'), ('t', 'text'),
-                                   ('ra', 'mark.right_angle'))}.get(type_)
+                                   ('ra', 'mark.right_angle'), ('I', 'image'))}.get(type_)
         if el_id is None:
             pytest.skip('no element of this type in the zoo')
         defaults = native.style_keys()['types'][type_]['keys']
-        b.doc['appearance'] = {el_id: {'overrides': {k: v['default'] for k, v in defaults.items()
-                                                     if v['default'] is not None}}}
+        overrides = {k: v['default'] for k, v in defaults.items() if v['default'] is not None}
+        doc.setdefault('appearance', {}).setdefault(el_id, {})['overrides'] = overrides
         if type_ == 'angle':                    # a shift needs several arcs
-            b.doc['appearance'][el_id]['overrides']['tick_count'] = 2
-        _, diagnostics = plan_of(b.doc)
+            overrides['tick_count'] = 2
+        if type_ == 'image':
+            overrides['z_index'] = 3
+        _, diagnostics = plan_of(doc)
         assert warnings(diagnostics) == []
 
     def test_a_right_angle_mark_drawn_as_arcs_reads_their_keys(self):
