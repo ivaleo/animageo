@@ -40,6 +40,35 @@ class TestCullObstacles:
         assert len(s) == 1 and d is None
 
 
+def test_candidate_skips_separated_and_touching_boxes_but_keeps_rounded_overlaps(monkeypatch):
+    from animageo import label_placement as placement
+
+    calls = []
+    overlap = placement._bbox_overlap_area
+
+    def measured(*args):
+        calls.append(args[4:6])
+        return overlap(*args)
+
+    monkeypatch.setattr(placement, '_bbox_overlap_area', measured)
+    # Distance and summed half-widths both round to 0.5. The actual edges
+    # 0.1 and 0.5 - 0.4 still leave a small positive overlap.
+    placed = [
+        ((-2.0, 0.0), 0.1, 0.1),
+        ((0.5, 0.0), 0.4, 0.1),
+        ((0.2, 0.0), 0.1, 0.1),
+        ((0.0, -0.2), 0.1, 0.1),
+        ((0.0, -0.5), 0.1, 0.4),
+        ((0.0, 2.0), 0.1, 0.1),
+    ]
+    score = placement._score_candidate(
+        np.zeros(2), 0.05, 0.05, 0.05, placed, [], [], np.empty((0, 2)),
+        preferred_dir=0, candidate_idx=0, weights=(1.0, 1.0, 1.0),
+    )
+    assert score == 2 * (0.1 - (0.5 - 0.4)) * 0.2 > 0.0
+    assert calls == [(0.5, 0.0), (0.0, -0.5)]
+
+
 class TestSegmentBboxOverlap:
     def test_line_through_bbox_centre(self):
         # horizontal segment through a bbox of half-width 0.5 → ~1.0 inside

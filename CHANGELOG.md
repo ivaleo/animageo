@@ -75,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Label placement skips disjoint or touching boxes when scoring overlaps.
+
 - Empty GeoGebra click and update handlers on planar figures no longer
   count as lost scripts. Button actions still require a single supported
   handler.

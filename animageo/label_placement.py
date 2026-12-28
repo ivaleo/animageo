@@ -2483,8 +2483,18 @@ def _score_candidate(center, hw, hh, padding,
     cost = w_anchor * dir_penalty
 
     # Label-label overlap (no geom_gap — only true overlaps between labels)
+    # Use the same rounded edges as _bbox_overlap_area. Comparing centre
+    # distances with summed half-sizes can discard a small positive overlap.
+    left, right = cx - hw_p, cx + hw_p
+    bottom, top = cy - hh_p, cy + hh_p
     for pc, phw, phh in placed:
-        area = _bbox_overlap_area(cx, cy, hw_p, hh_p, pc[0], pc[1], phw, phh)
+        px = pc[0]
+        if px + phw <= left or px - phw >= right:
+            continue
+        py = pc[1]
+        if py + phh <= bottom or py - phh >= top:
+            continue
+        area = _bbox_overlap_area(cx, cy, hw_p, hh_p, px, py, phw, phh)
         if area > 0:
             cost += w_label * area
 
