@@ -183,6 +183,9 @@ def test_every_reason_of_every_op_is_covered():
     # document fixtures cover upstream/cause. Defensive canonical-value
     # refusals are exercised directly by the conic tangency adapter tests.
     adapter_reasons = {
+        # Image dimensions must match the validated PNG before a document
+        # can be loaded. test_native_image covers the kernel guard directly.
+        'image.by_corners': {'invalid_parameter'},
         'line.tangent_conic_at': {'degenerate_conic', 'non_finite'},
         'line.tangents_from_point_conic': {'degenerate_conic'},
         'line.tangents_parallel_conic': {'degenerate_conic'},

@@ -919,6 +919,106 @@
         }
       },
       "checks": {}
+    },
+    {
+      "name": "overflow",
+      "inputs": {
+        "k": {
+          "kind": "number",
+          "value": 1e+308
+        }
+      },
+      "scale": 20.0,
+      "expect": {
+        "C": {
+          "state": "defined",
+          "type": "point",
+          "value": {
+            "x": 1.0,
+            "y": 3.0
+          }
+        },
+        "a": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 2.0,
+            "unit": "scalar"
+          }
+        },
+        "f": {
+          "state": "defined",
+          "type": "function",
+          "value": {
+            "expr": {
+              "if": [
+                {
+                  "cmp": "<",
+                  "args": [
+                    {
+                      "var": "x"
+                    },
+                    {
+                      "ref": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "var": "x"
+                        },
+                        {
+                          "num": 2
+                        }
+                      ]
+                    },
+                    {
+                      "ref": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "-",
+                  "args": [
+                    {
+                      "ref": 0
+                    },
+                    {
+                      "var": "x"
+                    }
+                  ]
+                }
+              ]
+            },
+            "refs": [
+              2.0
+            ],
+            "domain": [
+              -2.0,
+              4.0
+            ]
+          }
+        },
+        "g": {
+          "state": "undefined",
+          "type": "function",
+          "reason": "non_finite"
+        },
+        "k": {
+          "state": "defined",
+          "type": "number",
+          "value": {
+            "value": 1e+308,
+            "unit": "scalar"
+          }
+        }
+      },
+      "checks": {}
     }
   ]
 }

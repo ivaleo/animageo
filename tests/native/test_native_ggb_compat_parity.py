@@ -150,7 +150,7 @@ def invalid_parameters():
     return {'format': 'animageo-parity/v1', 'id': name, 'document': b.doc, 'cases': [{'name': 'invalid'}]}
 
 
-GRAPH_SCENES = ('ggb_graph_bounded', 'ggb_graph_edited', 'ggb_graph_limit',
+GRAPH_SCENES = ('ggb_graph_empty', 'ggb_graph_bounded', 'ggb_graph_edited', 'ggb_graph_limit',
                 'ggb_dilate_bounded', 'ggb_dilate_open', 'ggb_dilate_limit')
 
 
@@ -161,13 +161,20 @@ def graph_scene(name):
         else:
             doc = dilation_document(domain=(None if name.endswith('open') else -2., 4.))
         doc['documentId'] = name
-        return {'format': 'animageo-parity/v1', 'id': name, 'document': doc,
-                'cases': [{'name': 'saved'}, {'name': 'negative', 'inputs': {
-                    'k': num(-2.), 'a': num(1.), 'C': {'kind': 'point', 'value': [-1., 2.]}}},
-                    {'name': 'zero', 'inputs': {'k': num(0.)}},
-                    {'name': 'tiny', 'inputs': {'k': num(1e-18)}}]}
+        cases = [
+            {'name': 'saved'},
+            {'name': 'negative', 'inputs': {
+                'k': num(-2.), 'a': num(1.), 'C': {'kind': 'point', 'value': [-1., 2.]}}},
+            {'name': 'zero', 'inputs': {'k': num(0.)}},
+            {'name': 'tiny', 'inputs': {'k': num(1e-18)}},
+        ]
+        if name == 'ggb_dilate_bounded':
+            cases.append({'name': 'overflow', 'inputs': {'k': num(1.e308)}})
+        return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': cases}
     if name == 'ggb_graph_limit':
         doc = graph_doc(double(X, 7), double(Y, 7), bounds=(None, None))
+    elif name == 'ggb_graph_empty':
+        doc = graph_doc(domain=(1., -2.))
     elif name == 'ggb_graph_edited':
         doc = graph_doc(base={'op': '-', 'args': [{'ref': 0}, X]})
     else:

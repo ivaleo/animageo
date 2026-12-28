@@ -109,6 +109,9 @@ def locus_scene(name):
     turns = 1 if name == 'ggb_locus_single' else 2
     doc = locus_doc(turns, phase=44.25 if turns == 1 else 203.125)
     doc['documentId'] = name
+    if name == 'ggb_locus_collapsed':
+        doc['operations']['op_T']['args']['expr']['ast'] = {'op': '-', 'args': [{'ref': 0}, {'ref': 0}]}
+        return {'format': 'animageo-parity/v1', 'id': name, 'document': doc, 'cases': [{'name': 'point'}]}
     if turns == 1:
         # The same path cannot certify a two-turn frame. The last case
         # would require more than 4096 vertices even at the initial scale.
@@ -130,7 +133,7 @@ def locus_scene(name):
     ]}
 
 
-@pytest.mark.parametrize('name', ['ggb_locus_single', 'ggb_locus_double'])
+@pytest.mark.parametrize('name', ['ggb_locus_single', 'ggb_locus_double', 'ggb_locus_collapsed'])
 def test_adaptive_locus_fixture(name):
     import json
 
