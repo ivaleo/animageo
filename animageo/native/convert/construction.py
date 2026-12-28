@@ -119,6 +119,8 @@ class Context:
     conic_elements: dict = field(default_factory=dict)  # source output -> grouped conic element plan
     xml_only: set = field(default_factory=set)         # source outputs checked only against saved XML
     segment_angle_sectors: dict = field(default_factory=dict)  # source output -> saved vertex and headings
+    products: dict = field(default_factory=dict)      # source implicit curve -> four cyclic anchors
+    product_points: dict = field(default_factory=dict)  # glider -> saved branch and phase
     dilations: dict = field(default_factory=dict)     # source graph -> dilation operands
     conic_transforms: dict = field(default_factory=dict)  # source output -> conic similarity arguments
 
@@ -650,6 +652,10 @@ class _Builder:
                 self.source_definition(o)
 
     def build(self, cmd, sig, inputs, outs, recs):
+        if outs[0] in self.ctx.products or outs[0] in self.ctx.product_points:
+            from .ggb_product import build_product
+            build_product(self, recs[0])
+            return
         if outs[0] in self.ctx.dilations:
             from .ggb_dilation import build_dilation
             build_dilation(self, self.ctx.dilations[outs[0]], recs[0])
@@ -944,6 +950,10 @@ def _check_record_value(rec: Record, st, *, ctx, operations, scale, data_of, ele
     value = st.get('value') if st.get('state') == 'defined' else None
     rec.native_value = native_report_value(rec.type, value)
     conic = value if rec.type == 'conic' else None
+    if rec.type == 'locus' and rec.name in ctx.products:
+        from .ggb_product import verify_product
+        rec.value_check = verify_product(ctx.products[rec.name], rec, value, operations, ctx, element_of, scale)
+        return
     if rec.type == 'function' and rec.name in ctx.dilations:
         from .ggb_dilation import verify_dilation
         rec.value_check = verify_dilation(ctx.dilations[rec.name], rec, st, operations, ctx, element_of)

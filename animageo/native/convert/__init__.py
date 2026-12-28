@@ -451,6 +451,8 @@ def from_ggb(path_or_bytes, *, id_namespace, mode: str = 'partial', limits=None,
     from .ggb_locus import finish_locus_checks, read_locus_definitions, read_locus_points
     read_locus_definitions(infos, norm, ctx, point_of)
     read_locus_points(infos, norm, ctx)
+    from .ggb_product import read_products
+    read_products(infos, norm, ctx)
     from .ggb_inline import read_angle_arguments
     read_angle_arguments(infos, norm, ctx, built_by_command)
     from .ggb_typed import read_expressions

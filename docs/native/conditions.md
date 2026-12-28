@@ -237,7 +237,8 @@ priority and then by form order.
 **Receivers.** The candidates are the receivers of the matches.
 
 - A point is `ok` when its producer is `point.free`, `point.on_path`,
-  `point.on_ggb_line`, `point.on_ggb_conic` or `point.on_ggb_locus`, or when it already has construct conditions.
+  `point.on_ggb_line`, `point.on_ggb_conic`, `point.on_ggb_locus` or
+  `point.on_ggb_product`, or when it already has construct conditions.
 - It is `not_free` otherwise. It is `ancestor` when another participant is
   built on it.
 - The default receiver is the `ok` candidate with the largest order key of

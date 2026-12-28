@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Registry 1.17 adds a [distance-product curve](docs/native/ops/locus.distance_product_ggb.md)
   with four moving anchors and a [point](docs/native/ops/point.on_ggb_product.md)
   that retains its phase on the oval or the unbounded branch.
+  Import of the factored GeoGebra equation checks the saved position.
+  The `implicit_curve_parameter_changed` warning flags the difference
+  between the stable phase and GeoGebra's view-dependent path.
 
 - Import reports distinguish undefined points without a source definition
   and rejected line equations with a zero normal.

@@ -175,8 +175,8 @@ and `Dilate(K, factor[, P])` on a conic `K` lower to the existing
 `transform.*` operations. A segment mirror uses its carrier line. The
 two-argument rotation and dilation have a hidden, fixed origin as their
 center. Number references and supported expressions stay live. Rotations
-accept angle sliders and geometric angles in radians. Native circle
-overloads and the fallback for functions and implicit curves are unchanged.
+accept angle sliders and geometric angles in radians. For the additional
+graph dilation in registry 1.17, see [function.dilate_ggb](ops/function.dilate_ggb.md).
 
 The conic image is compared with the matrix saved in the XML, up to scale
 and sign. The comparison uses the image's center or vertex, axes, and
@@ -680,14 +680,15 @@ operation does not prove the definition was preserved. Missing source evidence
 keeps `value_check: "not_checked"` and category `differs` with `value_unchecked`;
 a mismatch gives `failed` and `value_mismatch`. This establishes preservation
 within the supported source language, not equivalence to arbitrary GeoGebra
-expressions. The GGB-specific reader does not extend `from_construction`, change
-`dsl_map.json` promises, or add support for Root, Extremum or function intersections.
+expressions. This reader is specific to GeoGebra sources. See
+[function analysis](#function-analysis-registry-111-mapversion-8) for
+root, extremum and intersection commands.
 
 Classic import accepts the GeoGebra `label:=` prefix on implicit equations and
 rebuilds the contour when referenced points move. The classic JSXGraph
-export of that contour remains static. General implicit equations remain
-unsupported in native import. Their dependent points are reported as
-unavailable through the construction, not imported as independent snapshots.
+export of that contour remains static. Native import recognizes the
+[distance-product family](#distance-product-curves) below. Other implicit
+equations remain unsupported, together with points that depend on them.
 
 An XML `Point(f)` on an accepted function becomes `point.on_function`
 (since `mapVersion` 6 also on a literal domain and on an `If` — a change of
@@ -836,6 +837,32 @@ components: true}`: only its displacement is saved, regardless of its
 displayed start point. Without `components`, classic vector comparisons
 still check both endpoints. Point and vector expressions with a value
 different from the saved coordinates are `differs` / `value_mismatch`.
+
+### Distance-product curves
+
+Registry 1.17 recognizes an `implicitpoly` expression of the form
+
+```text
+L := ((x-x(A))² + (y-y(A))²) * ((x-x(C))² + (y-y(C))²)
+   = ((x-x(B))² + (y-y(B))²) * ((x-x(D))² + (y-y(D))²)
+```
+
+The prefix is optional. The loader checks that each factor is a sum
+of two squared coordinate differences from the same named point.
+The four distinct anchors must lie on a circle in cyclic order and
+their diagonals must have different lengths. This admits a
+[distance-product curve](ops/locus.distance_product_ggb.md) with two
+components. The importer verifies the references, the four saved
+positions and the equation on the drawn samples. Editing an anchor so
+the conditions fail makes the curve undefined until they hold again.
+
+A one-argument `Point(L)` needs a finite saved position on the curve.
+The importer checks that either the oval or the unbounded branch
+reproduces it. The [point](ops/point.on_ggb_product.md) stays on that
+component at a fixed phase. GeoGebra can move the point along a sampled
+path whose vertices depend on the view. For every imported point,
+`implicit_curve_parameter_changed` calls for a manual check of motion.
+An unsupported point definition leaves the parent curve available.
 
 ### Loci without saved samples (decision 12)
 
